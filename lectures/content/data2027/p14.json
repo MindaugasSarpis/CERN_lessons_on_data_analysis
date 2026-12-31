@@ -3655,6 +3655,61 @@
    "trained": -0.9875097
   }
  },
+ "playground_training_ends": {
+  "how": "PerceptronPlayground train mode: the last state of each run (weights per GeV, mean loss, training rows right)",
+  "unit": "",
+  "value": {
+   "gev": {
+    "b": 0.83833716,
+    "loss": 0.57006638,
+    "pass": 20000,
+    "right": 175582,
+    "w1": -0.035157463,
+    "w2": 0.004399809
+   },
+   "rescaled": {
+    "b": -0.31625582,
+    "loss": 0.55273714,
+    "pass": 3000,
+    "right": 178924,
+    "w1": -0.025661303,
+    "w2": 0.020144996
+   }
+  }
+ },
+ "playground_training_gev_pass100": {
+  "how": "the run in GeV after 100 passes",
+  "unit": "",
+  "value": {
+   "b": 0.89967181,
+   "loss": 0.57214431,
+   "right": 175175,
+   "w1": -0.034561312,
+   "w2": 0.0023978419
+  }
+ },
+ "playground_training_rescaled_pass1": {
+  "how": "the rescaled run after one pass",
+  "unit": "",
+  "value": {
+   "b": -0.058896888,
+   "loss": 0.66282403,
+   "right": 179629,
+   "w1": -0.002359435,
+   "w2": 0.0024907122
+  }
+ },
+ "playground_training_rescaled_pass100": {
+  "how": "the rescaled run after 100 passes",
+  "unit": "",
+  "value": {
+   "b": -0.31885787,
+   "loss": 0.55273768,
+   "right": 178946,
+   "w1": -0.025583906,
+   "w2": 0.020157372
+  }
+ },
  "pm_share_0p75_of_100000": {
   "how": "sqrt(75 000)/100 000 x sqrt(0.25)",
   "unit": "share",
@@ -6686,6 +6741,34 @@
   "how": "s (ddof 1) on the training rows",
   "unit": "GeV",
   "value": 35.344886
+ },
+ "x1only_half_at": {
+  "how": "x1 where its yhat = 0.5",
+  "unit": "GeV",
+  "value": 20.278714
+ },
+ "x1only_mean_loss": {
+  "how": "its mean loss, training rows",
+  "unit": "",
+  "value": 0.56962702
+ },
+ "x1only_right": {
+  "how": "training rows right with u > 0",
+  "unit": "rows",
+  "value": 173598
+ },
+ "x1only_row100000_yhat": {
+  "how": "its yhat for row 100000 (x1 = 51.655)",
+  "unit": "",
+  "value": 0.29617555
+ },
+ "x1only_weights_per_gev": {
+  "how": "one neuron on x1 alone: rescaled, eta 0.5, 3000 passes, back per GeV",
+  "unit": "1/GeV, 1",
+  "value": [
+   -0.027586969,
+   0.55942823
+  ]
  },
  "x2_marked_rows": {
   "how": "tau momentum == -999.0, all rows",

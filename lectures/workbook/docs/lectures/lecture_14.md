@@ -37,31 +37,33 @@ graphics card as many small multiply-adds).
    the baseline; the four counts of the cut at 30 GeV; efficiency,
    false-alarm rate, purity and the ± of a share; the four counts at every
    cut and the cheapest cut for a cost of a miss (demo).
-3. **One neuron** (slides 12–32): the score u; where it is zero, a line;
+3. **One neuron** (slides 12–34): the score u; where it is zero, a line;
    the boundary for any w₁, w₂ and b (demo); the share of signal per
-   10 GeV; e to a power; the sigmoid; ln; the loss −ln p; the slope of the
-   loss; the update; the mean step over eight rows; training pass by pass;
+   10 GeV; e to a power; the sigmoid, and the sigmoid against the shares
+   (demo); ln; the loss −ln p; the slope of the loss; the update; the mean
+   step over eight rows; training pass by pass (demo);
    the mean loss beside the rows right, by hand and trained; one neuron on
    30 columns; the machine check; what the column `Weight` holds; the kept
-   rows as recorded collisions (CERN Open Data); the scores with and
-   without `Weight` (demo).
-4. **A language model** (slides 33–47): the Faraday text; ids of words and
+   rows as recorded collisions (CERN Open Data); rows right and
+   N<sub>sig</sub> ÷ √N<sub>bkg</sub> at each cut (demo); the scores with
+   and without `Weight` (demo).
+4. **A language model** (slides 35–49): the Faraday text; ids of words and
    of their pieces; which word follows which; the words that follow a
-   chosen word (demo); the room continues the question (with the room); one
+   chosen word (demo); the room continues an answer, one word each (with the room); one
    word of context is not enough; softmax as the sigmoid for many classes,
    and the loss of a word; one downhill step on four scores; two numbers for
    every word (demo); what each earlier word says; attention by hand, and in
    two contexts (demo); the parts of GPT-2, counted.
-5. **A chat assistant** (slides 48–57): the temperature T, by hand, then
+5. **A chat assistant** (slides 50–59): the temperature T, by hand, then
    the shares at five temperatures (demo); a question continued by its
    answer; a sentence built from pairs of the text; the parts of one reply;
-   what the model does, and the check; the course's recorded checks, by
-   kind; the answer (56) and the Recap (57).
+   five things a language model does, with checks; the course's recorded checks, by
+   kind; the answer (58) and the Recap (59).
 
-Then **For the Curious** (58–74), **Check Yourself** (75–83), Glossary and
+Then **For the Curious** (60–76), **Check Yourself** (77–85), Glossary and
 Symbols.
 
-Four **Quick Check** slides (10, 19, 22, 52) state a task; the
+Four **Quick Check** slides (10, 19, 23, 54) state a task; the
 answer appears on a click.
 
 ## Mathematics used for the first time
@@ -76,20 +78,20 @@ number from the file pushed through, and a check.
 | the boundary u = 0, a line | 14 | x₁ = 30; x₂ = 0.75 x₁ + 22.5 |
 | e to a power | 17 | e<sup>−0.650</sup> = 1 ÷ 1.916 = 0.522 |
 | the sigmoid, ŷ | 18 | 1 ÷ 2.916 = 0.343 |
-| ln | 20 | ln 0.5 = −0.693; ln 0.25 = −0.693 − 0.693 |
-| the loss −ln p | 21 | 1.070 + 0.272 + 0.442 = 1.78 = −ln 0.168 |
-| the update w₁ ← w₁ + η (y − ŷ) x₁ | 24 | −0.03 + 0.0001 × 0.657 × 51.655 = −0.0266 |
-| the mean step | 25 | −0.4 ÷ 8 = −0.05; w₁ ← −0.030005 |
-| a column rescaled | 26 | (51.655 − 49.240) ÷ 35.345 = 0.068 |
-| N<sub>sig</sub> ÷ √N<sub>bkg</sub> | 31 | 342 ÷ 170 = 2.01 |
-| the next-word share | 36 | 51 ÷ 57 = 0.895 |
-| softmax of two scores | 40 | 0.522 ÷ 1.522 = 0.343 |
-| softmax | 41 | 330 ÷ 352 = 0.938 |
-| the loss of a word | 41 | −ln (7 ÷ 352) = 3.92 |
-| the step on scores | 42 | share of "the" 0.250 → 0.455; mean loss 1.386 → 0.846 |
-| a word's two numbers, x₁ and x₂ | 43 | u = 3.030 × 0.227 + (−1.978) × (−0.776) + 6.666 = 8.889 |
-| attention, a weighted mean of rows | 45 | potassium: 0.292 |
-| the temperature T | 49 | T = 2: √330 = 18.17 |
+| ln | 21 | ln 0.5 = −0.693; ln 0.25 = −0.693 − 0.693 |
+| the loss −ln p | 22 | 1.070 + 0.272 + 0.442 = 1.78 = −ln 0.168 |
+| the update w₁ ← w₁ + η (y − ŷ) x₁ | 25 | −0.03 + 0.0001 × 0.657 × 51.655 = −0.0266 |
+| the mean step | 26 | −0.4 ÷ 8 = −0.05; w₁ ← −0.030005 |
+| a column rescaled | 27 | (51.655 − 49.240) ÷ 35.345 = 0.068 |
+| N<sub>sig</sub> ÷ √N<sub>bkg</sub> | 32 | 342 ÷ 170 = 2.01 |
+| the next-word share | 38 | 51 ÷ 57 = 0.895 |
+| softmax of two scores | 42 | 0.522 ÷ 1.522 = 0.343 |
+| softmax | 43 | 330 ÷ 352 = 0.938 |
+| the loss of a word | 43 | −ln (7 ÷ 352) = 3.92 |
+| the step on scores | 44 | share of "the" 0.250 → 0.455; mean loss 1.386 → 0.846 |
+| a word's two numbers, x₁ and x₂ | 45 | u = 3.030 × 0.227 + (−1.978) × (−0.776) + 6.666 = 8.889 |
+| attention, a weighted mean of rows | 47 | potassium: 0.292 |
+| the temperature T | 51 | T = 2: √330 = 18.17 |
 
 ## Lecture notes
 
@@ -131,7 +133,7 @@ the 100 000 test rows lie singly among the `v` and `u` rows, from row
 The opening's second rule (slide 4) is the best single cut over the 31
 columns `DER_…`, `PRI_…` and `Weight`, found on the training rows: `Weight`
 below a value between 0.0057 and 0.0195. It labels every test row right.
-The lecture finds out why on slides 29–32 and answers on slide 56.
+The lecture finds out why on slides 30–34 and answers on slide 58.
 
 ### Row 100000 through every rule
 
@@ -208,7 +210,7 @@ miss costing 5 it is 66.7 GeV (5 × 9161 + 93 490 = 139 295). A trigger,
 which loses a collision for ever, prices a miss high; a claimed discovery
 prices a false alarm high.
 
-### One neuron (slides 12–32)
+### One neuron (slides 12–34)
 
 The score u = w₁x₁ + w₂x₂ + b is a weighted mean without the division: w₁
 and w₂ are weights (per GeV), b the bias, the constant term of a line, u
@@ -234,6 +236,16 @@ probability that the row is signal. For row 100000: e<sup>0.650</sup> =
 divided by the positive power, so e<sup>−u</sup> is never negative and
 1 + e<sup>−u</sup> never below 1. The function is written as a word
 because σ is the width of a Gaussian.
+
+The demo after the Quick Check (slide 20) draws the shares of the 15 bins
+from 0 to 150 GeV with their ±, and over them either the cut as a step or
+ŷ = sigmoid(w₁ x₁ + b) with w₂ = 0. With the cut's numbers, w₁ = −0.03 and
+b = 0.9, ŷ is 0.5 where u = 0, at x₁ = 0.9 ÷ 0.03 = 30 GeV, and row 100000
+gets 0.343 where the step said 0. One neuron on x₁ alone, trained, has
+w₁ = −0.0276 and b = 0.559: ŷ = 0.5 at 20.3 GeV, 0.296 for row 100000,
+mean loss 0.5696 against 0.5759 for the cut. Above 90 GeV the shares rise
+again, from 0.09 to 0.20 at 140 to 150 GeV; a sigmoid of one column only
+falls or only rises, so it cannot follow them.
 
 ln p is the power of e that gives p: e<sup>−0.693</sup> = 0.5, so ln 0.5 =
 −0.693. The ln of a product is the sum of the ln's; each factor of 10 lost
@@ -264,7 +276,7 @@ b ← b + η (y − ŷ). With η = 0.0001: w₁ = −0.0266, w₂ = 0.0021, b =
 0.9001; ŷ rises to 0.400, the loss falls to 0.916. Why: three rates
 multiplied, 51.655 × 0.2254 × (−2.915) = −33.93 (For the Curious).
 
-The mean step (slide 25): many rows at once. From the cut at 30 GeV each of
+The mean step (slide 26): many rows at once. From the cut at 30 GeV each of
 the first eight rows asks for its own step in w₁, the miss times x₁:
 
 | row | label | x₁ (GeV) | ŷ | y − ŷ | (y − ŷ) x₁ | (y − ŷ) x₂ |
@@ -286,7 +298,7 @@ step size serves the three numbers badly: the step for w₁ is multiplied by
 tens of GeV, the step for b by 1. With η = 0.0001 the mean loss over all
 250 000 rows goes from 0.5759 to 0.5701 in 20 000 passes.
 
-Training (slide 26): each column is first rescaled, minus its mean on the
+Training (slide 27): each column is first rescaled, minus its mean on the
 training rows and divided by its standard deviation s there, so that both
 have mean 0 and standard deviation 1: x₁ of row 100000 becomes (51.655 − 49.240) ÷ 35.345 = 0.068. One
 pass is the mean step over the 250 000 training rows, with η = 0.5. From
@@ -298,7 +310,16 @@ the same after 1000. The trained numbers on the rescaled columns are
 38.707 ÷ 22.412 = −0.316. The test rows are never used for a step: they
 measure the neuron afterwards.
 
-The trained neuron beside the one set by hand (slide 27), counted with the
+The demo of slide 27 runs both trainings, rescaled from all three numbers
+0 with η = 0.5 and in GeV from the cut with η = 0.0001, and shows at each
+recorded pass the line, the mean loss against the pass and the rows right.
+In GeV the mean loss is 0.5721 after 100 passes and 0.5701 after 20 000;
+rescaled it is 0.5527 after 100. The rows right do not follow the loss:
+164 333 at the start (every row background), 179 629 after one pass,
+178 924 at the end (178 914 with the weights rounded as the slides print
+them).
+
+The trained neuron beside the one set by hand (slide 28), counted with the
 rounded numbers:
 
 | | by hand | trained |
@@ -320,7 +341,7 @@ the trained numbers the loss of these rows falls from 0.92 to 0.70 each,
 4775 in sum; the loss of all other rows rises by 1265; in total it falls by
 3510, which is 0.014 a row.
 
-The figure of slide 27 sorts the training rows by u into seven groups and
+The figure of slide 28 sorts the training rows by u into seven groups and
 sets the mean ŷ of a group beside its counted share of signal:
 
 | u of the trained neuron | rows | mean ŷ | counted share |
@@ -338,7 +359,7 @@ the neuron is too sure. A lower loss does not promise probabilities that
 match the counts: with one line this is as close as the loss can get
 ("The Shares One Line Cannot Follow", For the Curious).
 
-One neuron on all 30 columns (slide 28): the same rescaling and the same
+One neuron on all 30 columns (slide 29): the same rescaling and the same
 update for 31 numbers, η = 0.5, 3000 passes (with η = 1 the loss rises at
 pass 2): mean loss 0.6931, 0.6425, 0.5486 (10), 0.5069 (100), 0.4975 (1000
 and 3000). Training rows right 187 560 (75.0%); test rows 75 058 (signal
@@ -372,7 +393,7 @@ loss 0.131 and still falling; 94 150 test rows right after 1000 passes,
 rejected 61 712). The gap in `Weight` is 0.024 of the column's spread, so
 the slow update needs many passes to use it; a cut finds it at once.
 
-The kept rows as recorded collisions (slide 31, the lecture's CERN slide):
+The kept rows as recorded collisions (slide 32, the lecture's CERN slide):
 `Weight` is how a result is counted, and never what a rule may read. The
 rows of the file are not in the proportion of recorded collisions, so a
 share counted in rows says nothing about how many Higgs bosons a selection
@@ -400,7 +421,7 @@ simulation is not exact either: the 9140 background rows that make 28 889
 scatter by √(sum of the squared weights) = 404, more than the 170, so these
 test rows alone do not carry a claim; more simulated rows do.
 
-### The machine check (slides 29, 30 and 32)
+### The machine check (slides 30, 31 and 34)
 
 By kind ([Course map of the checks](../checks.md)): verification, the
 prompt run five times, by two models (84.1 to 84.2%) and one sentence set against its
@@ -465,14 +486,14 @@ weighted acc 0.9330736763506312 weighted baseline 0.9983191587801334
 train acc 0.848468
 ```
 
-By hand (slide 28), one neuron on the 30 columns gets 75 058 of the 100 000
+By hand (slide 29), one neuron on the 30 columns gets 75 058 of the 100 000
 `b` rows right (75.1%), against 66.0% for "always background" on the same
 rows. The machines' 84.2% is higher, from many trees in place of one
 weighted sum, and mostly on other rows: only run 3 gave a number for the
 `b` rows alone, 84.1%. Three of the five (runs 2, 4 and 5) chose a cut on the rows they then
-scored. The check on slide 30 still applies to every reply: the baseline beside the number,
+scored. The check on slide 31 still applies to every reply: the baseline beside the number,
 the columns used, each column left out in turn, the prompt asked five
-times. Slide 32 shows what one added column does: `Weight` takes the
+times. Slide 34 shows what one added column does: `Weight` takes the
 neuron from 75 058 to 95 091 right.
 
 The same question as a specification: "The file has 818 238 rows. `Label`
@@ -482,7 +503,7 @@ is `s` or `b`. Use only the 30 columns whose names begin with `DER_` or
 rows, the accuracy of 'always background' on the same rows, the four
 counts, and the code." Both prompts are run live in the seminar.
 
-### The text and its next-word counts (slides 33–39)
+### The text and its next-word counts (slides 35–41)
 
 With many classes a classifier gives one share per class; a language
 model takes text and gives a share to every possible next word. The book:
@@ -511,7 +532,7 @@ appearance (lecture 0, i 1, a 2, …, duty 2449); the question is 420, 80, 2,
 177, 31, 1428, 1963, 309. An id tells words apart and nothing more.
 
 A token is what a model reads and writes: a word, or a piece of one. How
-pieces are made (slide 35; the rule is Sennrich, Haddow and Birch, 2015,
+pieces are made (slide 37; the rule is Sennrich, Haddow and Birch, 2015,
 [arXiv:1508.07909](https://arxiv.org/abs/1508.07909), "We iteratively count
 all symbol pairs and replace each occurrence of the most frequent pair"):
 
@@ -544,7 +565,7 @@ bladder will do not merely let us and"; drawn again: "because when i am
 about to do not sour it still higher you"). Every pair in a drawn line
 occurs in the text; the line as a whole does not.
 
-The answer (slide 38), each word given the one before: because after
+The answer (slide 40), each word given the one before: because after
 "water" 3 ÷ 295 = 0.010; it 15 ÷ 69 = 0.217; finds 1 ÷ 930 = 0.001; oxygen
 1 ÷ 1 = 1.000; in 5 ÷ 122 = 0.041; the 205 ÷ 645 = 0.318; water 94 ÷ 2271 =
 0.041. The counted model's first choices are and, the, is, oxygen, and,
@@ -552,14 +573,14 @@ the, air: the text's word at 2 of the 7 places. The product of the seven
 shares is 1.3 × 10⁻⁹, once in 780 million draws; the mean of the seven
 losses is 2.93.
 
-One word of context is not enough (slide 39). The context is the words a
+One word of context is not enough (slide 41). The context is the words a
 model reads before the next one. After "of" the text holds "the" 330 times
 of 1156; after "piece of" (51 times) wood 7, potassium 6, paper 5, cane 4,
 charcoal 3, and never "the". A table for two words of context needs 2450² =
 6.0 × 10⁶ rows, for three 2450³ = 1.5 × 10¹⁰, against a text of 33 236
 words. The shares have to be computed from fewer numbers than a table has.
 
-### From scores to a trained model (slides 40–43)
+### From scores to a trained model (slides 42–45)
 
 The neuron gives one score, u, for signal. Give background the score 0:
 e to each score, divided by their total, is 0.522 ÷ 1.522 = 0.343 for row
@@ -569,7 +590,7 @@ e<sup>−u</sup>).) The same division works for any number of classes and is
 called softmax. For the next word there are 2450 classes, so 2450 neurons
 that read the same input, and 2450 scores.
 
-Softmax by hand on four of the 228 words that follow "of" (slide 41): the
+Softmax by hand on four of the 228 words that follow "of" (slide 43): the
 330, wood 9, potassium 7, paper 6, together 352. With scores equal to the ln
 of the counts (5.799, 2.197, 1.946, 1.792) softmax gives back the counted
 shares 0.938, 0.026, 0.020, 0.017. No share is ever 0. The loss of a word is
@@ -577,7 +598,7 @@ shares 0.938, 0.026, 0.020, 0.017. No share is ever 0. The loss of a word is
 question goes on with potassium, −ln (7 ÷ 352) = 3.92; for "the" it would be
 −ln 0.938 = 0.06.
 
-One downhill step (slide 42) moves the four scores as it moved the
+One downhill step (slide 44) moves the four scores as it moved the
 neuron's weights: score ← score + η × miss. At one place of the text the
 label is 1 for the word that stands there and 0 for the others, so the miss
 of "the" is 1 − 0.250 at the 330 places where "the" follows and 0 − 0.250 at
@@ -600,7 +621,7 @@ arrives at the ln of the counts, up to one constant, which softmax does not
 see. Pretraining is this step on the mean of −ln p of the text's word, over
 a very large text.
 
-Two numbers for every word (slide 43). In place of a row of a table each of
+Two numbers for every word (slide 45). In place of a row of a table each of
 the 2450 words holds two numbers, x₁ and x₂, and each possible next word is
 a neuron with w₁, w₂ and b: u = w₁x₁ + w₂x₂ + b, where x₁ and x₂ belong to
 the word before. That is 2450 × (2 + 2 + 1) = 12 250 numbers in place of
@@ -640,11 +661,11 @@ Trained on Lectures I–V alone and tried on Lecture VI, two numbers per word
 give a mean loss of 5.43 after 300 passes and 5.60 after 3000; eight per
 word 5.16 and 5.77. The counts of I–V give no loss at all there: 2412 of the
 6022 pairs of VI (40%) never stand in I–V, p = 0, and −ln 0 has no finite
-value (For the Curious, slide 73).
+value (For the Curious, slide 75).
 
-### Attention and the parts of a large model (slides 44–47)
+### Attention and the parts of a large model (slides 46–49)
 
-What each earlier word says about the next (slide 44): for "a piece of
+What each earlier word says about the next (slide 46): for "a piece of
 ___" and five words, the, wood, potassium, paper, acid, the counts at each
 distance in the text: "of" one back 330, 9, 7, 6, 0 (shares among the five
 0.938, 0.026, 0.020, 0.017, 0); "piece" two back 1, 7, 6, 5, 0 (0.053,
@@ -656,7 +677,7 @@ in 2017 that GPT-2 and the chat assistants are, adds a list of numbers for
 the place to the list of the word ("we add "positional encodings" to the
 input embeddings", Vaswani et al., section 3.5).
 
-Attention (slide 45) mixes these rows. The last word, "of", asks with the
+Attention (slide 47) mixes these rows. The last word, "of", asks with the
 numbers (3, 0); each word holds two numbers, "piece" (1, 0), "a" and "of"
 itself (0, 0). The score of a pair is a multiply-and-add, the neuron's sum
 again: 3 for "piece", 0 for the others. Softmax of 0, 3, 0 gives the
@@ -667,7 +688,7 @@ rows gives the five words the shares 0.127 (the), 0.337 (wood), 0.292
 the text's word, potassium, goes from 0.020 to 0.292, its loss from 3.92 to
 1.23.
 
-Where the 3 comes from (slide 46): "a piece of" is followed by one of the
+Where the 3 comes from (slide 48): "a piece of" is followed by one of the
 five words at 8 places of the text (potassium 4, paper 3, wood 1; at the
 other 20 of its 28 places by other words, so the 7 of 51 for "wood" belongs
 to "piece of"). The mean loss over these 8 places, against the score of
@@ -698,17 +719,17 @@ Where the lecture's attention is simpler than a model's (Vaswani et al.,
 - here each word answers with a counted row of shares; there with a list of
   numbers ("The output is computed as a weighted sum of the values",
   section 3.2), and the scores of the next token are computed from the
-  mixed list, as on slide 43 ("the usual learned linear transformation and
+  mixed list, as on slide 45 ("the usual learned linear transformation and
   softmax function", section 3.4);
 - the scores are divided by the root of the list's length before softmax;
 - a word asks with several lists at once, each with its own weights
   ("heads");
 - in that model the table that turns the last list into scores and the
   table of the tokens' lists are one ("we share the same weight matrix",
-  section 3.4); the model of slide 43 trains them apart.
+  section 3.4); the model of slide 45 trains them apart.
 
 GPT-2 is a language model OpenAI published in 2019 together with its trained
-numbers, so its parts can be counted (slide 47; Radford et al., 2019,
+numbers, so its parts can be counted (slide 49; Radford et al., 2019,
 [paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)). Table 2 of the
 paper lists four sizes, from 12 layers and lists of 768 (117 million
 parameters) up; the slide counts the largest: 50 257 pieces, a list of 1600 numbers for each, a context of 1024 tokens, 48
@@ -722,7 +743,7 @@ the pieces, 50 257 × 1600 = 80 411 200, 1 554 971 200 = 1.55 × 10�
 lists of the places are left out. The weights of the 50 257 sums that score the
 next token are the lists of the pieces, used a second time, so they are
 counted once: a second set would make 1635 million, not 1542. The model of
-slide 43 keeps two sets, and its 12 250 counts both. The factor of four is read from the 2017
+slide 45 keeps two sets, and its 12 250 counts both. The factor of four is read from the 2017
 paper (section 3.3: 512 and 2048). For GPT-3 (Brown et al., 2020,
 [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)): 96 layers, lists of
 12 288, 12 × 12 288² × 96 = 1.74 × 10¹¹ against the 175.0 billion of its
@@ -738,9 +759,9 @@ GPT-2 was trained on 40 GB of text; the six lectures are 179 088 bytes, so
 about 220 000 times as much. Each parameter is about one multiply-add per
 token: the work a graphics card does side by side.
 
-### A chat assistant (slides 48–55)
+### A chat assistant (slides 50–57)
 
-The temperature (slides 49, 50). The model draws the next token from the
+The temperature (slides 51, 52). The model draws the next token from the
 shares. Before the draw every score is divided by a number T. T = 2 halves
 the scores, which takes the square roots of 330, 9, 7, 6: 18.17, 3, 2.65,
 2.45. T = 0.5 doubles them, which squares the counts.
@@ -756,7 +777,7 @@ the scores, which takes the square roots of 330, 9, 7, 6: 18.17, 3, 2.65,
 The probability that two draws agree is the sum of the squared shares. No
 temperature changes the order of the words.
 
-A question continued by its answer (slide 51). Pretraining makes a model
+A question continued by its answer (slide 53). Pretraining makes a model
 that continues any text; a question in the text is often followed by its
 answer, as in Lecture IV (the six lectures have 88 question marks).
 Instruction tuning trains a pretrained model further on instructions
@@ -769,7 +790,7 @@ drawn token by token, and each drawn token joins the context of the next.
 Texts are kept apart by a token of their own ("a special end of text
 token", Brown et al., 2020, appendix B).
 
-A sentence built from pairs (slide 52). "oxygen does not support
+A sentence built from pairs (slide 54). "oxygen does not support
 combustion": every pair of neighbours stands in the text, 1 of 122, 29 of
 59, 1 of 230, 2 of 3, and the product is 1.2 × 10⁻⁵. The sentence is not in
 the text and is false. "nitrogen does not support combustion" has 1 of 19 in
@@ -778,7 +799,7 @@ can read the first word of the sentence, so it can tell the two apart where
 the counted pairs cannot; it still gives a share to each next word, and
 nothing in that says whether the sentence is true.
 
-The parts of one reply (slide 53). In run 1 of the machine check the model
+The parts of one reply (slide 55). In run 1 of the machine check the model
 wrote a program (18 lines, in full above) and the tool around the model,
 here the coding tool that had started the session, ran it on the
 file, 195.5 MB when unpacked. What the program printed was appended to the
@@ -797,10 +818,10 @@ What differed between the replies is the rows tested and what came with
 the number. The four runs of one model tested on two different sets of
 rows (runs 1 and 2, runs 4 and 5); the third set is run 3's, the smaller
 model's, and may come from the model. Three picked a cut on the test rows and reported the
-challenge's score (AMS) from it. The table is in For the Curious (slide 74)
+challenge's score (AMS) from it. The table is in For the Curious (slide 76)
 and above.
 
-What the model does, and the check (slide 54). It gives shares to words and
+Five things a language model does, with checks (slide 56). It gives shares to words and
 no number for "true": open the source of a statement. It draws every token:
 ask more than once. It reads only its context: count the rows yourself. It
 writes digits as tokens, unless a tool computes: find the printed line. It
@@ -811,7 +832,7 @@ answered 1,104,631,696,
 which is right, and showed the expansion (33 000 + 236)²; the check is
 still to compute it.
 
-The course's recorded checks, by kind (slide 55): the rows of the slide,
+The course's recorded checks, by kind (slide 57): the rows of the slide,
 lecture by lecture, are on the page
 [Course map of the checks](../checks.md).
 
@@ -846,7 +867,7 @@ are not rates, and they are
 not a rule about every model: the lecturer runs each prompt again before
 its lecture, and the table is recounted when a row changes.
 
-### The answer (slide 56)
+### The answer (slide 58)
 
 The bars, all on the same 100 000 test rows: always background 66.0%;
 one cut on the transverse mass 69.7%; one neuron, two columns, set by hand 72.3%
@@ -861,19 +882,19 @@ number of a project talk carries. Row 100000, a signal row, is called
 background by every rule without `Weight` (ŷ = 0.34, 0.24, 0.27, 0.40) and
 signal by both rules that read it.
 
-### For the Curious (slides 58–74)
+### For the Curious (slides 60–76)
 
-- **Three rates (59).** For row 100000 at the cut of 30 GeV: u changes by
+- **Three rates (61).** For row 100000 at the cut of 30 GeV: u changes by
   x₁ = 51.655 per unit of w₁; ŷ by ŷ (1 − ŷ) = 0.2254 per unit of u; the
   loss by −1 ÷ ŷ = −2.915 per unit of ŷ. The product, −33.93, is the
   nudge's slope: the chain rule.
-- **The loss from the probability of all labels (60).** The labels of N
+- **The loss from the probability of all labels (62).** The labels of N
   rows all right has the probability p₁ × p₂ × … × p_N; its ln is the sum
   of the ln's; the loss is minus their mean.
-- **The cheapest cut for two costs of a miss (61).** The table behind the
+- **The cheapest cut for two costs of a miss (63).** The table behind the
   cost sliders of slide 11: at 20, 30, 40, 60 and 70 GeV the cost with both
   errors at 1, and with a miss at 5.
-- **A mass window (62).** The share of signal per bin of `DER_mass_MMC`
+- **A mass window (64).** The share of signal per bin of `DER_mass_MMC`
   (rows with a value): 0.02 below 60 GeV, 0.09, 0.17, 0.28, 0.44, 0.59,
   0.68, 0.69, 0.63 in the bins from 60 to 150 GeV, 0.45 (150–170), 0.16
   (170–200), 0.05 above 200. One cut (signal above 107.8 GeV) is right on
@@ -881,19 +902,19 @@ signal by both rules that read it.
   (75.2%; on the test rows 75 370). Three neurons make it: "above 110",
   "above 155", and an output neuron "the first and not the second": a
   hidden layer of two. −999.0 lies below both cuts.
-- **XOR (63).** The toolkit's scene `xor-ridge`: four corner points,
+- **XOR (65).** The toolkit's scene `xor-ridge`: four corner points,
   signal where exactly one input is 1; one neuron cannot separate them,
   two hidden neurons can (loss 0.696 → 0.003). In the scene's labels h₁
   and h₂ are the outputs of the two hidden neurons.
-- **Backward (64).** The update of a hidden neuron's weight multiplies one
+- **Backward (66).** The update of a hidden neuron's weight multiplies one
   rate per link from the loss back to that weight: backpropagation.
-- **The perceptron rule (65).** The perceptron, named by Rosenblatt in 1958,
+- **The perceptron rule (67).** The perceptron, named by Rosenblatt in 1958,
   has the step as its output; with the same update a weight moves only on a
   row labelled wrong.
-- **The ROC curve (66).** Efficiency against false-alarm rate, one point
+- **The ROC curve (68).** Efficiency against false-alarm rate, one point
   per cut; the demo draws the curve beside the two histograms and moves
   the point with the cut.
-- **The ATLAS challenge and hls4ml (67).** The challenge ran on Kaggle from
+- **The ATLAS challenge and hls4ml (69).** The challenge ran on Kaggle from
   May to September 2014; 1785 teams took part (Adam-Bourdarios et al.,
   2015). hls4ml is "a Python package for machine learning inference in
   FPGAs" (its page, version 1.3.1): it turns a trained network, neurons
@@ -902,9 +923,9 @@ signal by both rules that read it.
   paper (Duarte et al., 2018) an answer takes about 100 ns, four crossings of
   the LHC; the circuit is built to take in new collisions before the earlier
   answers are out, so it can keep up with 40 million crossings a second.
-- **−999.0 in a mean (68).** `DER_mass_MMC` averages −48.8 GeV with the
+- **−999.0 in a mean (70).** `DER_mass_MMC` averages −48.8 GeV with the
   marks and 121.9 GeV without.
-- **What one line cannot follow (69).** The counted share of signal beside
+- **What one line cannot follow (71).** The counted share of signal beside
   the trained neuron's mean ŷ. By tau momentum: 0.20, 0.36, 0.49, 0.57 up to
   60 GeV, then 0.55, 0.56, 0.53 and 0.54 above 150 GeV, while ŷ rises from
   0.25 to 0.89. By transverse mass: down from 0.59 to 0.09 at 90 to 100 GeV,
@@ -912,20 +933,20 @@ signal by both rules that read it.
   above 200 GeV, while ŷ falls to 0.01. u is a sum of straight terms, so ŷ
   can only rise or only fall along a column. A share that levels off or
   turns needs more than one neuron: a hidden layer.
-- **A large share (70)** and **the straight line's update (71)**: on
+- **A large share (72)** and **the straight line's update (73)**: on
   their slides, with their numbers.
-- **Attention in a second context (72).** "of the carbonic ___": the rows
+- **Attention in a second context (74).** "of the carbonic ___": the rows
   are "of" three back, the 51 and acid 5 (0.91, 0.09); "the" two back 30 and
   20 (0.60, 0.40); "carbonic" one back 0 and 63 (0, 1). "carbonic" holds (0,
   1) and asks (0, 3), so its score with itself is 3 and the weight 0.909
   goes to the last word. The table of the losses is above.
-- **Two and eight numbers per word (73).** The model of slide 43 trained on
+- **Two and eight numbers per word (75).** The model of slide 45 trained on
   Lectures I–V alone (27 213 words, 13 097 different pairs) and tried on
   Lecture VI. After 1000 passes: two per word 4.88 on I–V and 5.48 on VI,
   eight 4.13 and 5.36. More numbers and more passes fit the text they were
   trained on better; on the lecture they never saw, 3000 passes are worse
   than 300. A model is judged on text no step has seen.
-- **Five runs of the prompt (74)**: on its slide. The winning entry of the
+- **Five runs of the prompt (76)**: on its slide. The winning entry of the
   2014 challenge had an AMS of 3.806 on the `v` rows (Adam-Bourdarios et al.,
   2015, Table 2). That can be set beside the 3.56 of runs 4 and 5, which used
   `v` alone; not beside run 2's 4.99, on `b` + `v`, where it was not checked
@@ -933,14 +954,14 @@ signal by both rules that read it.
 
 ??? info "For the lecturer"
 
-    **Before the lecture:** run the student's prompt of slide 29 in five
+    **Before the lecture:** run the student's prompt of slide 30 in five
     new chats on the room's own chat tools, with the file attached (the
     recorded runs used no chat product, and another tool may answer
     otherwise). If the
-    answers differ, slides 29, 30, 53, 54, 55 and 74 and the table above
-    change together. Open the address of slide 31.
+    answers differ, slides 30, 31, 55, 56, 57 and 76 and the table above
+    change together. Open the address of slide 32.
 
-    **The room, slide 38** ("The Room Continues the Question"): no props.
+    **The room, slide 40** ("The Room Continues an Answer, One Word Each"): no props.
     Rows of seats take turns; before each click one row agrees on the next
     word of the answer and says it aloud; the click shows the text's word
     and the counted model's. Two scores on the board: the room's places
@@ -950,17 +971,17 @@ signal by both rules that read it.
     two sentences of Lecture I and, for four of its buttons, other sentences of
     Lectures III, V and VI. This page
     names the sentence in its first lines: ask the room to leave the page
-    closed until slide 39.
+    closed until slide 41.
 
-    **Skip list, in this order:** slide 47, the parts of GPT-2 (2 min; say
-    its sentence on the context on slide 53); slide 36, which word follows
-    which (1.5 min; the demo of slide 37 shows the same counts); the press
-    on the cost of a miss on slide 11 (1 min). 114.5 min without them.
+    **Skip list, in this order:** slide 49, the parts of GPT-2 (2 min; say
+    its sentence on the context on slide 55); slide 38, which word follows
+    which (1.5 min; the demo of slide 39 shows the same counts); the press
+    on the cost of a miss on slide 11 (1 min). 118.5 min without them.
 
-    **A Business School block** takes slides 1–32 alone. Slides 33–57 need
-    u = w₁x₁ + w₂x₂ + b (slide 13, for slide 43), e and ln (slides 17 and
-    20), the loss −ln p (slide 21) and the update (slide 24, for slide 42):
-    five slides, 14 min, before slide 33.
+    **A Business School block** takes slides 1–34 alone. Slides 35–59 need
+    u = w₁x₁ + w₂x₂ + b (slide 13, for slide 45), e and ln (slides 17 and
+    21), the loss −ln p (slide 22) and the update (slide 25, for slide 44):
+    five slides, 14 min, before slide 35.
 
 ## Check yourself
 

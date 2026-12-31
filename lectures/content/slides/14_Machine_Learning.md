@@ -455,6 +455,26 @@ x₁ = 20 GeV, x₂ = 50 GeV, with w₁ = −0.03, w₂ = 0.04, b = −0.9: u, �
 
 ---
 hideInToc: true
+class: demo
+---
+
+# The Sigmoid against the Shares per 10 **GeV**
+
+<div class="note-text">ŷ = sigmoid(w₁ x₁ + b), w₂ = 0. Dots: the share of signal in each 10 GeV of the 250 000 training rows.</div>
+
+<SigmoidShares src="p14_shares" :w1="-0.03" :b="0.9" view="step" row="100000" class="fig-fill mt-sm" />
+
+<!--
+**Do:** it opens on the cut at 30 GeV as a step: ŷ = 1 below 30 GeV, 0 above; the bin of row 100000, 50 to 60 GeV, holds 0.28. Press "sigmoid" (the same w₁ = −0.03, b = 0.9): row 100000 at 51.655 GeV gets 0.343.
+**Ask:** where is ŷ = 0.5 for w₁ = −0.03, b = 0.9? (u = 0: x₁ = 0.9 ÷ 0.03 = 30 GeV.)
+**Do:** w₁ to −0.06: the curve steepens; ŷ = 0.5 moves to 15 GeV (0.9 ÷ 0.06). A weight moved in the step view shows the sigmoid. Press "trained on x₁" (one neuron on x₁ alone, trained): w₁ = −0.0276, b = 0.559; ŷ = 0.5 at 20.3 GeV, row 100000 gets 0.296.
+**If asked:** its mean loss (the next slides) is 0.5696, against 0.5759 for the sigmoid with the cut's weights.
+**Say:** above 90 GeV the shares rise again; one sigmoid of x₁ cannot follow them (For the Curious).
+(~2.5 min)
+-->
+
+---
+hideInToc: true
 class: fill
 ---
 
@@ -650,44 +670,21 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # The Mean Loss, Pass by **Pass**
 
-<div class="grid-side gap-md mt-sm" style="grid-template-columns: 1fr 1fr;">
+<div class="note-text">A pass: the mean step over 250 000 training rows. Rescaled x₁ of row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068.</div>
 
-<img class="fig fig-fill" src="/figures/viz_p14_training.svg">
-
-<div>
-
-<FormulaSteps steps="
-  x_1 \to \frac{51.655 − 49.240}{35.345} = 0.068
-  w_1 = \frac{−0.907}{35.345} = −0.0257
-" />
-
-<div class="card card-primary pad-compact table-compact mt-md">
-
-| Trained | rescaled | per GeV |
-|--|--|--|
-| w₁ | −0.907 | −0.0257 |
-| w₂ | 0.451 | 0.0201 |
-| b | −0.800 | −0.316 |
-
-</div>
-
-<div class="note-text mt-sm">Rescaled (→): minus the mean, divided by the standard deviation.</div>
-
-</div>
-
-</div>
-
-<div class="note-text mt-sm">One pass: the mean step over the 250 000 training rows. Test rows: in no step.</div>
+<PerceptronPlayground src="p14_points" mode="train" run="rescaled" :pass="0" row="100000" class="fig-fill mt-sm" />
 
 <!--
-**Say:** x₁ has mean 49.240 GeV and standard deviation 35.345 GeV over the training rows; x₂ 38.707 and 22.412. After rescaling both columns have mean 0 and standard deviation 1, so one step size suits all three numbers: η = 0.5. The weights are divided by the standard deviation to read per GeV again.
-**Say:** the rows the steps use are the training set; the rows kept apart to measure the result are the test set. The start, 0.693, is −ln 0.5: with all three numbers 0 every row gets ŷ = 0.5. Then 0.663, 0.640, 0.572 after 10 passes, 0.5527 after 100, the same after 1000.
-(~2 min)
+**Ask:** which reaches the lower loss first: rescaled, from 0, with η = 0.5, or in GeV, from the cut, with η = 0.0001?
+**Do:** it opens on "rescaled", pass 0: no line, loss 0.693 = −ln 0.5 (every row ŷ = 0.5), 164 333 right. Play: 0.663 after 1 pass, 0.572 after 10, 0.5527 after 100 and at 3000: w₁ = −0.0257, w₂ = 0.0201, b = −0.316 per GeV. Press "in GeV": 0.5759 at the cut, 0.5701 after 20 000 passes. Rescaled, the loss is below 0.5759 after 9 passes and below 0.5701 after 11.
+**Say:** rescaled: x₁ minus its mean, 49.240 GeV, divided by its standard deviation, 35.345 GeV (x₂: 38.707 and 22.412); row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068. Then one η suits all three numbers. Trained on the rescaled columns: −0.907, 0.451, −0.800; divided by the standard deviations, per GeV.
+**Say:** rows right: 179 629 after one pass, 178 924 at the end (178 914 with the weights rounded as printed): the loss falls and the count falls with it. The rows the steps use are the training set; the rows kept apart to measure the result, in no step, are the test set.
+(~3 min)
 -->
 
 ---
@@ -703,7 +700,7 @@ class: fill
 
 <div class="card card-primary pad-compact table-compact">
 
-| | By hand | Trained |
+| | By hand | Trained, rounded |
 |--|--|--|
 | mean loss | 0.567 | 0.553 |
 | training rows right | 180 403 | 178 914 |
@@ -716,7 +713,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The downhill step lowers the loss, not the count of wrong rows.</div>
+<div class="note-text mt-sm">Trained against by hand: mean loss 0.014 lower, 1489 fewer training rows right.</div>
 
 <!--
 **Say:** by hand: w₁ = −0.03, w₂ = 0.04, b = −0.9. A row counts as right on its side of the line, whether ŷ is 0.51 or 0.99; the loss charges for the number ŷ. The trained neuron gives up 1489 right rows and has the lower loss.
@@ -861,6 +858,24 @@ hideInToc: true
 class: demo
 ---
 
+# Rows Right and N<sub>sig</sub> ÷ √ N<sub>bkg</sub> at Each **Cut**
+
+<div class="note-text">One neuron on 30 columns, test rows, cut at ŷ = 0.5: 75 058 of 100 000 right, N<sub>sig</sub> ÷ √ N<sub>bkg</sub> = 2.01.</div>
+
+<ThresholdCounts src="p14_scores" set="neuron30" :cut="0.5" class="fig-fill mt-sm" />
+
+<!--
+**Ask:** does the cut with the most rows right also give the largest N_sig ÷ √N_bkg?
+**Do:** cut to 0.41: N_sig ÷ √N_bkg is largest, 2.05, with 74 688 rows right against 75 058 at 0.5. To 0.3: 1.93; to 0.7: 70 815 right.
+**Say:** the most rows right is not the best search: a search counts kept collisions against the scatter of the background.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+class: demo
+---
+
 # The **Scores** with and without `Weight`
 
 <div class="note-text">30 columns: 75 058 of 100 000 right. With <code>Weight</code>: 95 091; its weight is −11.1, the next largest 0.76.</div>
@@ -868,9 +883,9 @@ class: demo
 <ThresholdCounts src="p14_scores" set="neuron30" alt="neuron30_weight" :cut="0.5" class="fig-fill mt-sm" />
 
 <!--
-**Do:** cut to 0.41: N_sig ÷ √N_bkg is largest, 2.05, with 74 688 rows right against 75 058 at 0.5: the most rows right is not the best search. Back to 0.5; press "add Weight": the two histograms part; signal lost 646, false alarms 4263. Then N_sig ÷ √N_bkg has no value: a recorded collision has no `Weight` to read.
+**Do:** at 0.5, press "add Weight": the two histograms part; signal lost 646, false alarms 4263. N_sig ÷ √N_bkg shows "–": a recorded collision has no `Weight` to read.
 **Say:** more passes raise 95 091 further (94 150 after 1000 passes); the test rows hold `Weight` too, so they cannot show the leak.
-(~2.5 min)
+(~1.5 min)
 -->
 
 ---
@@ -988,7 +1003,7 @@ hideInToc: true
 class: room
 ---
 
-# The Room Continues the **Question**
+# The Room Continues an Answer, One Word **Each**
 
 <div class="grid-3 gap-md mt-sm">
 
@@ -1077,7 +1092,7 @@ class: fill
 hideInToc: true
 ---
 
-# From Two Scores to One Score per **Word**
+# Shares for Two Classes and for 2450 **Words**
 
 <div class="grid-2 gap-md mt-md">
 
@@ -1285,7 +1300,7 @@ class: demo
 
 # The Mean Loss against the Score of a **Pair**
 
-<div class="note-text">The mean loss falls as the score rises. A weight fixed at one place fails in one context.</div>
+<div class="note-text">The mean loss falls as the score rises. −ln p of “acid” after “of the carbonic”: 0.88 always two back, 0.07 by the lists.</div>
 
 <AttentionLines src="p14_attention" context="piece" :score="3" :rules="true" class="fig-fill mt-sm" />
 
@@ -1412,7 +1427,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Lecture IV, as printed: one of 88 question marks in the six lectures. A chat is one text.</div>
+<div class="note-text mt-sm">Lecture IV, as printed: one of 88 question marks in the six lectures. Question and answer are one text, continued token by token.</div>
 
 <!--
 **Say:** the text itself continues a question with its answer. A pretrained model continues any text; more training on instructions paired with good answers makes it continue a question with an answer. The chat tool writes the question into one text; the model gives the shares of the next token, one is drawn and appended, and so on, until the token that means "end of text" is drawn.
@@ -1486,7 +1501,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# What the Model Does, and the **Check**
+# Five Things a Language Model Does, with **Checks**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 

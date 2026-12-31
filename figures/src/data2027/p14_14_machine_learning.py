@@ -23,7 +23,10 @@ Outputs (lectures/content/data2027/):
                        histogram's bin and the cuts of the slides
   p14_points.csv       2000 training rows for the static figure of the points (MeV integers)
   p14_points.json      PerceptronPlayground: the same 2000 rows to draw, all 250 000 training rows
-                       packed for the exact count, the sliders' ranges and the presets
+                       packed for the exact count, the sliders' ranges, the presets and the states of
+                       two trainings (train mode)
+  p14_shares.json      SigmoidShares: the share of signal per 10 GeV of x1 (0-150 GeV), row 100000, the cut
+                       at 30 GeV and the neuron trained on x1 alone
   p14_text.json        the NextWordCounts passage and its other sentences, the vocabulary and every counted pair; the
                        generated lines and the twenty-word draws of SoftmaxTemperature
   p14_attention.json   the contexts "a piece of ___" and "of the carbonic ___": rows, lists, weights,
@@ -153,6 +156,7 @@ def fetch(key: str) -> Path:
 
 # ---------------------------------------------------------------- recording
 NUM: dict[str, dict] = {}
+SHARES: dict = {}          # p14_shares.json (SigmoidShares), filled by part_atlas
 
 
 def _clean(v):
@@ -631,6 +635,82 @@ def part_atlas():
     Xg = np.column_stack([x1, x2])
     _, _, hg, _ = train(Xg, y, 1e-4, 20000, {0, 20000}, w0=[-0.03, 0.0], b0=0.9)
     put("train_gev_loss", {str(k): v for k, v in hg.items()}, "", "in GeV, eta 0.0001, from -0.03, 0, 0.9: mean loss at pass 0 and 20 000")
+
+    # PerceptronPlayground, train mode: the same two trainings, their states at chosen passes (weights per GeV,
+    # mean loss, training rows right with u > 0 in floating point; |u| < 1e-9 counts as 0, background, so that
+    # rows on the line of the decimal weights, as x1 = 30 GeV at the cut, fall as in the exact count). The
+    # arithmetic is train()'s, step for step; the losses are checked against the runs above.
+    def trace(X, yy, eta, passes, record, w0, b0, to_gev):
+        w = np.array(w0, float); b = float(b0); yf = yy.astype(float); out = []
+        for p_ in range(passes + 1):
+            u_ = X @ w + b
+            yh = sigmoid(u_)
+            if p_ in record:
+                g1, g2, gb = to_gev(w, b)
+                out.append({"pass": p_, "w1": g1, "w2": g2, "b": gb, "loss": mean_loss(yh, yy),
+                            "right": int(((u_ > 1e-9) == (yy == 1)).sum())})
+            if p_ == passes:
+                break
+            g = yf - yh
+            w = w + eta * (X.T @ g) / len(yy)
+            b = b + eta * g.mean()
+        return out
+    rec_r = sorted(set(range(21)) | {25, 30, 40, 50, 60, 70, 80, 90, 100, 150, 200, 300, 500, 700, 1000, 2000, 3000})
+    tr_r = trace(X2, y, 0.5, 3000, set(rec_r), [0.0, 0.0], 0.0, lambda w_, b_: per_gev(w_, b_))
+    rec_g = [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 15000, 20000]
+    tr_g = trace(Xg, y, 1e-4, 20000, set(rec_g), [-0.03, 0.0], 0.9, lambda w_, b_: [w_[0], w_[1], b_])
+    assert tr_g[0]["right"] == NUM["cutscore_right_exact"]["value"], tr_g[0]
+    for s_ in tr_r:
+        if s_["pass"] in h2c:
+            assert abs(s_["loss"] - h2c[s_["pass"]]) < 1e-12, s_
+    assert abs(tr_g[0]["loss"] - hg[0]) < 1e-12 and abs(tr_g[-1]["loss"] - hg[20000]) < 1e-12
+    TRAINING = {
+        "note": "states of the mean step over all 250 000 training rows; weights per GeV; rows right: u > 0 in floating point, |u| < 1e-9 as 0",
+        "runs": [
+            {"id": "rescaled", "label": "rescaled", "eta": 0.5, "start": "w1 = w2 = b = 0", "passes": 3000,
+             "how": "columns rescaled to mean 0 and spread 1 (training mean and s, ddof 1); weights shown per GeV",
+             "states": tr_r},
+            {"id": "gev", "label": "in GeV", "eta": 0.0001, "start": "the cut at 30 GeV: w1 = -0.03, w2 = 0, b = 0.9",
+             "passes": 20000, "how": "the columns in GeV as recorded", "states": tr_g},
+        ],
+    }
+    put("playground_training_ends", {r_["id"]: {k_: r_["states"][-1][k_] for k_ in ("pass", "w1", "w2", "b", "loss", "right")}
+                                     for r_ in TRAINING["runs"]}, "",
+        "PerceptronPlayground train mode: the last state of each run (weights per GeV, mean loss, training rows right)")
+    put("playground_training_rescaled_pass1", {k_: tr_r[1][k_] for k_ in ("w1", "w2", "b", "loss", "right")}, "",
+        "the rescaled run after one pass")
+    put("playground_training_rescaled_pass100", {k_: tr_r[rec_r.index(100)][k_] for k_ in ("w1", "w2", "b", "loss", "right")}, "",
+        "the rescaled run after 100 passes")
+    put("playground_training_gev_pass100", {k_: tr_g[rec_g.index(100)][k_] for k_ in ("w1", "w2", "b", "loss", "right")}, "",
+        "the run in GeV after 100 passes")
+
+    # SigmoidShares: one neuron on x1 alone (w2 = 0), the sigmoid of w1 x1 + b over the share of signal per 10 GeV
+    x1z = ((x1 - x1.mean()) / x1.std(ddof=1)).reshape(-1, 1)
+    w1z, b1z, h1z, r1z = train(x1z, y, 0.5, 3000, {0, 3000})
+    assert not r1z
+    w1x = float(w1z[0] / x1.std(ddof=1)); b1x = float(b1z - w1z[0] * x1.mean() / x1.std(ddof=1))
+    put("x1only_weights_per_gev", [w1x, b1x], "1/GeV, 1", "one neuron on x1 alone: rescaled, eta 0.5, 3000 passes, back per GeV")
+    put("x1only_mean_loss", h1z[3000], "", "its mean loss, training rows")
+    put("x1only_half_at", -b1x / w1x, "GeV", "x1 where its yhat = 0.5")
+    put("x1only_row100000_yhat", float(sigmoid(w1x * 51.655 + b1x)), "", "its yhat for row 100000 (x1 = 51.655)")
+    put("x1only_right", int((((w1x * x1 + b1x) > 0) == (y == 1)).sum()), "rows", "training rows right with u > 0")
+    shares_bins = []
+    for k_, lo in enumerate(edges[:-1]):          # the closed bins 0-10 ... 140-150 GeV
+        n_ = hs[k_] + hb[k_]
+        shares_bins.append({"from": lo, "to": lo + 10, "rows": n_, "signal": hs[k_], "share": hs[k_] / n_,
+                            "pm": math.sqrt(hs[k_]) / n_ * math.sqrt(1 - hs[k_] / n_),
+                            "yhat_cut_mid": float(sigmoid(-0.03 * (lo + 5) + 0.9))})
+    SHARES.update({
+        "rule": "yhat = sigmoid(w1 x1 + b), x1 in GeV (w2 = 0); the cut: signal (yhat = 1) if x1 < 30 GeV",
+        "rows": len(y), "signal": ns, "beyond": {"from": 150, "rows": hs[-1] + hb[-1], "signal": hs[-1]},
+        "x": {"axis": "transverse mass *x*_1 (GeV)", "unit": "GeV", "column": "DER_mass_transverse_met_lep", "shown": [0, 150]},
+        "bins": shares_bins,
+        "row": {"EventId": 100000, "x1": 51.655, "label": "signal", "bin": 5},
+        "step": {"cut": 30, "label": "the cut at 30 GeV"},
+        "range": {"w1": [-0.1, 0.02, 0.001], "b": [-3.0, 3.0, 0.05]},
+        "presets": [{"id": "cut", "label": "cut at 30 GeV", "w1": -0.03, "b": 0.9},
+                    {"id": "x1", "label": "trained on x₁", "w1": round(w1x, 4), "b": round(b1x, 3)}],
+    })
     # calibration of the trained u (rounded weights): counted share of signal beside the rows' mean yhat
     ut = rw[0] * x1 + rw[1] * x2 + rw[2]
     uh = -0.03 * x1 + 0.04 * x2 - 0.9
@@ -896,6 +976,7 @@ def part_atlas():
         "range": {"w1": [-0.1, 0.1, 0.001], "w2": [-0.1, 0.1, 0.001], "b": [-3.0, 3.0, 0.1]},
         "range_note": "min, max and the sliders' step; a preset may hold w to 0.0001 and b to 0.001",
         "presets": presets,
+        "training": TRAINING,
         "drawn": {"EventId": ids[pick].tolist(), "x1_MeV": x1m[pick].tolist(), "x2_MeV": x2m[pick].tolist(),
                   "signal": y[pick].astype(int).tolist()},
         "all": {"order": "by x1, then x2", "x1_gaps_leb128": b64(vb), "x2_u24le": b64(x2b), "signal_bits": b64(lab)},
@@ -1729,6 +1810,7 @@ def main():
     s = json.dumps(_clean(points_json), separators=(",", ":"), sort_keys=True, ensure_ascii=False) + "\n"
     (OUT / "p14_points.json").write_text(s, encoding="utf-8")
     print(f"p14_points.json: {len(s.encode())} bytes")
+    dump("p14_shares.json", SHARES)
 
 
 if __name__ == "__main__":

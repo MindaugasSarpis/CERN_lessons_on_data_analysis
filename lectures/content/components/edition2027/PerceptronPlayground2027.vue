@@ -1,9 +1,11 @@
 <!--
   PerceptronPlayground (2027) — one neuron on two columns, weights by hand:
   the line where its score is zero, the rows right on each side of it, and
-  one row pushed through the score.
+  one row pushed through the score. With mode="train": the weights of a
+  recorded training, pass by pass, and its mean loss against the pass.
 
     <PerceptronPlayground src="p14_points" :w1="-0.03" :w2="0" :b="0.9" row="100000" class="fig-fill mt-sm" />
+    <PerceptronPlayground src="p14_points" mode="train" run="rescaled" :pass="0" row="100000" class="fig-fill mt-sm" />
 
   Props
     src      the data file: rows, signal, background, classes; x1, x2 { axis,
@@ -14,7 +16,18 @@
     w1, w2, b   the neuron shown first
     row      the EventId of the row pushed through the score at the opening
              (one of the drawn rows)
+    mode     'hand' (the default: the weights by hand, all the above) or
+             'train' (the weights from the file's recorded trainings; w1, w2
+             and b are not read). A prop, not a part of the state.
+    run      train: the id of the run shown first (the file's first run when
+             left out)
+    pass     train: the pass shown first (the nearest recorded one)
     instruction, syncId
+
+  The data file in train mode: training { runs [{ id, label, eta, passes,
+  states [{ pass, w1, w2, b, loss, right }] }] }: the states of a training at
+  chosen passes, w1 and w2 per GeV and b as the sliders have them, loss the
+  mean loss and right the rows right over every training row.
 
   u = w₁ x₁ + w₂ x₂ + b, x in the file's unit; the neuron says the second
   class ("signal") when u > 0, so its boundary is the line u = 0 and the
@@ -31,8 +44,29 @@
   are unpacked once per file. At each preset the count made here is compared
   with the file's (an error in the console on a difference).
 
-  Colours: signal --c1, background --c2, the neuron's line --c4, the row read
-  out --c3.
+  Train mode shows, at the left, the same rows, tinted side and line, drawn
+  from the weights of the recorded state as stored (floating point); at the
+  right, the mean loss against the pass for every run of the file, the run
+  shown strong in --c4, the other dashed in --c6, the state shown as a point. The pass is
+  on a logarithmic axis; pass 0 has no logarithm and stands half a decade
+  left of pass 1, past a break in the axis. Controls: the runs as buttons (a
+  run opens at its pass 0), a slider over the recorded states (its line
+  prints the run's step size and "k of N", the pass and the run's last
+  one), "play" (usePlay.js: the passes on a logarithmic clock, so the point
+  moves evenly along the axis; the state shown is the last recorded one not
+  after the count), reset. A press or a drag on the right plot goes to the
+  nearest recorded pass. The three weight sliders and the presets are not
+  shown. Readout: w₁ and w₂ (four significant digits), b (three decimals),
+  the mean loss (four decimals), the rows right as the file holds them (not
+  counted here: the whole-number count would round the weights), "no line"
+  when u = 0 does not cross the frame, and the chosen row's u with these
+  weights (without its three terms: rounded one by one they would not add
+  up to the rounded u at most passes). The side column is 17rem wide, its
+  labels short: the values' column must hold "−0.03015, −0.00001732". The
+  state is { run, pass, row }.
+
+  Colours: signal --c1, background --c2, the neuron's line and its loss --c4,
+  the row read out and the state on the loss --c3.
 
   Numbers checked (data2027/p14_points.json; p14.json playground_presets,
   playground_row100000_u, row100000_by_rule)
@@ -45,6 +79,25 @@
     always background (0, 0, −1): 164 333, 65.7%; u = −1.000
     row 100000: x₁ = 51.655, x₂ = 32.638 GeV, signal; every preset says
       background for it
+
+  Numbers checked, train mode (data2027/p14_points.json training; p14.json
+  train2_loss_by_pass, train_gev_loss, train2_weights_per_gev_3000,
+  playground_training_ends, _rescaled_pass1, _rescaled_pass100,
+  _gev_pass100): w₁, w₂; b; mean loss; rows right; u of row 100000
+    rescaled (η = 0.5), pass 0 of 3000: 0, 0; 0; 0.6931; 164 333, 65.7%;
+      no line; u = 0 (b and u print 0 as the weights do)
+    pass 1: −0.002359, 0.002491; −0.059; 0.6628; 179 629, 71.9%; u = −0.099
+    pass 100: −0.02558, 0.02016; −0.319; 0.5527; 178 946, 71.6%; u = −0.982
+    pass 3000: −0.02566, 0.02014; −0.316; 0.5527; 178 924, 71.6%; u = −0.984
+      (the preset "trained" holds these weights rounded: 178 914, u = −0.988;
+      shown at the last pass: "rows right, unrounded" 178 924 and "as printed" 178 914)
+    in GeV (η = 0.0001), pass 0 of 20 000: −0.03000, 0; 0.900; 0.5759;
+      174 402, 69.8%; u = −0.650
+    pass 1: −0.03015, −0.00001732; 0.900; 0.5757; 174 442, 69.8%; u = −0.658
+    pass 100: −0.03456, 0.002398; 0.900; 0.5721; 175 175, 70.1%; u = −0.807
+    pass 20 000: −0.03516, 0.004400; 0.838; 0.5701; 175 582, 70.2%;
+      u = −0.834
+    the loss axis: 0.54 to 0.70 (the losses lie between 0.5527 and 0.6931)
 -->
 <script>
 // Module scope: a file is unpacked once, whatever number of windows and slides show it.
@@ -96,8 +149,9 @@ import DemoButtons from '../demo/DemoButtons.vue'
 import DemoReadout from '../demo/DemoReadout.vue'
 import { useData } from '../demo/useData.js'
 import { useDemoSync } from '../demo/useDemoSync.js'
-import { useAxis, usePlotBox } from '../demo/useAxis.js'
-import { fmt } from '../demo/fmt.js'
+import { TICK, useAxis, usePlotBox } from '../demo/useAxis.js'
+import { usePlay } from '../demo/usePlay.js'
+import { fmt, pow10 } from '../demo/fmt.js'
 
 const props = defineProps({
   src: { type: String, required: true },
@@ -105,14 +159,45 @@ const props = defineProps({
   w2: { type: Number, default: 0 },
   b: { type: Number, default: 0 },
   row: { type: [String, Number], default: '' },
-  instruction: { type: String, default: 'Move a weight or press a preset. Click a row.' },
+  mode: { type: String, default: 'hand' },            // 'hand' | 'train'
+  run: { type: String, default: '' },                 // train: the run shown first (the file's first run when left out)
+  pass: { type: Number, default: 0 },                 // train: the pass shown first (the nearest recorded one)
+  instruction: {
+    type: String,
+    default: (p) => (p.mode === 'train' ? 'Press play, then in GeV and play again. Click a row.' : 'Move a weight or press a preset. Click a row.'),
+  },
   syncId: { type: String, default: '' },
 })
+const train = props.mode === 'train'
 
 const data = useData(() => props.src)
-const ready = computed(() => !!data.value?.all)
-const state = useDemoSync(`PerceptronPlayground${props.syncId}`, { w1: props.w1, w2: props.w2, b: props.b, row: Number(props.row) || 0 })
+const ready = computed(() => (train ? !!(data.value?.drawn && data.value?.training?.runs?.length) : !!data.value?.all))
+const state = useDemoSync(`PerceptronPlayground${props.syncId}`, train
+  ? { run: props.run, pass: props.pass, row: Number(props.row) || 0 }
+  : { w1: props.w1, w2: props.w2, b: props.b, row: Number(props.row) || 0 })
 const all = computed(() => unpack(data.value))
+
+// ---- train mode: the recorded states of the file's runs --------------------------------------------
+const runs = computed(() => data.value?.training?.runs ?? [])
+const run = computed(() => runs.value.find((r) => r.id === state.run) ?? runs.value[0] ?? null)
+const lastPass = computed(() => run.value?.states[run.value.states.length - 1].pass ?? 0)
+// the recorded state nearest to a pass (the earlier one of two equally near), and the last one not after it
+function nearestAt(states, pass) {
+  let best = 0
+  for (let k = 1; k < states.length; k++) if (Math.abs(states[k].pass - pass) < Math.abs(states[best].pass - pass)) best = k
+  return best
+}
+function lastAt(states, pass) {
+  let k = 0
+  while (k + 1 < states.length && states[k + 1].pass <= pass) k++
+  return k
+}
+const at = computed(() => (run.value ? nearestAt(run.value.states, state.pass) : 0))
+const cur = computed(() => run.value?.states[at.value] ?? null)
+// the weights drawn and read out: the sliders', or the recorded state's as stored
+const wNow = computed(() => (train
+  ? { w1: cur.value?.w1 ?? 0, w2: cur.value?.w2 ?? 0, b: cur.value?.b ?? 0 }
+  : { w1: state.w1, w2: state.w2, b: state.b }))
 
 // ---- the neuron in whole numbers: w in units of 0.0001, b in units of 0.001, x in thousandths -------
 const W = computed(() => ({ a: Math.round(state.w1 * 1e4), b: Math.round(state.w2 * 1e4), c: Math.round(state.b * 1e3) }))
@@ -125,7 +210,7 @@ function rowsRight(a, b, c) {
 }
 const right = computed(() => rowsRight(W.value.a, W.value.b, W.value.c))
 watchEffect(() => {
-  if (!ready.value) return
+  if (!ready.value || train) return
   for (const p of data.value.presets) {
     const mine = rowsRight(Math.round(p.w1 * 1e4), Math.round(p.w2 * 1e4), Math.round(p.b * 1e3))
     if (mine !== p.right) console.error(`[PerceptronPlayground] preset ${p.id}: ${mine} rows right counted, ${p.right} in ${props.src}.json`)
@@ -141,7 +226,7 @@ const ax = useAxis(() => {
   return {
     x: { min: d.x1.shown[0], max: d.x1.shown[1], step: 50, minor: 5, label: d.x1.axis },
     y: { min: d.x2.shown[0], max: d.x2.shown[1], step: 20, minor: 2, label: d.x2.axis },
-    margin: { t: 30 },
+    margin: { t: train ? 48 : 30 },
   }
 }, box)
 const inFrame = (x, y) => {
@@ -165,7 +250,7 @@ const dots = computed(() => {
 })
 
 // the side u > 0 of the frame, and the line u = 0 inside it
-const uAt = (x, y) => state.w1 * x + state.w2 * y + state.b
+const uAt = (x, y) => wNow.value.w1 * x + wNow.value.w2 * y + wNow.value.b
 const corners = computed(() => {
   const d = data.value
   const [x0, x1] = d.x1.shown
@@ -204,6 +289,13 @@ const chosen = computed(() => {
   if (k < 0) return null
   const x1 = d.x1_MeV[k]
   const x2 = d.x2_MeV[k]
+  if (train) {                                      // the state's weights as stored, in floating point
+    const w = wNow.value
+    const p1 = (w.w1 * x1) / 1000
+    const p2 = (w.w2 * x2) / 1000
+    const u = p1 + p2 + w.b
+    return { id: d.EventId[k], x1: x1 / 1000, x2: x2 / 1000, label: d.signal[k], p1, p2, u, says: u > 0 ? 1 : 0, shown: inFrame(x1 / 1000, x2 / 1000) }
+  }
   const { a, b, c } = W.value
   const u = (a * x1 + b * x2 + c * 1e4) / 1e7
   return {
@@ -226,6 +318,103 @@ function pick(p) {
   }
   if (best >= 0) state.row = d.EventId[best]
 }
+
+// ---- train mode: the mean loss against the pass ------------------------------------------------------
+// Across: log10 of the pass; pass 0 has no logarithm and stands half a decade left of pass 1, past a
+// break in the axis.
+const T0 = -0.5
+const tOf = (pass) => (pass > 0 ? Math.log10(pass) : T0)
+const boxLoss = usePlotBox()
+const lossSpan = computed(() => {
+  let lo = Infinity
+  let hi = -Infinity
+  let top = 1
+  for (const r of runs.value) for (const s of r.states) { lo = Math.min(lo, s.loss); hi = Math.max(hi, s.loss); top = Math.max(top, s.pass) }
+  const decades = Math.floor(Math.log10(top) + 1e-9)
+  return {
+    lo: Number((Math.floor((lo - 0.004) * 100) / 100).toPrecision(12)),
+    hi: Number((Math.ceil((hi + 0.002) * 100) / 100).toPrecision(12)),
+    tMax: Math.log10(top) + 0.2,
+    decades,
+    ticks: [T0, ...Array.from({ length: decades + 1 }, (_, k) => k)],
+  }
+})
+const axLoss = useAxis(() => {
+  if (!train || !ready.value) return { x: { min: 0, max: 1 }, y: { min: 0, max: 1 } }
+  const S = lossSpan.value
+  return {
+    x: { min: T0 - 0.3, max: S.tMax, ticks: S.ticks, format: (v) => (v < 0 ? '0' : pow10(Math.round(v))), label: 'pass' },
+    y: { min: S.lo, max: S.hi, step: 0.05, minor: 5, digits: 2, label: 'mean loss' },
+    margin: { t: 48 },
+  }
+}, boxLoss)
+const passX = (pass) => axLoss.value.x(tOf(pass))
+const loss = computed(() => {
+  const A = axLoss.value
+  if (!train || !A.ready || !ready.value || !cur.value) return null
+  const S = lossSpan.value
+  const traces = runs.value.map((r) => ({
+    id: r.id,
+    label: r.label,
+    on: r.id === run.value.id,
+    d: r.states.map((s, k) => `${k ? 'L' : 'M'}${passX(s.pass).toFixed(1)} ${A.y(s.loss).toFixed(1)}`).join(''),
+  }))
+  let keyX = A.box.l
+  const key = traces.map((t) => {
+    const k = { id: t.id, label: t.label, on: t.on, x: keyX }
+    keyX += 22 + 6.6 * t.label.length + 14
+    return k
+  })
+  // the minor marks of the logarithmic part: 2 to 9 of each decade
+  let minor = ''
+  for (let k = 0; k <= S.decades; k++) {
+    for (let m = 2; m <= 9; m++) {
+      const t = Math.log10(m) + k
+      if (t >= S.tMax - 1e-9) break
+      const x = A.x(t).toFixed(2)
+      minor += `M${x} ${A.box.b}v${-TICK.minor}M${x} ${A.box.t}v${TICK.minor}`
+    }
+  }
+  return {
+    traces: [...traces.filter((t) => !t.on), ...traces.filter((t) => t.on)],
+    key,
+    minor,
+    breakX: A.x(T0 / 2),
+    dot: { x: passX(cur.value.pass), y: A.y(cur.value.loss) },
+  }
+})
+function pickPass(p) {
+  if (!run.value) return
+  let best = 0
+  let near = Infinity
+  run.value.states.forEach((s, k) => {
+    const dist = Math.abs(passX(s.pass) - p.x)
+    if (dist < near) { near = dist; best = k }
+  })
+  play.stop()
+  state.pass = run.value.states[best].pass
+}
+
+// ---- train mode: the controls ---------------------------------------------------------------------------
+// "play" counts the passes on a logarithmic clock, so the point moves evenly along the logarithmic axis;
+// the state shown is the last recorded one not after the count.
+const play = usePlay({
+  max: () => lastPass.value,
+  get: () => cur.value?.pass ?? 0,
+  set: (n) => { if (run.value) state.pass = run.value.states[lastAt(run.value.states, n)].pass },
+})
+const stateAt = computed({
+  get: () => at.value,
+  set: (k) => { play.stop(); state.pass = run.value.states[k].pass },
+})
+const runButtons = computed(() => runs.value.map((r) => ({ id: r.id, label: r.label })))
+function setRun(id) {
+  play.stop()
+  if (id === run.value?.id) return
+  Object.assign(state, { run: id, pass: 0 })        // a run opens at its start
+}
+const playButtons = computed(() => [{ id: 'play', label: play.on.value ? 'pause' : 'play' }])
+function resetTrain() { play.stop(); state.$reset() }
 
 // ---- controls and readout ---------------------------------------------------------------------------
 const three = (v) => fmt(Math.abs(v) < 5e-7 ? 0 : v, { digits: 3 })
@@ -252,11 +441,46 @@ const readout = computed(() => {
   }
   return rows
 })
-const label = computed(() => (ready.value ? `${fmt(data.value.drawn.EventId.length)} rows by the two columns, coloured by label; the line where the score is zero; ${fmt(right.value)} of ${fmt(data.value.rows)} rows right` : ''))
+const label = computed(() => (ready.value ? `${fmt(data.value.drawn.EventId.length)} rows by the two columns, coloured by label; the line where the score is zero; ${fmt(train ? cur.value.right : right.value)} of ${fmt(data.value.rows)} rows right` : ''))
+
+// train mode: the state's weights, its mean loss and rows right as the file holds them, and the row's
+// score with these weights. The labels stay short: the column of the values must hold two weights
+// of four significant digits ("−0.03015, −0.00001732"). The pass is printed at the slider (its three terms are not printed: rounded one by one to three
+// decimals they would not add up to the rounded score at most passes)
+const weight = (v) => (v === 0 ? '0' : fmt(v, { sig: 4 }))
+const weight3 = (v) => (v === 0 ? '0' : fmt(v, { digits: 3 }))   // b: three decimals, and 0 printed as the weights print it
+const trainReadout = computed(() => {
+  const d = data.value
+  const s = cur.value
+  if (!s) return []
+  const rows = [
+    { label: '*w*_1, *w*_2', value: `${weight(s.w1)}, ${weight(s.w2)}` },
+    { label: '*b*', value: weight3(s.b) },
+    { label: 'mean loss', value: fmt(s.loss, { digits: 4 }) },
+    { label: 'rows right', value: `${fmt(s.right)} · ${pct(s.right, d.rows)}`, tone: 'accent' },
+  ]
+  // the last state of a run that a preset prints rounded ("trained"): that preset's count beside it, so the two
+  // neighbouring numbers (178 924 unrounded, 178 914 as printed) are both on the slide
+  const last = run.value.states[run.value.states.length - 1]
+  const printed = s === last ? d.presets.find((p) => p.id === 'trained' && Math.abs(p.w1 - s.w1) < 5e-5 && Math.abs(p.w2 - s.w2) < 5e-5 && Math.abs(p.b - s.b) < 5e-4) : null
+  if (printed) {
+    rows[3].label = 'rows right, unrounded'
+    rows.splice(4, 0, { label: 'as printed', value: fmt(printed.right), tone: 'dim' })
+  }
+  if (!side.value.line) rows.push({ wide: s.w1 === 0 && s.w2 === 0 ? `no line: *u* = ${weight3(s.b)} on every row` : 'no line inside the frame', tone: 'dim' })
+  const r = chosen.value
+  if (r) {
+    rows.push({ wide: `row ${r.id}, ${d.classes[r.label]}: ${three(r.x1)}, ${three(r.x2)}`, tone: 'dim' })
+    rows.push({ label: '*u*', value: weight3(r.u), tone: 'read' })
+    rows.push({ wide: `${r.u > 0 ? '*u* > 0' : '*u* ≤ 0'}: the neuron says ${d.classes[r.says]}`, tone: 'dim' })
+  }
+  return rows
+})
+const lossLabel = computed(() => (train && ready.value && cur.value ? `the mean loss over ${fmt(data.value.rows)} rows against the pass, on a logarithmic axis, for ${runs.value.map((r) => r.label).join(' and ')}; ${run.value.label}, pass ${fmt(cur.value.pass)}: ${fmt(cur.value.loss, { digits: 4 })}` : ''))
 </script>
 
 <template>
-  <DemoFrame class="ppg" :ready="ready" side="19rem" :instruction="instruction">
+  <DemoFrame class="ppg" :ready="ready" :side="train ? '17rem' : '19rem'" :cols="train ? '1.3fr 1fr' : ''" :instruction="instruction">
     <template #plot>
       <DemoPlot v-slot="{ id }" :box="box" :label="label" interactive @press="pick">
         <template v-if="ax.ready && ready && dots">
@@ -271,9 +495,9 @@ const label = computed(() => (ready.value ? `${fmt(data.value.drawn.EventId.leng
           <text class="dm-text" :x="ax.box.l + 16" y="18.5">{{ data.classes[1] }}</text>
           <circle class="ppg-bkg" :cx="ax.box.l + 72" cy="14" r="4.5" />
           <text class="dm-text" :x="ax.box.l + 82" y="18.5">{{ data.classes[0] }}</text>
-          <rect class="ppg-side ppg-side-key" :x="ax.box.l + 172" y="7" width="20" height="14" />
-          <text class="dm-text" :x="ax.box.l + 199" y="18.5"><tspan font-style="italic">u</tspan> &gt; 0</text>
-          <text class="dm-text-dim" :x="ax.box.r" y="18.5" text-anchor="end">{{ fmt(dots.drawn) }} rows drawn, {{ fmt(dots.beyond) }} beyond the frame</text>
+          <rect class="ppg-side ppg-side-key" :x="ax.box.l + (train ? 160 : 172)" y="7" width="20" height="14" />
+          <text class="dm-text" :x="ax.box.l + (train ? 187 : 199)" y="18.5"><tspan font-style="italic">u</tspan> &gt; 0</text>
+          <text class="dm-text-dim" :x="train ? ax.box.l : ax.box.r" :y="train ? 36.5 : 18.5" :text-anchor="train ? 'start' : 'end'">{{ fmt(dots.drawn) }} rows drawn, {{ fmt(dots.beyond) }} beyond the frame</text>
         </template>
         <DemoAxes :axis="ax" :clip="id" />
         <g v-if="ax.ready && ring" class="ppg-ring">
@@ -282,19 +506,54 @@ const label = computed(() => (ready.value ? `${fmt(data.value.drawn.EventId.leng
           <circle :cx="ring.x" :cy="ring.y" r="8" />
         </g>
       </DemoPlot>
+      <!-- train mode: the mean loss against the pass, both runs -->
+      <DemoPlot v-if="train" v-slot="{ id }" :box="boxLoss" :label="lossLabel" interactive @press="pickPass" @drag="pickPass">
+        <template v-if="axLoss.ready && loss">
+          <g :clip-path="`url(#${id})`">
+            <path v-for="t in loss.traces" :key="t.id" class="ppg-trace" :class="{ on: t.on }" :d="t.d" />
+          </g>
+          <!-- the key, above the frame -->
+          <template v-for="k in loss.key" :key="k.id">
+            <line class="ppg-trace" :class="{ on: k.on }" :x1="k.x + 1" :x2="k.x + 17" y1="14" y2="14" />
+            <text :class="k.on ? 'dm-text' : 'dm-text-dim'" :x="k.x + 22" y="18.5">{{ k.label }}</text>
+          </template>
+          <text class="dm-text-dim" :x="axLoss.box.l" y="36.5">all {{ fmt(data.rows) }} training rows</text>
+        </template>
+        <DemoAxes :axis="axLoss" :clip="id" />
+        <g v-if="axLoss.ready && loss">
+          <path class="ixf-minor" :d="loss.minor" />
+          <g class="ppg-break" :transform="`translate(${loss.breakX.toFixed(1)} ${axLoss.box.b})`">
+            <line class="ppg-break-gap" x1="-3" x2="3" y1="0" y2="0" />
+            <line x1="-5" x2="-1" y1="4" y2="-4" />
+            <line x1="1" x2="5" y1="4" y2="-4" />
+          </g>
+          <g class="ppg-ring">
+            <line :x1="loss.dot.x" :x2="loss.dot.x" :y1="loss.dot.y + 6" :y2="axLoss.box.b" />
+            <line :x1="axLoss.box.l" :x2="loss.dot.x - 6" :y1="loss.dot.y" :y2="loss.dot.y" />
+          </g>
+          <circle class="ppg-now" :cx="loss.dot.x" :cy="loss.dot.y" r="5" />
+        </g>
+      </DemoPlot>
     </template>
 
     <template #controls>
-      <template v-if="ready">
-        <DemoSlider v-model="state.w1" label="*w*_1" :min="data.range.w1[0]" :max="data.range.w1[1]" :step="data.range.w1[2]" />
-        <DemoSlider v-model="state.w2" label="*w*_2" :min="data.range.w2[0]" :max="data.range.w2[1]" :step="data.range.w2[2]" />
-        <DemoSlider v-model="state.b" label="*b*" :min="data.range.b[0]" :max="data.range.b[1]" :step="data.range.b[2]" />
+      <template v-if="!train">
+        <template v-if="ready">
+          <DemoSlider v-model="state.w1" label="*w*_1" :min="data.range.w1[0]" :max="data.range.w1[1]" :step="data.range.w1[2]" />
+          <DemoSlider v-model="state.w2" label="*w*_2" :min="data.range.w2[0]" :max="data.range.w2[1]" :step="data.range.w2[2]" />
+          <DemoSlider v-model="state.b" label="*b*" :min="data.range.b[0]" :max="data.range.b[1]" :step="data.range.b[2]" />
+        </template>
+        <DemoButtons :buttons="presets" :active="activePreset" reset @press="press" @reset="state.$reset()" />
       </template>
-      <DemoButtons :buttons="presets" :active="activePreset" reset @press="press" @reset="state.$reset()" />
+      <template v-else-if="ready && run">
+        <DemoButtons :buttons="runButtons" :active="run.id" @press="setRun" />
+        <DemoSlider v-model="stateAt" :label="`pass (*η* = ${fmt(run.eta)})`" :min="0" :max="run.states.length - 1" :step="1" :text="`${fmt(cur.pass)} of ${fmt(lastPass)}`" />
+        <DemoButtons :buttons="playButtons" :active="play.on.value ? 'play' : null" reset @press="play.toggle()" @reset="resetTrain" />
+      </template>
     </template>
 
     <template #readout>
-      <DemoReadout v-if="ready" :rows="readout" />
+      <DemoReadout v-if="ready" :rows="train ? trainReadout : readout" />
     </template>
   </DemoFrame>
 </template>
@@ -308,6 +567,11 @@ const label = computed(() => (ready.value ? `${fmt(data.value.drawn.EventId.leng
 .ppg-line { fill: none; stroke: var(--demo-c4); stroke-width: 2.6; stroke-linecap: round; }
 .ppg-ring circle { fill: none; stroke: var(--demo-c3); stroke-width: 2; }
 .ppg-ring line { stroke: var(--demo-c3); stroke-width: 1; stroke-dasharray: 3 3; }
+.ppg-trace { fill: none; stroke: var(--demo-c6); stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.ppg-trace.on { stroke: var(--demo-c4); stroke-width: 2.6; stroke-dasharray: none; opacity: 1; }
+.ppg-now { fill: var(--demo-c3); stroke: var(--bg); stroke-width: 1.5; }
+.ppg-break line { stroke: var(--fg); stroke-width: 1; }
+.ppg-break .ppg-break-gap { stroke: var(--bg); stroke-width: 3; }
 .ppg :deep(.demo-tone-read) { color: var(--demo-c3); }
 .ppg :deep(.demo-controls) { gap: 0.3rem; }
 </style>

@@ -1,0 +1,192 @@
+{
+ "beyond": {
+  "from": 150,
+  "rows": 2101,
+  "signal": 585
+ },
+ "bins": [
+  {
+   "from": 0,
+   "pm": 0.0026173866,
+   "rows": 35419,
+   "share": 0.58575906,
+   "signal": 20747,
+   "to": 10,
+   "yhat_cut_mid": 0.6791787
+  },
+  {
+   "from": 10,
+   "pm": 0.0029184363,
+   "rows": 29010,
+   "share": 0.55398139,
+   "signal": 16071,
+   "to": 20,
+   "yhat_cut_mid": 0.61063923
+  },
+  {
+   "from": 20,
+   "pm": 0.0031938358,
+   "rows": 24478,
+   "share": 0.51760765,
+   "signal": 12670,
+   "to": 30,
+   "yhat_cut_mid": 0.53742985
+  },
+  {
+   "from": 30,
+   "pm": 0.0033381466,
+   "rows": 22227,
+   "share": 0.45183785,
+   "signal": 10043,
+   "to": 40,
+   "yhat_cut_mid": 0.46257015
+  },
+  {
+   "from": 40,
+   "pm": 0.0033195986,
+   "rows": 21143,
+   "share": 0.36957858,
+   "signal": 7814,
+   "to": 50,
+   "yhat_cut_mid": 0.38936077
+  },
+  {
+   "from": 50,
+   "pm": 0.0030259616,
+   "rows": 21929,
+   "share": 0.27817046,
+   "signal": 6100,
+   "to": 60,
+   "yhat_cut_mid": 0.3208213
+  },
+  {
+   "from": 60,
+   "pm": 0.0024860878,
+   "rows": 24013,
+   "share": 0.18127681,
+   "signal": 4353,
+   "to": 70,
+   "yhat_cut_mid": 0.2592251
+  },
+  {
+   "from": 70,
+   "pm": 0.0019823091,
+   "rows": 25106,
+   "share": 0.11096949,
+   "signal": 2786,
+   "to": 80,
+   "yhat_cut_mid": 0.20587037
+  },
+  {
+   "from": 80,
+   "pm": 0.0020689334,
+   "rows": 19301,
+   "share": 0.09087612,
+   "signal": 1754,
+   "to": 90,
+   "yhat_cut_mid": 0.16110895
+  },
+  {
+   "from": 90,
+   "pm": 0.002665893,
+   "rows": 11502,
+   "share": 0.089810468,
+   "signal": 1033,
+   "to": 100,
+   "yhat_cut_mid": 0.12455336
+  },
+  {
+   "from": 100,
+   "pm": 0.0037512598,
+   "rows": 6245,
+   "share": 0.097357886,
+   "signal": 608,
+   "to": 110,
+   "yhat_cut_mid": 0.095349465
+  },
+  {
+   "from": 110,
+   "pm": 0.0055090017,
+   "rows": 3531,
+   "share": 0.12206174,
+   "signal": 431,
+   "to": 120,
+   "yhat_cut_mid": 0.072426485
+  },
+  {
+   "from": 120,
+   "pm": 0.0080913114,
+   "rows": 1971,
+   "share": 0.152207,
+   "signal": 300,
+   "to": 130,
+   "yhat_cut_mid": 0.054681317
+  },
+  {
+   "from": 130,
+   "pm": 0.010911798,
+   "rows": 1207,
+   "share": 0.17398509,
+   "signal": 210,
+   "to": 140,
+   "yhat_cut_mid": 0.041091278
+  },
+  {
+   "from": 140,
+   "pm": 0.013949064,
+   "rows": 817,
+   "share": 0.19828641,
+   "signal": 162,
+   "to": 150,
+   "yhat_cut_mid": 0.030768859
+  }
+ ],
+ "presets": [
+  {
+   "b": 0.9,
+   "id": "cut",
+   "label": "cut at 30 GeV",
+   "w1": -0.03
+  },
+  {
+   "b": 0.559,
+   "id": "x1",
+   "label": "trained on x₁",
+   "w1": -0.0276
+  }
+ ],
+ "range": {
+  "b": [
+   -3.0,
+   3.0,
+   0.05
+  ],
+  "w1": [
+   -0.1,
+   0.02,
+   0.001
+  ]
+ },
+ "row": {
+  "EventId": 100000,
+  "bin": 5,
+  "label": "signal",
+  "x1": 51.655
+ },
+ "rows": 250000,
+ "rule": "yhat = sigmoid(w1 x1 + b), x1 in GeV (w2 = 0); the cut: signal (yhat = 1) if x1 < 30 GeV",
+ "signal": 85667,
+ "step": {
+  "cut": 30,
+  "label": "the cut at 30 GeV"
+ },
+ "x": {
+  "axis": "transverse mass *x*_1 (GeV)",
+  "column": "DER_mass_transverse_met_lep",
+  "shown": [
+   0,
+   150
+  ],
+  "unit": "GeV"
+ }
+}
