@@ -99,7 +99,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p06_cells.svg">
 
-<div class="note-text mt-sm">An <strong>array</strong>: values in numbered cells, side by side. Python numbers them from 0, so cell 41 655 is line 41 656.</div>
+<div class="note-text mt-sm">An <strong>array</strong> keeps values in cells numbered from 0. Line 41 656 is cell 41 655.</div>
 
 <!--
 **Say:** reading any cell costs one step, because its place in memory is computed from its number: the start plus the number times the size of a cell. Cell 66 520 costs what cell 0 costs. Halving depends on this.
@@ -132,7 +132,7 @@ class: demo
 
 # One Station Found by **Scanning**
 
-<div class="note-text">Vilnius takes 21 steps here and 41 656 in the whole file. <code>break</code> leaves the loop.</div>
+<div class="note-text">Vilnius takes 21 steps here, 41 656 in the whole file. <code>break</code> leaves the loop.</div>
 
 <TraceLoop mode="find" src="p6_lh22" values="stations" field="id" name="ids" targets="LH000026502 LH000026730 LH000026731" class="fig-fill mt-sm" />
 
@@ -182,12 +182,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A scan of 1 000 000 ids: steps at most, and on average.
+Scan 1 000 000 ids. Steps at most? On average?
 
 </template>
 <template #answer>
 
-1 000 000; about 500 000.
+1 000 000, and about 500 000.
 
 </template>
 </QuickCheck>
@@ -234,7 +234,7 @@ clicks: 3
 <img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p06_halving_22_3.svg">
 <img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p06_halving_22_4.svg">
 
-<div class="note-text mt-sm">Read the middle id and keep the half that can hold the wanted one. Halving takes 4 steps, a scan 21.</div>
+<div class="note-text mt-sm">Read the middle, keep the half that can hold Vilnius. Halving takes 4 steps, a scan 21.</div>
 
 <!--
 **Do:** three clicks, one row each: the 11th, NIDA `…603`, smaller, keep the right; the 17th, UTENA `…633`, smaller; the 20th, LAZDIJAI `…728`, smaller; the 21st, VILNIUS `…730`, found. Ids left: 22, 11, 5, 2.
@@ -365,7 +365,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A sorted list of 1024 ids, and 2¹⁰ = 1024. Halving takes at most … steps.
+1024 sorted ids, and 2¹⁰ = 1024. Halving takes at most … steps.
 
 </template>
 <template #answer>
@@ -387,7 +387,7 @@ class: demo
 
 # Where the File Is Out of **Order**
 
-<div class="note-text">The file as it comes has 8 places out of order. On line 129 752 a small k (107) sorts after K (75).</div>
+<div class="note-text">The file has 8 places out of order. A small k (107) sorts after K (75).</div>
 
 <HalvingSearch src="p6_halving_file" instruction="Press all steps, then sorted first. Compare the verdicts." class="fig-fill mt-sm" />
 
@@ -406,7 +406,7 @@ hideInToc: true
 # The Order of a List, Checked in One **Pass**
 
 ```py {monaco-run} {autorun:false}
-three = ["USS0010K02S", "USS0010k05s", "USS0010K06S"]
+three = ["USS0010K02S", "USS0010k05s", "USS0010K06S"]   # lines 129 751 to 129 753
 breaks = 0
 before = three[0]
 for station in three[1:]:
@@ -416,7 +416,7 @@ for station in three[1:]:
 print(breaks)                # 1
 ```
 
-<div class="note-text mt-sm">These are lines 129 751 to 129 753. The whole file takes 133 040 comparisons and has 8 breaks.</div>
+<div class="note-text mt-sm">The whole file has 8 breaks in 133 040 comparisons.</div>
 
 <!--
 **Say:** each id is compared with the one before it. In order, no id is smaller than the one before: 0 breaks, and halving can be trusted.
@@ -471,7 +471,7 @@ print(station["LH000026731"])
 ```
 ````
 
-<div class="note-text mt-sm">A <strong>dict</strong> holds pairs <code>key: value</code>. A list finds a value by its number, a dict by its key.</div>
+<div class="note-text mt-sm">A <strong>dict</strong> holds <code>key: value</code> pairs. A list looks up by number, a dict by key.</div>
 
 <!--
 **Ask:** before step 4: what does a key that is not there give?
@@ -499,7 +499,7 @@ hideInToc: true
   \text{remainder} = 6 : \; \text{bucket} \; 6
 " />
 
-<div class="note-text mt-sm">A <strong>hash</strong>: arithmetic on the key's codes. The remainder after dividing by 16 is one of 0 … 15.</div>
+<div class="note-text mt-sm">A <strong>hash</strong> turns the key's codes into a bucket number, 0 to 15.</div>
 
 <!--
 **Say:** the same key always gives the same bucket. In Python the remainder is `598 % 16`, which gives 6.
@@ -516,7 +516,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p06_buckets.svg">
 
-<div class="note-text mt-sm">A <strong>hash table</strong>: the buckets, in an array. The 22 ids fill 11 buckets, and 5 stay empty.</div>
+<div class="note-text mt-sm">A <strong>hash table</strong> is an array of buckets. The 22 ids fill 11 of 16.</div>
 
 <!--
 **Say:** the bucket's number is a cell number: one step to reach it, as any cell of an array. Bucket 7 holds four ids; VILNIUS has bucket 6 to itself.
@@ -530,7 +530,7 @@ class: demo
 
 # Lookups in 16 **Buckets**
 
-<div class="note-text">VILNIUS takes 1 comparison and VARENA 3, against 21 and 22 for a scan. On average, 1.8 against 11.5.</div>
+<div class="note-text">A lookup takes 1.8 comparisons on average, a scan 11.5. VILNIUS takes 1, VARENA 3.</div>
 
 <HashBuckets src="p6_hash" class="fig-fill mt-sm" />
 
@@ -547,7 +547,7 @@ hideInToc: true
 
 # Comparisons in a Bucket: a Short **Scan**
 
-<div class="note-text">One comparison for the id, plus half of the others in its bucket. The hash must spread the ids.</div>
+<div class="note-text">One comparison, plus half the others in the bucket. The hash must spread the ids.</div>
 
 <FormulaSteps class="mt-sm" steps="
   \text{bucket} \; 7 : \; \frac{1 + 2 + 3 + 4}{4} = 2.5 = 1 + \frac{3}{2}
@@ -574,12 +574,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Kaunas, `LH000026629`: the codes add up to 605. Its bucket of 16 is …
+The codes of Kaunas, `LH000026629`, add up to 605. Its bucket?
 
 </template>
 <template #answer>
 
-605 = 37 × 16 + 13: bucket 13.
+Bucket 13: 605 = 37 × 16 + 13.
 
 </template>
 </QuickCheck>
@@ -676,7 +676,7 @@ S = set(sid)                         # sid: the first 11 characters of every lin
 found = [x for x in ids if x in S]
 ```
 
-<div class="note-text mt-sm">For each id in <code>ids</code>, keep it if it is in the set <code>S</code>. <code>in</code> on a set reads one bucket, about one comparison.</div>
+<div class="note-text mt-sm">Keep each id that is in <code>S</code>. <code>in</code> on a set costs about one comparison.</div>
 
 <!--
 **Say:** the prompt as a student types it, both files given, in three new sessions. All three ran code and built a set of the 133 041 ids before testing a single id: no scan. In the code shown, run 1's, `ids` holds the 2000 wanted ids.
@@ -705,7 +705,7 @@ class: live
 
 </MachineCheck>
 
-<div class="note-text mt-sm">Rows 1 to 3 agree on 1403. Row 4 misses 11 ids and reports no error.</div>
+<div class="note-text mt-sm">The first three rows agree on 1403. The last misses 11 ids, with no error.</div>
 
 <!--
 **Live:** run the scan script and the set script in the terminal, each timed.
@@ -773,13 +773,15 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-1. Find the smallest of the unsorted part.
+1. Find the smallest unsorted value.
 2. Swap it to the front.
 3. Repeat.
 
 </div>
 
-<div class="note-text mt-sm">Eight values take 7 + 6 + … + 1 = 28 comparisons.</div>
+<FormulaSteps class="mt-sm" steps="
+  7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 \; \text{comparisons for 8 values}
+" />
 
 <!--
 **Say:** what the room just did. A **sort** puts values in order; a **comparison** is one check of which of two values comes first. The count does not depend on the values.
@@ -910,7 +912,7 @@ hideInToc: true
 " />
 
 
-<div class="note-text mt-sm">≤ reads “at most”. A sort keeps every value. A search drops the middle id at each step.</div>
+<div class="note-text mt-sm">≤ reads “at most”. A sort keeps every value, a search drops the middle id.</div>
 
 <!--
 **Say:** halve until every piece is one value. 133 041 splits into 66 520 and 66 521; the larger half sets the number of levels: 133 041, 66 521, 33 261, 16 631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17, 9, 5, 3, 2, 1: 18. A sort keeps every value; a search drops the middle id at each step. A search is left with 1 after 17 halvings, since it drops the id it has read.
@@ -928,12 +930,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-16 values. Selection sort: 15 + 14 + … + 1. Merge sort: at most 16 a level, log₂ 16 levels.
+16 values. Comparisons of selection sort? Of merge sort, at most?
 
 </template>
 <template #answer>
 
-120; at most 4 × 16 = 64.
+120, and 4 × 16 = 64.
 
 </template>
 </QuickCheck>
@@ -948,7 +950,7 @@ hideInToc: true
 
 # After How Many Lookups a Sort First Costs **Less**
 
-<div class="note-text">A lookup costs 66 521 comparisons on average by a scan, 18 by halving. The sort costs 2 096 728, once.</div>
+<div class="note-text">A scan costs 66 521 per lookup, halving 18. The sort is paid once.</div>
 
 <FormulaSteps class="mt-sm" steps="
   66\,521 − 18 = 66\,503 \; \text{saved by each lookup}
@@ -1022,7 +1024,7 @@ clicks: 3
 
 </div>
 
-<div class="note-text mt-sm">The <strong>median</strong>: as many values below it as above. A <strong>percentile</strong>: the value a given share of the way along the sorted list.</div>
+<div class="note-text mt-sm">Half the values lie below the <strong>median</strong>. A given share lies below a <strong>percentile</strong>.</div>
 
 <!--
 **Do:** three clicks: the median (the 4th and 5th cells light), the 25th percentile (the 2nd and 3rd), the mean.
@@ -1089,7 +1091,7 @@ class: demo
 
 # Steps for *N*, *N* log₂ *N* and All **Pairs**
 
-<div class="note-text">The <strong>cost</strong>: how the steps grow with <em>N</em>. At 1000 the three take 1000, 9966 and 499 500 steps.</div>
+<div class="note-text">The <strong>cost</strong> is how steps grow with <em>N</em>. At 1000, all pairs take 499 500.</div>
 
 <CostCurves src="p6_cost" :n-min="8" :n-max="133041" class="fig-fill mt-sm" />
 
@@ -1132,7 +1134,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A program compares every pair of rows and takes 10 s. On twice the rows it takes about …
+Comparing every pair of rows takes 10 s. On twice the rows, about …
 
 </template>
 <template #answer>
@@ -1155,10 +1157,10 @@ class: cern fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p06_track_hits.svg">
 
-<div class="note-text mt-sm">A <strong>trigger</strong> keeps or drops each collision, 30 million a second. A <strong>track</strong> is one particle's hits. doi.org/10.1007/s41781-020-00039-7</div>
+<div class="note-text mt-sm">A <strong>track</strong> is one particle's hits. The <strong>trigger</strong> keeps or drops 30 million collisions a second.</div>
 
 <!--
-**Say:** Allen is the first level of LHCb's trigger, on about 500 graphics cards. Joining every hit with every hit grows as N². Allen sorts the hits of each plane by angle, forms seeds of three hits from consecutive planes, "triplets", and extends them; it compares only hits in narrow windows, and does it in parallel.
+**Say:** Allen is the first level of LHCb's trigger, on about 500 graphics cards. Joining every hit with every hit grows as N². Allen sorts the hits of each plane by angle, forms seeds of three hits from consecutive planes, "triplets", and extends them; it compares only hits in narrow windows, and does it in parallel. Source: doi.org/10.1007/s41781-020-00039-7.
 (~2 min)
 -->
 
