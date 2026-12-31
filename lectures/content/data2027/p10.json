@@ -2573,10 +2573,30 @@
    "unit": "°C per decade",
    "how": "shift of the ten-year slope"
   },
+  "minuit_version": {
+   "value": "2.33.0, 2.34.0",
+   "unit": "",
+   "how": "recorded: iminuit is not in the canonical figures environment"
+  },
   "minuit_migrad_calls": {
-   "value": null,
+   "value": 32,
    "unit": "calls",
-   "how": "UNVERIFIED in this run: iminuit is not installed in the canonical figures environment. The same script run on 17 Dec 2026 in a scratch conda-forge environment with iminuit 2.33.0 gave 32 MIGRAD calls, HESSE +10, and on χ² a = 0.1052 ± 0.0797, b = 7.559 ± 0.425 (docs/research/2027/P10-numbers.md)"
+   "how": "recorded: this function with iminuit 2.33.0 (17 Dec 2026) and 2.34.0 (31 Dec 2026); MIGRAD on S from (0, 8), no gradient supplied: calls of S"
+  },
+  "minuit_hesse_calls": {
+   "value": 10,
+   "unit": "calls",
+   "how": "recorded: this function with iminuit 2.33.0 (17 Dec 2026) and 2.34.0 (31 Dec 2026); calls HESSE adds"
+  },
+  "minuit_chi2_fit": {
+   "value": [
+    0.1052,
+    0.0797,
+    7.559,
+    0.425
+   ],
+   "unit": "",
+   "how": "recorded: this function with iminuit 2.33.0 (17 Dec 2026) and 2.34.0 (31 Dec 2026); MIGRAD + HESSE on χ² with σ_i of the line: a, ±a, b, ±b"
   },
   "planets_table": {
    "value": [

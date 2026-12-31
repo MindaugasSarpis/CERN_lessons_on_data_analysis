@@ -22,7 +22,7 @@ four values at two) and `p10_planets.json` (the eight planets with address
 and "Last Updated" per page). Two runs give byte-identical files
 (SHA-256 of `p10.json`, `p10_planets.json`, `p10_yearly_means.json` equal
 across runs). Installed: NumPy 2.5.0, SciPy 1.18.0; iminuit is not in the
-`figures` environment (see Unverified).
+`figures` environment: its numbers are recorded (see Minuit, below).
 
 All Part 2 and Part 3 numbers are computed from the yearly means rounded
 to three decimals (decision 2 of the brief); the seminar numbers
@@ -294,7 +294,10 @@ digits are the brief's). Lists follow the order named in "How".
 | `fill_shift_from_1991` | -0.008 | °C per decade | shift of the slope from 1991 when 2024 is filled |
 | `fill_shift_from_1961` | -0.0023 | °C per decade | shift of the slope from 1961 when 2024 is filled |
 | `fill_shift_ten` | -0.087 | °C per decade | shift of the ten-year slope |
-| `minuit_migrad_calls` | null | calls | UNVERIFIED in this run: iminuit is not installed in the canonical figures environment. The same script run on 17 Dec 2026 in a scratch conda-forge environment with iminuit 2.33.0 gave 32 MIGRAD calls, HESSE +10, and on χ² a = 0.1052 ± 0.0797, b = 7.559 ± 0.425 (docs/research/2027/P10-numbers.md) |
+| `minuit_version` | 2.33.0, 2.34.0 |  | recorded: iminuit is not in the canonical figures environment |
+| `minuit_migrad_calls` | 32 | calls | recorded: this function with iminuit 2.33.0 (17 Dec 2026) and 2.34.0 (31 Dec 2026); MIGRAD on S from (0, 8), no gradient supplied: calls of S |
+| `minuit_hesse_calls` | 10 | calls | recorded, as above: calls HESSE adds |
+| `minuit_chi2_fit` | [0.1052, 0.0797, 7.559, 0.425] |  | recorded, as above: MIGRAD + HESSE on χ² with σ_i of the line: a, ±a, b, ±b |
 | `planets_table` | [["Mercury", 57.909, 87.969, 87.968, "11 January 2024"], ["Venus", 108.21, 224.701, 224.695, "11 January 2024"], ["Earth", 149.598, 365.256, 365.242, "15 November 2024"], ["Mars", 227.956, 686.98, 686.972, "19 May 2025"], ["Jupiter", 778.479, 4332.589, 4330.595, "2 October 2024"], ["Saturn", 1432.041, 10755.699, 10746.94, "18 March 2025"], ["Uranus", 2867.043, 30685.4, 30588.74, "2 October 2024"], … | 10⁶ km, days, days | per-planet fact sheets: semimajor axis, sidereal and tropical orbit period, 'Last Updated' |
 | `planets_log_slope` | [1.49902, 0.0006] |  | linregress of log10 period on log10 distance: slope, stderr |
 | `planets_log_z_from_1.5` | 1.63 |  | (1.5 − slope) ÷ stderr |
@@ -442,7 +445,7 @@ table's 1.49781 ± 0.00074, Saturn at 10 759.22); the seminar (linregress,
 curve_fit, minimize 3 iterations and 15 calls, the direct power law
 1.4926 ± 0.0034 with c = 0.211 from six starts, the exoplanet counts and
 slopes, Gaia-14 AB b, Mauna Loa); and, in a scratch environment, Minuit's
-32 + 10 calls and its ± (see Unverified).
+32 + 10 calls and its ± (see Minuit, below).
 
 ## Disagrees with the brief
 
@@ -500,16 +503,6 @@ Small roundings, no disagreement: the missing days' normals average
 
 ## Unverified
 
-- **MIGRAD's 32 calls, HESSE's 10, and Minuit's ± on χ²**: iminuit is not
-  installed in the canonical `figures` environment, so the canonical run
-  writes `null` with the reason. Nothing was added to that environment.
-  The same script, run on 17 Dec 2026 in a throwaway conda-forge
-  environment (`/tmp/p10-iminuit-scratch`: Python 3.14, iminuit 2.33.0,
-  NumPy 2.5.5, SciPy 1.18.0), gave 32 MIGRAD calls, HESSE +10, and on χ²
-  with σ_i of the line a = 0.1052 ± 0.0797, b = 7.559 ± 0.425; every other
-  number of that run equals the canonical run. iminuit 2.33.0 is the
-  latest release on PyPI today. To make the number canonical, iminuit has
-  to be added to `figures` (conda-forge), the owner's call.
 - **Box's 1979 wording** (above).
 - **Saturn 10 759.22 days** (above).
 - **NOAA landing page** `…/landing-page/bin/iso?id=gov.noaa.ncdc:C00861`:
@@ -545,3 +538,16 @@ misses of years left out.
 | `all_years_misses_blocks` | {"1881-1920": [32, 0.32, 22], "1921-1960": [38, -0.1, 20], "1961-1990": [30, -0.68, 6], "1991-2014": [24, 0.1, 12], "2015-2024": [10, 1.17, 10]} | years, °C, years | misses of the 1881-2024 line: years counted, mean miss, years above the line |
 | `ten_on_one_side` | 0.2 | % | ten fair tosses all on one side: 2 × 0.5¹⁰ |
 | `neighbouring_years` | {"1961": {"r": 0.24, "factor": 1.28, "sigma_a": 0.073, "z": 5.4}, "blocks_of_4": [0.56, 0.42], "blocks_of_8": [0.29, 0.3], "1991": {"r": 0.19, "factor": 1.22, "sigma_a": 0.137, "z": 4.0}} |  | misses of a year and the next: r; √((1 + r) ÷ (1 − r)); σ_a times it, °C per decade; z; from 1961: scatter of the means of blocks of B misses against σ_i ÷ √B |
+
+## Minuit (settled 31 Dec 2026)
+
+MIGRAD's 32 calls, HESSE's 10, and Minuit's ± on χ² (a = 0.1052 ± 0.0797,
+b = 7.559 ± 0.425) come from `cern()` with iminuit installed: on 17 Dec 2026
+in a throwaway conda-forge environment (iminuit 2.33.0, NumPy 2.5.5, SciPy
+1.18.0) and on 31 Dec 2026 in a throwaway venv over the `figures`
+environment (`/tmp/r27-l09/venv`: iminuit 2.34.0, NumPy 2.5.0, SciPy
+1.18.0); both gave these values exactly, and every other number of the
+31 Dec run equals the canonical file. iminuit stays out of `figures`; the
+canonical run writes the recorded values, marked "recorded", so two
+canonical runs still give byte-identical files.
+
