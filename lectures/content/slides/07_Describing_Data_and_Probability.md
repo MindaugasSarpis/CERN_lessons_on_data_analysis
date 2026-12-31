@@ -72,7 +72,7 @@ clicks: 1
 <div class="note-text mt-sm">Each bin is 5 mm wide. The two peaks hold 62 and 36 birds.</div>
 
 <!--
-**Ask:** which numbers describe this column, and which rows do they leave out? The mean 200.9 mm and s = 14.1 mm, over 342 rows; 2 left out. The last slide of the deck comes back to them.
+**Ask:** which numbers describe this column, and which rows do they leave out? The mean 200.9 mm and s = 14.1 mm, over 342 rows; 2 left out. Slide 62, before the recap, comes back to them.
 **Say:** the bars hold 342 birds, not 344. The peaks are at 190–195 mm and 215–220 mm; the mean, 200.9 mm, lies between them.
 **Do:** click: the bars split by species. The 62 are 47 Adelie and 15 Chinstrap; the 36 are all Gentoo.
 **If asked:** the median is 197 mm.
