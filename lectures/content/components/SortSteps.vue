@@ -40,7 +40,8 @@
   fills the triangle, insertion only the comparisons it needs, the other
   places staying open.
   Merge: one row of bars a level, a merged run under its two halves, the two
-  fronts compared in C1, each level's comparisons at the row's end in C3.
+  fronts compared in C1, each level's comparisons at the row's end in C4 (merge sort's colour in
+  the figures; C3 is --mark).
   After the last comparison no bar is marked as compared.
 
   Numbers checked (data2027/p6_sort.json; p6.json eight_*, lg16_counts, lg32_counts)
@@ -440,7 +441,7 @@ const label = computed(() => (ready.value && props.lastMerge && isMerge.value ? 
 .ss-move { transition: transform 0.22s ease; }
 .ss-base { stroke: var(--dim); stroke-width: 1; fill: none; }
 .ss-run { stroke: var(--dim); stroke-width: 1.5; fill: none; }
-.ss text.ss-level { fill: var(--demo-c3); font-size: var(--fig-axis-label); }
+.ss text.ss-level { fill: var(--demo-c4); font-size: var(--fig-axis-label); }
 .ss-dot { fill: none; stroke: var(--dim); stroke-width: 1; opacity: 0.5; }
 .ss-dot.on { fill: var(--demo-c6); stroke: var(--demo-c6); opacity: 1; }
 .ss-count { fill: var(--demo-c6); }

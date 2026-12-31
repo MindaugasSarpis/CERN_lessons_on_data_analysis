@@ -211,20 +211,20 @@ const label = computed(() => (ready.value ? `steps against N on ${state.linear ?
 <style scoped>
 .cc-line { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .cc-line.cc-scan { stroke: var(--demo-c2); }
-.cc-line.cc-merge { stroke: var(--demo-c3); }
+.cc-line.cc-merge { stroke: var(--demo-c4); }
 .cc-line.cc-pairs { stroke: var(--demo-c6); }
 .cc-dot { stroke: var(--bg); stroke-width: 1.5; }
 .cc-dot.cc-scan { fill: var(--demo-c2); }
-.cc-dot.cc-merge { fill: var(--demo-c3); }
+.cc-dot.cc-merge { fill: var(--demo-c4); }
 .cc-dot.cc-pairs { fill: var(--demo-c6); }
 .cc-open { fill: var(--bg); stroke-width: 1.5; }
-.cc-open.cc-merge { stroke: var(--demo-c3); }
+.cc-open.cc-merge { stroke: var(--demo-c4); }
 .cc-open.cc-pairs { stroke: var(--demo-c6); }
 .cc-open.cc-key { stroke: var(--dim); }
 .cc .demo-table td.cc-scan,
 .cc .demo-table td.cc-scan :deep(.dm-i) { color: var(--demo-c2); }
 .cc .demo-table td.cc-merge,
-.cc .demo-table td.cc-merge :deep(.dm-i) { color: var(--demo-c3); }
+.cc .demo-table td.cc-merge :deep(.dm-i) { color: var(--demo-c4); }
 .cc .demo-table td.cc-pairs { color: var(--demo-c6); }
 .cc .demo-table { margin-bottom: 0.35rem; }
 </style>
