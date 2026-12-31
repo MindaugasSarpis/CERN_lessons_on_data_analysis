@@ -52,7 +52,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | bootstrap | Drawing the measured values again with replacement and computing the number each time: its spread is its ±. | [Lecture 8, slide 38](lectures/lecture_8.md) |
 | box plot | The quartiles as a box, the median as a line, whiskers within 1.5 box lengths. | [Lecture 6, slide 49](lectures/lecture_6.md); also [Lecture 7, slide 31](lectures/lecture_7.md) |
 | boxplot | A box around the middle half of the values, split at the median. | Lecture 7 (2026), slide 36 |
-| branch | A name on the newest commit of a line, such as main; it moves with each new commit. | [Lecture 5, slide 21](lectures/lecture_5.md); also Lecture 6 (2026), slide 17 |
+| branch | A name on the newest commit of a line, such as main; it moves with each new commit. | [Lecture 5, slide 22](lectures/lecture_5.md); also Lecture 6 (2026), slide 17 |
 | bunch crossing | One meeting of two bunches of protons in the LHC, 40 million a second. | [Lecture 13, slide 6](lectures/lecture_13.md) |
 | byte | Eight bits: 2⁸ = 256 patterns, the numbers 0 to 255. | [Lecture 1, slide 27](lectures/lecture_1.md); also [Lecture 3, slide 21](lectures/lecture_3.md), Lecture 3 (2026), slide 16 |
 
@@ -75,19 +75,19 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | checksum | One number computed from all the bytes of a file: the same bytes give the same number. | [Lecture 1, slide 37](lectures/lecture_1.md); also [Lecture 3, slide 22](lectures/lecture_3.md), [Lecture 11, slide 4](lectures/lecture_11.md), Lecture 4 (2026), slide 55 |
 | classifier | A rule that gives each row a label from its features. | [Lecture 14, slide 6](lectures/lecture_14.md) |
 | clock | The pulse that sets a CPU's pace: 3 GHz is 3 billion ticks a second. | [Lecture 2, slide 43](lectures/lecture_2.md) |
-| clone | A copy of a remote repository with every commit. | [Lecture 5, slide 35](lectures/lecture_5.md) |
+| clone | A copy of a remote repository with every commit. | [Lecture 5, slide 38](lectures/lecture_5.md) |
 | closure test | Running the analysis on a sample with a known answer and getting that answer back. | [Lecture 10, slide 57](lectures/lecture_10.md) |
 | colour-vision deficiency | Seeing colours differently, most often red and green alike: about 8 % of men. | Lecture 7 (2026), slide 54 |
 | column | What one field of every row records, with its name and its unit. | [Lecture 1, slide 41](lectures/lecture_1.md) |
 | command | A typed line: the program's name, then its options and arguments. | [Lecture 3, slide 12](lectures/lecture_3.md) |
-| commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 5, slide 13](lectures/lecture_5.md); also Lecture 6 (2026), slide 12 |
-| commit id | A commit's name: a checksum of all it holds, 40 hexadecimal digits. | [Lecture 5, slide 17](lectures/lecture_5.md) |
+| commit | A recorded version: every staged file, the commit before it, who, when and why. | [Lecture 5, slide 14](lectures/lecture_5.md); also Lecture 6 (2026), slide 12 |
+| commit id | A commit's name: a checksum of all it holds, 40 hexadecimal digits. | [Lecture 5, slide 18](lectures/lecture_5.md) |
 | comparison | One check of which of two values comes first: the step a sort is counted in. | [Lecture 12, slide 37](lectures/lecture_12.md) |
 | conda | A package manager that installs packages into one environment at a time. | [Lecture 4, slide 45](lectures/lecture_4.md); also Lecture 4 (2026), slide 48 |
 | `conda activate` | Puts an environment's folder first on `PATH` and its name in the prompt. | Lecture 4 (2026), slide 49 |
 | condition | A test that is True or False; if runs its block only when it is True. | [Lecture 4, slide 23](lectures/lecture_4.md) |
 | conditional probability | The share among the rows where B is true: P(A \| B) = rows where A and B are true ÷ rows where B is true. | [Lecture 7, slide 41](lectures/lecture_7.md); also Lecture 8 (2026), slide 29 |
-| conflict | Two changes to the same line or to neighbouring lines: Git shows both, and a person decides. | [Lecture 5, slide 38](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
+| conflict | Two changes to the same line or to neighbouring lines: Git shows both, and a person decides. | [Lecture 5, slide 41](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
 | confounder | A third column that goes with both columns compared. | [Lecture 7, slide 58](lectures/lecture_7.md) |
 | confusion matrix | The 2×2 table of a classifier: the true label in the rows, its decision in the columns. | [Lecture 14, slide 9](lectures/lecture_14.md) |
 | context | The words or tokens a model reads before the next one; a model has a largest number of them. | [Lecture 14, slide 41](lectures/lecture_14.md) |
@@ -162,7 +162,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | float32 | A float in 32 bits: 1 sign, 8 exponent, 23 mantissa; about 7 digits. | Lecture 3 (2026), slide 31 |
 | floating-point number | A number stored as sign × digits × a power of two in a fixed number of bits; most decimals are rounded. | [Lecture 2, slide 26](lectures/lecture_2.md) |
 | `for` | Runs the block below it once for each item: `for t in temps:`. | Lecture 5 (2026), slide 22 |
-| fork | A copy of someone else's repository under your own account, which you may push to. | [Lecture 5, slide 40](lectures/lecture_5.md); also Lecture 6 (2026), slide 56 |
+| fork | A copy of someone else's repository under your own account, which you may push to. | [Lecture 5, slide 44](lectures/lecture_5.md); also Lecture 6 (2026), slide 56 |
 | FPGA | Field-programmable gate array: logic blocks wired by a loaded file into one computation. | [Lecture 13, slide 12](lectures/lecture_13.md); also Lecture 9 (2026), slide 18 |
 | fresh clone | A new copy of the repository with nothing made in it yet: the test of one command. | [Lecture 11, slide 42](lectures/lecture_11.md) |
 | function | Named steps that take their input in brackets and can hand a result back: len(year_1959) gives 12. def writes a new one. | [Lecture 4, slide 12](lectures/lecture_4.md); also Lecture 5 (2026), slide 33 |
@@ -184,7 +184,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | `git restore` | Puts a file back as at its last commit or `git add`; `--staged` unstages it. | Lecture 6 (2026), slide 30 |
 | `git revert` | Adds a commit with the reverse change of another; safe for pushed commits. | Lecture 6 (2026), slide 33 |
 | `git status` | Says which files are untracked (no version yet), changed or staged; changes nothing. | Lecture 6 (2026), slide 15 |
-| .gitignore | A committed file of patterns naming the files Git leaves out. | [Lecture 5, slide 50](lectures/lecture_5.md); also Lecture 6 (2026), slide 22 |
+| .gitignore | A committed file of patterns naming the files Git leaves out. | [Lecture 5, slide 55](lectures/lecture_5.md); also Lecture 6 (2026), slide 22 |
 | GPU | The chip of a graphics card: thousands of small cores doing one step on many numbers at once. | [Lecture 2, slide 34](lectures/lecture_2.md); also [Lecture 13, slide 13](lectures/lecture_13.md), Lecture 9 (2026), slide 11 |
 | gradient | For one parameter the slope of S; for two, the two partial derivatives together. | [Lecture 9, slide 19](lectures/lecture_9.md) |
 | gradient descent | Stepping against the slope of S, again and again, until it is smallest. | [Lecture 9, slide 19](lectures/lecture_9.md); also Lecture 9 (2026), slide 39 |
@@ -201,7 +201,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | heatmap | Two positions and a colour: a grid of cells, each coloured by its value. | Lecture 7 (2026), slide 90 |
 | hexadecimal | Base 16, digits 0 to 9 and A to F: one digit for four bits, two for a byte. | [Lecture 1, slide 31](lectures/lecture_1.md); also Lecture 3 (2026), slide 18 |
 | histogram | Values counted in bins of equal width, one bar per bin. | [Lecture 6, slide 7](lectures/lecture_6.md); also [Lecture 7, slide 5](lectures/lecture_7.md), Lecture 7 (2026), slide 84, Lecture 8 (2026), slide 14 |
-| history | The commits of a repository, each pointing to its parent. | [Lecture 5, slide 10](lectures/lecture_5.md) |
+| history | The commits of a repository, each pointing to its parent. | [Lecture 5, slide 12](lectures/lecture_5.md) |
 
 ## I
 
@@ -274,7 +274,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | mean | The values added, divided by how many there are. | [Lecture 1, slide 14](lectures/lecture_1.md); also [Lecture 6, slide 4](lectures/lecture_6.md), [Lecture 7, slide 18](lectures/lecture_7.md), [Lecture 12, slide 48](lectures/lecture_12.md), Lecture 8 (2026), slide 17 |
 | median | The middle of the sorted values: as many below it as above. | [Lecture 6, slide 48](lectures/lecture_6.md); also [Lecture 7, slide 28](lectures/lecture_7.md), [Lecture 12, slide 48](lectures/lecture_12.md), Lecture 7 (2026), slide 36, Lecture 8 (2026), slide 22 |
 | memory | Numbered cells of bytes the CPU reads and writes while a program runs; emptied when the power goes. | [Lecture 2, slide 34](lectures/lecture_2.md) |
-| merge | Joining two lines of commits; changes to different lines join without help. | [Lecture 5, slide 34](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
+| merge | Joining two lines of commits; changes to different lines join without help. | [Lecture 5, slide 37](lectures/lecture_5.md); also Lecture 6 (2026), slide 6 |
 | merge sort | A sort that sorts each half, then merges the two sorted halves. | [Lecture 12, slide 42](lectures/lecture_12.md) |
 | method | A function of a value's type, written after a dot: `line.split(",")`. | [Lecture 4, slide 14](lectures/lecture_4.md); also Lecture 5 (2026), slide 16 |
 | middle of each day | The value halfway between a day's lowest and highest reading: a common daily mean. | Lecture 1 (2026), slide 6 |
@@ -325,7 +325,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | parallel | Done at the same time on several cores. | [Lecture 13, slide 28](lectures/lecture_13.md) |
 | parameter | A number a model leaves open, set by the data: μ, or a and b. | [Lecture 9, slide 7](lectures/lecture_9.md); also Lecture 5 (2026), slide 33, Lecture 9 (2026), slide 45 |
 | parametrisation | Describing a thing by a set of numbers: a place by latitude and longitude. | Lecture 2 (2026), slide 21 |
-| parent | The commit before a commit; the first has none, a merge has two. | [Lecture 5, slide 17](lectures/lecture_5.md) |
+| parent | The commit before a commit; the first has none, a merge has two. | [Lecture 5, slide 18](lectures/lecture_5.md) |
 | partial derivative | The slope of S when one parameter moves and the others are held. | [Lecture 9, slide 27](lectures/lecture_9.md); also Lecture 9 (2026), slide 47 |
 | path | Where a file is: folder names joined by /; absolute from the top, relative from the working directory. | [Lecture 2, slide 70](lectures/lecture_2.md); also [Lecture 3, slide 13](lectures/lecture_3.md), Lecture 4 (2026), slide 45 |
 | percentile | The value a given share of the way along the sorted list. | [Lecture 6, slide 48](lectures/lecture_6.md); also [Lecture 7, slide 30](lectures/lecture_7.md), [Lecture 12, slide 48](lectures/lecture_12.md), Lecture 8 (2026), slide 24 |
@@ -349,10 +349,10 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | provenance | Where a file came from: who made it, from what, when. | [Lecture 1, slide 61](lectures/lecture_1.md); also Lecture 2 (2026), slide 35 |
 | pseudonymised | Names replaced by codes, with the key to them kept apart. | [Lecture 11, slide 67](lectures/lecture_11.md) |
 | pull | A distance from the expected value, counted in error bars; for a fit, the miss divided by its uncertainty. | [Lecture 6, slide 26](lectures/lecture_6.md); also [Lecture 9, slide 38](lectures/lecture_9.md), Lecture 7 (2026), slide 13, Lecture 9 (2026), slide 58 |
-| pull (Git) | Fetches the remote's new commits and merges them into the working folder. | [Lecture 5, slide 35](lectures/lecture_5.md) |
-| pull request | A request to take a branch into a repository, reviewed before it is merged. | [Lecture 5, slide 41](lectures/lecture_5.md); also Lecture 6 (2026), slide 59 |
+| pull (Git) | Fetches the remote's new commits and merges them into the working folder. | [Lecture 5, slide 38](lectures/lecture_5.md) |
+| pull request | A request to take a branch into a repository, reviewed before it is merged. | [Lecture 5, slide 46](lectures/lecture_5.md); also Lecture 6 (2026), slide 59 |
 | purity | The share of kept cases that are true. | [Lecture 7, slide 44](lectures/lecture_7.md); also [Lecture 13, slide 21](lectures/lecture_13.md) |
-| push | Sends the remote the commits it lacks. | [Lecture 5, slide 24](lectures/lecture_5.md) |
+| push | Sends the remote the commits it lacks. | [Lecture 5, slide 26](lectures/lecture_5.md) |
 
 ## Q
 
@@ -374,16 +374,16 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | regular expression | A text with signs in it that describe many texts; regex for short. | Lecture 4 (2026), slide 32 |
 | relative uncertainty | The ± divided by the value: 7.9 ÷ 299 852.4 = 0.003%. | [Lecture 8, slide 19](lectures/lecture_8.md) |
 | remainder | What is left after every whole divisor is taken out: 387 = 1 × 256 + 131. | [Lecture 3, slide 23](lectures/lecture_3.md); also [Lecture 12, slide 24](lectures/lecture_12.md) |
-| remote | The same repository on another computer, such as GitHub; usually named origin. | [Lecture 5, slide 23](lectures/lecture_5.md); also Lecture 6 (2026), slide 36 |
+| remote | The same repository on another computer, such as GitHub; usually named origin. | [Lecture 5, slide 25](lectures/lecture_5.md); also Lecture 6 (2026), slide 36 |
 | replicable | New data and the same method give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
-| repository | The project folder with its .git folder, which holds every commit. | [Lecture 5, slide 13](lectures/lecture_5.md); also Lecture 6 (2026), slide 14 |
+| repository | The project folder with its .git folder, which holds every commit. | [Lecture 5, slide 14](lectures/lecture_5.md); also Lecture 6 (2026), slide 14 |
 | reproducibility | Anyone can rebuild the result from the file as received, the code and the versions. | Lecture 1 (2026), slide 8 |
 | reproducible | The same data and the same code give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
 | residual | What the fitted model leaves: $r_i = y_i - \hat y_i$; for a model that fits, the residuals scatter around zero with no pattern. | Lecture 9 (2026), slide 66 |
 | resolution | How wide a sharp peak is drawn by the detector: σ of the measured mass. | [Lecture 10, slide 74](lectures/lecture_10.md) |
 | result | A number with its ± and how it was made. | [Lecture 1, slide 68](lectures/lecture_1.md) |
 | `results/` | The folder of the scripts' outputs: plots, fits, reports; never edited by hand. | Lecture 1 (2026), slide 27 |
-| review | Reading a pull request's diff and saying what must change before it is merged. | [Lecture 5, slide 42](lectures/lecture_5.md) |
+| review | Reading a pull request's diff and saying what must change before it is merged. | [Lecture 5, slide 47](lectures/lecture_5.md) |
 | `rm` | Deletes a file, or a folder with `-r`, with no Trash and no undo. | Lecture 3 (2026), slide 55 |
 | robust | The same data and a different method give the same result. | [Lecture 11, slide 50](lectures/lecture_11.md) |
 | rule | One step written down: its input files, its output file and the command that makes it. | [Lecture 11, slide 22](lectures/lecture_11.md); also Lecture 9 (2026), slide 83 |
@@ -400,7 +400,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | score | The neuron's sum u = w₁x₁ + w₂x₂ + b before the sigmoid. | [Lecture 14, slide 13](lectures/lecture_14.md) |
 | script | A file of commands, run from the top with one command. | [Lecture 3, slide 49](lectures/lecture_3.md); also Lecture 1 (2026), slide 11, Lecture 5 (2026), slide 6 |
 | secant | A line through two points of a curve: its slope is the rise ÷ the run. | [Lecture 9, slide 12](lectures/lecture_9.md) |
-| secret | A password, key or token: never committed, since a commit is kept for good. | [Lecture 5, slide 49](lectures/lecture_5.md) |
+| secret | A password, key or token: never committed, since a commit is kept for good. | [Lecture 5, slide 54](lectures/lecture_5.md) |
 | seed | The number a program's random draws start from: the same seed gives the same draws. | [Lecture 11, slide 19](lectures/lecture_11.md) |
 | selection sort | A sort that finds the smallest value left and moves it to the front, again and again. | [Lecture 12, slide 37](lectures/lecture_12.md) |
 | semantic versioning | Version numbers as major.minor.patch: major may break old code, minor adds functions, patch only fixes. | Lecture 5 (2026), slide 53 |
@@ -427,9 +427,9 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | specification | The question with the rule of the file written into it. | [Lecture 1, slide 56](lectures/lecture_1.md) |
 | speed-up | The time on one core ÷ the time on many. | [Lecture 13, slide 38](lectures/lecture_13.md) |
 | spread | How far the values lie from their middle. | [Lecture 6, slide 22](lectures/lecture_6.md); also [Lecture 7, slide 24](lectures/lecture_7.md) |
-| squash merge | A merge that turns a branch's commits into one commit with one parent. | [Lecture 5, slide 43](lectures/lecture_5.md) |
-| SSH key | A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password. | [Lecture 5, slide 24](lectures/lecture_5.md) |
-| staging area | What the next commit will hold, added file by file with git add. | [Lecture 5, slide 13](lectures/lecture_5.md); also Lecture 6 (2026), slide 12 |
+| squash merge | A merge that turns a branch's commits into one commit with one parent. | [Lecture 5, slide 48](lectures/lecture_5.md) |
+| SSH key | A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password. | [Lecture 5, slide 26](lectures/lecture_5.md) |
+| staging area | What the next commit will hold, added file by file with git add. | [Lecture 5, slide 14](lectures/lecture_5.md); also Lecture 6 (2026), slide 12 |
 | standard deviation | The root of the variance, in the unit of the values. | [Lecture 7, slide 24](lectures/lecture_7.md); also Lecture 8 (2026), slide 19 |
 | standard error | How far a mean of N independent values typically lies from the long-run mean: s ÷ √N. | [Lecture 8, slide 34](lectures/lecture_8.md); also Lecture 7 (2026), slide 48, Lecture 8 (2026), slide 55 |
 | standard error (stream) | Error messages, on their own stream: to the screen, or into a file with 2>. | [Lecture 3, slide 19](lectures/lecture_3.md); also Lecture 4 (2026), slide 23 |
@@ -484,7 +484,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | uncertainty | The ± of a result. | [Lecture 8, slide 15](lectures/lecture_8.md) |
 | Unicode | The table that gives every character of every script a number: its code point. | Lecture 3 (2026), slide 38 |
 | unit | What a number counts in: °C, tenths of °C, ppm, bytes. | [Lecture 1, slide 42](lectures/lecture_1.md) |
-| untracked | A file Git sees and has no version of. | [Lecture 5, slide 14](lectures/lecture_5.md) |
+| untracked | A file Git sees and has no version of. | [Lecture 5, slide 15](lectures/lecture_5.md) |
 | UTC offset | How far a clock is from UTC, the clock all zones are counted from: −0400 is 4 hours behind. | [Lecture 3, slide 40](lectures/lecture_3.md) |
 | UTF-8 | The encoding of every Unicode character in 1 to 4 bytes; ASCII text stays as it is. | [Lecture 1, slide 34](lectures/lecture_1.md); also Lecture 3 (2026), slide 38 |
 
@@ -510,7 +510,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | width | σ of a curve. | [Lecture 8, slide 23](lectures/lecture_8.md) |
 | workflow | A chain of files, each made from the ones before by one step. | [Lecture 11, slide 8](lectures/lecture_11.md) |
 | working directory | The folder the shell is in; pwd prints it, and relative paths start there. | [Lecture 3, slide 9](lectures/lecture_3.md); also Lecture 3 (2026), slide 54 |
-| working folder | The project's files as they are edited and saved. | [Lecture 5, slide 13](lectures/lecture_5.md); also Lecture 6 (2026), slide 12 |
+| working folder | The project's files as they are edited and saved. | [Lecture 5, slide 14](lectures/lecture_5.md); also Lecture 6 (2026), slide 12 |
 
 ## X
 
