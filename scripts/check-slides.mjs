@@ -349,8 +349,20 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
       const demos = () => [...pg.querySelectorAll('.demo-frame')].every((d) => d.dataset.ready === 'yes');
       for (let t = 0; t < 80 && !demos(); t++) await new Promise((r) => setTimeout(r, 100));
       // The first formula of a page is laid out in the fallback serif, which is
-      // wider, until KaTeX's font has arrived.
-      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]);
+      // wider, until KaTeX's font has arrived. On a fresh page document.fonts.ready
+      // resolves at once (no face asked for yet), and with the 3D stage the faces then
+      // take 13-23 s, so the spaces were measured in one face and painted in another:
+      // ask for the faces of the slide's text and wait for them (30 s on a page's first slide).
+      const fresh = !window.__qaFontsWaited; window.__qaFontsWaited = true;
+      const faces = new Map();
+      for (const e of pg.querySelectorAll('*')) {
+        const text = [...e.childNodes].filter((c) => c.nodeType === 3).map((c) => c.nodeValue).join('').trim();
+        if (!text) continue;
+        const cs = getComputedStyle(e), f = `${cs.fontStyle} ${cs.fontWeight} 16px ${cs.fontFamily}`;
+        faces.set(f, ((faces.get(f) || '') + text).slice(0, 400));
+      }
+      const asked = [...faces].map(([f, text]) => document.fonts.load(f, text).catch(() => {}));
+      await Promise.race([Promise.all(asked).then(() => document.fonts.ready), new Promise((r) => setTimeout(r, fresh ? 30000 : 4000))]);
     }, n).catch(() => {});
     const m = await page.evaluate((n) => {
       const pg = document.querySelector(`.slidev-page[data-slidev-no="${n}"]`);
@@ -522,7 +534,7 @@ async function runSteps(n) {
   try {
     await page.goto(`${base}/#/${n}`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector(`.slidev-page[data-slidev-no="${n}"] .slidev-layout`, { timeout: 30000 });
-    await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))]));
+    await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 30000))]));
     await page.waitForTimeout(1500);
     for (let k = 1; k <= 40; k++) {
       await page.keyboard.press('ArrowRight');
