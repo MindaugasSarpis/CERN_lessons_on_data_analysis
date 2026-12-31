@@ -81,3 +81,7 @@ Review 3: `survey-2026-12-31/visual-review-3.md`. After sheets and preview on th
 | r27-l06d @0c23d224 (with l06c), r27-l14c @69474f51, r27-l12d @8943deec, r27-l02c @a0f2ac97 | qa + demos 02, 04, 06, 12, 14 (490 states) |
 
 Round 3 closed. Left to the owner: style.py figures (serif, palette), sizes.json for 74 figures, MachineCheck's accent text (10/42).
+
+## Follow-ups after round 3
+
+r27-l13d @43eb9afd (qa + demos 13), r27-s1c @8304fbfb (README), r27-l06e @225766ae, r27-l03c @e2a8c1aa, r27-l07b @0111d7c2. Full qa:shots `--alone` 0 (31 decks, fonts); check-demos 03, 06, 07, 13: 0 (374 states); 03/42 fits at all five steps. The owner said yes to the deploy; Home fast-forwards main to this branch.
