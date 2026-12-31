@@ -1954,7 +1954,7 @@ hideInToc: true
 **Do:** click: the lower rows.
 **Say:** where the hand's number and the machine's differed, the prompt had left a choice open: the rows, the hour, the decade, the years, the reference, the model. A tool can be told each of these and can be asked to report them; which of them the question needs is not in the file. That is what a specification says, and what the line "Validated" of `AI_USE.md` records. In your talk, each number comes with both lines.
 **If asked:** two runs carried an open choice out badly: a fit whose wider Gaussian ran to the limit its own code had set (26 740 for 20 993), and an agent session that rewrote a script nobody had asked about. The lectures of each row are on the workbook page "Course map of the checks".
-(~1.5 min)
+(~0 min)
 -->
 
 ---
