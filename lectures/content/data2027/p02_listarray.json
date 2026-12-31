@@ -1,0 +1,156 @@
+{
+ "python": "3.14.4",
+ "rows": 91583,
+ "list_header_bytes": 56,
+ "address_bytes": 8,
+ "float_object_bytes": 24,
+ "float_object_parts": [
+  "reference count",
+  "type",
+  "value"
+ ],
+ "array_value_bytes": 8,
+ "first_masses": [
+  "1880.649",
+  "1860.6599",
+  "1913.8755",
+  "1888.7571",
+  "1862.51",
+  "1826.5465",
+  "1871.8599",
+  "1911.6691"
+ ],
+ "stops": [
+  {
+   "n": 1,
+   "list_bytes": 88,
+   "places": 4,
+   "objects_bytes": 24,
+   "list_total": 112,
+   "array_bytes": 88,
+   "list_per_mass": 112.0,
+   "array_per_mass": 88.0
+  },
+  {
+   "n": 2,
+   "list_bytes": 88,
+   "places": 4,
+   "objects_bytes": 48,
+   "list_total": 136,
+   "array_bytes": 96,
+   "list_per_mass": 68.0,
+   "array_per_mass": 48.0
+  },
+  {
+   "n": 3,
+   "list_bytes": 88,
+   "places": 4,
+   "objects_bytes": 72,
+   "list_total": 160,
+   "array_bytes": 104,
+   "list_per_mass": 53.33,
+   "array_per_mass": 34.67
+  },
+  {
+   "n": 4,
+   "list_bytes": 88,
+   "places": 4,
+   "objects_bytes": 96,
+   "list_total": 184,
+   "array_bytes": 112,
+   "list_per_mass": 46.0,
+   "array_per_mass": 28.0
+  },
+  {
+   "n": 5,
+   "list_bytes": 120,
+   "places": 8,
+   "objects_bytes": 120,
+   "list_total": 240,
+   "array_bytes": 120,
+   "list_per_mass": 48.0,
+   "array_per_mass": 24.0
+  },
+  {
+   "n": 6,
+   "list_bytes": 120,
+   "places": 8,
+   "objects_bytes": 144,
+   "list_total": 264,
+   "array_bytes": 128,
+   "list_per_mass": 44.0,
+   "array_per_mass": 21.33
+  },
+  {
+   "n": 7,
+   "list_bytes": 120,
+   "places": 8,
+   "objects_bytes": 168,
+   "list_total": 288,
+   "array_bytes": 136,
+   "list_per_mass": 41.14,
+   "array_per_mass": 19.43
+  },
+  {
+   "n": 8,
+   "list_bytes": 120,
+   "places": 8,
+   "objects_bytes": 192,
+   "list_total": 312,
+   "array_bytes": 144,
+   "list_per_mass": 39.0,
+   "array_per_mass": 18.0
+  },
+  {
+   "n": 10,
+   "list_bytes": 184,
+   "places": 16,
+   "objects_bytes": 240,
+   "list_total": 424,
+   "array_bytes": 160,
+   "list_per_mass": 42.4,
+   "array_per_mass": 16.0
+  },
+  {
+   "n": 100,
+   "list_bytes": 920,
+   "places": 108,
+   "objects_bytes": 2400,
+   "list_total": 3320,
+   "array_bytes": 880,
+   "list_per_mass": 33.2,
+   "array_per_mass": 8.8
+  },
+  {
+   "n": 1000,
+   "list_bytes": 8856,
+   "places": 1100,
+   "objects_bytes": 24000,
+   "list_total": 32856,
+   "array_bytes": 8080,
+   "list_per_mass": 32.86,
+   "array_per_mass": 8.08
+  },
+  {
+   "n": 10000,
+   "list_bytes": 85176,
+   "places": 10640,
+   "objects_bytes": 240000,
+   "list_total": 325176,
+   "array_bytes": 80080,
+   "list_per_mass": 32.52,
+   "array_per_mass": 8.01
+  },
+  {
+   "n": 91583,
+   "list_bytes": 800984,
+   "places": 100116,
+   "objects_bytes": 2197992,
+   "list_total": 2998976,
+   "array_bytes": 732744,
+   "list_per_mass": 32.75,
+   "array_per_mass": 8.0
+  }
+ ],
+ "source": "sys.getsizeof of [float(v) for v in column M][:n] and of array('d', ...), 64-bit CPython 3.14.4"
+}

@@ -568,6 +568,24 @@ put("py_million_floats_list", sys.getsizeof(mil) + 10 ** 6 * 24, "bytes",
     "list of 10^6 floats by a comprehension + 10^6 x 24 (MCQ 6)")
 put("mcq4_bytes", 2_000_000 * 5 * 4, "bytes", "2 000 000 rows x 5 x 4")
 
+# ListArrayMemory: the first n masses as a list (built as the slides build it)
+# and as array('d'), measured at each stop of the slider. A list's own size is
+# its header (56 bytes) plus 8 bytes for each place it has room for; a float
+# object is CPython's reference count, type and value, 8 bytes each.
+LA_STOPS = [1, 2, 3, 4, 5, 6, 7, 8, 10, 100, 1000, 10_000, n_rows]
+assert sys.getsizeof(1.0) == 24 and sys.getsizeof([]) == 56
+LIST_ARRAY = []
+for n in LA_STOPS:
+    part = [float(v) for v in M_text[:n]]
+    lb, ab = sys.getsizeof(part), sys.getsizeof(array.array("d", part))
+    LIST_ARRAY.append({"n": n, "list_bytes": lb, "places": (lb - 56) // 8,
+                       "objects_bytes": n * 24, "list_total": lb + n * 24,
+                       "array_bytes": ab, "list_per_mass": r((lb + n * 24) / n, 2),
+                       "array_per_mass": r(ab / n, 2)})
+assert LIST_ARRAY[-1]["list_total"] == total
+assert LIST_ARRAY[-1]["array_bytes"] == N["py_array_d_bytes"]["value"]
+put("list_array_ratio", r(total / LIST_ARRAY[-1]["array_bytes"], 2), "", "2 998 976 / 732 744")
+
 # ---------------------------------------------------------------- transistors
 
 CHIPS = [  # name, year, count, source, quoted line (read 17 Dec 2026)
@@ -1007,6 +1025,30 @@ dump("p02_memory.json", {"levels": [
                       f"an hour, 8 to 22 Dec 2026) has a median of {NET_PUBLIC_MS:.1f} ms; "
                       f"light in glass needs {NET_FLOOR_MS:.1f} ms for {NET_KM:.0f} km "
                       "there and back"}})
+dump("p02_listarray.json", {
+    "python": PYVER, "rows": n_rows, "list_header_bytes": 56, "address_bytes": 8,
+    "float_object_bytes": 24, "float_object_parts": ["reference count", "type", "value"],
+    "array_value_bytes": 8,
+    "first_masses": [M_text[i] for i in range(8)],
+    "stops": LIST_ARRAY,
+    "source": "sys.getsizeof of [float(v) for v in column M][:n] and of array('d', ...), "
+              "64-bit CPython " + PYVER})
+G = N["gate_transistors"]["value"]
+assert (G["NOT"], G["AND"], G["OR"]) == (T_NOT, T_AND, T_OR)
+dump("p02_switches.json", {
+    "gates": {"NOT": T_NOT, "AND": T_AND, "OR": T_OR},
+    "gates_source": N["gate_transistors"]["source"],
+    "build": [
+        {"name": "XOR", "of": "OR + AND + NOT + AND", "sum": [T_OR, T_AND, T_NOT, T_AND], "transistors": t_xor},
+        {"name": "half adder", "of": "XOR + AND", "sum": [t_xor, T_AND], "transistors": t_half},
+        {"name": "full adder", "of": "2 half adders + OR", "sum": [t_half, t_half, T_OR], "transistors": t_full},
+        {"name": "8 columns", "of": "8 full adders", "sum": [t_full] * 8, "transistors": t_chain}],
+    "chips": [
+        {"name": "Intel 4004", "year": 1971, "transistors": 2300,
+         "adders": N["adders_in_the_4004"]["value"], "source": CHIPS[0][3]},
+        {"name": "Apple M2 Pro", "year": 2023, "transistors": 40_000_000_000,
+         "adders_million": N["adders_in_the_m2_pro"]["value"],
+         "source": [c for c in CHIPS if c[0] == "Apple M2 Pro"][0][3]}]})
 
 for k, v in N.items():
     if v["how"] != "published":

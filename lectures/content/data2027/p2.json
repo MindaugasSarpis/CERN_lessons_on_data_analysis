@@ -1030,6 +1030,11 @@
   "unit": "bytes",
   "how": "2 000 000 rows x 5 x 4"
  },
+ "list_array_ratio": {
+  "value": 4.09,
+  "unit": "",
+  "how": "2 998 976 / 732 744"
+ },
  "tr_ratio": {
   "value": 90434783.0,
   "unit": "",

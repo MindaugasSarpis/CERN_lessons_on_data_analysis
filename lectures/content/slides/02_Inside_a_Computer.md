@@ -75,18 +75,14 @@ hideInToc: true
 
 # Eight Switches Hold 256 **Patterns**
 
-<div class="grid-side gap-md mt-md">
+<BitBulbs static :start="49" readouts="binary,decimal" class="mt-md" />
 
-<BitBulbs static :start="49" readouts="binary,decimal" />
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | | |
 |--|--|
 | 32 + 16 + 1 | 49 |
 | 2 × 2 × … × 2, eight times | 2⁸ = 256 patterns |
-
-</div>
 
 </div>
 
@@ -244,15 +240,27 @@ Add `0110` and `0011`.
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # Logical Operations: AND, OR, **NOT**
 
+<img class="fig fig-fill mt-sm" src="/figures/viz_p02_gates.svg">
+
+<!--
+**Say:** a gate takes bits in and gives one bit out.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Truth Tables of AND, OR and **NOT**
+
 <div class="grid-3 gap-md mt-md">
 
 <div class="card card-primary pad-compact table-compact">
-
-<img class="fig" src="/figures/viz_p02_gate_and.svg">
 
 | A | B | AND |
 |--|--|--|
@@ -265,8 +273,6 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact">
 
-<img class="fig" src="/figures/viz_p02_gate_or.svg">
-
 | A | B | OR |
 |--|--|--|
 | 0 | 0 | 0 |
@@ -278,8 +284,6 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact">
 
-<img class="fig" src="/figures/viz_p02_gate_not.svg">
-
 | A | NOT |
 |--|--|
 | 0 | 1 |
@@ -290,8 +294,8 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** a gate takes bits in and gives one bit out; its whole behaviour fits in a table of every input: a truth table. AND gives 1 only when both are 1; OR when at least one is; NOT turns the bit over.
-(~1.5 min)
+**Say:** its whole behaviour fits in a table of every input: a truth table. AND gives 1 only when both are 1; OR when at least one is; NOT turns the bit over.
+(~1 min)
 -->
 
 ---
@@ -300,9 +304,7 @@ hideInToc: true
 
 # Exactly One of Two Inputs: **XOR**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | A | B | <span v-click="1">A OR B</span> | <span v-click="2">A AND B</span> | <span v-click="3">NOT (A AND B)</span> | <span v-click="4">XOR</span> |
 |--|--|--|--|--|--|
@@ -313,15 +315,25 @@ hideInToc: true
 
 </div>
 
-<img v-click="4" class="fig" src="/figures/viz_p02_gate_xor.svg">
+<!--
+**Say:** built from the three gates of AND, OR and NOT, column by column.
+(~0.5 min)
+-->
 
-</div>
+---
+hideInToc: true
+class: fill
+---
 
-<div v-click="4" class="note-text mt-md">XOR = (A OR B) AND NOT (A AND B): one or the other, not both.</div>
+# XOR Wired from OR, AND and NOT, and Its Own **Symbol**
+
+<div class="note-text">XOR = (A OR B) AND NOT (A AND B): one or the other, not both.</div>
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p02_gate_xor.svg">
 
 <!--
-**Say:** built from the three gates of AND, OR and NOT, column by column; it gets its own symbol because adders need it.
-(~1 min)
+**Say:** it gets its own symbol because adders need it.
+(~0.5 min)
 -->
 
 ---
@@ -330,9 +342,7 @@ hideInToc: true
 
 # The Half Adder: One Column of the **Addition**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | A | B | carry | sum |
 |--|--|--|--|
@@ -343,15 +353,25 @@ hideInToc: true
 
 </div>
 
-<img class="fig" src="/figures/viz_p02_half_adder.svg">
-
-</div>
-
 <div class="note-text mt-md">The sum column is XOR, the carry column is AND.</div>
 
 <!--
-**Say:** the four cases of adding two bits are two truth tables, one for the sum and one for the carry. Two gates add two bits. It is half an adder because it cannot take a carry from the right.
-(~1.5 min)
+**Say:** the four cases of adding two bits are two truth tables, one for the sum and one for the carry.
+(~0.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
+---
+
+# The Half Adder: an XOR and an **AND**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p02_half_adder.svg">
+
+<!--
+**Say:** two gates add two bits. It is half an adder because it cannot take a carry from the right.
+(~1 min)
 -->
 
 ---
@@ -399,15 +419,25 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: fill
+---
+
+# The 256 Patterns of 8 Bits, Read Unsigned and **Signed**
+
+<img class="fig fig-fill mt-sm" src="/figures/viz_p02_dial.svg">
+
+<!--
+**Say:** half of the patterns are given to the negative numbers, the ones that start with 1: a pattern from `10000000` on stands for its value − 256.
+(~1 min)
+-->
+
+---
+hideInToc: true
 ---
 
 # Overflow: **127 + 1** in 8 Bits
 
-<div class="grid-side gap-md mt-sm">
-
-<img class="fig" src="/figures/viz_p02_dial.svg">
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | | |
 |--|--|
@@ -417,14 +447,12 @@ hideInToc: true
 
 </div>
 
-</div>
-
 <div class="note-text mt-md">No error is raised. How the bits are read, unsigned or signed, is a rule kept outside them.</div>
 
 <!--
-**Say:** half of the patterns are given to the negative numbers, the ones that start with 1: a pattern from `10000000` on stands for its value − 256. The adder did nothing wrong: it has eight columns.
+**Say:** the adder did nothing wrong: it has eight columns.
 **Ask:** a 16-bit unsigned counter shows 65 535; one more event? 0.
-(~2 min)
+(~1 min)
 -->
 
 ---
@@ -457,7 +485,7 @@ clicks: 7
 hideInToc: true
 ---
 
-# A Number with a Fraction: Sign, Digits, **Power**
+# Two Numbers of the Row as Digits × a Power of **Ten**
 
 <FormulaSteps steps="
   1880.649 = 1.880649 \times 1000
@@ -466,7 +494,18 @@ hideInToc: true
   = 4.1271152 \times 10^{−4}
 " />
 
-<div v-click class="card card-primary pad-compact table-compact mt-md">
+<!--
+**Say:** the digits are kept between 1 and 10; the power says how many tenfold steps the point has moved.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# A Number with a Fraction: Sign, Digits, **Power**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | | Sign | Digits | Power |
 |--|--|--|--|
@@ -476,8 +515,8 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** the digits are kept between 1 and 10; the power says how many tenfold steps the point has moved. Seven or eight digits and a power cover a mass of 1880 and a time of 0.0004 with the same care.
-(~1.5 min)
+**Say:** seven or eight digits and a power cover a mass of 1880 and a time of 0.0004 with the same care.
+(~0.5 min)
 -->
 
 ---
@@ -486,8 +525,6 @@ hideInToc: true
 
 # The Same Mass as Digits × a Power of **Two**
 
-<div class="grid-main gap-md mt-md">
-
 <FormulaSteps steps="
   2^{10} = 1024 \; \text{fits under} \; 1880.649
   2^{11} = 2048 \; \text{does not}
@@ -495,9 +532,18 @@ hideInToc: true
   1880.649 = 1.8365713 \times 2^{10}
 " />
 
-<div v-click>
+<!--
+**Say:** a computer counts in twos, so the power is a power of two: the largest one below the number. The digits, 1.8365713, are then written in binary too.
+(~1 min)
+-->
 
-<div class="card card-primary pad-compact table-compact">
+---
+hideInToc: true
+---
+
+# A float32 Keeps 24 Binary **Digits**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Sign | Digits | Power |
 |--|--|--|
@@ -505,23 +551,19 @@ hideInToc: true
 
 </div>
 
-<div class="card card-primary pad-compact mt-sm">
+<div class="card card-primary pad-compact mt-md">
 
-float32 keeps 24 binary digits, about 7 decimal:
+About 7 decimal digits:
 
 2²⁴ = 16 777 216.
-
-</div>
-
-</div>
 
 </div>
 
 <div class="note-text mt-md">Floating-point number (float): sign, digits, power; float32 keeps it in 32 bits.</div>
 
 <!--
-**Say:** a computer counts in twos, so the power is a power of two: the largest one below the number. The digits, 1.8365713, are then written in binary too. A float is this triple; float32 is the name of the 32-bit form.
-(~2 min)
+**Say:** a float is this triple; float32 is the name of the 32-bit form.
+(~1 min)
 -->
 
 ---
@@ -547,7 +589,7 @@ clicks: 7
 **Do:** four clicks for the places, a division by two each; then one number a click, its ones added up.
 **Ask:** before `0.11`: which places are added?
 **Say:** right of the point each place is half the one before, as in decimal it is a tenth. 1.8125 is 0.024 short of the mass's digits after four places; 23 places leave less than one ten-millionth.
-(~2 min)
+(~1.5 min)
 -->
 
 ---
@@ -583,25 +625,20 @@ clicks: 8
 
 ---
 hideInToc: true
+class: demo
+clicks: 27
 ---
 
-# A float32 Near 1880 Is a Whole Number of **8192ths**
+# The First Mass, 1880.649, Written into a **float32**
 
-<FormulaSteps steps="
-  1880 = 11101011000 \; \text{in binary: 11 digits}
-  24 − 11 = 13 \; \text{digits after the point}
-  \text{step} = \frac{1}{2^{13}} = \frac{1}{8192} = 0.000122
-  1880.649 \times 8192 = 15\,406\,276.608 \to 15\,406\,277
-  \text{stored} = \frac{15\,406\,277}{8192} = 1880.6490478515625
-" />
-
-<div v-click class="note-text mt-md">0.00005 above the mass in the file. From 2048 on: 12 digits after the point, a step of 0.000244.</div>
+<MassIntoBits src="p02_moment" class="fig-fill mt-sm" />
 
 <!--
-**Say:** 24 digits are kept in all; the whole part of the mass takes 11 of them, so the last of the 13 places after the point is 2⁻¹³, one 8192th. Every float32 between 1024 and 2048 is a whole number of these steps; the mass falls between two and takes the nearer one.
-**Ask:** the step for a mass above 2048? One digit more before the point, one fewer after it: twice the step.
-**If asked:** the floats beside it are 1880.64892578125 and 1880.649169921875. For 0.1 the step is 2⁻²⁷: 0.1 × 2²⁷ = 13 421 772.8, rounded to 13 421 773.
-(~2.5 min)
+**Do:** one click a digit; before each, the room calls 1 or 0. Whole part, the largest place first: 1880 − 1024 = 856, 1; 856 − 512 = 344, 1; 344 − 256 = 88, 1; 88 < 128, 0; 88 − 64 = 24, 1; 24 < 32, 0; 24 − 16 = 8, 1; 8 − 8 = 0, 1; nothing left: 4, 2, 1 take 0. After the point, double and read the digit before the point: 0.649 → 1.298, 1; 0.596, 0; 1.192, 1; 0.384, 0; 0.768, 0; 1.536, 1; 1.072, 1; 0.144, 0; 0.288, 0; 0.576, 0; 1.152, 1; 0.304, 0; 0.608, 0. The 24 squares are full. One more doubling, 1.216: the 25th digit is 1 with 0.216 left, more than half a place, so the last digit goes up, `…100` to `…101`. Then the point moves 10 places left, × 2¹⁰: sign 0, power 10 + 127 = 137 = `10001001`; the leading 1 is always 1 and is not stored. Then the bytes: `44 EB 14 C5`. Last click: back.
+**Ask:** before each digit: 1 or 0? Before the 25th: up or down? Before the last click: above or below 1880.649?
+**Say:** at the end: with 13 places after the point, the 24 digits read as one whole number count steps of 1 ÷ 8192: 15 406 277 ÷ 8192 = 1880.6490478515625, 0.0000479 above the mass in the file. These four bytes are the mass as a number: 4 bytes, where the text took 8.
+**If asked:** the floats beside it are 1880.64892578125 and 1880.649169921875. Above 2048 one more digit stands before the point and one fewer after it: the step doubles to 0.000244. For 0.1 the step is 1 ÷ 2²⁷: 0.1 × 2²⁷ = 13 421 772.8, rounded to 13 421 773.
+(~4 min)
 -->
 
 ---
@@ -616,12 +653,12 @@ class: demo
 <FloatBits src="p02_floats" :value="1880.649" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opens on 1880.649; on the line under the bits "asked" stands between two floats, nearer to the one on its right, which is stored. Sign `0`, power `10001001` (read out as 10), digits `11010110001010011000101`; bytes `44 EB 14 C5`, the four bytes of the mass as a number; stored 1880.6490478515625, step to the next float 0.00012, 1 in 15 million. Press 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Next float "down": `3D CC CC CC`, 0.0999999940395355, the last square changed; "up" returns. Press −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly, −1.5625 × 2⁶. Press 16 777 217: stored 16 777 216, step 2. The field takes the room's own numbers.
+**Do:** opens on 1880.649, the bits of the slide before; on the line under them "asked" stands between two floats, nearer to the one on its right, which is stored; step 0.00012, 1 in 15 million. Press 0.1: `3D CC CC CD`, stored 0.100000001490116, step 0.0000000075. Next float "down": `3D CC CC CC`, 0.0999999940395355, the last square changed; "up" returns. Press −100.0: the sign square turns on, `C2 C8 00 00`, stored exactly, −1.5625 × 2⁶. Press 16 777 217: stored 16 777 216, step 2. The field takes the room's own numbers.
 **Ask:** before the three presses: 0.1, above or below? −100.0, exact? 16 777 217, what is stored?
 **Say:** the step grows with the number; its share of the number stays near one part in ten million. 0.1 lies between two patterns, and the float keeps the nearer one.
 **If asked:** 16 777 217 is exactly halfway between two floats; the rule then takes the pattern whose last bit is 0: 16 777 216.
 **If asked:** the eight power squares read 137 = 10 + 127; the power is stored plus 127, so that the stored pattern is never negative.
-(~3 min)
+(~2 min)
 -->
 
 ---
@@ -656,9 +693,7 @@ hideInToc: true
 
 # The First Row as Text and as Four **float32**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-md">
 
 ## **As text: 43 bytes**
 
@@ -670,7 +705,7 @@ Rows of the file: 32 to 48 bytes.
 
 </div>
 
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-md">
 
 ## **As four float32: 16 bytes**
 
@@ -680,8 +715,6 @@ Rows of the file: 32 to 48 bytes.
 ```
 
 Every row: 16 bytes.
-
-</div>
 
 </div>
 
@@ -771,63 +804,63 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # Switches in a Row Make AND, Side by Side **OR**
 
-<div class="note-text">In a chip an AND gate takes 6 transistors (Branch Education, ‘How do CPUs Work?’, 15 November 2025).</div>
+<div class="note-text">Press a switch to close it. The lamp lights when current can pass.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p02_series_parallel.svg">
+<SwitchGates src="p02_switches" mode="switches" class="fig-fill mt-sm" />
 
 <!--
-**Say:** two switches in a row pass current only when both are on: AND. Two side by side pass it when either is on: OR. The gates of the adder are made of these.
+**Do:** opens in a row, both switches open, lamp dark. Close A: still dark. Close B too: lit, AND. Press "side by side", open both, close A alone: lit, OR.
+**Ask:** before closing B in a row: does the lamp light? Side by side with only A closed?
+**Say:** the gates of the adder are made of these. In a chip an AND gate takes 6 transistors (Branch Education, ‘How do CPUs Work?’, 15 November 2025).
 **If asked:** why 6 and not 2: a chip joins the output to 1 V or to 0 V, never leaves it loose, which takes twice the switches: four for "not AND", two more to turn it over.
-(~1.5 min)
--->
-
----
-hideInToc: true
----
-
-# The Adder of Eight Columns, Counted in **Transistors**
-
-<div class="note-text">On a chip NOT takes 2 transistors, AND 6, OR 6 (Wikipedia, “Transistor count”, read 22 December 2026).</div>
-
-<FormulaSteps class="mt-sm" steps="
-  \text{XOR} = \text{OR} + \text{AND} + \text{NOT} + \text{AND} = 6 + 6 + 2 + 6 = 20
-  \text{half adder} = \text{XOR} + \text{AND} = 20 + 6 = 26
-  \text{full adder} = 2 \times 26 + 6 = 58
-  \text{eight in a chain} = 8 \times 58 = 464
-" />
-
-<div v-click class="card card-primary pad-compact table-compact mt-md">
-
-| Chip | Transistors | Divided by 464 |
-|--|--|--|
-| Intel 4004, 1971 | 2300 | about 5 adders |
-| Apple M2 Pro, 2023, this laptop | 40 billion | about 86 million adders |
-
-</div>
-
-<!--
-**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates; a half adder is XOR and AND; a full adder two half adders and an OR. The first processor on one chip had about as many transistors as five such adders (4.96).
-**Ask:** before the table: how many of these adders would the laptop's 40 billion transistors make?
-**If asked:** designers draw a full adder directly, with 24 transistors: 192 for eight columns.
 (~2 min)
 -->
 
 ---
 hideInToc: true
+class: demo
+---
+
+# The Adder of Eight Columns, Counted in **Transistors**
+
+<div class="note-text">NOT takes 2 transistors, AND 6, OR 6 (Wikipedia, “Transistor count”, read 22 December 2026).</div>
+
+<SwitchGates src="p02_switches" mode="count" class="fig-fill mt-sm" />
+
+<!--
+**Do:** press "build" four times: XOR 6 + 6 + 2 + 6 = 20; half adder 20 + 6 = 26; full adder 2 × 26 + 6 = 58; eight columns 8 × 58 = 464. Then "4004": 2300 / 464, about 5 adders. Then "M2 Pro": 40 billion / 464, about 86 million.
+**Ask:** before "M2 Pro": how many of these adders would this laptop's 40 billion transistors make?
+**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates. The first processor on one chip had about as many transistors as five such adders (4.96).
+**If asked:** designers draw a full adder directly, with 24 transistors: 192 for eight columns.
+(~2.5 min)
+-->
+
+---
+hideInToc: true
+class: fill
 ---
 
 # The CPU Cycle: Fetch, Decode, **Execute**
 
-<div class="grid-side gap-md mt-sm">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p02_cycle.svg">
 
-<img class="fig" src="/figures/viz_p02_cycle.svg">
+<!--
+**Say:** fetch reads the next instruction from memory; decode finds which operation, on which cell; execute runs it through the gates.
+(~1 min)
+-->
 
-<div class="card card-primary pad-compact table-compact">
+---
+hideInToc: true
+---
+
+# One Instruction as a **Byte**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | | |
 |--|--|
@@ -838,11 +871,9 @@ hideInToc: true
 
 </div>
 
-</div>
-
 <!--
-**Say:** fetch reads the next instruction from memory; decode finds which operation, on which cell; execute runs it through the gates. An instruction is itself a number in memory: half of this byte names the operation, half the cell. The adder is what "execute" uses.
-(~2 min)
+**Say:** an instruction is itself a number in memory: half of this byte names the operation, half the cell. The adder is what "execute" uses.
+(~1 min)
 -->
 
 ---
@@ -952,19 +983,21 @@ hideInToc: true
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # A List Holds Addresses, an Array Holds the **Values**
 
-<div class="note-text">The same 91 583 numbers: 32.7 bytes each as a list, 8 as an array.</div>
+<div class="note-text">The same masses in Python: a list of addresses to float objects, or an array of 8-byte values.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p02_list_array.svg">
+<ListArrayMemory src="p02_listarray" class="fig-fill mt-sm" />
 
 <!--
-**Say:** a Python list can hold anything, so it holds addresses, the numbers of memory cells, and every number is an object with a label: 800 984 + 2 197 992 = 2 998 976 bytes. An array fixes the kind of number, as a binary file does: 732 744 bytes. Following 91 583 addresses is also 91 583 jumps through memory.
-**If asked:** a copy made with `list()` keeps almost no spare room: 732 728 bytes for the list itself.
-(~2.5 min)
+**Do:** opens on 4 masses as a list: 4 addresses, each pointing to a 24-byte float object. Press "array": one block of four 8-byte values. Slide to 91 583: 2 998 976 bytes as a list, 732 744 as an array.
+**Ask:** before the last stop: how many times larger is the list (4.09)?
+**Say:** a Python list can hold anything, so it holds addresses, the numbers of memory cells, and every number is an object with a label: 800 984 + 2 197 992 = 2 998 976 bytes. An array fixes the kind of number, as a binary file does. Following 91 583 addresses is also 91 583 jumps through memory.
+**If asked:** a copy made with `list()` keeps almost no spare room: 732 728 bytes for the list itself.
+(~3 min)
 -->
 
 ---
@@ -981,13 +1014,13 @@ hideInToc: true
   \text{addresses} = 91\,583 \times 8 = 732\,664 \; \text{bytes}
   \text{numbers} = 91\,583 \times 24 = 2\,197\,992 \; \text{bytes}
   \text{both} = 732\,664 + 2\,197\,992 = 2\,930\,656 \; \text{bytes}
-  \text{with spare room} = 2\,930\,656 + 68\,320 = 2\,998\,976 \; \text{bytes}
+  \text{with header and spare room} = 2\,930\,656 + 68\,320 = 2\,998\,976 \; \text{bytes}
   \text{a mass} = \frac{2\,998\,976}{91\,583} = 32.7 \; \text{bytes}
 " />
 
 </MachineCheck>
 
-<div class="note-text mt-md">24 bytes a number and 68 320 of spare room: measured on 64-bit CPython 3.14.</div>
+<div class="note-text mt-md">24 bytes a number and 68 320 of header and spare room: measured on 64-bit CPython 3.14.</div>
 
 <!--
 **Do:** after the first step: the hand's number, 732 664, is the addresses alone; the numbers themselves come on top.
@@ -1026,7 +1059,9 @@ hideInToc: true
 
 # Transistors per Chip Package, 1971–**2024**
 
-<div class="card card-primary pad-compact table-compact mt-sm">
+<div class="grid-main gap-md mt-md">
+
+<div class="card card-primary pad-compact table-compact">
 
 | Chip | Year | Transistors |
 |--|--|--|
@@ -1042,7 +1077,9 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Package: the part soldered to the board, holding one piece of silicon (a die) or more. The B200 holds two, about 104 billion each.</div>
+<div class="note-text">Package: the part soldered to the board, holding one piece of silicon (a die) or more. The B200 holds two, about 104 billion each.</div>
+
+</div>
 
 <!--
 **Ask:** how would you draw these nine numbers?
@@ -1068,17 +1105,25 @@ class: fill
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # A Logarithmic Axis: Each Mark Ten Times the One **Below**
 
-<div class="grid-side gap-md mt-sm">
+<img class="fig fig-fill mt-sm" src="/figures/viz_p02_log_axis.svg">
 
-<img class="fig" src="/figures/viz_p02_log_axis.svg">
+<!--
+**Say:** on a linear axis each mark adds the same amount; on this one each mark multiplies by the same amount. Zero is not on it.
+(~1 min)
+-->
 
-<div>
+---
+hideInToc: true
+---
 
-<div class="card card-primary pad-compact table-compact">
+# Three Counts Read off the Logarithmic **Axis**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Count | Between |
 |--|--|
@@ -1088,7 +1133,7 @@ hideInToc: true
 
 </div>
 
-<div v-click="3" class="card card-primary pad-compact mt-sm">
+<div v-click="3" class="card card-primary pad-compact mt-md">
 
 About 8 steps apart.
 
@@ -1102,17 +1147,12 @@ Half a step: × 3.16.
 
 </div>
 
-</div>
-
-</div>
-
-<div class="note-text mt-md">Equal distances are equal factors.</div>
+<div class="note-text mt-md">Each mark: × 10.</div>
 
 <!--
-**Say:** on a linear axis each mark adds the same amount; on this one each mark multiplies by the same amount. Zero is not on it.
 **Say:** the middle of a step is not 5. Two equal distances are two equal factors, and the factor that gives 10 when used twice is 3.16 (3.16 × 3.16 = 9.99). On a linear scale from 1 to 10 million, 3.1 million would stand at 23% of the way.
 **If asked:** 2300 stands 36% of the way up from 10³ to 10⁴, on a linear scale 14%. The small marks are 2 to 9 times the mark below.
-(~2.5 min)
+(~1.5 min)
 -->
 
 ---
@@ -1122,7 +1162,7 @@ class: demo
 
 # Transistors per Package on a Linear and a Logarithmic **Axis**
 
-<div class="note-text">On a logarithmic axis each mark is ten times the one below.</div>
+<div class="note-text">The same nine counts. From the 4004 to the B200: 8 tenfold steps.</div>
 
 <LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year" y-label="transistors per package" log-axes="y" :doubling="2" ruler class="fig-fill mt-sm" />
 
@@ -1140,14 +1180,26 @@ hideInToc: true
 # Doublings from the 4004 to the **B200**
 
 <FormulaSteps steps="
-  \text{factor} = 208\,000\,000\,000 \div 2300 \approx 90\,000\,000 = 90 \times 10^6
+  \text{factor} = 208\,000\,000\,000 \div 2300
+  \approx 90\,000\,000 = 90 \times 10^6
   10^3 \approx 1024 = 2^{10} \text{, so} \; 10^6 \approx 2^{20}
   2^6 = 64 \; \text{and} \; 2^7 = 128 \text{: 90 lies between}
   \text{doublings} = 20 + 6 \; \text{to} \; 20 + 7 = 26 \; \text{to} \; 27
   \text{years per doubling} = 53 \div 27 \; \text{to} \; 53 \div 26 = 1.96 \; \text{to} \; 2.04
 " />
 
-<div v-click class="card card-primary pad-compact table-compact mt-sm">
+<!--
+**Say:** ten doublings are about three tenfold steps, so a million is about twenty doublings; what is left, 90, is six to seven more. One doubling every two years for 53 years: Moore's observation.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# Years per Doubling with the Line Ended at Another **Chip**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Line ends at | Factor | Doublings | Years | Years per doubling |
 |--|--|--|--|--|
@@ -1158,10 +1210,9 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** ten doublings are about three tenfold steps, so a million is about twenty doublings; what is left, 90, is six to seven more. One doubling every two years for 53 years: Moore's observation.
 **Say:** the rows go the same way: 17 lies between 2⁴ and 2⁵, 35 and 45 between 2⁵ and 2⁶. The B200 is two dies in one package. Ending the line at another of the last three chips changes the answer little: 2.0 to 2.2 years.
 **If asked:** with a calculator the doublings are 26.4, and 24.1, 25.1 and 25.4 for the three rows. 2²⁶ = 67 108 864, 2²⁷ = 134 217 728.
-(~2.5 min)
+(~1 min)
 -->
 
 ---
@@ -1201,33 +1252,43 @@ hideInToc: true
 
 ---
 hideInToc: true
+class: fill
 ---
 
 # A Chip Designed at CERN: **Timepix4**
 
-<div class="grid-side gap-md mt-sm">
+<img class="fig fig-fill mt-sm" src="/figures/photo_p02_timepix4.jpg">
 
-<img class="fig" src="/figures/photo_p02_timepix4.jpg">
+<div class="note-text mt-sm">Photo: L. Scharenberg et al., arXiv:2412.16950, CC BY 4.0.</div>
 
-<div class="card card-primary pad-compact table-compact">
+<!--
+**Say:** built for particle detectors by the Medipix4 collaboration at CERN.
+**If asked:** the chip's page: medipix.web.cern.ch. The photo shows a Timepix4 on its carrier board.
+(~1 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Pixels of **Timepix4**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | | |
 |--|--|
-| Pixels | 229 376<br>= 448 × 512 |
+| Pixels | 229 376 = 448 × 512 |
 | Pixel to pixel | 55 µm |
 | Area | about 7 cm² |
 | Made in | 65 nm CMOS |
 
 </div>
 
-</div>
-
-<div class="note-text mt-md">Each pixel counts and times a particle's hits. Photo: L. Scharenberg et al., arXiv:2412.16950, CC BY 4.0.</div>
+<div class="note-text mt-md">Each pixel counts and times a particle's hits.</div>
 
 <!--
-**Say:** built for particle detectors by the Medipix4 collaboration at CERN; the same family of chips is used for X-ray imaging in medicine.
-**If asked:** the chip's page: medipix.web.cern.ch. The photo shows a Timepix4 on its carrier board.
-(~1.5 min)
+**Say:** the same family of chips is used for X-ray imaging in medicine.
+(~0.5 min)
 -->
 
 ---
@@ -1345,8 +1406,6 @@ hideInToc: true
 
 # Predicted Size: Rows × Bytes per **Row**
 
-<div class="grid-main gap-md mt-md">
-
 <FormulaSteps steps="
   10^4 \times 10^1 = 10^5
   9 \times 10^4 \times 4 \times 10^1 = 36 \times 10^4 \times 10^1 = 36 \times 10^5
@@ -1356,7 +1415,20 @@ hideInToc: true
   = 3.9 \; \text{MB}
 " />
 
-<div class="card card-primary pad-compact table-compact">
+<div class="note-text mt-md">Order of magnitude: the power of ten of a number; 36 × 10⁵ is about 4 MB.</div>
+
+<!--
+**Do:** the first two steps in the head with the room: 9 × 10⁴ rows, 4 × 10¹ bytes a row; multiply the 9 and the 4, add the tenfold steps. Then the exact steps.
+(~1.5 min)
+-->
+
+---
+hideInToc: true
+---
+
+# The Predictions Against the Measured **Size**
+
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Bytes per row | Predicted |
 |--|--|
@@ -1368,15 +1440,10 @@ hideInToc: true
 
 </div>
 
-</div>
-
-<div class="note-text mt-md">Order of magnitude: the power of ten of a number; 36 × 10⁵ is about 4 MB.</div>
-
 <!--
-**Do:** the first two steps in the head with the room: 9 × 10⁴ rows, 4 × 10¹ bytes a row; multiply the 9 and the 4, add the tenfold steps. Then the exact steps.
 **Say:** the first row predicts 0.3% too much, the first eight, 340 ÷ 8 = 42.5 bytes a row, 0.9% too little. No row is shorter than 32 bytes or longer than 48, so the file must lie between 2.9 and 4.4 MB.
 **Say:** the mean row is 42.87 bytes and the header adds 16. A prediction within a percent, made before the file was opened: when the measured size is far from it, something about the file is not understood.
-(~3 min)
+(~1.5 min)
 -->
 
 ---
@@ -1404,8 +1471,6 @@ class: fill
 
 # What the Operating System **Does**
 
-<div class="note-text">It shares the cores, hands out memory, keeps the files and guards who may do what.</div>
-
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_os.svg">
 
 <!--
@@ -1415,25 +1480,26 @@ class: fill
 
 ---
 hideInToc: true
+class: live
 ---
 
 # A Running Program Is a **Process**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Name | Process id | CPU | Memory |
-|--|--|--|--|
-| *to record* | | | |
-| *to record* | | | |
-| *to record* | | | |
-| Python, the 91 583 masses as a list | *to record* | | |
-| *to record* | | | |
+| Column | What it shows |
+|--|--|
+| Name | the program that runs |
+| PID | the process id: its number |
+| % CPU | its share of the cores now |
+| Memory | the bytes it holds in RAM |
 
 </div>
 
-<div class="note-text mt-md">Processes running: <em>to record</em>. Cores: 12.</div>
+<div class="note-text mt-md">Activity Monitor on macOS, Task Manager on Windows. Cores: 12.</div>
 
 <!--
+**Live:** open Activity Monitor (Task Manager on Windows), sort by Memory. Read the count of processes at the bottom and the five largest. Start `python` with the 91 583 masses as a list and find it in the list.
 **Say:** a program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
 **Ask:** which process on your laptop holds the most memory now?
 (~2.5 min)
@@ -1499,9 +1565,7 @@ hideInToc: true
 
 # Where the Bytes of the Table **Go**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | Form | Bytes | A value |
 |--|--|--|
@@ -1513,22 +1577,34 @@ hideInToc: true
 
 </div>
 
-<div class="card card-primary pad-compact table-compact">
-
-| Process, table open | Memory |
-|--|--|
-| An editor | *to record* |
-| A spreadsheet | *to record* |
-| Python | *to record* |
-
-</div>
-
-</div>
-
 <!--
 **Say:** as text every digit, comma and line end is a byte. As numbers a value is four bytes. ROOT compresses each column on its own. In memory the list takes 8 times the masses' 366 332 bytes as float32.
+(~2 min)
+-->
+
+---
+hideInToc: true
+class: live
+---
+
+# The Memory of Three Processes with the Table **Open**
+
+<div class="card card-primary pad-compact table-compact mt-md">
+
+| Process, table open | Its own copy in memory |
+|--|--|
+| An editor | the text: 3 926 142 bytes and more |
+| A spreadsheet | 91 583 rows of cells |
+| Python | the masses as a list: 2 998 976 bytes |
+
+</div>
+
+<div class="note-text mt-md">One file on disk, three copies in RAM.</div>
+
+<!--
+**Live:** open the table in an editor and a spreadsheet, load the masses in `python`; in Activity Monitor read each process's memory aloud. Each total is larger than its copy of the table: the program itself is in memory too.
 **Say:** every row of this list is a program someone started: a process, with its own memory. A program can also be started by typing its name.
-(~3.5 min)
+(~1.5 min)
 -->
 
 ---
@@ -1680,10 +1756,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="What is `0110` + `0011` in binary?"
-  :options="['0101', '1001', '1111', '10001']"
+  question="What is `0101` + `0111` in binary?"
+  :options="['1010', '1100', '1110', '0010']"
   :correct="1"
-  explanation="6 + 3 = 9 = 1001: two carries, from the 2s column and from the 4s column."
+  explanation="5 + 7 = 12 = 1100: three carries, from the 1s, 2s and 4s columns."
 />
 
 ---
