@@ -72,7 +72,7 @@ clicks: 1
 <div class="note-text mt-sm">Each bin is 5 mm wide. The two peaks hold 62 and 36 birds.</div>
 
 <!--
-**Ask:** which numbers describe this column, and which rows do they leave out? The mean 200.9 mm and s = 14.1 mm, over 342 rows; 2 left out. The last slide of the deck comes back to them.
+**Ask:** which numbers describe this column, and which rows do they leave out? The mean 200.9 mm and s = 14.1 mm, over 342 rows; 2 left out. Slide 62, before the recap, comes back to them.
 **Say:** the bars hold 342 birds, not 344. The peaks are at 190–195 mm and 215–220 mm; the mean, 200.9 mm, lies between them.
 **Do:** click: the bars split by species. The 62 are 47 Adelie and 15 Chinstrap; the 36 are all Gentoo.
 **If asked:** the median is 197 mm.
@@ -1512,7 +1512,6 @@ hideInToc: true
 <!--
 **Say:** a table of counts, not of people: each row says how many; the first column is only the row number. The university was checking itself for bias in admissions.
 **If asked:** the paper's figures for all 101 departments (8442 men, about 44% admitted; 4321 women, about 35%) are a different table from these six departments (44.5% and 30.4%).
-(~2 min)
 -->
 
 ---
@@ -1533,7 +1532,6 @@ class: demo
 **Do:** press "merge".
 **If asked:** men 1198 of 2691, women 557 of 1835. By department, men 62.1, 63.0, 36.9, 33.1, 27.7, 5.9%; women 82.4, 68.0, 34.1, 34.9, 23.9, 7.0% (A to F); bar width = applicants.
 **Say:** watch the widths, not the heights.
-(~3 min)
 -->
 
 ---
@@ -1566,7 +1564,6 @@ hideInToc: true
 
 <!--
 **Say:** each product, rounded to whole people, is that department's admitted count. 51% of the men and 7% of the women applied to A and B, the two departments that admit most. The plain means of the six rates: 38.1% for men, 41.7% for women.
-(~2.5 min)
 -->
 
 ---
@@ -1586,7 +1583,6 @@ class: demo
 **If asked:** 301 of 5 634 634 vaccinated and 214 of 1 302 912 not; under 50, 11 of 3 501 118 and 43 of 1 116 834; 50 and over, 290 of 2 133 516 and 171 of 186 078.
 **Say:** most vaccinated people are over 50, where severe disease is far more common: age is the confounder. Within each age group the vaccinated rate is the lower one.
 **If asked:** Morris later wrote that his table had two copy typos, "the 91.9 was 90.9 and 2,133,516 was 2,170,563"; the counts as printed add up to the table's totals and give his rates, so the slide shows them.
-(~3 min)
 -->
 
 ---

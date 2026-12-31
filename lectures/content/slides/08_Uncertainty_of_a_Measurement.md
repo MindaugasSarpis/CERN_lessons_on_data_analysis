@@ -1065,7 +1065,7 @@ hideInToc: true
 
 <!--
 **Say:** the statistical part is found from the data (s ÷ √N, block means); the systematic part is estimated from the instrument and the method (Michelson's, in vacuum). An uncertainty is stated before the true value is known; the offset is what turns out afterwards. Michelson's scatter could not show the offset; only later, different measurements did.
-**If asked:** Michelson's ± 51 km/s is his limit for errors all in the same direction, 45 km/s, plus the probable error of his mean, 6 km/s; he rounded his final value to 299 940 km/s; his value in vacuum, 299 944 ± 51 km/s, lies 151.5 km/s above c, 3.0 of his ±.
+**If asked:** Michelson's ± 51 km/s is his limit for errors all in the same direction, 45 km/s, plus the probable error of his mean, 6 km/s (the 19th-century ±: 0.674 standard errors, holding half the cases); he rounded his final value to 299 940 km/s; his value in vacuum, 299 944 ± 51 km/s, lies 151.5 km/s above c, 3.0 of his ±.
 (~2.5 min)
 -->
 
@@ -1360,7 +1360,6 @@ class: demo
 **Do:** the opening state: mean 100, set 1 under the Gaussian with centre 100 and width 10; s 10.05; set 1 holds 1822 of its 2608 intervals from 90 to 110, 69.9%. Press "simulate 2608 intervals": set 2, 1856, 71.2%. Press "average of 100 000 simulations": the stepped line lies on the curve; the average holds 70.7% from 90 to 110, the caption's 70.65% to one decimal.
 **Say:** one set scatters about the expected share, as its bars scatter about the curve. The Gaussian needs the half steps, 89.5 to 110.5, because a count is a whole number.
 **If asked:** press 3.87: the curve with centre 3.87 and width 1.97 does not stop at 0 particles, and the bars are not alike on both sides; from 2 to 5 the table holds 1848, 70.9%.
-(~0 min)
 -->
 
 ---
@@ -1479,7 +1478,6 @@ hideInToc: true
 
 <!--
 **Say:** a count of doubles is a sum of ten rolls, each worth 1 or 0, so the squares rule gives its scatter. One roll in six lies 0.833 above its mean, five in six lie 0.167 below: the mean of the squares is 0.139. Both terms hold 1/6 × 5/6, and what is left, 5/6 + 1/6, is 1: the chance times one minus the chance. Ten independent rolls add ten of them; the root is the 1.18 of the board.
-(~0 min)
 -->
 
 ---
@@ -1517,7 +1515,6 @@ An interval: 100 000 moments, a particle in each with a chance of 0.0000387.
 <!--
 **Say:** the same two steps for the α particles. The chance in one moment is tiny, so one minus the chance is 1 to four decimals: the mean of the squares is the chance itself, and 100 000 of them add to 3.87, the mean count. So σ² is the mean and σ its root. The table's s is 1.92. For the dice one minus the chance is 5 ÷ 6, and the root of the mean comes out a little too large.
 **If asked:** the number of moments does not matter: a million moments with a tenth of the chance add to 3.87 again.
-(~0 min)
 -->
 
 ---
@@ -1534,7 +1531,6 @@ class: demo
 <!--
 **Do:** the opening state: random draws, N = 20; the 1000 means spread by 17.1 km/s beside s ÷ √20 = 17.7. Press "runs in a row": the 81 means of 20 neighbouring runs spread by 32.4. Press 16: 85 means, 34.5 beside 19.8. Press 4: 97 means, 55.7 beside 39.5.
 **Say:** neighbouring runs share something, so their means scatter more than s ÷ √N at every N shown.
-(~0 min)
 -->
 
 ---
@@ -1554,7 +1550,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51 is his limit for errors all in one direction plus the probable error of his mean.</div>
+<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51: his limit for one-direction errors plus the statistical ± of his mean.</div>
 
 ---
 hideInToc: true

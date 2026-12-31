@@ -944,7 +944,7 @@ hideInToc: true
 
 <!--
 **Say:** halve until every piece is one value. 133 041 splits into 66 520 and 66 521; the larger half sets the number of levels: 133 041, 66 521, 33 261, 16 631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17, 9, 5, 3, 2, 1: 18. A search drops the id it reads, so its halves round down.
-**Say:** 2.1 million comparisons against selection sort's 8.85 × 10⁹: about 4000 times fewer. Books write this growth N log₂ N: 17.02 × 133 041 = 2.26 million. It gives the size, not the exact count.
+**Say:** 2.1 million comparisons against selection sort's 8.85 × 10⁹: about 4200 times fewer. Books write this growth N log₂ N: 17.02 × 133 041 = 2.26 million. It gives the size, not the exact count.
 **If asked:** counted on the ids in a shuffled order; 0.16 s in plain Python. Levels are a whole number, so the bound is 18 × N, not 17.02 × N.
 (~3 min)
 -->

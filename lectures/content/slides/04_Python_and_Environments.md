@@ -1556,7 +1556,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A float holds the nearest binary fraction. <code>sum</code> adds with compensation; the loop does not.</div>
+<div class="note-text mt-sm">A float holds the nearest binary fraction. <code>sum</code> adds with compensation since Python 3.12; the loop does not.</div>
 
 ---
 hideInToc: true
@@ -1589,8 +1589,8 @@ hideInToc: true
 
 <MCQ
   question="A column of 825 cells holds 196 marks `-9.99`. `AVERAGE` divides the total by:"
-  :options="['825', '629', '196', '12']"
-  :correct="0"
+  :options="['629', '196', '825', '12']"
+  :correct="2"
   explanation="AVERAGE counts every number in the range, the marks too: 825 cells. Without the marks, 629."
 />
 
@@ -1600,8 +1600,8 @@ hideInToc: true
 
 <MCQ
   question="The expression `'315.71' + '1'` gives:"
-  :options="['the text 315.711', '316.71', '315.72', 'a TypeError']"
-  :correct="0"
+  :options="['316.71', 'the text 315.711', '315.72', 'a TypeError']"
+  :correct="1"
   explanation="Two texts joined end to end: 315.711. A number appears only after float()."
 />
 
@@ -1611,8 +1611,8 @@ hideInToc: true
 
 <MCQ
   question="A loop over `[-9.99, 0.31, 0.37]` with `if value < 0: continue` before the two updates ends with:"
-  :options="['count = 2, total = 0.68', 'count = 3, total = −9.31', 'count = 2, total = −9.31', 'count = 3, total = 0.68']"
-  :correct="0"
+  :options="['count = 3, total = −9.31', 'count = 2, total = −9.31', 'count = 3, total = 0.68', 'count = 2, total = 0.68']"
+  :correct="3"
   explanation="The mark is skipped before either update: two values added, 0.31 + 0.37 = 0.68."
 />
 
@@ -1633,8 +1633,8 @@ hideInToc: true
 
 <MCQ
   question="In a traceback, the kind of error is named on:"
-  :options="['the last line', 'the first line', 'the line with the file name', 'every line']"
-  :correct="0"
+  :options="['the first line', 'the line with the file name', 'the last line', 'every line']"
+  :correct="2"
   explanation="Read from the last line up: what went wrong, then where, then who called it."
 />
 
@@ -1644,7 +1644,7 @@ hideInToc: true
 
 <MCQ
   question="After `conda activate analysis`, `type python` shows another path because:"
-  :options="['the folder of the environment is now first on PATH', 'Python was copied', 'the script changed', 'base was deleted']"
-  :correct="0"
+  :options="['Python was copied', 'the folder of the environment is now first on PATH', 'the script changed', 'base was deleted']"
+  :correct="1"
   explanation="Activation puts the environment's folder at the front of PATH; the shell takes the first python it finds."
 />

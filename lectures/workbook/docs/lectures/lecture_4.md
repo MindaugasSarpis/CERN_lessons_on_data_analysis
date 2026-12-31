@@ -170,7 +170,7 @@ len(year_1959)`, `mean = total / count` give the same after `round(mean,
 2)`, a function of two inputs: the number and how many decimals to keep. Unrounded, the second running total is
 632.0699999999999 and the mean 315.9816666666667 from the loop,
 315.9816666666666 from `sum`: a float holds the nearest binary fraction,
-and `sum` adds with compensation.
+and `sum` adds with compensation (since Python 3.12; the course uses 3.14).
 
 `if value < 0:` runs its block only when the condition is `True`;
 `continue` skips the rest of the loop's block and takes the next item.

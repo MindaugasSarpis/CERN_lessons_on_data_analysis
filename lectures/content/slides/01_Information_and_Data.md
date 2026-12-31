@@ -1273,7 +1273,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** the small raised number counts the twos that are multiplied. k is how many bits.
 **If asked:** 2⁰ = 1: no switch, one pattern.
-(~2 min)
 -->
 
 ---
@@ -1296,9 +1295,6 @@ A leap year: 366 days. The fewest bits that give each day its own pattern.
 </template>
 </QuickCheck>
 
-<!--
-(~1 min)
--->
 
 ---
 hideInToc: true
@@ -1346,7 +1342,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** sixteen digits, 0 to 9 and A to F. A byte is always two hex digits, the first worth sixteen times the second; every view of a file's bytes writes them so.
 **Ask:** `1100`? C, which is 12.
-(~1.5 min)
 -->
 
 ---
@@ -1388,7 +1383,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** ASCII has no Š. Unicode numbers every letter of every script: its number is the code point, written U+ and at least four hex digits. UTF-8 writes the ASCII characters in one byte, as before, and the others in two to four.
-(~2 min)
 -->
 
 ---
@@ -1406,7 +1400,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Do:** opening state `Vilnius`: `56 69 6C 6E 69 75 73`, 7 characters, 7 bytes. Press "Šiauliai": `C5 A0 69 61 75 6C 69 61 69`, 8 characters, 9 bytes, `Š` over two byte cells. Press "Windows-1257": the first two bytes show `Å` and a no-break space, 9 characters. Press "UTF-8". Reset.
 **Say:** the bytes did not change, the table did.
-(~3 min)
 -->
 
 ---
@@ -1448,7 +1441,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** a file does not say which table wrote it. NOAA avoids the question and loses the letters.
 **If asked:** Windows-1257 is the one-byte table for the Baltic languages; in it Š is `D0`.
-(~1.5 min)
 -->
 
 ---
@@ -1480,7 +1472,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** line 50 989 of the file. The first six fields, station to name, are the same on every row.
 **Ask:** how warm was it that day? Collect "273" and "27.3" without settling it; the answer, 27.3 °C, needs the unit of the next slide.
-(~1.5 min)
 -->
 
 ---
@@ -1508,7 +1499,6 @@ TMAX = Maximum temperature (tenths of degrees C)
 **Say:** the rule lives at another address than the file: NOAA's readme, section III. The values confirm it: no afternoon in Vilnius reaches 170 °C.
 **If asked:** tenths let NOAA store whole numbers.
 **If asked:** the rule is in two places: the units and the flag letters in section III of `readme.txt`, written for another layout of the same record; the order of the three flags in the PDF of the file's own folder, section B.
-(~2.5 min)
 -->
 
 ---
@@ -1536,7 +1526,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** between two commas there is nothing: that is the mark. Every file has one; it is the first thing to look for.
-(~2 min)
 -->
 
 ---
@@ -1564,7 +1553,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** the bar is ÷ with the two numbers where its dots were: the part on top, the whole underneath; read "26 over 31". A share always lies between 0 and 1; 84% is 84 of every 100.
 **Ask:** the share of days without a maximum? 5 ÷ 31 ≈ 0.16.
-(~2.5 min)
 -->
 
 ---
@@ -1594,7 +1582,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** the mean is the level all bars would have if they shared their heights evenly. It must lie between the smallest and the largest, 218 and 273. 23.475 is written 23.5, to one decimal.
 **Ask:** why 4 and not 5? Divided by 5 it gives 187.8, which is 18.8 °C.
-(~2 min)
 -->
 
 ---
@@ -1615,7 +1602,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** the same three steps on the whole month. Two of them are choices the file does not make for us: the 26 and the 10.
 **If asked:** 6428 ÷ 26 = 247.23….
-(~2 min)
 -->
 
 ---
@@ -1633,7 +1619,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Do:** opening state 24.7 °C; the room says each number before the press. "then by 10": press "no": 247.2. Press "yes". Press "all 31 days": the five blank days stand at 0 and the line drops to 20.7 °C. Press "no": 207.4. Reset: 24.7 °C.
 **Say:** four numbers from one file, and nothing in the file says which is right.
-(~3 min)
 -->
 
 ---
@@ -1658,7 +1643,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** 247.2 and 207.4 are caught at a glance. 20.7 and 18.9 look like July in Vilnius: only the count of days and the name of the column catch them.
-(~1 min)
 -->
 
 ---
@@ -1708,7 +1692,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** three places, separated by commas, each may be empty. A flag is found by its place between the commas, never by counting characters: `,,S` has 3 characters, `H,,S` has 4.
 **If asked:** `I` failed the internal consistency check, `D` the duplicate check, `N` the naught check, `X` the bounds check; `r` is the All-Russian institute's archive, `E` the European Climate Assessment, `S` the Global Summary of the Day; `H` on a mean says it is the average of hourly values. No maximum in this file has a measurement flag; 11 635 daily means have `H`.
-(~2 min)
 -->
 
 ---
@@ -1728,7 +1711,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** opening state July 1904, every value in: 23.9 °C from 31 days. **Ask:** a believable July? Yes, it looks like one; July 2025 gave 24.7. Press "left out": 19.1 °C from 30 days. Press "August 1911": 23.0 °C from 29 days. Press "left in": 28.8 °C from 30. Reset.
 **Say:** one day in 31 moved the mean from 19.1 to 23.9 °C, and 23.9 looks like a July: only the X catches it.
 **If asked:** 19.1 °C is ordinary for those years: with flagged values left out, the July means of 1900 to 1913 run from 18.5 °C (1902) to 24.3 °C (1901). The minima of the two days were 11.0 and 15.5 °C. What was meant is not known. The highest maximum without a flag is 35.4 °C, 13 July 1959.
-(~3 min)
 -->
 
 ---
@@ -1751,9 +1733,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 </template>
 </QuickCheck>
 
-<!--
-(~1 min)
--->
 
 ---
 hideInToc: true
@@ -1779,7 +1758,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Ask:** which kind is a postcode? A label: its digits are not a quantity.
 **Say:** the kind decides which summary and which picture make sense.
 **If asked:** a ranked kind, such as a grade, is called ordinal; this file has none.
-(~1.5 min)
 -->
 
 ---
@@ -1796,7 +1774,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** it writes one piece at a time, each chosen as a likely continuation of everything before it; the piece is added to the text and the model is asked again.
-(~2 min)
 -->
 
 ---
@@ -1818,7 +1795,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** which of the three happened is the first thing to find out. On 21 December 2026 Claude, told to answer as a chat assistant, was given this file in six new sessions: all six ran code on the whole file, so the arithmetic was Python's. On 22 December one session was asked about two other temperature records with no file: it answered from memory. Pasted lines were not tried.
-(~1.5 min)
 -->
 
 ---
@@ -1844,7 +1820,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Say:** each row is what was seen on 21 or 22 December 2026, not a rule about every model. First: one session, no file given; it said itself that the numbers were from memory. With the two files given, three sessions read them.
 **Say:** second: one question, three new sessions, three rules for what to leave out. The first two are one model, and they already differ: every flagged value left out, or only the two marked `X`. The third is a smaller model; its rule: a maximum below the day's minimum, or outside −40 to 40 °C.
 **Say:** third: one run of three, the smaller model's. The sentence happens to be true, 0 of 26 are flagged, but it was read from the first place, which is empty for all 42 719 maxima, instead of the second. So it checked nothing.
-(~2 min)
 -->
 
 ---
@@ -1883,7 +1858,6 @@ Report the days used, the days left out, and the code.
 <!--
 **Say:** the second prompt is the rule of the file, written down. Whatever the first leaves open, the model fills with what is likely in general.
 **Ask:** which three facts of the last half hour are in it? The unit, the mark, the quality flag.
-(~2.5 min)
 -->
 
 ---
@@ -1906,7 +1880,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** read the machine's row aloud before the hand's.
 **Ask:** which of the numbers of the table of four readings is this? 24.7: the tenths and the blanks were both handled.
 **Say:** all three runs used code on the whole file, divided by 10 and left the five blank days out. Two, of one model, said nothing about quality flags; the third, a smaller model, checked them, at the wrong place. The full prompts, code and answers are written down with the date.
-(~3.5 min)
 -->
 
 ---
@@ -1938,7 +1911,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **If asked:** why is the range validation, if it catches tenths read as degrees? The range is in no file: it is what is known of July here. A check is named by what the number is compared with, not by the mistake it catches.
 **Say:** here the tool was right, and the checks are how we know. One run read the quality flag from the first place, which is empty for every maximum of this file: a step done wrong that the number did not show.
 **Say:** asked as a specification, all three reported 26 days used, 5 left out, 0 flagged, the flag read at the second place.
-(~4 min)
 -->
 
 ---
@@ -1964,7 +1936,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** `AI_USE.md` is read for its checks, not for how little the tool was used. A result its author cannot explain does not count. Free tools are enough; a key or a password is never committed.
-(~2 min)
 -->
 
 ---
@@ -1994,7 +1965,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Say:** read the record before the data. A DOI keeps working when the portal moves. The checksum is the number of the line read byte by byte, made by a better rule: it says whether my copy is the file the record means; the file downloaded on 17 December 2026 gives `e4717bbe`.
 **If slide 57 was skipped:** a checksum is one number computed from all the bytes of a file.
 **If asked:** the record's full title is "Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014"; the Vilnius file's DOI names the whole data set, not this station.
-(~2.5 min)
 -->
 
 ---
@@ -2012,7 +1982,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Do:** opening state: 235 bytes, adler32 `1d042e11`. Press "138.47 → 138.48": one byte, `37` to `38`; adler32 `1de32e12`, and 61 of the 64 hex digits of SHA-256 change. Reset.
 **Say:** adler32 is quick and the record's own; SHA-256 is the one to trust when a copy must be the file. A copy that gives `e4717bbe` for the whole download is the file the record names.
-(~2.5 min)
 -->
 
 ---
@@ -2063,7 +2032,6 @@ Maker's terms: Vilnius asks a citation.
 <!--
 **Say:** the licence is checked before a file, or a table made from it, is put online, the project's repository included.
 **If asked:** NOAA's record asks for the citation "Menne et al. (2012), doi:10.7289/V5D21VHZ" with the access date and says "In most cases, electronic downloads of the data are free."; it names no licence and is not CC0. Record 328 is CC0 and still asks that its DOI be cited.
-(~1.5 min)
 -->
 
 ---
@@ -2085,7 +2053,6 @@ EventId,DER_mass_MMC,DER_deltaeta_jet_jet,PRI_jet_num
 <!--
 **Say:** 4 of the 35 columns of simulated ATLAS collisions. The Vilnius file leaves a field empty when nothing was measured. This file writes a number, and for another reason: a collision with one jet has no separation between two. A mean with the marks in it would be mostly marks.
 **If asked:** the record's page calls ten columns "undefined" and does not write −999.0; the number is in the challenge's documentation, record 329: "their value is −999.0, which is outside the normal range of all variables".
-(~2 min)
 -->
 
 ---
@@ -2108,9 +2075,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 </template>
 </QuickCheck>
 
-<!--
-(~1 min)
--->
 
 ---
 class: fill
@@ -2141,7 +2105,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** nobody knows the five maxima. Suppose none was colder than the coldest measured day or warmer than the warmest: then the mean of all 31 days lies between these two numbers.
 **If asked:** it is an "if": a blank day may have been colder than 17.0 °C.
-(~3 min)
 -->
 
 ---
@@ -2160,7 +2123,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** opening state 17.0 °C: 6428 + 5 × 170 = 7278, 23.5 °C. Press the stop 28.2 under the slider: 7838, 25.3 °C. Press the stop 24.7: 7663, 24.7 °C, the mean of the 26 measured days. Reset.
 **Say:** whatever the five days were, inside the month's own range, the mean stays between 23.5 and 25.3 °C.
 **If asked:** the range is not even on both sides of 24.7 (1.2 below, 0.6 above), because 17.0 is further from 24.7 than 28.2 is.
-(~3 min)
 -->
 
 ---
@@ -2203,7 +2165,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** the board's answers from the first minutes go into the third card. With the third card another person gets 24.7 again; with the second they know how far to trust it.
 **Say:** the second card closes the validation left open at the machine check: 26 measured days stand for the month to within 23.5 to 25.3 °C, if no blank day lay outside the month's own range.
-(~2.5 min)
 -->
 
 ---
@@ -2223,7 +2184,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Say:** each paper names two parts. One comes from how many collisions were counted, and more data make it smaller; the other from the method, such as the detector's energy scale. They stand side by side, as printed: nothing is added up.
 **Ask:** 0.7 GeV apart: do the two disagree? The bars overlap: ATLAS's begin at 125.6, CMS's end at 125.7 and 125.8. So these numbers do not show a disagreement; the rule that decides it is part of the uncertainty of a measurement. A bar is not a wall: the true mass may lie outside it.
 **If asked:** ATLAS 126.0 ± 0.4 (stat) ± 0.4 (sys) GeV, Phys. Lett. B 716 (2012) 1–29; CMS 125.3 ± 0.4 (stat.) ± 0.5 (syst.) GeV, Phys. Lett. B 716 (2012) 30–61; both submitted on 31 July 2012. In 2015 the two together gave 125.09 ± 0.21 ± 0.11 GeV (Phys. Rev. Lett. 114, 191803), 0.9 below the ATLAS number of 2012: outside both of its bars.
-(~2.5 min)
 -->
 
 ---
@@ -2251,7 +2211,6 @@ TMAX ÷ 10, blanks left out, LH000026730.csv fetched 17 December 2026
 **Ask:** the opening question again: what must be known so that two people get the same number? The unit, the mark, the flags, the file and its date.
 **Say:** written into a file, the result is characters and bytes again: `32 34 2E 37`. With "26 of 31" beside it a reader can tell 24.7 from 20.7.
 **Say:** a number is text in a file and bits in a machine; how a machine holds 24.7 in its bits is the course's next step.
-(~3 min)
 -->
 
 ---

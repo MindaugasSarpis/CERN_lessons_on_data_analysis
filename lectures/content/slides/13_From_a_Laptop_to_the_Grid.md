@@ -120,8 +120,8 @@ hideInToc: true
 <div class="note-text mt-md">Bandwidth is the number of bytes a link or a disk takes per second.</div>
 
 <!--
-**Say:** rows times bytes per row, as for any file. In 2022–2026 LHCb read out every crossing with collisions: 40 Tbit/s, 5 TB a second. Nothing stores that for years, so the choice is made while the data flows.
-**If asked:** LHCb's papers: 40 Tbit/s at 30 MHz (the Allen paper, 2020); about 10 GB/s written to storage (2025).
+**Say:** rows times bytes per row, as for any file. In 2022–2026 LHCb read out every crossing with collisions: at most 40 Tbit/s, 5 TB a second. Nothing stores that for years, so the choice is made while the data flows.
+**If asked:** LHCb's papers: at most 40 Tbit/s at 30 MHz (the Allen paper, 2020); about 4 TB/s at nominal luminosity (LHCb Upgrade I paper, 2024); about 10 GB/s written to storage (2025).
 **Say:** the masterclass file for scale: 91 583 × 43 bytes = 3.9 MB.
 (~2.5 min)
 -->
@@ -1332,7 +1332,6 @@ hideInToc: true
 <!--
 **Say:** the path in 2022–2026: 30 MHz of crossings, about 500 graphics cards kept 1 in 30, the second level, about 10 GB a second to storage, Tier 0, the grid, a file of 91 583 rows and 3.9 MB, a laptop: 0.36 s to fetch, a millisecond to sum.
 **If asked:** the chain shows LHCb's trigger of 2022–2026; the masterclass file holds collisions of 2011 (the portal's masterclass page; LHCb's masterclass proceedings say 2012), when the first level was hardware: below 1.1 MHz, then software that stored about 3 kHz.
-(~1 min)
 -->
 
 ---

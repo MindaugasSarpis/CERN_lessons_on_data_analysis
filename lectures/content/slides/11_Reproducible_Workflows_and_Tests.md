@@ -936,7 +936,7 @@ hideInToc: true
 </MachineCheck>
 
 <!--
-**Say:** a plain subtraction gives 1.28 − 1.19 = 0.09 °C, the offset of the two baselines; on 1961–1990 both give 1.18, with 0.100 and 0.008 subtracted. The first check is a known answer again: a series compared with itself must differ by nothing, whatever baseline it is on; a method that reports 0.10 there has measured the baseline. The machines' "up to 0.03" is true: the difference in one year depends on the period both are moved to, because the two series do not drift by the same amount; on 1991–2020 it is 0.029.
+**Say:** a plain subtraction gives 1.28 − 1.19 = 0.09 °C, the offset of the two baselines; on 1961–1990 both give 1.18, with 0.100 and 0.008 subtracted. The first check is a known answer again: a series compared with itself must differ by nothing, whatever baseline it is on; a method that reports 0.10 there has measured the baseline. The machines' "up to 0.03" is true: the difference in one year depends on the period both are moved to, because the two series do not drift by the same amount; on 1991–2020 it is 0.027 with the yearly baselines of slides 14–16 (one run, from monthly values: 0.029).
 **Say:** verification asks whether the result meets its specification: the known answers. Validation asks whether the specification fits the question: which reference period each number is on. The three runs did the second and third checks; none ran the first.
 (~2.5 min)
 -->

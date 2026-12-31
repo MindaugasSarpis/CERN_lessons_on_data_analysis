@@ -7,26 +7,23 @@ A lecture needs an earlier one when its slides use a term that the earlier lectu
 | Lecture | Needs (lecture: terms) |
 | --- | --- |
 | 1 Information and Data | – |
-| 2 Inside a Computer | L1: 10 (bit, byte, binary, hexadecimal, file, CSV, …) |
-| 3 The Command Line | L1: 3 (hexadecimal, result, prompt); L2: 2 (carry, clock) |
+| 2 Inside a Computer | L1: 11 (bit, byte, binary, hexadecimal, file, format, …) |
+| 3 The Command Line | L1: 3 (hexadecimal, result, prompt); L2: 1 (clock) |
 | 4 Python and Environments | L1: 9 (byte, hexadecimal, file, format, CSV, column, …); L2: 2 (floating-point number, path); L3: 4 (shell, terminal, command, script) |
-| 5 Git and GitHub | L1: 14 (bit, hexadecimal, file, format, CSV, unit, …); L2: 4 (overflow, core, operating system, list); L3: 3 (prompt (shell), command, script); L4: 3 (name, method, package) |
-| 6 Data Visualisation | L1: 5 (file, column, unit, share, variable); L2: 1 (list); L3: 1 (option); L4: 3 (value, name, running total); L5: 1 (pull (Git)) |
-| 7 Describing Data and Probability | L1: 5 (file, column, unit, share, result); L2: 1 (list); L4: 5 (value, name, running total, condition, rate) |
-| 8 Uncertainty of a Measurement | L1: 5 (file, unit, mean, share, result); L2: 1 (carry); L3: 1 (standard error (stream)); L4: 3 (value, method, rate); L5: 1 (push); L6: 3 (histogram, bin, error bar); L7: 2 (deviation, spread) |
-| 9 Fitting by Gradient Descent | L1: 3 (mark, mean, verification); L2: 2 (logarithmic axis, path); L3: 1 (standard error (stream)); L4: 2 (value, rate); L5: 1 (pull (Git)); L6: 3 (axis, error bar, correlation); L7: 1 (spread); L8: 4 (scatter, uncertainty, standard error, nudge) |
-| 10 A Signal on a Background, and How a Collaboration Checks It | L1: 5 (file, mark, mean, share, result); L2: 3 (clock, address, logarithmic axis); L4: 2 (value, method); L5: 2 (pull (Git), review); L6: 3 (axis, bin, pull); L8: 5 (count, Gaussian, width, scatter, uncertainty); L9: 5 (model, parameter, miss, step size, degrees of freedom) |
-| 11 Reproducible Workflows and Tests | L1: 10 (byte, hexadecimal, file, CSV, column, mark, …); L2: 3 (floating-point number, address, list); L3: 4 (command, standard error (stream), script, job); L4: 8 (value, name, method, function, module, package, …); L5: 3 (repository, commit, clone); L7: 1 (at random); L8: 4 (count, scatter, standard error, systematic error); L9: 1 (model); L10: 2 (background, cut) |
-| 12 Algorithms and Data Structures | L1: 3 (file, DOI, share); L2: 1 (memory); L4: 3 (value, method, condition); L5: 1 (merge); L6: 1 (axis); L7: 1 (spread); L8: 1 (count); L11: 1 (rule) |
-| 13 From a Laptop to the Grid | L1: 7 (byte, file, column, unit, mark, mean, …); L2: 7 (logic gate, adder, CPU, core, memory, process, …); L4: 2 (value, loop); L6: 3 (median, axis, error bar); L7: 1 (false-alarm rate); L8: 2 (count, scatter); L9: 1 (model); L10: 2 (significance, cut); L12: 2 (log₂, comparison) |
-| 14 Machine Learning: from a Threshold to a Language Model | L1: 10 (file, column, mark, mean, share, result, …); L2: 3 (instruction, logarithmic axis, list); L3: 2 (prompt (shell), tally); L4: 3 (name, method, rate); L5: 2 (push, pull (Git)); L6: 3 (axis, bin, pull); L7: 5 (probability, efficiency, false-alarm rate, purity, weighted mean); L8: 2 (count, scatter); L9: 3 (model, parameter, miss); L10: 3 (signal, background, cut); L11: 4 (rule, test, known answer, baseline (reference period)); L12: 2 (halving, set) |
+| 5 Git and GitHub | L1: 11 (bit, hexadecimal, file, format, CSV, unit, …); L2: 3 (overflow, core, list); L3: 2 (command, script); L4: 2 (name, package) |
+| 6 Data Visualisation | L1: 5 (file, column, unit, share, variable); L2: 1 (list); L4: 2 (value, name); L5: 1 (pull (Git)) |
+| 7 Describing Data and Probability | L1: 5 (file, column, unit, share, result); L2: 1 (list); L4: 4 (value, running total, condition, rate); L5: 1 (review); L6: 1 (scatter) |
+| 8 Uncertainty of a Measurement | L1: 4 (file, mean, share, result); L2: 1 (carry); L3: 1 (standard error (stream)); L4: 2 (value, rate); L5: 2 (push, pull (Git)); L6: 2 (error bar, pull); L7: 2 (deviation, spread) |
+| 9 Fitting by Gradient Descent | L1: 3 (mark, mean, verification); L2: 2 (logarithmic axis, path); L3: 1 (standard error (stream)); L4: 2 (value, rate); L5: 1 (pull (Git)); L6: 2 (axis, error bar); L7: 1 (spread); L8: 3 (uncertainty, standard error, nudge) |
+| 10 A Signal on a Background, and How a Collaboration Checks It | L1: 5 (file, column, mark, mean, result); L2: 3 (clock, address, logarithmic axis); L4: 2 (value, method); L5: 2 (pull (Git), review); L6: 4 (axis, bin, scatter, pull); L8: 4 (count, Gaussian, width, uncertainty); L9: 5 (model, parameter, miss, step size, degrees of freedom) |
+| 11 Reproducible Workflows and Tests | L1: 7 (byte, file, CSV, licence, DOI, mean, …); L2: 3 (floating-point number, address, list); L3: 3 (command, script, remainder); L4: 6 (name, function, module, package, conda, environment); L5: 2 (repository, clone); L6: 1 (scatter); L8: 1 (bootstrap); L9: 2 (model, miss); L10: 1 (cut) |
+| 12 Algorithms and Data Structures | L1: 3 (ASCII, file, share); L2: 1 (memory); L4: 3 (value, method, condition); L5: 1 (merge); L6: 1 (axis); L8: 1 (count) |
+| 13 From a Laptop to the Grid | L1: 7 (byte, file, column, unit, mark, mean, …); L2: 7 (logic gate, adder, CPU, core, memory, process, …); L4: 3 (value, name, loop); L6: 4 (median, axis, error bar, scatter); L7: 1 (false-alarm rate); L8: 1 (count); L10: 2 (significance, cut); L12: 1 (log₂) |
+| 14 Machine Learning: from a Threshold to a Language Model | L1: 7 (file, column, mark, mean, share, prompt, …); L2: 2 (instruction, list); L3: 1 (prompt (shell)); L4: 2 (name, rate); L5: 2 (push, pull (Git)); L6: 1 (pull); L7: 7 (deviation, standard deviation, probability, efficiency, false-alarm rate, purity, …); L8: 1 (count); L9: 3 (model, parameter, miss); L10: 3 (signal, background, cut); L11: 3 (rule, test, baseline (reference period)); L12: 1 (set) |
 
 ## Terms used before the lecture that explains them
 
-| Lecture | Term | First explained in | Seen in |
-| --- | --- | --- | --- |
-| 6 | spread | 7 | The Spread of 200 Counts in Four Bins |
-| 6 | contour | 9 | Maunga Whau as a Surface and as a Contour Map |
+None: the course can stop after any lecture.
 
 ## terms.json against the glossaries
 

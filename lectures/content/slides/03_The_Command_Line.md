@@ -1540,6 +1540,7 @@ tail -n 1 results/per_hour.txt
 **Live:** copy the prepared `rebuild.sh` into the folder (`cp ~/rebuild.sh .`), open it in the editor and step through the six clicks; do not type it.
 **Say:** line 1 names the program that runs the file. The rest are the lines of today, in order, copied from the commands run so far: from the address to the number. The `shasum` line compares the file that came with the checksum kept from the first download, before anything is counted. A line that ends in `|` goes on in the next one. Step 8 of the eight.
 **If asked:** `chmod +x rebuild.sh` lets it run as `./rebuild.sh`.
+**If asked:** line 2 in the editor, `set -e`, is not on the slide yet: it stops the script at the first program that fails, shown five slides on.
 (~2.5 min)
 -->
 

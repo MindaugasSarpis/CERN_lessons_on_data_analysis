@@ -393,25 +393,25 @@ hideInToc: true
 class: fill
 ---
 
-# The Spread of 200 Counts in Four **Bins**
+# The Scatter of 200 Counts in Four **Bins**
 
 <img v-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread_counts.svg">
 <img v-if="2 <= $clicks" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread.svg">
 
 <FormulaSteps mode="morph" class="mt-sm" steps="
   \text{expected count}: \; 71.3 \div 4.0 \approx 18 \; \text{times}
-  \text{spread}: \; 8.5 \div 2.0 = 4.25 \; \text{times}
+  \text{scatter}: \; 8.5 \div 2.0 = 4.25 \; \text{times}
   4.25 \times 4.25 \approx 18 : \; \text{4.25 is the square root of 18}
-  \text{spread} \approx \text{the square root of the expected count}
+  \text{scatter} \approx \text{the square root of the expected count}
 " />
 
-<div class="note-text mt-sm">The spread is half the width of the middle 136 of the 200 counts.</div>
+<div class="note-text mt-sm">The scatter is half the width of the middle 136 of the 200 counts.</div>
 
 <!--
-**Say:** the 200 counts of each of the four bins, as in the demo. The spread leaves out the 32 lowest and the 32 highest counts.
+**Say:** the 200 counts of each of the four bins, as in the demo. The scatter leaves out the 32 lowest and the 32 highest counts.
 **If asked:** why 136? 136 of 200 is 68%, about two in three: the share an error bar is meant to cover.
-**Ask:** before the second step: the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its spread 18 times as wide?
-**Say:** the bin with 18 times as many days has a spread only 4.25 times as wide. The square root of a number is the number that, times itself, gives it: 4.25 × 4.25 ≈ 18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
+**Ask:** before the second step: the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its scatter 18 times as wide?
+**Say:** the bin with 18 times as many days has a scatter only 4.25 times as wide. The square root of a number is the number that, times itself, gives it: 4.25 × 4.25 ≈ 18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
 **Ask:** would "10% of the count" or "8.4 days for every bin" do as well? No.
 **If asked:** of the 200 draws, within 10% of the expected count: 39, 94, 106, 115 (from 31–32 to 1–2 °C); within 8.4 days: 200, 170, 157, 136; within the root: 142, 136, 142, 136.
 (~2.5 min)
@@ -496,6 +496,7 @@ class: demo
 
 <!--
 **Do:** it opens on draw 1 against the whole record: 37 bins of 10 days or more, 26 within one bar, all 37 within two; the farthest is 20–21 °C, (67 − 52.66) ÷ 8.19 = +1.75 bars.
+**Say:** the bar is the count's own, as on "An Error Bar on a Count": 8.19 is the root of 67. The root of the expected count, 7.26, is how far the counts of many draws land; one draw has only its count.
 **Ask:** will every bin of the next draw stay within two bars?
 **Do:** "draw again": draw 2, 36 of its 38 bins within two bars; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars.
 **Say:** draw 2 is 2.7 bars low at 7–8 °C by chance alone: with the right prediction, 157 of 200 draws have some bin beyond two bars.

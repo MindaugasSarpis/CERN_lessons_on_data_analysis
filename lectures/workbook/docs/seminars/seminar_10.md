@@ -23,8 +23,9 @@ line is what comes back; `...` stands for lines left out.
     - **No file is handed out.** Two open files are fetched from CERN's
       open-data portal:
         - `MasterclassData.root` (1 289 541 bytes), section 1: CERN Open
-          Data record 401, LHCb, D⁰ → K⁻π⁺ candidates of 2012 prepared for
-          the LHCb masterclass, CC0; `get_data.py` writes its four filled
+          Data record 401, LHCb, D⁰ → K⁻π⁺ candidates of 2011 (the
+          portal's masterclass page; LHCb's proceedings say 2012) prepared
+          for the LHCb masterclass, CC0; `get_data.py` writes its four filled
           columns to `D0_KPi.csv` (91 583 rows);
         - `Dimuon_DoubleMu.csv` (13 935 840 bytes), Part 3, fetched by the
           code itself: CERN Open Data record 545, CMS, 100 000 events of

@@ -120,7 +120,7 @@ class: fill
 <div class="note-text mt-sm">91 244 rows lie in 1815–1915 MeV/c² and 339 outside. Two lie far out, at 1766.2 and 2453.7.</div>
 
 <!--
-**Say:** whoever made the file kept pairs between about 1815 and 1915, with soft edges: 330 of the 339 outside lie within 3 MeV/c² of the edges (218 below, 121 above). Masses the selection dropped are not in the file, so nothing can be said about them. Two rows set the file's minimum and maximum.
+**Say:** whoever made the file kept pairs between about 1815 and 1915, with soft edges: of the 339 outside (218 below, 121 above), 330 lie within 3 MeV/c² of the edges. Masses the selection dropped are not in the file, so nothing can be said about them. Two rows set the file's minimum and maximum.
 **If asked:** nobody documented the two rows; they are left out by the range, and the range is stated.
 (~1.5 min)
 -->

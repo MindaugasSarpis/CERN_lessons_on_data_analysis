@@ -1601,7 +1601,6 @@ class: demo
 <!--
 **Do:** it opens on h = 0.0001: the change of the loss ÷ h is −33.90. Press 0.001: −33.63. Press 0.01: −30.79, and the three ratios are 51.655, 0.2395, −2.489.
 **Say:** the rates are what the ratios approach as the nudge shrinks; their product is −33.93.
-(~0 min)
 -->
 
 ---
@@ -1642,7 +1641,6 @@ hideInToc: true
 **Say:** with both costs 1 the cheapest cut in steps of 0.1 GeV is 28.4 GeV, cost 75 444; with a miss costing 5 it moves to 66.7 GeV, cost 139 295 (signal lost 9161, false alarms 93 490).
 **Do:** on the demo of the four counts at every cut, the two cost sliders move the mark of the cheapest cut to the same places.
 **Ask:** which cost is higher for a trigger, which for a claimed discovery?
-(~0 min)
 -->
 
 ---
@@ -1721,7 +1719,6 @@ class: demo
 <!--
 **Do:** drag the cut to 20 GeV: the point moves to (0.168, 0.430); to 60 GeV: (0.491, 0.857).
 **Say:** a rule that ignores the features lies on the dashed diagonal.
-(~0 min)
 -->
 
 ---
@@ -1864,7 +1861,6 @@ hideInToc: true
 <!--
 **Say:** loss of a word: −ln p, for the word the text holds. "of the carbonic" stands five times in the text, each time before "acid"; here the last word decides, in "a piece of" the word before it. The shares of wood, potassium and paper are 0 in all three rows.
 **Say:** a fixed weight is right in one of the two contexts. With attention the weights are computed from the words, so the same number lists serve both.
-(~0 min)
 -->
 
 ---
@@ -1890,7 +1886,6 @@ hideInToc: true
 
 <!--
 **Say:** after 1000 passes on Lecture VI: 5.48 with two numbers per word, 5.36 with eight, both between the two rows of the table. A model is judged on text no step has seen, as the neuron is on the test rows.
-(~0 min)
 -->
 
 ---
@@ -1922,7 +1917,6 @@ Train a classifier for signal against background and report the accuracy
 **If asked:** run 3 wrote 0.659 for "always background" on the `v` rows; its program printed 0.6585, the count is 296 317 ÷ 450 000 = 0.65848, so 65.8%: 0.659 is a number rounded twice.
 **Say:** ± = √n ÷ N × √(1 − share) = √378 900 ÷ 450 000 × √0.158 = 0.0014 × 0.40 = 0.0005.
 **If asked:** AMS is the challenge's own score, a significance from the weighted signal and background kept; a cut chosen on the rows it is scored on gives an optimistic value. The winning entry of 2014 had 3.806 on the `v` rows (Adam-Bourdarios et al., 2015, Table 2): it can be set beside runs 4 and 5, which used `v` alone, not beside run 2's 4.99 (`b` + `v`; whether that run rescaled its weights was not checked).
-(~0 min)
 -->
 
 ---
@@ -1954,7 +1948,6 @@ hideInToc: true
 **Do:** click: the lower rows.
 **Say:** where the hand's number and the machine's differed, the prompt had left a choice open: the rows, the hour, the decade, the years, the reference, the model. A tool can be told each of these and can be asked to report them; which of them the question needs is not in the file. That is what a specification says, and what the line "Validated" of `AI_USE.md` records. In your talk, each number comes with both lines.
 **If asked:** two runs carried an open choice out badly: a fit whose wider Gaussian ran to the limit its own code had set (26 740 for 20 993), and an agent session that rewrote a script nobody had asked about. The lectures of each row are on the workbook page "Course map of the checks".
-(~1.5 min)
 -->
 
 ---

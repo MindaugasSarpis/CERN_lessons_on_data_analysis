@@ -300,7 +300,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | --- | --- | --- |
 | sample | The rows a table holds, of all there could be. | [Lecture 7, slide 3](lectures/lecture_7.md) |
 | scan | Reading from the top until the item is found. | [Lecture 12, slide 9](lectures/lecture_12.md) |
-| scatter | The spread of repeats about what is expected: of a count, of a point about a model. | [Lecture 8, slide 12](lectures/lecture_8.md) |
+| scatter | How far repeated results lie from what is expected: a count, a point about a model. | [Lecture 6, slide 22](lectures/lecture_6.md); also [Lecture 8, slide 12](lectures/lecture_8.md) |
 | scatter plot | Two columns as the two positions of one dot per row. | [Lecture 6, slide 51](lectures/lecture_6.md) |
 | score | The neuron's sum u = w₁x₁ + w₂x₂ + b before the sigmoid. | [Lecture 14, slide 13](lectures/lecture_14.md) |
 | script | A file of commands, run from the top with one command. | [Lecture 3, slide 51](lectures/lecture_3.md) |
@@ -323,7 +323,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | sort | Putting values in order. | [Lecture 12, slide 37](lectures/lecture_12.md) |
 | specification | The question with the rule of the file written into it. | [Lecture 1, slide 84](lectures/lecture_1.md) |
 | speed-up | The time on one core ÷ the time on many. | [Lecture 13, slide 39](lectures/lecture_13.md) |
-| spread | How far the values lie from their middle. | [Lecture 6, slide 22](lectures/lecture_6.md); also [Lecture 7, slide 24](lectures/lecture_7.md) |
+| spread | How far the values lie from their middle. | [Lecture 7, slide 24](lectures/lecture_7.md) |
 | squash merge | A merge that turns a branch's commits into one commit with one parent. | [Lecture 5, slide 48](lectures/lecture_5.md) |
 | SSH key | A pair of files: the public one given to GitHub, the private one kept on the laptop, so a push needs no password. | [Lecture 5, slide 26](lectures/lecture_5.md) |
 | staging area | What the next commit will hold, added file by file with git add. | [Lecture 5, slide 14](lectures/lecture_5.md) |

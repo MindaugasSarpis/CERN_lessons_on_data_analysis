@@ -830,7 +830,7 @@
   {
    "term": "spread",
    "meaning": "How far the values lie from their middle.",
-   "week": 6
+   "week": 7
   },
   {
    "term": "outlier",
@@ -942,8 +942,8 @@
   },
   {
    "term": "scatter",
-   "meaning": "The spread of repeats about what is expected: of a count, of a point about a model.",
-   "week": 8
+   "meaning": "How far repeated results lie from what is expected: a count, a point about a model.",
+   "week": 6
   },
   {
    "term": "uncertainty",
