@@ -452,7 +452,7 @@ packages on macOS (both kinds of chip) and Windows and 86 on Linux
 package names the packages it needs, each with a range of versions.
 
 The version one line installs depends on the day of the install (slide
-39). Matplotlib's releases: 3.10.8 on 13 November 2025, 3.10.9 on 24 April
+40). Matplotlib's releases: 3.10.8 on 13 November 2025, 3.10.9 on 24 April
 2026, 3.11.0 on 16 June 2026, 3.11.1 on 20 July 2026, 3.11.2 on 17
 September 2026. A line without a version follows every release; a range
 (`=3.10`) follows the releases inside it; a pin (`=3.10.8`) names one
