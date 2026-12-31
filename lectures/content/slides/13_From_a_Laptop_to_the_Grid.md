@@ -1332,7 +1332,6 @@ hideInToc: true
 <!--
 **Say:** the path in 2022–2026: 30 MHz of crossings, about 500 graphics cards kept 1 in 30, the second level, about 10 GB a second to storage, Tier 0, the grid, a file of 91 583 rows and 3.9 MB, a laptop: 0.36 s to fetch, a millisecond to sum.
 **If asked:** the chain shows LHCb's trigger of 2022–2026; the masterclass file holds collisions of 2011 (the portal's masterclass page; LHCb's masterclass proceedings say 2012), when the first level was hardware: below 1.1 MHz, then software that stored about 3 kHz.
-(~0 min)
 -->
 
 ---
