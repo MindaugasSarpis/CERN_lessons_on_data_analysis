@@ -46,7 +46,7 @@ class: fill
 
 # The Sizes of the Table as CSV, Compressed and **ROOT**
 
-<div class="note-text">91 583 rows × 4 numbers. The first mass, <code>1880.649</code>: 8 bytes as text, 4 as a number.</div>
+<div class="note-text">91 583 rows × 4 numbers. The first mass, <code>1880.649</code>: 8 bytes as text, 4 as a number.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes.svg">
 
@@ -81,8 +81,8 @@ hideInToc: true
 
 | | |
 |--|--|
-| 32 + 16 + 1 | 49 |
-| 2 × 2 × … × 2, eight times | 2⁸ = 256 patterns |
+| 32 + 16 + 1 | 49 |
+| 2 × 2 × … × 2, eight times | 2⁸ = 256 patterns |
 
 </div>
 
@@ -101,7 +101,7 @@ hideInToc: true
 
 <div v-click class="card card-primary pad-compact table-compact mt-md">
 
-## **As text: 8 bytes**
+## **As text: 8 bytes**
 
 | 1 | 8 | 8 | 0 | . | 6 | 4 | 9 |
 |--|--|--|--|--|--|--|--|
@@ -111,7 +111,7 @@ hideInToc: true
 
 <div v-click class="card card-primary pad-compact table-compact mt-md">
 
-## **As a number: 4 bytes**
+## **As a number: 4 bytes**
 
 | `01000100` | `11101011` | `00010100` | `11000101` |
 |--|--|--|--|
@@ -119,7 +119,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Hexadecimal: 0–9, then A–F for 10–15; two digits are one byte: 2E = 2 × 16 + 14 = 46, the point.</div>
+<div class="note-text mt-md">Hexadecimal: 0–9, then A–F for 10–15; two digits are one byte: 2E = 2 × 16 + 14 = 46, the point.</div>
 
 <!--
 **Say:** as text each character has its byte. As a number the whole value is one pattern of 32 bits; the hexadecimal digits under the bits are only a short label for them.
@@ -134,7 +134,7 @@ class: fill
 
 # Adding Two Bits: the Four **Cases**
 
-<div class="note-text">1 + 1 = 10: write 0, carry 1, as 9 + 1 = 10 in decimal.</div>
+<div class="note-text">1 + 1 = 10: write 0, carry 1, as 9 + 1 = 10 in decimal.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_bit_sums.svg">
 
@@ -147,7 +147,7 @@ class: fill
 hideInToc: true
 ---
 
-# Binary Addition: **7 + 1**
+# Binary Addition: **7 + 1**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -173,7 +173,7 @@ hideInToc: true
 class: room
 ---
 
-# Four People Add 7 + 1 with a Carry **Card**
+# Four People Add 7 + 1 with a Carry **Card**
 
 <div class="grid-3 gap-md mt-md">
 
@@ -219,7 +219,7 @@ The row shows `1000` = 8; three carry cards passed.
 hideInToc: true
 ---
 
-# Binary Addition: **6 + 3**
+# Binary Addition: **6 + 3**
 
 <QuickCheck>
 <template #task>
@@ -327,7 +327,7 @@ class: fill
 
 # XOR Wired from OR, AND and NOT, and Its Own **Symbol**
 
-<div class="note-text">XOR = (A OR B) AND NOT (A AND B): one or the other, not both.</div>
+<div class="note-text">XOR = (A OR B) AND NOT (A AND B): one or the other, not both.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_gate_xor.svg">
 
@@ -403,13 +403,13 @@ hideInToc: true
 | Bits | Patterns | Values |
 |--|--|--|
 | 8 | 256 | 0 to 255 |
-| 16 | 65 536 | 0 to 65 535 |
-| 32 | 4 294 967 296 | 0 to 4 294 967 295 |
-| 64 | 18 446 744 073 709 551 616 | 0 to 18 446 744 073 709 551 615 |
+| 16 | 65 536 | 0 to 65 535 |
+| 32 | 4 294 967 296 | 0 to 4 294 967 295 |
+| 64 | 18 446 744 073 709 551 616 | 0 to 18 446 744 073 709 551 615 |
 
 </div>
 
-<div class="note-text mt-md">91 583 rows: 2¹⁶ = 65 536 is too few, 2¹⁷ = 131 072 is enough: 17 bits. A program counts them in a 32-bit integer.</div>
+<div class="note-text mt-md">91 583 rows: 2¹⁶ = 65 536 is too few, 2¹⁷ = 131 072 is enough: 17 bits. A program counts them in a 32-bit integer.</div>
 
 <!--
 **Say:** a binary file or an array fixes the width of each number in advance; that is what makes every row the same size.
@@ -435,7 +435,7 @@ class: fill
 hideInToc: true
 ---
 
-# Overflow: **127 + 1** in 8 Bits
+# Overflow: **127 + 1** in 8 Bits
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -443,7 +443,7 @@ hideInToc: true
 |--|--|
 | `01111111` + 1 | `10000000` |
 | unsigned | 128 |
-| signed | 128 − 256 = −128 |
+| signed | 128 − 256 = −128 |
 
 </div>
 
@@ -472,7 +472,7 @@ clicks: 7
 <img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_6.svg">
 <img v-if="$clicks === 7" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_7.svg">
 
-<div v-click="7" class="note-text mt-sm">10⁻⁴: four divisions by ten from 1, so 0.0001 = 1 ÷ 10 000.</div>
+<div v-click="7" class="note-text mt-sm">10⁻⁴: four divisions by ten from 1, so 0.0001 = 1 ÷ 10 000.</div>
 
 <!--
 **Do:** seven clicks, one power each; say both arrows aloud: the value 1000 ÷ 10 = 100, the power 3 − 1 = 2.
@@ -555,7 +555,7 @@ hideInToc: true
 
 About 7 decimal digits:
 
-2²⁴ = 16 777 216.
+2²⁴ = 16 777 216.
 
 </div>
 
@@ -665,14 +665,14 @@ class: demo
 hideInToc: true
 ---
 
-# 0.1 + 0.2 in 64-Bit **Floats**
+# 0.1 + 0.2 in 64-Bit **Floats**
 
 <div class="note-text">64-bit float: 53 binary digits, about 16 decimal; Python's float.</div>
 
 <QuickCheck>
 <template #task>
 
-0.1 + 0.2 in 64-bit floats.
+0.1 + 0.2 in 64-bit floats.
 
 </template>
 <template #answer>
@@ -695,26 +695,26 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-## **As text: 43 bytes**
+## **As text: 43 bytes**
 
 ```text
 1880.649,3000.9534,0.00041271152,1299.1675↵
 ```
 
-Rows of the file: 32 to 48 bytes.
+Rows of the file: 32 to 48 bytes.
 
 </div>
 
 <div class="card card-primary pad-compact mt-md">
 
-## **As four float32: 16 bytes**
+## **As four float32: 16 bytes**
 
 ```text
 44 EB 14 C5 45 3B 8F 41
 39 D8 61 34 44 A2 65 5C
 ```
 
-Every row: 16 bytes.
+Every row: 16 bytes.
 
 </div>
 
@@ -750,13 +750,13 @@ hideInToc: true
 |--|--|--|
 | CPU (processor) | runs the instructions | 12 cores |
 | GPU | many small sums at once, for images | 19 cores |
-| Memory (RAM) | holds what is being worked on; lost without power | 16 GB |
-| Storage (SSD) | keeps the files | 1 TB |
+| Memory (RAM) | holds what is being worked on; lost without power | 16 GB |
+| Storage (SSD) | keeps the files | 1 TB |
 | Network | reaches other computers | Wi-Fi |
 
 </div>
 
-<div class="note-text mt-md">1 MB = 1 million bytes; 1 GB = 1000 MB; 1 TB = 1000 GB.</div>
+<div class="note-text mt-md">1 MB = 1 million bytes; 1 GB = 1000 MB; 1 TB = 1000 GB.</div>
 
 <!--
 **Ask:** the smallest and the largest memory in the room, on the board.
@@ -904,8 +904,8 @@ hideInToc: true
 
 | | |
 |--|--|
-| Clock | about 3 billion ticks a second, 3 GHz |
-| One tick | 0.33 ns: light travels 10 cm |
+| Clock | about 3 billion ticks a second, 3 GHz |
+| One tick | 0.33 ns: light travels 10 cm |
 | Cores | 12, each a processor with its own registers, running its own program |
 
 </div>
@@ -920,17 +920,17 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Toy CPU on 91 583 **Masses**
+# The Toy CPU on 91 583 **Masses**
 
 <QuickCheck>
 <template #task>
 
-One instruction a mass, 3 ticks each, 3 GHz: ticks and time?
+One instruction a mass, 3 ticks each, 3 GHz: ticks and time?
 
 </template>
 <template #answer>
 
-91 583 × 3 = 274 749 ticks: 0.09 ms.
+91 583 × 3 = 274 749 ticks: 0.09 ms.
 
 </template>
 </QuickCheck>
@@ -946,7 +946,7 @@ class: demo
 
 # Memory Is a Row of Numbered **Cells**
 
-<div class="note-text">Address: the number of a memory cell. Mass n starts at byte (n − 1) × 4; a text row is found by counting line ends.</div>
+<div class="note-text">Address: the number of a memory cell. Mass n starts at byte (n − 1) × 4; a text row is found by counting line ends.</div>
 
 <SeekRow src="p02_seek" class="fig-fill mt-sm" />
 
@@ -961,17 +961,17 @@ class: demo
 hideInToc: true
 ---
 
-# The Memory of 91 583 Masses in a Python List, by Hand and by the **Machine**
+# The Memory of 91 583 Masses in a Python List, by Hand and by the **Machine**
 
-<div class="note-text">Python, a programming language, keeps each number as a 64-bit float: 8 bytes. A list is its ordinary container.</div>
+<div class="note-text">Python, a programming language, keeps each number as a 64-bit float: 8 bytes. A list is its ordinary container.</div>
 
 <MachineCheck
-  asked="How much memory do 91 583 masses take in Python? (the file given)"
+  asked="How much memory do 91 583 masses take in Python? (the file given)"
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
-  hand="91 583 × 8 bytes = 732 664 bytes, 0.73 MB"
-  machine="3.0 MB as a list (2 998 976 bytes, 32 bytes a mass); 0.73 MB as an array; the same in all three"
+  hand="91 583 × 8 bytes = 732 664 bytes, 0.73 MB"
+  machine="3.0 MB as a list (2 998 976 bytes, 32 bytes a mass); 0.73 MB as an array; the same in all three"
 />
 
 <!--
@@ -1007,8 +1007,8 @@ hideInToc: true
 # The Memory of the List, Added Up from Its **Parts**
 
 <MachineCheck part="check"
-  verify="2 998 976 bytes, added up again from their parts"
-  validate="list or array: 32.7 bytes a mass, or 8">
+  verify="2 998 976 bytes, added up again from their parts"
+  validate="list or array: 32.7 bytes a mass, or 8">
 
 <FormulaSteps steps="
   \text{addresses} = 91\,583 \times 8 = 732\,664 \; \text{bytes}
@@ -1020,7 +1020,7 @@ hideInToc: true
 
 </MachineCheck>
 
-<div class="note-text mt-md">24 bytes a number and 68 320 of header and spare room: measured on 64-bit CPython 3.14.</div>
+<div class="note-text mt-md">24 bytes a number and 68 320 of header and spare room: measured on 64-bit CPython 3.14.</div>
 
 <!--
 **Do:** after the first step: the hand's number, 732 664, is the addresses alone; the numbers themselves come on top.
@@ -1038,12 +1038,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-91 583 masses as 4-byte floats: how many bytes?
+91 583 masses as 4-byte floats: how many bytes?
 
 </template>
 <template #answer>
 
-91 583 × 4 = 366 332 bytes: an eighth of the list.
+91 583 × 4 = 366 332 bytes: an eighth of the list.
 
 </template>
 </QuickCheck>
@@ -1066,8 +1066,8 @@ hideInToc: true
 | Chip | Year | Transistors |
 |--|--|--|
 | Intel 4004 | 1971 | 2 300 |
-| Intel 8086 | 1978 | 29 000 |
-| Intel 80386 | 1985 | 275 000 |
+| Intel 8086 | 1978 | 29 000 |
+| Intel 80386 | 1985 | 275 000 |
 | Intel Pentium | 1993 | 3.1 million |
 | Intel Pentium 4 | 2000 | 42 million |
 | Intel Core 2 Duo | 2006 | 291 million |
@@ -1141,7 +1141,7 @@ About 8 steps apart.
 
 Half a step: × 3.16.
 
-3.16 × 3.16 ≈ 10
+3.16 × 3.16 ≈ 10
 
 </div>
 
@@ -1229,7 +1229,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-3.1 million ÷ 2300 = 1348: three steps and a little.
+3.1 million ÷ 2300 = 1348: three steps and a little.
 
 </template>
 </QuickCheck>
@@ -1277,10 +1277,10 @@ hideInToc: true
 
 | | |
 |--|--|
-| Pixels | 229 376 = 448 × 512 |
-| Pixel to pixel | 55 µm |
+| Pixels | 229 376 = 448 × 512 |
+| Pixel to pixel | 55 µm |
 | Area | about 7 cm² |
-| Made in | 65 nm CMOS |
+| Made in | 65 nm CMOS |
 
 </div>
 
@@ -1303,10 +1303,10 @@ hideInToc: true
 |--|--|--|--|
 | Registers | inside the CPU | a few hundred bytes | no |
 | Cache | on the chip | megabytes | no |
-| RAM | beside the chip | 16 GB | no |
-| SSD | on the board | 1 TB | yes |
-| Hard disk | in a drive | about 10 TB | yes |
-| Tape | a cartridge on a shelf | 18 TB (LTO-9) to 50 TB (3592 JF) | yes |
+| RAM | beside the chip | 16 GB | no |
+| SSD | on the board | 1 TB | yes |
+| Hard disk | in a drive | about 10 TB | yes |
+| Tape | a cartridge on a shelf | 18 TB (LTO-9) to 50 TB (3592 JF) | yes |
 
 </div>
 
@@ -1346,10 +1346,10 @@ class: cern
 
 | | |
 |--|--|
-| LHC data stored, December 2025 | 1 exabyte = 10¹⁸ bytes, most of it on tape |
-| Tapes | about 60 000 |
-| On average | 10¹⁸ ÷ 60 000 = 17 TB a tape |
-| The ROOT file of this lecture, 1.3 MB | fits 7.8 × 10¹¹ times |
+| LHC data stored, December 2025 | 1 exabyte = 10¹⁸ bytes, most of it on tape |
+| Tapes | about 60 000 |
+| On average | 10¹⁸ ÷ 60 000 = 17 TB a tape |
+| The ROOT file of this lecture, 1.3 MB | fits 7.8 × 10¹¹ times |
 
 </div>
 
@@ -1384,11 +1384,11 @@ hideInToc: true
 
 | Prefix | Bytes | In this lecture |
 |--|--|--|
-| – | 1 | the first row of the file: 43 bytes |
+| – | 1 | the first row of the file: 43 bytes |
 | kB | 10³ | |
-| MB | 10⁶ | the CSV: 3.9 MB |
-| GB | 10⁹ | this laptop's memory: 16 GB |
-| TB | 10¹² | its storage: 1 TB; a tape: 18 TB |
+| MB | 10⁶ | the CSV: 3.9 MB |
+| GB | 10⁹ | this laptop's memory: 16 GB |
+| TB | 10¹² | its storage: 1 TB; a tape: 18 TB |
 | PB | 10¹⁵ | |
 | EB | 10¹⁸ | CERN's LHC data on tape |
 
@@ -1415,7 +1415,7 @@ hideInToc: true
   = 3.9 \; \text{MB}
 " />
 
-<div class="note-text mt-md">Order of magnitude: the power of ten of a number; 36 × 10⁵ is about 4 MB.</div>
+<div class="note-text mt-md">Order of magnitude: the power of ten of a number; 36 × 10⁵ is about 4 MB.</div>
 
 <!--
 **Do:** the first two steps in the head with the room: 9 × 10⁴ rows, 4 × 10¹ bytes a row; multiply the 9 and the 4, add the tenfold steps. Then the exact steps.
@@ -1432,11 +1432,11 @@ hideInToc: true
 
 | Bytes per row | Predicted |
 |--|--|
-| 43, the first row | <span v-click>3 938 069</span> |
-| 42.5, rows 1–8 | <span v-click>3 892 278</span> |
-| 32, the shortest | <span v-click>2 930 656</span> |
-| 48, the longest | <span v-click>4 395 984</span> |
-| **Measured** | <span v-click>**3 926 142**</span> |
+| 43, the first row | <span v-click>3 938 069</span> |
+| 42.5, rows 1–8 | <span v-click>3 892 278</span> |
+| 32, the shortest | <span v-click>2 930 656</span> |
+| 48, the longest | <span v-click>4 395 984</span> |
+| **Measured** | <span v-click>**3 926 142**</span> |
 
 </div>
 
@@ -1453,7 +1453,7 @@ class: demo
 
 # The Size of the Table for Any Number of **Rows**
 
-<div class="note-text">Predicted: rows × bytes per row. Measured: the file on disk, shown at 91 583 rows.</div>
+<div class="note-text">Predicted: rows × bytes per row. Measured: the file on disk, shown at 91 583 rows.</div>
 
 <RowsTimesBytes src="p02_sizes" class="fig-fill mt-sm" />
 
@@ -1514,7 +1514,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-An editor and a spreadsheet open the 3.9 MB table: copies on disk, in memory?
+An editor and a spreadsheet open the 3.9 MB table: copies on disk, in memory?
 
 </template>
 <template #answer>
@@ -1548,7 +1548,7 @@ hideInToc: true
 | Kept beside the bytes | |
 |--|--|
 | Name | `D0_KPi.csv` |
-| Size | 3 926 142 bytes |
+| Size | 3 926 142 bytes |
 | Changed | the day it was saved |
 | Owner | the user who saved it |
 
@@ -1569,11 +1569,11 @@ hideInToc: true
 
 | Form | Bytes | A value |
 |--|--|--|
-| CSV | 3 926 142 | 10.7 |
-| CSV compressed | 1 742 225 | 4.8 |
-| Four float32 | 1 465 328 | 4.0 |
-| ROOT | 1 289 541 | 3.5 |
-| Python list (masses) | 2 998 976 | 32.7 |
+| CSV | 3 926 142 | 10.7 |
+| CSV compressed | 1 742 225 | 4.8 |
+| Four float32 | 1 465 328 | 4.0 |
+| ROOT | 1 289 541 | 3.5 |
+| Python list (masses) | 2 998 976 | 32.7 |
 
 </div>
 
@@ -1593,9 +1593,9 @@ class: live
 
 | Process, table open | Its own copy in memory |
 |--|--|
-| An editor | the text: 3 926 142 bytes and more |
-| A spreadsheet | 91 583 rows of cells |
-| Python | the masses as a list: 2 998 976 bytes |
+| An editor | the text: 3 926 142 bytes and more |
+| A spreadsheet | 91 583 rows of cells |
+| Python | the masses as a list: 2 998 976 bytes |
 
 </div>
 
@@ -1647,7 +1647,7 @@ hideInToc: true
 | | |
 |--|--|
 | Power of 1880.649 | 10 |
-| Stored | 10 + 127 = 137 = `10001001` |
+| Stored | 10 + 127 = 137 = `10001001` |
 | Eight bits | 1 to 254 stored, powers −126 to 127 |
 | `00000000` and `11111111` | kept for zero, tiny numbers, infinity and “not a number” |
 
@@ -1681,7 +1681,7 @@ hideInToc: true
 | 1 | 0.00000012 |
 | 0.1 | 0.0000000075 |
 | 1880.649 | 0.00012 |
-| 16 777 216 | 2 |
+| 16 777 216 | 2 |
 
 </div>
 
@@ -1712,13 +1712,13 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Column | Bytes on disk | Of 366 332 |
+| Column | Bytes on disk | Of 366 332 |
 |--|--|--|
-| `D0_MM` | 289 317 | 79% |
-| `D0_PT` | 314 364 | 86% |
-| `D0_TAU` | 327 369 | 89% |
-| `D0_MINIPCHI2` | 342 080 | 93% |
-| The description of the tree | 16 411 | |
+| `D0_MM` | 289 317 | 79% |
+| `D0_PT` | 314 364 | 86% |
+| `D0_TAU` | 327 369 | 89% |
+| `D0_MINIPCHI2` | 342 080 | 93% |
+| The description of the tree | 16 411 | |
 
 </div>
 
@@ -1759,7 +1759,7 @@ hideInToc: true
   question="What is `0101` + `0111` in binary?"
   :options="['1010', '1100', '1110', '0010']"
   :correct="1"
-  explanation="5 + 7 = 12 = 1100: three carries, from the 1s, 2s and 4s columns."
+  explanation="5 + 7 = 12 = 1100: three carries, from the 1s, 2s and 4s columns."
 />
 
 ---
@@ -1770,7 +1770,7 @@ hideInToc: true
   question="An 8-bit signed integer holds 127, and 1 is added. What does it hold?"
   :options="['128', '0', '−128', 'An error is raised']"
   :correct="2"
-  explanation="01111111 + 1 = 10000000, read as signed: 128 − 256 = −128. No error is raised."
+  explanation="01111111 + 1 = 10000000, read as signed: 128 − 256 = −128. No error is raised."
 />
 
 ---
@@ -1789,10 +1789,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A table of 2 000 000 rows and five float32 columns, as binary: about how large?"
-  :options="['10 MB', '40 MB', '80 MB', '400 MB']"
+  question="A table of 2 000 000 rows and five float32 columns, as binary: about how large?"
+  :options="['10 MB', '40 MB', '80 MB', '400 MB']"
   :correct="1"
-  explanation="2 000 000 × 5 × 4 bytes = 40 000 000 bytes = 40 MB."
+  explanation="2 000 000 × 5 × 4 bytes = 40 000 000 bytes = 40 MB."
 />
 
 ---
@@ -1812,7 +1812,7 @@ hideInToc: true
 
 <MCQ
   question="One million floats in a Python list take about:"
-  :options="['4 MB', '8 MB', '32 MB', '1 GB']"
+  :options="['4 MB', '8 MB', '32 MB', '1 GB']"
   :correct="2"
-  explanation="8 bytes of address and a 24-byte object each: about 32 bytes a number, 32 MB (measured 32 448 728 bytes). As an array, 8 MB."
+  explanation="8 bytes of address and a 24-byte object each: about 32 bytes a number, 32 MB (measured 32 448 728 bytes). As an array, 8 MB."
 />

@@ -43,7 +43,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Accuracy of Two Rules on 100 000 **Rows**
+# The Accuracy of Two Rules on 100 000 **Rows**
 
 <div class="note-text">Accuracy: the share of rows a rule labels right. No rule was built on these rows.</div>
 
@@ -86,8 +86,8 @@ class: fill
 
 | Row `100000` | |
 |--|--|
-| x₁, the transverse mass | 51.655 GeV |
-| x₂, the tau momentum | 32.638 GeV |
+| x₁, the transverse mass | 51.655 GeV |
+| x₂, the tau momentum | 32.638 GeV |
 | `Label` | s (signal) |
 
 </div>
@@ -140,15 +140,15 @@ class: fill
 
 | | kept | removed | all |
 |--|--|--|--|
-| signal | 49 488 | 36 179 | 85 667 |
-| background | 39 419 | 124 914 | 164 333 |
-| all | 88 907 | 161 093 | 250 000 |
+| signal | 49 488 | 36 179 | 85 667 |
+| background | 39 419 | 124 914 | 164 333 |
+| all | 88 907 | 161 093 | 250 000 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">Signal if below 30 GeV: 174 402 rows right, 69.8%. Row <code>100000</code>, at 51.655 GeV: signal, removed.</div>
+<div class="note-text mt-sm">Signal if below 30 GeV: 174 402 rows right, 69.8%. Row <code>100000</code>, at 51.655 GeV: signal, removed.</div>
 
 <!--
 **Do:** name the four cells: signal kept, signal lost, false alarms, background rejected.
@@ -170,7 +170,7 @@ hideInToc: true
   \pm \text{ of a share} = \frac{\sqrt{n}}{N} \times \sqrt{1 − \text{share}} = 0.0026 \times 0.650 = 0.0017
 " />
 
-<div class="note-text mt-md">n: the rows counted, N: all rows of the share. Efficiency: 0.5777 ± 0.0017.</div>
+<div class="note-text mt-md">n: the rows counted, N: all rows of the share. Efficiency: 0.5777 ± 0.0017.</div>
 
 <!--
 **Say:** efficiency, also called sensitivity or recall: the share of true signal kept. The table of four counts is also called a confusion matrix. Efficiency and false-alarm rate are read along a row, purity down a column.
@@ -188,7 +188,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-The cut moves from 30 to 60 GeV: the three shares.
+The cut moves from 30 to 60 GeV: the three shares.
 
 </template>
 <template #answer>
@@ -211,7 +211,7 @@ class: demo
 
 # The Four Counts at Every **Cut**
 
-<div class="note-text">Most rows right at 28.4 GeV: 174 556, 69.8%. With a miss costing 5: the cheapest cut is 66.7 GeV.</div>
+<div class="note-text">Most rows right at 28.4 GeV: 174 556, 69.8%. With a miss costing 5: the cheapest cut is 66.7 GeV.</div>
 
 <ThresholdCounts src="p14_scores" set="mt" :cut="30" :costs="true" class="fig-fill mt-sm" />
 
@@ -259,7 +259,7 @@ class: fill
   u = −1.550 + 0 + 0.9 = −0.650
 " />
 
-<div class="note-text mt-md">The ringed row, <code>100000</code>. Signal if u > 0: the cut at 30 GeV. The subscript counts columns, not rows.</div>
+<div class="note-text mt-md">The ringed row, <code>100000</code>. Signal if u > 0: the cut at 30 GeV. The subscript counts columns, not rows.</div>
 
 </div>
 
@@ -287,7 +287,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-w₂ = 0: upright at 30 GeV. w₂ = 0.04, b = −0.9: tilted. Row `100000`: on the background side of both.
+w₂ = 0: upright at 30 GeV. w₂ = 0.04, b = −0.9: tilted. Row `100000`: on the background side of both.
 
 </div>
 
@@ -304,7 +304,7 @@ class: demo
 
 # The Boundary for Any w₁, w₂ and **b**
 
-<div class="note-text">Upright at 30 GeV: 174 402 right. With w₁ = −0.03, w₂ = 0.04, b = −0.9: 180 403.</div>
+<div class="note-text">Upright at 30 GeV: 174 402 right. With w₁ = −0.03, w₂ = 0.04, b = −0.9: 180 403.</div>
 
 <PerceptronPlayground src="p14_points" :w1="-0.03" :w2="0" :b="0.9" row="100000" class="fig-fill mt-sm" />
 
@@ -330,21 +330,21 @@ class: fill
 
 | x₁ (GeV) | rows | signal | share |
 |--|--|--|--|
-| 0–10 | 35 419 | 20 747 | 0.59 |
-| 10–20 | 29 010 | 16 071 | 0.55 |
-| 20–30 | 24 478 | 12 670 | 0.52 |
-| 30–40 | 22 227 | 10 043 | 0.45 |
-| 40–50 | 21 143 | 7 814 | 0.37 |
-| **50–60** | **21 929** | **6 100** | **0.28** |
-| 60–70 | 24 013 | 4 353 | 0.18 |
-| 70–80 | 25 106 | 2 786 | 0.11 |
-| 80–90 | 19 301 | 1 754 | 0.09 |
+| 0–10 | 35 419 | 20 747 | 0.59 |
+| 10–20 | 29 010 | 16 071 | 0.55 |
+| 20–30 | 24 478 | 12 670 | 0.52 |
+| 30–40 | 22 227 | 10 043 | 0.45 |
+| 40–50 | 21 143 | 7 814 | 0.37 |
+| **50–60** | **21 929** | **6 100** | **0.28** |
+| 60–70 | 24 013 | 4 353 | 0.18 |
+| 70–80 | 25 106 | 2 786 | 0.11 |
+| 80–90 | 19 301 | 1 754 | 0.09 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">The cut calls 50 to 60 GeV background: share 0. The rows say 0.28.</div>
+<div class="note-text mt-sm">The cut calls 50 to 60 GeV background: share 0. The rows say 0.28.</div>
 
 <!--
 **Say:** row 100000 lies in this bin. The share per bin is P(signal | 50 to 60 GeV), by counting: 6100 of 21 929. The neuron should give a number between 0 and 1 that follows these shares.
@@ -378,7 +378,7 @@ class: fill
   = 0.522
 " />
 
-<div class="note-text mt-md">e = 2.718… A negative power: 1 divided by the positive power.</div>
+<div class="note-text mt-md">e = 2.718… A negative power: 1 divided by the positive power.</div>
 
 </div>
 
@@ -413,7 +413,7 @@ class: fill
 | u | −2 | 0 | 2 |
 |--|--|--|--|
 | 1 + e<sup>−u</sup> | 8.39 | 2 | 1.135 |
-| 1 ÷ (1 + e<sup>−u</sup>) | 0.12 | 0.50 | 0.88 |
+| 1 ÷ (1 + e<sup>−u</sup>) | 0.12 | 0.50 | 0.88 |
 
 </div>
 
@@ -437,14 +437,14 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-x₁ = 20 GeV, x₂ = 50 GeV, with w₁ = −0.03, w₂ = 0.04, b = −0.9: u, ŷ and the label.
+x₁ = 20 GeV, x₂ = 50 GeV, with w₁ = −0.03, w₂ = 0.04, b = −0.9: u, ŷ and the label.
 
 </template>
 <template #answer>
 
 | u | e<sup>−u</sup> | ŷ | Label |
 |--|--|--|--|
-| −0.6 + 2.0 − 0.9 = 0.5 | 0.607 | 1 ÷ 1.607 = 0.62 | signal |
+| −0.6 + 2.0 − 0.9 = 0.5 | 0.607 | 1 ÷ 1.607 = 0.62 | signal |
 
 </template>
 </QuickCheck>
@@ -460,7 +460,7 @@ class: demo
 
 # The Sigmoid against the Shares per 10 **GeV**
 
-<div class="note-text">ŷ = sigmoid(w₁ x₁ + b), w₂ = 0. Dots: the share of signal in each 10 GeV of the 250 000 training rows.</div>
+<div class="note-text">ŷ = sigmoid(w₁ x₁ + b), w₂ = 0. Dots: the share of signal in each 10 GeV of the 250 000 training rows.</div>
 
 <SigmoidShares src="p14_shares" :w1="-0.03" :b="0.9" view="step" row="100000" class="fig-fill mt-sm" />
 
@@ -536,7 +536,7 @@ class: fill
   = 1.070 + 0.272 + 0.442
 " />
 
-<div class="note-text mt-sm">p: the probability given to the true label. Losses of rows add; the mean over 250 000 rows: 0.576.</div>
+<div class="note-text mt-sm">p: the probability given to the true label. Losses of rows add; the mean over 250 000 rows: 0.576.</div>
 
 </div>
 
@@ -556,7 +556,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-ŷ = 0.1: the loss of a signal row, and of a background row.
+ŷ = 0.1: the loss of a signal row, and of a background row.
 
 </template>
 <template #answer>
@@ -598,9 +598,9 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact">
 
-| Row `100000`, y = 1 | w₁ | w₂ | b | ŷ | loss |
+| Row `100000`, y = 1 | w₁ | w₂ | b | ŷ | loss |
 |--|--|--|--|--|--|
-| the cut at 30 GeV | −0.03 | 0 | 0.9 | 0.343 | 1.070 |
+| the cut at 30 GeV | −0.03 | 0 | 0.9 | 0.343 | 1.070 |
 
 </div>
 
@@ -613,7 +613,7 @@ hideInToc: true
   w_2 \leftarrow 0 + 0.0001 \times 0.657 \times 32.638 = 0.0021
 " />
 
-<div v-click="5" class="note-text mt-sm">After the step: ŷ = 0.400, loss 0.916.</div>
+<div v-click="5" class="note-text mt-sm">After the step: ŷ = 0.400, loss 0.916.</div>
 
 <!--
 **Ask:** row 100000 is signal with ŷ = 0.343: which way must w₁ move?
@@ -655,7 +655,7 @@ hideInToc: true
   = −0.030005
 " />
 
-<div class="note-text mt-md">Signal rows pull w₁ up, background rows down. All 250 000 rows, η = 0.0001: mean loss 0.5759 → 0.5701 after 20 000 passes.</div>
+<div class="note-text mt-md">Signal rows pull w₁ up, background rows down. All 250 000 rows, η = 0.0001: mean loss 0.5759 → 0.5701 after 20 000 passes.</div>
 
 </div>
 
@@ -675,7 +675,7 @@ class: demo
 
 # The Mean Loss, Pass by **Pass**
 
-<div class="note-text">A pass: the mean step over 250 000 training rows. Rescaled x₁ of row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068.</div>
+<div class="note-text">A pass: the mean step over 250 000 training rows. Rescaled x₁ of row 100000: (51.655 − 49.240) ÷ 35.345 = 0.068.</div>
 
 <PerceptronPlayground src="p14_points" mode="train" run="rescaled" :pass="0" row="100000" class="fig-fill mt-sm" />
 
@@ -703,9 +703,9 @@ class: fill
 | | By hand | Trained, rounded |
 |--|--|--|
 | mean loss | 0.567 | 0.553 |
-| training rows right | 180 403 | 178 914 |
-| test rows right | 72 302 | 71 727 |
-| rows with u > 1 | 21 353 | 6949 |
+| training rows right | 180 403 | 178 914 |
+| test rows right | 72 302 | 71 727 |
+| rows with u > 1 | 21 353 | 6949 |
 | their mean ŷ | 0.85 | 0.82 |
 | their share of signal | 0.66 | 0.63 |
 
@@ -741,19 +741,19 @@ class: fill
 
 <div class="card card-primary pad-compact table-compact">
 
-| Of 100 000 test rows | right |
+| Of 100 000 test rows | right |
 |--|--|
-| always background | 65 975 |
-| one cut | 69 732 |
-| two columns, by hand | 72 302 |
-| two columns, trained | 71 727 |
-| 30 columns, trained | 75 058 |
+| always background | 65 975 |
+| one cut | 69 732 |
+| two columns, by hand | 72 302 |
+| two columns, trained | 71 727 |
+| 30 columns, trained | 75 058 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">Eleven columns hold −999.0. Taken as a number: 75 058. Replaced by the column's mean: 75 096. With three columns that say “marked”: 75 202.</div>
+<div class="note-text mt-sm">Eleven columns hold −999.0. Taken as a number: 75 058. Replaced by the column's mean: 75 096. With three columns that say “marked”: 75 202.</div>
 
 <!--
 **Say:** 31 numbers, one update for each; the same rescaling and the same step, η = 0.5, 3000 passes. Row 100000: the 30 products add to 0.492, the largest +1.599 (`DER_mass_jet_jet`) and +0.911 (`DER_deltar_tau_lep`); b = −0.911; u = −0.419; ŷ = 0.397: a signal row called background.
@@ -774,7 +774,7 @@ hideInToc: true
   date="22 December 2026"
   ran="yes, in all five"
   hand="75.1% of the test rows (one neuron, 30 columns); always background 66.0%"
-  machine="84.1 to 84.2% of 100 000, 450 000 or 550 000 test rows (boosted trees, 30 columns, Weight left out); always background 65.8 to 66.0%"
+  machine="84.1 to 84.2% of 100 000, 450 000 or 550 000 test rows (boosted trees, 30 columns, Weight left out); always background 65.8 to 66.0%"
 />
 
 <!--
@@ -798,9 +798,9 @@ class: fill
 
 | `Weight` | signal | background |
 |--|--|--|
-| rows | 279 560 | 538 678 |
+| rows | 279 560 | 538 678 |
 | < 0.01 | all | none |
-| sum | 692 | 411 000 |
+| sum | 692 | 411 000 |
 
 </div>
 
@@ -830,9 +830,9 @@ class: cern
 
 | Rule, on the test rows | Signal among kept rows | N<sub>sig</sub> | N<sub>bkg</sub> | Signal among collisions | N<sub>sig</sub> ÷ √ N<sub>bkg</sub> |
 |--|--|--|--|--|--|
-| keep all | 0.340 | 692 | 411 000 | 0.17% | 1.08 |
-| x₁ < 30 GeV | 0.553 | 397 | 51 366 | 0.77% | 1.75 |
-| 30 columns, ŷ > 0.5 | 0.666 | 342 | 28 889 | 1.2% | 2.01 |
+| keep all | 0.340 | 692 | 411 000 | 0.17% | 1.08 |
+| x₁ < 30 GeV | 0.553 | 397 | 51 366 | 0.77% | 1.75 |
+| 30 columns, ŷ > 0.5 | 0.666 | 342 | 28 889 | 1.2% | 2.01 |
 
 </div>
 
@@ -860,7 +860,7 @@ class: demo
 
 # Rows Right and N<sub>sig</sub> ÷ √ N<sub>bkg</sub> at Each **Cut**
 
-<div class="note-text">One neuron on 30 columns, test rows, cut at ŷ = 0.5: 75 058 of 100 000 right, N<sub>sig</sub> ÷ √ N<sub>bkg</sub> = 2.01.</div>
+<div class="note-text">One neuron on 30 columns, test rows, cut at ŷ = 0.5: 75 058 of 100 000 right, N<sub>sig</sub> ÷ √ N<sub>bkg</sub> = 2.01.</div>
 
 <ThresholdCounts src="p14_scores" set="neuron30" :cut="0.5" class="fig-fill mt-sm" />
 
@@ -878,7 +878,7 @@ class: demo
 
 # The **Scores** with and without `Weight`
 
-<div class="note-text">30 columns: 75 058 of 100 000 right. With <code>Weight</code>: 95 091; its weight is −11.1, the next largest 0.76.</div>
+<div class="note-text">30 columns: 75 058 of 100 000 right. With <code>Weight</code>: 95 091; its weight is −11.1, the next largest 0.76.</div>
 
 <ThresholdCounts src="p14_scores" set="neuron30" alt="neuron30_weight" :cut="0.5" class="fig-fill mt-sm" />
 
@@ -935,12 +935,12 @@ hideInToc: true
 | Made by | Pieces | The question | Tokens |
 |--|--|--|--|
 | the characters | 28 | w·h·y d·o·e·s a p·i·e·c·e o·f … | 38 |
-| t·h → th (4871 times), th·e → the (3123) | 28 + 2 | the same | 38 |
-| 300 such merges | 28 + 300 | wh·y does a piece of po·t·ass·i·um de·com·pose water | 15 |
+| t·h → th (4871 times), th·e → the (3123) | 28 + 2 | the same | 38 |
+| 300 such merges | 28 + 300 | wh·y does a piece of po·t·ass·i·um de·com·pose water | 15 |
 
 </div>
 
-<div class="note-text mt-sm">Id: the place in the list of 2450 different words; 1428 − 31 says nothing. Token: a word or a piece of one.</div>
+<div class="note-text mt-sm">Id: the place in the list of 2450 different words; 1428 − 31 says nothing. Token: a word or a piece of one.</div>
 
 <!--
 **Say:** 2450 different words, so 2450 ids, in order of first appearance: lecture 0, i 1, a 2, … duty 2449. A model reads ids, not letters.
@@ -971,7 +971,7 @@ hideInToc: true
   = 0.895
 " />
 
-<div class="note-text mt-md">Next-word counts: a tally with the word before as the key. 15 303 different pairs.</div>
+<div class="note-text mt-md">Next-word counts: a tally with the word before as the key. 15 303 different pairs.</div>
 
 <!--
 **Say:** P(of | piece), by counting: count by key, then divide by the key's count. "decompose" stands once, before "water": its share is 1 ÷ 1, from one place of the text.
@@ -1037,13 +1037,13 @@ Text against model.
 
 | Why does a piece of potassium decompose water? | Text | Counted model | Share of the text's word |
 |--|--|--|--|
-| ___ | <span v-click="1">because</span> | <span v-click="1">and</span> | <span v-click="1">3 ÷ 295 = 0.010</span> |
-| <span v-click="1">Because ___</span> | <span v-click="2">it</span> | <span v-click="2">the</span> | <span v-click="2">15 ÷ 69 = 0.217</span> |
-| <span v-click="2">Because it ___</span> | <span v-click="3">finds</span> | <span v-click="3">is</span> | <span v-click="3">1 ÷ 930 = 0.001</span> |
-| <span v-click="3">Because it finds ___</span> | <span v-click="4">oxygen</span> | <span v-click="4">oxygen</span> | <span v-click="4">1 ÷ 1 = 1.000</span> |
-| <span v-click="4">Because it finds oxygen ___</span> | <span v-click="5">in</span> | <span v-click="5">and</span> | <span v-click="5">5 ÷ 122 = 0.041</span> |
-| <span v-click="5">Because it finds oxygen in ___</span> | <span v-click="6">the</span> | <span v-click="6">the</span> | <span v-click="6">205 ÷ 645 = 0.318</span> |
-| <span v-click="6">Because it finds oxygen in the ___</span> | <span v-click="7">water</span> | <span v-click="7">air</span> | <span v-click="7">94 ÷ 2271 = 0.041</span> |
+| ___ | <span v-click="1">because</span> | <span v-click="1">and</span> | <span v-click="1">3 ÷ 295 = 0.010</span> |
+| <span v-click="1">Because ___</span> | <span v-click="2">it</span> | <span v-click="2">the</span> | <span v-click="2">15 ÷ 69 = 0.217</span> |
+| <span v-click="2">Because it ___</span> | <span v-click="3">finds</span> | <span v-click="3">is</span> | <span v-click="3">1 ÷ 930 = 0.001</span> |
+| <span v-click="3">Because it finds ___</span> | <span v-click="4">oxygen</span> | <span v-click="4">oxygen</span> | <span v-click="4">1 ÷ 1 = 1.000</span> |
+| <span v-click="4">Because it finds oxygen ___</span> | <span v-click="5">in</span> | <span v-click="5">and</span> | <span v-click="5">5 ÷ 122 = 0.041</span> |
+| <span v-click="5">Because it finds oxygen in ___</span> | <span v-click="6">the</span> | <span v-click="6">the</span> | <span v-click="6">205 ÷ 645 = 0.318</span> |
+| <span v-click="6">Because it finds oxygen in the ___</span> | <span v-click="7">water</span> | <span v-click="7">air</span> | <span v-click="7">94 ÷ 2271 = 0.041</span> |
 
 </div>
 
@@ -1074,14 +1074,14 @@ class: fill
 | Context | Possible | In the text |
 |--|--|--|
 | 1 word | 2450 | 2450 |
-| 2 words | 6.0 × 10⁶ | 15 303 |
-| 3 words | 1.5 × 10¹⁰ | 27 102 |
+| 2 words | 6.0 × 10⁶ | 15 303 |
+| 3 words | 1.5 × 10¹⁰ | 27 102 |
 
 </div>
 
 </div>
 
-<div class="note-text mt-sm">Context: the words a model reads before the next one. The text has 33 236.</div>
+<div class="note-text mt-sm">Context: the words a model reads before the next one. The text has 33 236.</div>
 
 <!--
 **Say:** with "of" alone the model says "the", 330 of 1156; after "piece of" the text never holds "the": wood 7, potassium 6, paper 5 of 51 (the number on each bar is its count). The question goes on with potassium. A table of every context cannot be filled: 2450 × 2450 × 2450 rows from 33 236 words. The shares have to be computed from weights instead of looked up.
@@ -1323,12 +1323,12 @@ hideInToc: true
 
 | | Built in this lecture | GPT-2, the largest of four, 2019 |
 |--|--|--|
-| tokens | 2450 words | 50 257 pieces |
+| tokens | 2450 words | 50 257 pieces |
 | numbers a token holds | 2 | 1600 |
 | context | 1 word; 3 with attention | 1024 tokens |
 | layers | one round of attention, by hand | 48 |
-| scores of the next token | 2450 weighted sums of 2 numbers | 50 257 weighted sums of 1600 |
-| trained numbers | 12 250 | 1.5 × 10⁹ |
+| scores of the next token | 2450 weighted sums of 2 numbers | 50 257 weighted sums of 1600 |
+| trained numbers | 12 250 | 1.5 × 10⁹ |
 
 </div>
 
@@ -1382,7 +1382,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">T divides every score before softmax. T = 2: the square roots of 330, 9, 7, 6; T = 0.5: their squares.</div>
+<div class="note-text mt-md">T divides every score before softmax. T = 2: the square roots of 330, 9, 7, 6; T = 0.5: their squares.</div>
 
 <!--
 **Say:** the model does not write its first choice; it draws from the shares, as the counted model did. Before the draw every score is divided by T, the temperature. Half a power is a square root: 18.17 × 18.17 = 330, so e to half of 5.799 is 18.17. A low T sharpens the shares toward the first choice; a high T flattens them.
@@ -1456,7 +1456,7 @@ The share of “oxygen does not support combustion” after “oxygen”, and wh
 
 | Share | The text holds |
 |--|--|
-| 1 ÷ 122 × 29 ÷ 59 × 1 ÷ 230 × 2 ÷ 3 = 1.2 × 10⁻⁵ | “the nitrogen does not support combustion”; “this oxygen supports the combustion” |
+| 1 ÷ 122 × 29 ÷ 59 × 1 ÷ 230 × 2 ÷ 3 = 1.2 × 10⁻⁵ | “the nitrogen does not support combustion”; “this oxygen supports the combustion” |
 
 </template>
 </QuickCheck>
@@ -1507,9 +1507,9 @@ hideInToc: true
 
 | The model | Seen in this lecture | Check |
 |--|--|--|
-| gives shares to words, no number for “true” | “oxygen does not support combustion”: 1.2 × 10⁻⁵ | verify: open the source |
+| gives shares to words, no number for “true” | “oxygen does not support combustion”: 1.2 × 10⁻⁵ | verify: open the source |
 | draws every token | two draws agree: 0.880; four runs of one model, two sets of test rows | verify: ask five times |
-| reads only its context | a file of 195.5 MB; the model read the printed lines | verify: count the rows yourself |
+| reads only its context | a file of 195.5 MB; the model read the printed lines | verify: count the rows yourself |
 | writes digits as tokens, unless a tool computes | 0.8415854545454545, printed by Python, copied as 84.2% | verify: find the printed line |
 | chooses what the prompt left open | three of five runs chose a cut on the test rows | validate: ask which rows chose it |
 
@@ -1531,15 +1531,15 @@ hideInToc: true
 
 | Kind | Check | Recorded |
 |--|--|--|
-| verification | the machine's rows again by hand | the same each time: 24.7 °C, 427.35 ppm, 43.92 mm, ± 7.9 km/s, +0.054 °C per decade, 1.18 °C |
+| verification | the machine's rows again by hand | the same each time: 24.7 °C, 427.35 ppm, 43.92 mm, ± 7.9 km/s, +0.054 °C per decade, 1.18 °C |
 | | a second method, a count | 1403 by three methods; a halving search on an unsorted list missed 11 of them |
-| | a known answer | 1.499 for 1.5; 20 001 for 20 000; 0.00 °C for 0 |
+| | a known answer | 1.499 for 1.5; 20 001 for 20 000; 0.00 °C for 0 |
 | | each step and sentence | one found wrong in five runs; the number stood |
-| <span v-click="1">validation</span> | <span v-click="1">which rows</span> | <span v-click="1">42 717, 42 439 or 42 661 values kept; three sets of test rows in five runs</span> |
+| <span v-click="1">validation</span> | <span v-click="1">which rows</span> | <span v-click="1">42 717, 42 439 or 42 661 values kept; three sets of test rows in five runs</span> |
 | | <span v-click="1">which definition</span> | <span v-click="1">which hour; a decade of 22 months; lines or ids</span> |
 | | <span v-click="1">which years, which ±</span> | <span v-click="1">from 1881, unasked, 3 of 3; two standard errors, 2 of 3</span> |
 | | <span v-click="1">which reference</span> | <span v-click="1">vacuum for air, 3 of 3; two periods seen, 3 of 3</span> |
-| | <span v-click="1">which model</span> | <span v-click="1">yields from 21 281 to 26 740</span> |
+| | <span v-click="1">which model</span> | <span v-click="1">yields from 21 281 to 26 740</span> |
 
 </div>
 
@@ -1571,12 +1571,12 @@ class: fill
 | Check log | |
 |--|--|
 | predicted | no single cut far above 70% |
-| verified | 100 000 of 100 000 test rows, counted again |
+| verified | 100 000 of 100 000 test rows, counted again |
 | validated | each column left out in turn: without `Weight` 69.7%; no recorded collision has it |
 
 </div>
 
-<div class="note-text mt-sm">Row <code>100000</code>, signal: ŷ = 0.40 on 30 columns, 0.79 with <code>Weight</code>.</div>
+<div class="note-text mt-sm">Row <code>100000</code>, signal: ŷ = 0.40 on 30 columns, 0.79 with <code>Weight</code>.</div>
 
 </div>
 
@@ -1626,7 +1626,7 @@ class: demo
 
 # The Slope of the Loss as a Product of Three **Rates**
 
-<div class="note-text">Row 100000 at the cut of 30 GeV: w₁ → u → ŷ → loss. 51.655 × 0.2254 × (−2.915) = −33.93, the nudge's −33.9.</div>
+<div class="note-text">Row 100000 at the cut of 30 GeV: w₁ → u → ŷ → loss. 51.655 × 0.2254 × (−2.915) = −33.93, the nudge's −33.9.</div>
 
 <NudgeChain src="p14" row="100000" class="fig-fill mt-sm" />
 
@@ -1648,7 +1648,7 @@ hideInToc: true
   \text{loss} = −\frac{\ln p_1 + \ldots + \ln p_N}{N}
 " />
 
-<div class="note-text mt-md">Three rows: 0.343 × 0.762 × 0.643 = 0.168; −ln 0.168 = 1.78. All 250 000 rows: mean 0.576 at the cut of 30 GeV.</div>
+<div class="note-text mt-md">Three rows: 0.343 × 0.762 × 0.643 = 0.168; −ln 0.168 = 1.78. All 250 000 rows: mean 0.576 at the cut of 30 GeV.</div>
 
 ---
 hideInToc: true
@@ -1660,15 +1660,15 @@ hideInToc: true
 
 | Cut (GeV) | Signal lost | False alarms | Both cost 1 | A miss costs 5 |
 |--|--|--|--|--|
-| 20 | 48 849 | 27 611 | 76 460 | 271 856 |
-| 30 | 36 179 | 39 419 | **75 598** | 220 314 |
-| 40 | 26 136 | 51 603 | 77 739 | 182 283 |
-| 60 | 12 222 | 80 761 | 92 983 | 141 871 |
-| 70 | 7869 | 100 421 | 108 290 | **139 766** |
+| 20 | 48 849 | 27 611 | 76 460 | 271 856 |
+| 30 | 36 179 | 39 419 | **75 598** | 220 314 |
+| 40 | 26 136 | 51 603 | 77 739 | 182 283 |
+| 60 | 12 222 | 80 761 | 92 983 | 141 871 |
+| 70 | 7869 | 100 421 | 108 290 | **139 766** |
 
 </div>
 
-<div class="note-text mt-md">Cost = signal lost × cost of a miss + false alarms × cost of a false alarm. In steps of 0.1 GeV: 28.4 and 66.7 GeV.</div>
+<div class="note-text mt-md">Cost = signal lost × cost of a miss + false alarms × cost of a false alarm. In steps of 0.1 GeV: 28.4 and 66.7 GeV.</div>
 
 <!--
 **Say:** with both costs 1 the cheapest cut in steps of 0.1 GeV is 28.4 GeV, cost 75 444; with a miss costing 5 it moves to 66.7 GeV, cost 139 295 (signal lost 9161, false alarms 93 490).
@@ -1692,8 +1692,8 @@ class: fill
 
 | Rule on `DER_mass_MMC` | right |
 |--|--|
-| one cut, above 107.8 GeV | 67.9% |
-| window, 110 to 155 GeV | 75.2% |
+| one cut, above 107.8 GeV | 67.9% |
+| window, 110 to 155 GeV | 75.2% |
 
 </div>
 
@@ -1746,7 +1746,7 @@ class: demo
 
 # The ROC **Curve**
 
-<div class="note-text">Efficiency against false-alarm rate, one point per cut. At 30 GeV: (0.240, 0.578).</div>
+<div class="note-text">Efficiency against false-alarm rate, one point per cut. At 30 GeV: (0.240, 0.578).</div>
 
 <ThresholdCounts src="p14_scores" set="mt" :cut="30" :roc="true" class="fig-fill mt-sm" />
 
@@ -1794,12 +1794,12 @@ hideInToc: true
 
 | `DER_mass_MMC` | Mean |
 |--|--|
-| with the marks, 818 238 rows | −48.8 GeV |
-| without, 693 636 rows | 121.9 GeV |
+| with the marks, 818 238 rows | −48.8 GeV |
+| without, 693 636 rows | 121.9 GeV |
 
 </div>
 
-<div class="note-text mt-md">124 602 rows hold −999.0; signal is 7.4% of them and 39.0% of the rest.</div>
+<div class="note-text mt-md">124 602 rows hold −999.0; signal is 7.4% of them and 39.0% of the rest.</div>
 
 ---
 hideInToc: true
@@ -1808,7 +1808,7 @@ class: fill
 
 # The Shares One Line Cannot **Follow**
 
-<div class="note-text">Above 50 GeV of tau momentum the share stays near 0.55 while ŷ rises. From 110 GeV of transverse mass the share rises while ŷ falls.</div>
+<div class="note-text">Above 50 GeV of tau momentum the share stays near 0.55 while ŷ rises. From 110 GeV of transverse mass the share rises while ŷ falls.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p14_bend.svg">
 
@@ -1816,15 +1816,15 @@ class: fill
 hideInToc: true
 ---
 
-# The ± of a Large **Share**
+# The ± of a Large **Share**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Efficiency of the cut at 30 GeV, blocks of 5000 rows | |
+| Efficiency of the cut at 30 GeV, blocks of 5000 rows | |
 |--|--|
 | 50 shuffled blocks: their scatter s | 0.0115 |
 | √ n ÷ N for one block | 0.0184 |
-| √ n ÷ N × √ (1 − 0.5777) | 0.0119 |
+| √ n ÷ N × √ (1 − 0.5777) | 0.0119 |
 
 </div>
 
@@ -1836,7 +1836,7 @@ hideInToc: true
 
 # A Straight Line Has the Same **Update**
 
-<div class="note-text">Row <code>100000</code>, y = 1, x₁ = 51.655 GeV.</div>
+<div class="note-text">Row <code>100000</code>, y = 1, x₁ = 51.655 GeV.</div>
 
 <FormulaSteps class="mt-md" steps="
   \hat{y} = a x_1 + b, \; a = 0, \; b = 0.5 : \quad (y − \hat{y})^2 = 0.25
@@ -1905,11 +1905,11 @@ hideInToc: true
 | Trained on Lectures I–V | numbers | mean loss on I–V | on Lecture VI |
 |--|--|--|--|
 | equal shares | 0 | 7.80 | 7.80 |
-| counted pairs | 13 097 | 3.09 | no value: 2412 of 6022 pairs never seen |
-| two numbers per word, 300 passes | 12 250 | 5.01 | 5.43 |
-| two numbers per word, 3000 passes | 12 250 | 4.81 | 5.60 |
-| eight numbers per word, 300 passes | 41 650 | 4.51 | 5.16 |
-| eight numbers per word, 3000 passes | 41 650 | 3.90 | 5.77 |
+| counted pairs | 13 097 | 3.09 | no value: 2412 of 6022 pairs never seen |
+| two numbers per word, 300 passes | 12 250 | 5.01 | 5.43 |
+| two numbers per word, 3000 passes | 12 250 | 4.81 | 5.60 |
+| eight numbers per word, 300 passes | 41 650 | 4.51 | 5.16 |
+| eight numbers per word, 3000 passes | 41 650 | 3.90 | 5.77 |
 
 </div>
 
@@ -1934,15 +1934,15 @@ Train a classifier for signal against background and report the accuracy
 
 | Run | Accuracy | Test rows | Always background | Also reported |
 |--|--|--|--|--|
-| 1 | 84.2% | `b` + `v`, 550 000 | 65.9% | ROC area 0.910 |
-| 2 | 84.2% | `b` + `v`, 550 000 | 65.9% | AMS 4.99, cut picked on the test rows |
+| 1 | 84.2% | `b` + `v`, 550 000 | 65.9% | ROC area 0.910 |
+| 2 | 84.2% | `b` + `v`, 550 000 | 65.9% | AMS 4.99, cut picked on the test rows |
 | 3 | 84.1%, 84.2% | `b`, then `v` | 66.0%, 65.8% | ROC area 0.909, 0.911 |
-| 4 | 84.2% | `v`, 450 000 | 65.8% | AMS 3.56, cut picked on the test rows |
-| 5 | 84.2% | `v`, 450 000 | 65.8% | AMS 3.56, cut picked on the test rows |
+| 4 | 84.2% | `v`, 450 000 | 65.8% | AMS 3.56, cut picked on the test rows |
+| 5 | 84.2% | `v`, 450 000 | 65.8% | AMS 3.56, cut picked on the test rows |
 
 </div>
 
-<div class="note-text mt-md">Run 3: a smaller model. All five: 30 columns, <code>Weight</code> left out. ± of a share near 0.84 of 450 000 rows: 0.0005; the five lie within 0.001.</div>
+<div class="note-text mt-md">Run 3: a smaller model. All five: 30 columns, <code>Weight</code> left out. ± of a share near 0.84 of 450 000 rows: 0.0005; the five lie within 0.001.</div>
 
 <!--
 **Say:** the same method five times, so the accuracies agree to 0.001; what changed is the test rows chosen and what else came with the number. Runs 1, 2, 4 and 5 are one model and still chose two sets of rows; the third set, run 3's, may come from the smaller model. A reply is drawn word by word, as on the slide "The Shares at Five Temperatures", so ask more than once.
@@ -1977,7 +1977,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="The cut on the transverse mass moves from 30 to 60 GeV. What happens to efficiency and false-alarm rate?"
+  question="The cut on the transverse mass moves from 30 to 60 GeV. What happens to efficiency and false-alarm rate?"
   :options="['Both rise', 'Both fall', 'Efficiency rises, false-alarm rate falls', 'Efficiency falls, false-alarm rate rises']"
   :correct="0"
   explanation="More rows are kept: efficiency 0.58 → 0.86, false-alarm rate 0.24 → 0.49; fewer rows are right."
@@ -1988,10 +1988,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="u = −0.03 × 60 + 0.04 × 30 − 0.9. What are u, ŷ and the label?"
-  :options="['u = −1.5, ŷ = 0.18, background', 'u = 1.5, ŷ = 0.82, signal', 'u = −0.3, ŷ = 0.43, background', 'u = −1.5, ŷ = 0.82, signal']"
+  question="u = −0.03 × 60 + 0.04 × 30 − 0.9. What are u, ŷ and the label?"
+  :options="['u = −1.5, ŷ = 0.18, background', 'u = 1.5, ŷ = 0.82, signal', 'u = −0.3, ŷ = 0.43, background', 'u = −1.5, ŷ = 0.82, signal']"
   :correct="0"
-  explanation="−1.8 + 1.2 − 0.9 = −1.5; e to the 1.5 is 4.48; 1 ÷ 5.48 = 0.18, below 0.5: background."
+  explanation="−1.8 + 1.2 − 0.9 = −1.5; e to the 1.5 is 4.48; 1 ÷ 5.48 = 0.18, below 0.5: background."
 />
 
 ---
@@ -1999,10 +1999,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A background row gets ŷ = 0.9. What is its loss?"
+  question="A background row gets ŷ = 0.9. What is its loss?"
   :options="['0.11', '0.9', '2.30', '0.1']"
   :correct="2"
-  explanation="For a background row p = 1 − ŷ = 0.1; −ln 0.1 = 2.30."
+  explanation="For a background row p = 1 − ŷ = 0.1; −ln 0.1 = 2.30."
 />
 
 ---
@@ -2010,10 +2010,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="Scores 2.0, 1.0, 0.1 at T = 2. What is the share of the first?"
+  question="Scores 2.0, 1.0, 0.1 at T = 2. What is the share of the first?"
   :options="['0.66', '0.50', '0.33', '0.90']"
   :correct="1"
-  explanation="Halved scores 1.0, 0.5, 0.05: e to these 2.718, 1.649, 1.051; 2.718 ÷ 5.418 = 0.50, down from 0.66 at T = 1."
+  explanation="Halved scores 1.0, 0.5, 0.05: e to these 2.718, 1.649, 1.051; 2.718 ÷ 5.418 = 0.50, down from 0.66 at T = 1."
 />
 
 ---
@@ -2035,7 +2035,7 @@ hideInToc: true
   question="Three words of context get the scores 0, 0 and 3. What are their weights?"
   :options="['0.045, 0.045, 0.909', '0, 0, 1', '0.333 each', '0.25, 0.25, 0.5']"
   :correct="0"
-  explanation="e to the 3 is 20.09 and e to the 0 is 1: 20.09 ÷ 22.09 = 0.909, 1 ÷ 22.09 = 0.045."
+  explanation="e to the 3 is 20.09 and e to the 0 is 1: 20.09 ÷ 22.09 = 0.909, 1 ÷ 22.09 = 0.045."
 />
 
 ---

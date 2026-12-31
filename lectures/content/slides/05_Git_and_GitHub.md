@@ -120,7 +120,7 @@ Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
 
 </div>
 
-<div class="note-text mt-md"><code>fSec</code> counts seconds since 1 January 1970, 00:00 UTC. 32 bits end at 2 147 483 647 s: 19 January 2038.</div>
+<div class="note-text mt-md"><code>fSec</code> counts seconds since 1 January 1970, 00:00 UTC. 32 bits end at 2 147 483 647 s: 19 January 2038.</div>
 
 <!--
 **Say:** line 55 of the file, one line of 271. The count of seconds ran in a box too small for dates after January 2038; the fix makes the box larger. Line 2 of the file names R. Hatcher, 30 September 2001: the class's author widened its counter 25 years later.
@@ -215,7 +215,7 @@ co2-2024/
 
 </div>
 
-<div class="note-text mt-sm">A <strong>script</strong>: a file of commands. <strong>Mean</strong>: the sum ÷ how many, 5095.25 ÷ 12 = 424.60 ppm. <code>.replace</code>: a method of the text, like <code>split</code>.</div>
+<div class="note-text mt-sm">A <strong>script</strong>: a file of commands. <strong>Mean</strong>: the sum ÷ how many, 5095.25 ÷ 12 = 424.60 ppm. <code>.replace</code>: a method of the text, like <code>split</code>.</div>
 
 <!--
 **Say:** every line but one is built as before: the loop over the file, the header line skipped, `split`, `float`, `round`. Line 7 turns `426,91` into the number 426.91: `.replace` swaps the comma for a point, `float` reads it. `parts[1]` is the second piece: Python counts from 0.
@@ -272,7 +272,7 @@ co2_2024_final_v2_corrected.csv
 
 | | |
 |--|--|
-| Do they differ? | Line 7, June: mean 424.60 against 424.83 ppm; both files 194 bytes |
+| Do they differ? | Line 7, June: mean 424.60 against 424.83 ppm; both files 194 bytes |
 | Who, when, why? | Nothing in either file |
 
 </div>
@@ -1240,7 +1240,7 @@ hideInToc: true
 | | |
 |--|--|
 | Changes | `fSec` from `Int_t` (32 bits) to `Long64_t` (64 bits) |
-| Why | the overflow at 2038‑01‑19 03:14:07 UTC |
+| Why | the overflow at 2038-01-19 03:14:07 UTC |
 | Tested | old and new files read by old and new code: five rows |
 | Left open | 32-bit `time_t` platforms; a `UInt_t` setter until 2106 |
 
@@ -1569,7 +1569,7 @@ cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec; …
 | When | written 11–14 December 2026; in `master` since 15 December |
 | Why | a 32-bit count of seconds ends on 19 January 2038 |
 | Who read it first | the reviewer of pull request #24588; 3869 tests, 0 failed |
-| Searched | 99 890 commits, counted on 21 December 2026 |
+| Searched | 99 890 commits, counted on 21 December 2026 |
 
 </div>
 
@@ -1631,7 +1631,7 @@ hideInToc: true
   11\,647 \text{ s} = \text{3 h 14 min 7 s}
 " />
 
-<div class="note-text mt-sm">The first of 8 patterns is 0, so the largest is 7; of 32 bits one is the sign. Counted from 1 January 1970, 00:00 UTC, the last second is 19 January 2038, 03:14:07. One second later: −2 147 483 648 s, 13 December 1901, 20:45:52 UTC.</div>
+<div class="note-text mt-sm">The first of 8 patterns is 0, so the largest is 7; of 32 bits one is the sign. Counted from 1 January 1970, 00:00 UTC, the last second is 19 January 2038, 03:14:07. One second later: −2 147 483 648 s, 13 December 1901, 20:45:52 UTC.</div>
 
 ---
 hideInToc: true
@@ -1656,7 +1656,7 @@ Bisecting: 49991 revisions left to test after this (roughly 16 steps)
 
 </div>
 
-<div class="note-text mt-sm">16 commits: 16 → 8 → 4 → 2 → 1, 4 tests. ROOT: 99 890 → 49 945 → … → 2 → 1, 17 tests. 2¹⁶ = 65 536 is fewer than 99 890; 2¹⁷ = 131 072 is more.</div>
+<div class="note-text mt-sm">16 commits: 16 → 8 → 4 → 2 → 1, 4 tests. ROOT: 99 890 → 49 945 → … → 2 → 1, 17 tests. 2¹⁶ = 65 536 is fewer than 99 890; 2¹⁷ = 131 072 is more.</div>
 
 <!--
 **Say:** the 16 commits are a drawing, not the practice repository: the result is right before commit 11 and wrong from it on. Test 8 (right), 12 (wrong), 10 (right), 11 (wrong). Git counts the first test apart: 1 + 16 = 17.
@@ -1968,9 +1968,9 @@ hideInToc: true
 
 | File | Size | In Git? |
 |--|--|--|
-| `co2_2024.csv` | 194 bytes | yes |
-| NOAA's `co2_mm_mlo.csv` | 38 894 bytes | yes |
-| ROOT's whole history | 1.6 GB on GitHub | it is the repository |
+| `co2_2024.csv` | 194 bytes | yes |
+| NOAA's `co2_mm_mlo.csv` | 38 894 bytes | yes |
+| ROOT's whole history | 1.6 GB on GitHub | it is the repository |
 | A data set of many GB | – | no: its address and checksum in the README |
 
 </div>

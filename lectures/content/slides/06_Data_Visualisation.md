@@ -43,11 +43,11 @@ hideInToc: true
 class: fill
 ---
 
-# 42 439 Daily Maxima in Bins of 1 **°C**
+# 42 439 Daily Maxima in Bins of 1 **°C**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c.svg">
 
-<div class="note-text mt-sm">Mean, the 42 439 values added up ÷ 42 439: 10.4 °C · 1–2 °C: 2016 days · 10–11 °C: 997 · 20–21 °C: 1490</div>
+<div class="note-text mt-sm">Mean, the 42 439 values added up ÷ 42 439: 10.4 °C · 1–2 °C: 2016 days · 10–11 °C: 997 · 20–21 °C: 1490</div>
 
 <!--
 **Ask:** what does the mean, 10.4 °C, leave out that this figure shows?
@@ -64,7 +64,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_series.svg">
 
-<div class="note-text mt-sm">Lowest −27.0 °C, 31 January 1956 · highest 35.4 °C, 13 July 1959 · no values in 1916–1917</div>
+<div class="note-text mt-sm">Lowest −27.0 °C, 31 January 1956 · highest 35.4 °C, 13 July 1959 · no values in 1916–1917</div>
 
 <!--
 **Say:** the yearly cycle, more than a hundred times; the white stripe of 1916–1917; from 2010 the line is broken more and more often: 191 to 304 measured days a year.
@@ -94,7 +94,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_bin.svg">
 
-<div class="note-text mt-sm">A bin: an interval of values, here 1 °C wide. A value on an edge goes to the bin on its right.</div>
+<div class="note-text mt-sm">A bin: an interval of values, here 1 °C wide. A value on an edge goes to the bin on its right.</div>
 
 <!--
 **Say:** each value goes into one bin, 21.8 into the bin "21 to 22"; the bar is as tall as the number of its values. The first three maxima of July 2025: 21.8, 27.3 and 22.9 °C.
@@ -165,7 +165,7 @@ x: daily maximum (°C)
 
 y: days per 1 °C
 
-63 bins from −27 to 36 °C; one is empty
+63 bins from −27 to 36 °C; one is empty
 
 </div>
 
@@ -186,12 +186,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Bins 20–21 and 21–22 °C: 1490 and 1462 days. Days from 20 up to 22 °C?
+Bins 20–21 and 21–22 °C: 1490 and 1462 days. Days from 20 up to 22 °C?
 
 </template>
 <template #answer>
 
-1490 + 1462 = 2952.
+1490 + 1462 = 2952.
 
 </template>
 </QuickCheck>
@@ -206,9 +206,9 @@ hideInToc: true
 class: demo
 ---
 
-# The Bin Width from 10 °C Down to 0.05 **°C**
+# The Bin Width from 10 °C Down to 0.05 **°C**
 
-<div class="note-text">10 °C: one hump · 5 °C: two · 1 °C: 2016 and 1490 days · 0.05 °C from 0 to 2 °C: a comb</div>
+<div class="note-text">10 °C: one hump · 5 °C: two · 1 °C: 2016 and 1490 days · 0.05 °C from 0 to 2 °C: a comb</div>
 
 <BinWidthExplorer :bin="10" src="p07_hist" class="fig-fill mt-sm" />
 
@@ -257,12 +257,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Ten equal bins from the lowest value, −27.0 °C, to the highest, 35.4 °C: how wide is one?
+Ten equal bins from the lowest value, −27.0 °C, to the highest, 35.4 °C: how wide is one?
 
 </template>
 <template #answer>
 
-(35.4 − (−27.0)) ÷ 10 = 6.24 °C.
+(35.4 − (−27.0)) ÷ 10 = 6.24 °C.
 
 </template>
 </QuickCheck>
@@ -277,11 +277,11 @@ hideInToc: true
 class: fill
 ---
 
-# The Same Days in Bins of 1 °C and of 2 **°C**
+# The Same Days in Bins of 1 °C and of 2 **°C**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_bin2.svg">
 
-<div class="note-text mt-sm">Tallest bars: 2016 days per 1 °C · 3873 days per 2 °C. The heights cannot be compared.</div>
+<div class="note-text mt-sm">Tallest bars: 2016 days per 1 °C · 3873 days per 2 °C. The heights cannot be compared.</div>
 
 <!--
 **Ask:** did the cold peak get taller? No: each bar now holds two old bars, 1857 + 2016.
@@ -348,7 +348,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_sample.svg">
 
-<div class="note-text mt-sm">1500 of the 42 439 days: 69 at 1–2 °C, 67 at 20–21 °C, 35 at 10–11 °C.</div>
+<div class="note-text mt-sm">1500 of the 42 439 days: 69 at 1–2 °C, 67 at 20–21 °C, 35 at 10–11 °C.</div>
 
 <!--
 **Say:** a measurement is usually a sample, not the whole; here the whole is known, so the sample can be judged against it. The two peaks are still there, with a ragged edge.
@@ -383,7 +383,7 @@ class: demo
 
 # The Count of One Bin in 200 **Draws**
 
-<div class="note-text">Each draw: 1500 days. The bin 1–2 °C: 69, 69, 74, 69, 90, 77, … · expected 71.3</div>
+<div class="note-text">Each draw: 1500 days. The bin 1–2 °C: 69, 69, 74, 69, 90, 77, … · expected 71.3</div>
 
 <CountAgain src="p07_draws" :bins="[1, 20, 10, 31]" :bin="1" :first="1" :bars="false" class="fig-fill mt-sm" />
 
@@ -459,7 +459,7 @@ A bin holds 36 days. From where to where does its error bar run?
 </template>
 <template #answer>
 
-6 × 6 = 36, so 36 ± 6: from 30 to 42 days.
+6 × 6 = 36, so 36 ± 6: from 30 to 42 days.
 
 </template>
 </QuickCheck>
@@ -478,7 +478,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_widths.svg">
 
-<div class="note-text mt-sm">Narrow bins: long error bars, 24 ± 4.9, a fifth of the count. Wide bins: short ones, and no dip.</div>
+<div class="note-text mt-sm">Narrow bins: long error bars, 24 ± 4.9, a fifth of the count. Wide bins: short ones, and no dip.</div>
 
 <!--
 **Say:** the bin width again, now with bars. At 0.2 °C neighbouring bins jump by about a bar; at 1 °C the peak, 69 ± 8.3, stands clear of the dip, 29 ± 5.4; at 10 °C the bars are short, 480 ± 21.9, and the dip is gone.
@@ -493,7 +493,7 @@ class: demo
 
 # A Pull: Distance from the Expected Count, in **Bars**
 
-<div class="note-text">pull = (count − expected count) ÷ bar · bins of 10 days or more</div>
+<div class="note-text">pull = (count − expected count) ÷ bar · bins of 10 days or more</div>
 
 <PullPanel src="p07_draws" class="fig-fill mt-sm" />
 
@@ -574,7 +574,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Monthly means of the daily maximum. February 1956: −9.1 °C · February 2008: 3.2 °C</div>
+<div class="note-text mt-sm">Monthly means of the daily maximum. February 1956: −9.1 °C · February 2008: 3.2 °C</div>
 
 <!--
 **Say:** a legend lists each colour or shape with a sample; with two lines a name at the line needs no legend. One set of bars needs none either: the axis labels say it.
@@ -636,7 +636,7 @@ Points at the marks 10 and 1000 of a logarithmic axis: how many times larger is 
 </template>
 <template #answer>
 
-Two tenfold steps: 10 × 10 = 100.
+Two tenfold steps: 10 × 10 = 100.
 
 </template>
 </QuickCheck>
@@ -678,8 +678,8 @@ clicks: 1
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
-  hand="42 439 values, the 280 flagged left out; bins of 1 °C; 2016 days at 1–2 °C"
-  machine="42 717, 42 439 and 42 661 values; bins of 2, 1 and 1 °C; all three: two peaks"
+  hand="42 439 values, the 280 flagged left out; bins of 1 °C; 2016 days at 1–2 °C"
+  machine="42 717, 42 439 and 42 661 values; bins of 2, 1 and 1 °C; all three: two peaks"
 />
 
 </div>
@@ -700,15 +700,15 @@ hideInToc: true
 # The Checks on the Machine's **Histograms**
 
 <MachineCheck part="check"
-  verify="the range of the values kept, −27.0 to 35.4 °C; how many were kept"
-  validate="which rows: the 280 flagged values; which bin: 1 °C for a file in steps of 0.1 °C">
+  verify="the range of the values kept, −27.0 to 35.4 °C; how many were kept"
+  validate="which rows: the 280 flagged values; which bin: 1 °C for a file in steps of 0.1 °C">
 
 | Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
-| Range of the values kept | −27.0 to 35.4 °C | the same | the same | the same |
-| Values kept | 42 439 | 42 717 | 42 439 | 42 661 |
+| Range of the values kept | −27.0 to 35.4 °C | the same | the same | the same |
+| Values kept | 42 439 | 42 717 | 42 439 | 42 661 |
 | The flag column: 280 letters | 280 left out | 2 left out | 280 left out | not read: 47 left out by its own rules, and 11 unflagged |
-| Bin width, the file's step 0.1 °C | 1 °C | 2 °C | 1 °C | 1 °C |
+| Bin width, the file's step 0.1 °C | 1 °C | 2 °C | 1 °C | 1 °C |
 
 </MachineCheck>
 
@@ -899,7 +899,7 @@ class: demo
 
 # Maunga Whau as a Surface and as a Contour **Map**
 
-<div class="note-text">87 × 61 heights on a 10 m grid, 94 to 195 m. R's <code>volcano</code>, digitised by Ross Ihaka.</div>
+<div class="note-text">87 × 61 heights on a 10 m grid, 94 to 195 m. R's <code>volcano</code>, digitised by Ross Ihaka.</div>
 
 <TurningSurface src="p07_volcano" question class="fig-fill mt-sm" />
 
@@ -940,13 +940,13 @@ hideInToc: true
 class: fill
 ---
 
-# July Means 2005–2009 as Bars from 0 °C and as **Dots**
+# July Means 2005–2009 as Bars from 0 °C and as **Dots**
 
 <div class="grid-2 gap-md mt-sm">
 
 <div>
 
-## Before: bars from 0 °C
+## Before: bars from 0 °C
 
 <img class="fig fig-fill" src="/figures/viz_p07_july_bars.svg">
 
@@ -962,7 +962,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">27.1 ÷ 21.6 = 1.25 · in kelvin (°C + 273.15): 300.2 ÷ 294.8 = 1.02</div>
+<div class="note-text mt-sm">27.1 ÷ 21.6 = 1.25 · in kelvin (°C + 273.15): 300.2 ÷ 294.8 = 1.02</div>
 
 <!--
 **Say:** the first row of the table: an amount as bars from zero, or as dots. 0 °C is where water freezes, not "no temperature", so a bar from 0 °C has a length without a meaning, and "1.25 times warmer" says nothing about the air; on the kelvin scale, whose zero is the lowest temperature there is, the ratio is 1.02. A dot gives the value a position and claims no length.
@@ -1073,7 +1073,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Histogram: bins of 1 °C, drawn to both sides. Strip: 1500 drawn days, each a point.</div>
+<div class="note-text mt-sm">Histogram: bins of 1 °C, drawn to both sides. Strip: 1500 drawn days, each a point.</div>
 
 <!--
 **Ask:** which of the three shows that the days are two seasons?
@@ -1111,7 +1111,7 @@ class: demo
 
 # Anscombe's Four Tables with the Same **r**
 
-<div class="note-text">Four tables of 11 points: mean of x 9.0, mean of y 7.5, r = 0.82 in all four.</div>
+<div class="note-text">Four tables of 11 points: mean of x 9.0, mean of y 7.5, r = 0.82 in all four.</div>
 
 <DragOneR src="p07_anscombe" class="fig-fill mt-sm" />
 
@@ -1133,7 +1133,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_yearly.svg">
 
-<div class="note-text mt-sm">86 years with 360 or more measured days. Coldest 1980: 8.0 °C · warmest 1934: 12.5 °C · mean 10.3 °C</div>
+<div class="note-text mt-sm">86 years with 360 or more measured days. Coldest 1980: 8.0 °C · warmest 1934: 12.5 °C · mean 10.3 °C</div>
 
 <!--
 **Say:** a time series: each value at its date, a line between neighbours, so a change is read as a slope. The line stops where a year is incomplete.
@@ -1152,7 +1152,7 @@ hideInToc: true
 
 <div class="table-compact">
 
-| Below 0 °C | 0 to 10 °C | 10 to 20 °C | 20 °C and above |
+| Below 0 °C | 0 to 10 °C | 10 to 20 °C | 20 °C and above |
 |--|--|--|--|
 | 16.7% | 32.0% | 28.1% | 23.2% |
 
@@ -1191,9 +1191,9 @@ class: "fill room"
 clicks: 2
 ---
 
-# Days of 20 °C or More: Axis from 88, Then **Zero**
+# Days of 20 °C or More: Axis from 88, Then **Zero**
 
-<AxisStartBars src="p07_warm_days" :start="88" :max="88" :top="100" :stage="$clicks + 1" question="How many times more warm days had 2006 than 2008?" ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
+<AxisStartBars src="p07_warm_days" :start="88" :max="88" :top="100" :stage="$clicks + 1" question="How many times more warm days had 2006 than 2008?" ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
 
 <div v-click class="note-text mt-sm">Bars of 2006 and 2008: 4.5 times apart at 88, 1.08 times at 0. The values: 1.08 times.</div>
 
@@ -1254,7 +1254,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">2007: 46 days · 2005: 65 days, 1.41 times · circle area 2.0 times · lie factor 1.0 ÷ 0.41 = 2.4</div>
+<div class="note-text mt-sm">2007: 46 days · 2005: 65 days, 1.41 times · circle area 2.0 times · lie factor 1.0 ÷ 0.41 = 2.4</div>
 
 <!--
 **Say:** an ice day: a day whose maximum stays below 0 °C. The circle of 2005 says twice as many; the numbers say 41% more: the circle areas of a few minutes ago, in use. Where circles are wanted, the area follows the value.
@@ -1266,7 +1266,7 @@ hideInToc: true
 class: fill
 ---
 
-# Days of 25 °C or More, Added Up and per **Year**
+# Days of 25 °C or More, Added Up and per **Year**
 
 <div class="grid-2 gap-md mt-sm">
 
@@ -1358,7 +1358,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">29 August 2022: 28.1 °C · 30 August to 4 October: no value · 5 October: 14.2 °C</div>
+<div class="note-text mt-sm">29 August 2022: 28.1 °C · 30 August to 4 October: no value · 5 October: 14.2 °C</div>
 
 <!--
 **Ask:** how warm was 15 September 2022 in Vilnius? The left figure says about 22 °C; nobody measured it.
@@ -1380,7 +1380,7 @@ Bars of 50 and 52, the axis from 48: the lie factor?
 </template>
 <template #answer>
 
-Shown (4 − 2) ÷ 2 = 1; data (52 − 50) ÷ 50 = 0.04; 25.
+Shown (4 − 2) ÷ 2 = 1; data (52 − 50) ÷ 50 = 0.04; 25.
 
 </template>
 </QuickCheck>
@@ -1404,10 +1404,10 @@ class: fill
 
 | Choice | Made on |
 |--|--|
-| Values | 42 439 of 42 719, the flagged left out |
-| Bins | 1 °C, ten steps of the file |
-| Axis | days per 1 °C, from zero |
-| Mean 10.4 °C | 997 days at 10–11 °C, between peaks of 2016 and 1490 |
+| Values | 42 439 of 42 719, the flagged left out |
+| Bins | 1 °C, ten steps of the file |
+| Axis | days per 1 °C, from zero |
+| Mean 10.4 °C | 997 days at 10–11 °C, between peaks of 2016 and 1490 |
 
 </div>
 
@@ -1456,11 +1456,11 @@ hideInToc: true
 class: fill
 ---
 
-# What the Bins of 0.1 °C Show About 1900–**1915**
+# What the Bins of 0.1 °C Show About 1900–**1915**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_even_tenths.svg">
 
-<div class="note-text mt-sm">Share of the values that end in an even tenth: 0.66 in 1900, 1.00 in 1905–1910, about 0.5 from 1918. Then the record was kept in steps of 0.2 °C.</div>
+<div class="note-text mt-sm">Share of the values that end in an even tenth: 0.66 in 1900, 1.00 in 1905–1910, about 0.5 from 1918. Then the record was kept in steps of 0.2 °C.</div>
 
 ---
 hideInToc: true
@@ -1469,7 +1469,7 @@ class: demo
 
 # The Twelve Months Behind the Two **Peaks**
 
-<div class="note-text">Monthly means of the daily maximum: January −2.8 °C, July 22.9 °C.</div>
+<div class="note-text">Monthly means of the daily maximum: January −2.8 °C, July 22.9 °C.</div>
 
 <MonthHistograms src="p07_month_hist" class="fig-fill mt-sm" />
 
@@ -1485,7 +1485,7 @@ class: demo
 
 # A Running Mean over 1 to 61 **Days**
 
-<div class="note-text">2008 and 2009: each day −12.9 to 31.0 °C; over 21 days −4.3 to 24.6 °C; over 61 days −1.9 to 23.2 °C.</div>
+<div class="note-text">2008 and 2009: each day −12.9 to 31.0 °C; over 21 days −4.3 to 24.6 °C; over 61 days −1.9 to 23.2 °C.</div>
 
 <SmoothingWindow src="p07_daily" class="fig-fill mt-sm" />
 
@@ -1542,7 +1542,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Monthly means 1991–2009: July 23.8 °C and 57.0 mm. Two y-axes let either scale be stretched to make the lines cross anywhere.</div>
+<div class="note-text mt-sm">Monthly means 1991–2009: July 23.8 °C and 57.0 mm. Two y-axes let either scale be stretched to make the lines cross anywhere.</div>
 
 ---
 hideInToc: true
@@ -1579,7 +1579,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_hexbin.svg">
 
-<div class="note-text mt-sm">41 246 days: the maximum against the maximum of the day before, r = 0.96. A hexagon's shade: its days.</div>
+<div class="note-text mt-sm">41 246 days: the maximum against the maximum of the day before, r = 0.96. A hexagon's shade: its days.</div>
 
 ---
 hideInToc: true
@@ -1614,7 +1614,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The front wedge: 16.7% of the days, 38% of the ink. The bars: 0 to 10 °C, 32.0%, at once.</div>
+<div class="note-text mt-sm">The front wedge: 16.7% of the days, 38% of the ink. The bars: 0 to 10 °C, 32.0%, at once.</div>
 
 ---
 hideInToc: true
@@ -1631,7 +1631,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">2004 → 2007: 10.6 → 11.8 °C, +1.2 °C · 2007 → 2009: −1.0 °C · all 86 complete years: mean 10.3 °C</div>
+<div class="note-text mt-sm">2004 → 2007: 10.6 → 11.8 °C, +1.2 °C · 2007 → 2009: −1.0 °C · all 86 complete years: mean 10.3 °C</div>
 
 ---
 hideInToc: true
@@ -1674,10 +1674,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A rain gauge file writes steps of 0.5 mm. A histogram of its values uses bins of 0.1 mm. What does it show?"
+  question="A rain gauge file writes steps of 0.5 mm. A histogram of its values uses bins of 0.1 mm. What does it show?"
   :options="['The shape of the rainfall, in more detail', 'Four of every five bins empty: the step of the file', 'A smooth density', 'Fewer values than the file holds']"
   :correct="1"
-  explanation="Every value is a multiple of 0.5 mm, so only one bin in five can hold any: a comb that shows how the file was written."
+  explanation="Every value is a multiple of 0.5 mm, so only one bin in five can hold any: a comb that shows how the file was written."
 />
 
 ---
@@ -1685,10 +1685,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A bin 5 °C wide holds 8329 of 42 439 days. What is its density?"
+  question="A bin 5 °C wide holds 8329 of 42 439 days. What is its density?"
   :options="['0.196 per °C', '0.039 per °C', '0.98 per °C', '1666 days per °C']"
   :correct="1"
-  explanation="Share 8329 ÷ 42 439 = 0.196; divided by the width, 0.196 ÷ 5 °C = 0.039 per °C."
+  explanation="Share 8329 ÷ 42 439 = 0.196; divided by the width, 0.196 ÷ 5 °C = 0.039 per °C."
 />
 
 ---
@@ -1699,7 +1699,7 @@ hideInToc: true
   question="A bin holds 225 days. From where to where does its error bar run?"
   :options="['From 220 to 230', 'From 210 to 240', 'From 200 to 250', 'From 112 to 338']"
   :correct="1"
-  explanation="15 × 15 = 225: the bar is 15 days, from 225 − 15 = 210 to 225 + 15 = 240."
+  explanation="15 × 15 = 225: the bar is 15 days, from 225 − 15 = 210 to 225 + 15 = 240."
 />
 
 ---
@@ -1710,7 +1710,7 @@ hideInToc: true
   question="A bin holds 30 days; the expected count is 42. How far is the point from the expected count?"
   :options="['12 bars above', 'About 2.2 bars below', 'About 0.4 bars below', 'Exactly on it']"
   :correct="1"
-  explanation="The bar of 30 is about 5.5 (5.5 × 5.5 = 30). (30 − 42) ÷ 5.5 = −2.2: 2.2 bars below."
+  explanation="The bar of 30 is about 5.5 (5.5 × 5.5 = 30). (30 − 42) ÷ 5.5 = −2.2: 2.2 bars below."
 />
 
 ---
@@ -1721,7 +1721,7 @@ hideInToc: true
   question="Two bars show 80 and 84; the value axis starts at 76. What is the lie factor?"
   :options="['1.05', '2', '10', '20']"
   :correct="3"
-  explanation="Bars of 4 and 8: shown (8 − 4) ÷ 4 = 1; in the data (84 − 80) ÷ 80 = 0.05; 1 ÷ 0.05 = 20."
+  explanation="Bars of 4 and 8: shown (8 − 4) ÷ 4 = 1; in the data (84 − 80) ÷ 80 = 0.05; 1 ÷ 0.05 = 20."
 />
 
 ---
@@ -1729,7 +1729,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A map shows how far each region lies below or above its long-term mean, from −3 to +3 °C. Which palette fits?"
+  question="A map shows how far each region lies below or above its long-term mean, from −3 to +3 °C. Which palette fits?"
   :options="['Qualitative', 'Sequential', 'Diverging, centred on 0', 'A rainbow']"
   :correct="2"
   explanation="A distance from a midpoint, below and above: two hues that meet at 0."

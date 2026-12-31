@@ -6,12 +6,12 @@
    "maker": "the ATLAS collaboration, for the Higgs boson machine-learning challenge (Kaggle, May to September 2014); record title “Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014”",
    "address": "https://opendata.cern.ch/record/328, file atlas-higgs-challenge-2014-v2.csv.gz; DOI 10.7483/OPENDATA.ATLAS.ZBP2.M5T8",
    "licence": "CC0 1.0: “released under the Creative Commons Zero v1.0 Universal license”, with a request to cite the DOI",
-   "size": "818 238 rows × 35 columns; 65 630 848 bytes compressed (checksum adler32:e4717bbe), 195.5 MB as CSV",
+   "size": "818 238 rows × 35 columns; 65 630 848 bytes compressed (checksum adler32:e4717bbe), 195.5 MB as CSV",
    "mark": "−999.0 where a quantity cannot be computed for that collision, in 11 columns (DER_deltaeta_jet_jet: 580 253 rows); 223 574 rows have no mark",
    "checked": "2026-12-17",
    "sha256": "",
    "verify": "Where −999.0 is written down for record 328 (record 329, the challenge's documentation); the citation (Adam-Bourdarios et al., 'Learning to discover: the Higgs boson machine learning challenge'); the file's name, size (page text: one file of 186.5 MiB) and checksum in the page's file list; `-999.0` in the documentation (the record page says 'undefined'); what `Weight` is in the documentation's words",
-   "notes": "Key proposed (the brief names none). Title \"Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014\"; checksum adler32:e4717bbe (the downloaded file gives the same value). The record's page calls 10 of the 35 columns \"undefined if PRI_jet_num ≤ 1\" and nowhere writes −999.0; −999.0 is in the challenge's documentation (record 329). Shown on slides 50, 52, 53 (not on a DataCard); the seminar showcase of record 328 was cut on review. Columns: `EventId`; 30 quantities (13 `DER_…`, 17 `PRI_…`); `Weight`; `Label` (`s` or `b`); `KaggleSet`; `KaggleWeight`. Marks: `DER_mass_MMC` on 124 602 rows (15.2%), the three leading-jet columns on 327 371 (40.0%), the seven two-jet columns on 580 253 (70.9%). KaggleSet t training 250 000 (164 333 b, 85 667 s), b public leaderboard 100 000 (65 975, 34 025), v private leaderboard 450 000, u unused 18 238; all 538 678 background, 279 560 signal. The 100 000 test rows lie singly among the v and u rows from row 250 001 to the end. Record page: `Weight` 'The event weight'; `KaggleWeight` 'Weight normalised within each Kaggle dataset'. Record page read 17 Dec 2026; CERN Open Data's challenge page: May–Sep 2014, 'almost 1,785 teams'. Counts marked (c) = computed/checked. The record page calls 10 of the 35 columns \"undefined if PRI_jet_num ≤ 1\" and nowhere writes −999.0 (P1 brief)."
+   "notes": "Key proposed (the brief names none). Title \"Dataset from the ATLAS Higgs Boson Machine Learning Challenge 2014\"; checksum adler32:e4717bbe (the downloaded file gives the same value). The record's page calls 10 of the 35 columns \"undefined if PRI_jet_num ≤ 1\" and nowhere writes −999.0; −999.0 is in the challenge's documentation (record 329). Shown on slides 50, 52, 53 (not on a DataCard); the seminar showcase of record 328 was cut on review. Columns: `EventId`; 30 quantities (13 `DER_…`, 17 `PRI_…`); `Weight`; `Label` (`s` or `b`); `KaggleSet`; `KaggleWeight`. Marks: `DER_mass_MMC` on 124 602 rows (15.2%), the three leading-jet columns on 327 371 (40.0%), the seven two-jet columns on 580 253 (70.9%). KaggleSet t training 250 000 (164 333 b, 85 667 s), b public leaderboard 100 000 (65 975, 34 025), v private leaderboard 450 000, u unused 18 238; all 538 678 background, 279 560 signal. The 100 000 test rows lie singly among the v and u rows from row 250 001 to the end. Record page: `Weight` 'The event weight'; `KaggleWeight` 'Weight normalised within each Kaggle dataset'. Record page read 17 Dec 2026; CERN Open Data's challenge page: May–Sep 2014, 'almost 1,785 teams'. Counts marked (c) = computed/checked. The record page calls 10 of the 35 columns \"undefined if PRI_jet_num ≤ 1\" and nowhere writes −999.0 (P1 brief)."
   },
   "decks": {
    "p1": {
@@ -25,8 +25,8 @@
     "what": "one row per simulated proton–proton collision as the ATLAS detector would record it; each row labelled signal or background",
     "columns_used": "x₁ = `DER_mass_transverse_met_lep` (the transverse mass, GeV); x₂ = `PRI_tau_pt` (the tau momentum, GeV); `Label`; `KaggleSet`; `Weight` (slides 30–31)",
     "row_verbatim": "100000,138.47,51.655,97.827,…,113.497,0.00081448039868,s,t,0.00265331133733",
-    "notes": "Record page: signal, 'events in which Higgs bosons (with a fixed mass of 125 GeV) were produced'; background, 'other known processes that can produce events with at least one electron or muon and a hadronic tau, mimicking the signal'. Slides say 'training rows' and 'test rows', never the letters (`b` is both test and background). x₁ 0.0 to 968.7, training mean 49.240, s 35.345; x₂ 20.0 to 764.4, mean 38.707, s 22.412. Physics sentence for slide 6 (H → ττ; Z → ττ, top pairs, W + jets; W transverse mass up to ~80 GeV) is verify.",
-    "row_reading": "collision 100000: DER_mass_MMC 138.47 GeV, …, Label s (signal), KaggleSet t (training)",
+    "notes": "Record page: signal, 'events in which Higgs bosons (with a fixed mass of 125 GeV) were produced'; background, 'other known processes that can produce events with at least one electron or muon and a hadronic tau, mimicking the signal'. Slides say 'training rows' and 'test rows', never the letters (`b` is both test and background). x₁ 0.0 to 968.7, training mean 49.240, s 35.345; x₂ 20.0 to 764.4, mean 38.707, s 22.412. Physics sentence for slide 6 (H → ττ; Z → ττ, top pairs, W + jets; W transverse mass up to ~80 GeV) is verify.",
+    "row_reading": "collision 100000: DER_mass_MMC 138.47 GeV, …, Label s (signal), KaggleSet t (training)",
     "use": "card"
    }
   },
@@ -41,41 +41,41 @@
    "maker": "NOAA National Centers for Environmental Information, GHCN-Daily version 3.35, station LH000026730 (Menne et al. 2012)",
    "address": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/LH000026730.csv",
    "licence": "A US government work: no licence named; not CC0. Cite Menne et al. (2012), doi:10.7289/V5D21VHZ, with the access date; “In most cases, electronic downloads of the data are free.”",
-   "size": "16 columns, 51 041 rows (one per day, 1 January 1881 to 24 August 2025), 6.1 MB",
+   "size": "16 columns, 51 041 rows (one per day, 1 January 1881 to 24 August 2025), 6.1 MB",
    "mark": "an empty field for a value not measured; no row for 1790 of the 52 831 days; a quality flag (the second of three flags) on a value that failed a check",
    "checked": "2026-12-17",
    "sha256": "961626c02edd138f946dfa6dca0baee8e3919250fe588d421072fc6472fe8071",
    "verify": "on the build day: NOAA's record gov.noaa.ncdc:C00861 still reads as quoted (\"Use Constraints\", \"Fees\", no WMO Resolution 40 sentence); the file's size and SHA-256 (NOAA rewrites the file; how often: verify); whether the terms of the European Climate Assessment (E) and the All-Russian institute's archive (r) limit passing the file on",
-   "notes": "Address: 200 on 17 Dec 2026; server's Last-Modified 15 Dec 2026. The values reach NOAA from three sources (letters r, E, S in the file). Rule of the file in two places, neither the file: units and flag letters in https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt v3.35 section III (TMAX = Maximum temperature (tenths of degrees C)); order of the three flags in https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/GHCND_documentation.pdf section B. Licence from NOAA's metadata record gov.noaa.ncdc:C00861 (read 17 Dec 2026), quoted as P7 quotes it; no WMO Resolution 40 sentence; the record also states use and liability terms (lecture page). Size in full: 51 041 rows, 16 columns, 6 119 696 bytes, 1 January 1881 to 24 August 2025; plain ASCII, no byte above 7F; 51 042 line ends 0A, no 0D. Columns: STATION, DATE, LATITUDE, LONGITUDE, ELEVATION, NAME, then PRCP, SNWD, TMAX, TMIN, TAVG each followed by its …_ATTRIBUTES. Attributes: three flags separated by commas (measurement, quality, source), each may be empty; all 185 061 filled attributes fields have three places. SHA-256 given abbreviated in the brief. Also shown, with the common rows, on P2's seminar page (Part 3) and used by P6 (licence row), P7, P10. Until the E/r terms are settled, the file stays in data/raw and is not put online by the course or a student's repository. P7 1.1 (lines 49-72). sha256 is the 16-digit prefix the brief prints (line 85). Terms from NOAA's metadata record https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html, read 17 Dec 2026: \"Use Constraints\" gives the full citation (\"Cite as: Menne, Matthew J., [ten more authors] (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date].\"), \"Fees\": \"In most cases, electronic downloads of the data are free.\" The licence row is the same in P1, P6, P7 and P10. The Vilnius values come from three archives, a letter per value: `r` 26 989 (All-Russian Research Institute of Hydrometeorological Information), `E` 11 675 (European Climate Assessment and Dataset), `S` 4055 (Global Summary of the Day). Mark counts: no `TMAX` in 1881–1899, 1916 and 1917, and in each year 2010–2024 on 62 to 174 days; 8322 rows have the field empty; 280 flagged values: `I` 210, `D` 62 (all in 1914), `N` 6, `X` 2. Decks showing the file: P1, P6, P7, P10. Full size 6 119 696 bytes (the 5.8 of P10's first draft was MiB)."
+   "notes": "Address: 200 on 17 Dec 2026; server's Last-Modified 15 Dec 2026. The values reach NOAA from three sources (letters r, E, S in the file). Rule of the file in two places, neither the file: units and flag letters in https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt v3.35 section III (TMAX = Maximum temperature (tenths of degrees C)); order of the three flags in https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/doc/GHCND_documentation.pdf section B. Licence from NOAA's metadata record gov.noaa.ncdc:C00861 (read 17 Dec 2026), quoted as P7 quotes it; no WMO Resolution 40 sentence; the record also states use and liability terms (lecture page). Size in full: 51 041 rows, 16 columns, 6 119 696 bytes, 1 January 1881 to 24 August 2025; plain ASCII, no byte above 7F; 51 042 line ends 0A, no 0D. Columns: STATION, DATE, LATITUDE, LONGITUDE, ELEVATION, NAME, then PRCP, SNWD, TMAX, TMIN, TAVG each followed by its …_ATTRIBUTES. Attributes: three flags separated by commas (measurement, quality, source), each may be empty; all 185 061 filled attributes fields have three places. SHA-256 given abbreviated in the brief. Also shown, with the common rows, on P2's seminar page (Part 3) and used by P6 (licence row), P7, P10. Until the E/r terms are settled, the file stays in data/raw and is not put online by the course or a student's repository. P7 1.1 (lines 49-72). sha256 is the 16-digit prefix the brief prints (line 85). Terms from NOAA's metadata record https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html, read 17 Dec 2026: \"Use Constraints\" gives the full citation (\"Cite as: Menne, Matthew J., [ten more authors] (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date].\"), \"Fees\": \"In most cases, electronic downloads of the data are free.\" The licence row is the same in P1, P6, P7 and P10. The Vilnius values come from three archives, a letter per value: `r` 26 989 (All-Russian Research Institute of Hydrometeorological Information), `E` 11 675 (European Climate Assessment and Dataset), `S` 4055 (Global Summary of the Day). Mark counts: no `TMAX` in 1881–1899, 1916 and 1917, and in each year 2010–2024 on 62 to 174 days; 8322 rows have the field empty; 280 flagged values: `I` 210, `D` 62 (all in 1914), `N` 6, `X` 2. Decks showing the file: P1, P6, P7, P10. Full size 6 119 696 bytes (the 5.8 of P10's first draft was MiB)."
   },
   "decks": {
    "p1": {
-    "what": "One row per day at the Vilnius weather station (54.6331° N, 25.1° E, 156 m): precipitation, snow depth, daily maximum, minimum and mean temperature",
+    "what": "One row per day at the Vilnius weather station (54.6331° N, 25.1° E, 156 m): precipitation, snow depth, daily maximum, minimum and mean temperature",
     "columns_used": "DATE, TMAX, TMAX_ATTRIBUTES, TAVG, TAVG_ATTRIBUTES",
     "row_verbatim": "\"LH000026730\",\"1915-07-31\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",\"    7\",\",,r\",,,\"  204\",\",,E\",\"   95\",\",,E\",\"  159\",\",,r\"",
-    "notes": "Line 12 191 of the file, 31 July 1915: 123 characters, then the line end 0A, 124 bytes; TMAX field characters 83–89, bytes 22 20 20 32 30 34 22, offset 00152E2C. If 123 characters do not fit at 14 px, the card cuts the row to \"LH000026730\",\"1915-07-31\",…,\"  204\",\",,E\",…. No row_reading line is worded in the brief; slide 23's note-text reads: \"The characters 204 are the bytes 32 30 34. That they mean 20.4 °C is not in the file.\" Slide 3, <DataCard set=\"ghcn-vilnius\">; the brief's data script is figures/src/p01_information_and_data.py.",
-    "row_reading": "31 July 1915: `TMAX` `\"  204\"` = 20.4 °C by NOAA's rule (tenths of °C); source E",
+    "notes": "Line 12 191 of the file, 31 July 1915: 123 characters, then the line end 0A, 124 bytes; TMAX field characters 83–89, bytes 22 20 20 32 30 34 22, offset 00152E2C. If 123 characters do not fit at 14 px, the card cuts the row to \"LH000026730\",\"1915-07-31\",…,\"  204\",\",,E\",…. No row_reading line is worded in the brief; slide 23's note-text reads: \"The characters 204 are the bytes 32 30 34. That they mean 20.4 °C is not in the file.\" Slide 3, <DataCard set=\"ghcn-vilnius\">; the brief's data script is figures/src/p01_information_and_data.py.",
+    "row_reading": "31 July 1915: `TMAX` `\"  204\"` = 20.4 °C by NOAA's rule (tenths of °C); source E",
     "use": "card"
    },
    "p7": {
-    "what": "The highest air temperature of each day at the weather station of Vilnius (54.63° N, 25.10° E, 156 m), column `TMAX`, in tenths of °C",
+    "what": "The highest air temperature of each day at the weather station of Vilnius (54.63° N, 25.10° E, 156 m), column `TMAX`, in tenths of °C",
     "columns_used": "`TMAX`, `TMAX_ATTRIBUTES`",
     "row_verbatim": "\"LH000026730\",\"1959-07-13\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",\"    0\",\",,r\",,,\"  354\",\",,r\",\"  223\",\",,r\",\"  292\",\",,r\"",
-    "row_reading": "`  354` is 35.4 °C, the highest value without a flag",
-    "notes": "`TMAX` on 42 719 rows, the first on 1 January 1900; 280 with a letter; 42 439 values used. Mean 10.44 °C, median 10.5 °C, quartiles 1.7 and 19.4 °C. The seeded sample of 1500 days (`numpy.random.default_rng(7)`, 200 calls of `rng.choice(42439, 1500, replace=False)` over the unflagged values in file order) is written by the data script into `p07_draws.json`; not a separate data set.",
+    "row_reading": "`  354` is 35.4 °C, the highest value without a flag",
+    "notes": "`TMAX` on 42 719 rows, the first on 1 January 1900; 280 with a letter; 42 439 values used. Mean 10.44 °C, median 10.5 °C, quartiles 1.7 and 19.4 °C. The seeded sample of 1500 days (`numpy.random.default_rng(7)`, 200 calls of `rng.choice(42439, 1500, replace=False)` over the unflagged values in file order) is written by the data script into `p07_draws.json`; not a separate data set.",
     "use": "card"
    },
    "p10": {
     "what": "one row per day, Vilnius station, 1 January 1881 to 24 August 2025; here the daily mean",
     "columns_used": "`DATE`, `TAVG` (tenths of °C), `TAVG_ATTRIBUTES`",
     "row_verbatim": "\"LH000026730\",\"2024-07-01\",\"54.6331\",\"25.1\",\"156.0\",\"VILNIUS, LH\",,,,,,,,,\"  226\",\"H,,S\"",
-    "row_reading": "1 July 2024: `  226` = 22.6 °C",
+    "row_reading": "1 July 2024: `  226` = 22.6 °C",
     "checked": "2026-12-17",
     "notes": "`TAVG` on 50 814 of 51 041 rows; no quality flag on any `TAVG`; the third attribute names the source: `r` to 31 December 1993, `S` from 1 January 1994 (and on 92 days of 1992) (all (c)). The script records the download date and the checksum, and derives only years up to 2024. Yearly mean: a year counts with at least 350 days; 134 years count (1881–2024). Slide 3, `<DataCard>`.",
     "use": "card"
    },
    "p12": {
-    "notes": "Seminar 11 only: example 2, one Snakemake rule downloads any station (`snakemake -c 1 data/raw/Vilnius.csv`); the Vilnius slope 1991–2024 0.55 °C per decade.",
+    "notes": "Seminar 11 only: example 2, one Snakemake rule downloads any station (`snakemake -c 1 data/raw/Vilnius.csv`); the Vilnius slope 1991–2024 0.55 °C per decade.",
     "verify": "the Vilnius slope 1991–2024 (0.55) from the workflow",
     "use": "seminar"
    },
@@ -102,7 +102,7 @@
    "maker": "NOAA National Centers for Environmental Information, GHCN-Daily (Menne et al. 2012)",
    "address": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
    "licence": "A US government work: no licence named; not CC0. Cite Menne et al. (2012), doi:10.7289/V5D21VHZ, with the access date; “In most cases, electronic downloads of the data are free.”",
-   "size": "133 041 lines of 86 characters, 11 441 526 bytes; ASCII only (the file grows)",
+   "size": "133 041 lines of 86 characters, 11 441 526 bytes; ASCII only (the file grows)",
    "mark": "elevation −999.9 on 4737 lines, 3.6%",
    "checked": "2026-12-17",
    "verify": "on the build day: NOAA's record `gov.noaa.ncdc:C00861` still reads as quoted and has no WMO Resolution 40 sentence; the file's lines, bytes, the line of Vilnius, the 8 breaks of order and the 4737 marks (P6 7.4 items 1-2)",
@@ -120,7 +120,7 @@
     "row_verbatim": "LH000026730  54.6331   25.1000  156.0    VILNIUS                        GSN     26730",
     "verify": "Sovetsk (line 41 647, `LH000026614`) is in Kaliningrad Oblast, on a map at the build",
     "notes": "row_verbatim is line 41 656 (checked). No row_reading worded in the brief. Every slide says \"the 22 stations with the code LH\", never \"the 22 Lithuanian stations\".",
-    "row_reading": "Vilnius: id, latitude 54.6331, longitude 25.1000, elevation 156.0 m, name, GSN, WMO number 26730",
+    "row_reading": "Vilnius: id, latitude 54.6331, longitude 25.1000, elevation 156.0 m, name, GSN, WMO number 26730",
     "use": "card"
    }
   },
@@ -135,38 +135,38 @@
    "maker": "the LHCb collaboration, for the International Masterclasses; record title “LHCb event file for real measurement”",
    "address": "https://opendata.cern.ch/record/401, file MasterclassData.root; DOI 10.7483/OPENDATA.LHCb.E7EJ.JUWR",
    "licence": "CC0 1.0: the record page carries the mark “Creative Commons Zero v1.0 Universal”",
-   "size": "91 583 rows × 4 columns: M (MeV/c²), PT (MeV/c), TAU (ns), IPCHI2 (no unit); 3.9 MB as CSV, 1.3 MB as ROOT",
+   "size": "91 583 rows × 4 columns: M (MeV/c²), PT (MeV/c), TAU (ns), IPCHI2 (no unit); 3.9 MB as CSV, 1.3 MB as ROOT",
    "mark": "−100.0 in TAU, 49 rows; no mark in M, no NaN; what the selection removed is not in the file",
    "checked": "2026-12-17",
    "sha256": "",
    "verify": "Record 401's page on the build day: title, file list, checksum, licence CC0 1.0; that the tree has 91 583 entries (re-read when get_data.py runs); ROOT's count of declared branches (152 by uproot vs 147 in root_to_csv.py); the public address of the CSV; the year of the collisions (2011 vs 2012); whether the masterclass selection (a requirement on PT) is written down anywhere; the ROOT file's SHA-256 (the P11 brief gives it shortened, 8694a2ed…3b039b)",
-   "notes": "Shared with P11 and P13. P2 keeps 'What' among the common rows (coherence fix 3 names five common rows; the card's first row is kept with them). No year on the card: the record names none. No count of the ROOT file's branches on the card (D2): uproot 5.7.7 counts 152 branches, 4 filled (float32 D0_MM, D0_PT, D0_TAU, D0_MINIPCHI2), 148 empty; root_to_csv.py's docstring says 147. Licence opened for the P11 brief on 17 Dec 2026 (P2's own fetch met a 504). Units keep their solidus (MeV/c²). Two forms: MasterclassData.root at …/record/401/files/MasterclassData.root; D0_KPi.csv, its four filled columns as text, written by lectures/workbook/docs/data/root_to_csv.py and served from the workbook's data/ folder. root_to_csv.py says \"-100 = invalid\". CSV: 91 584 line ends (LF, no CR), header 16 bytes. Every one of the 366 332 text values is the shortest decimal text of the float32 in the ROOT file, same row order. Licence: the record page carries the mark \"Creative Commons Zero v1.0 Universal\" (opened); the `license` field of the record's metadata is empty. `MasterclassData.root` 1 289 541 bytes, sha256 `8694a2ed…3b039b` (abbreviated in the brief; equal to the one in `root_to_csv.py`). CSV written from the ROOT file by `lectures/workbook/docs/data/root_to_csv.py`. No count of the ROOT file's columns or branches on any card (P2 D2). Record published 2014, names no year of data taking: no year on the card in any deck. Metadata gives \"about 60k events\" and `number_events` 53 948; slides say \"candidates\" and \"rows\", never \"events\". Shared with P2 and P13. Opened by P11 on 17 Dec 2026 (its D7). File `MasterclassData.root`, 1 289 541 bytes; the `license` field of the record's metadata is empty. D0_KPi.csv is its four filled columns written as text by lectures/workbook/docs/data/root_to_csv.py, served from the workbook's data/ folder. No year and no branch count on the card: the year is said only in slide 54's **If asked:** ('during 2011 data taking' on the portal's masterclass page; 'the LHCb 2012 data set' in LHCb's proceedings). Common rows are written once in the shared brief for P2, P11, P13. Portal: candidates 'pre-selected using loose criteria', mass range 1816–1914 MeV, no requirement on `PT`. Sizes: CSV 3 926 142 bytes, ROOT 1 289 541 bytes."
+   "notes": "Shared with P11 and P13. P2 keeps 'What' among the common rows (coherence fix 3 names five common rows; the card's first row is kept with them). No year on the card: the record names none. No count of the ROOT file's branches on the card (D2): uproot 5.7.7 counts 152 branches, 4 filled (float32 D0_MM, D0_PT, D0_TAU, D0_MINIPCHI2), 148 empty; root_to_csv.py's docstring says 147. Licence opened for the P11 brief on 17 Dec 2026 (P2's own fetch met a 504). Units keep their solidus (MeV/c²). Two forms: MasterclassData.root at …/record/401/files/MasterclassData.root; D0_KPi.csv, its four filled columns as text, written by lectures/workbook/docs/data/root_to_csv.py and served from the workbook's data/ folder. root_to_csv.py says \"-100 = invalid\". CSV: 91 584 line ends (LF, no CR), header 16 bytes. Every one of the 366 332 text values is the shortest decimal text of the float32 in the ROOT file, same row order. Licence: the record page carries the mark \"Creative Commons Zero v1.0 Universal\" (opened); the `license` field of the record's metadata is empty. `MasterclassData.root` 1 289 541 bytes, sha256 `8694a2ed…3b039b` (abbreviated in the brief; equal to the one in `root_to_csv.py`). CSV written from the ROOT file by `lectures/workbook/docs/data/root_to_csv.py`. No count of the ROOT file's columns or branches on any card (P2 D2). Record published 2014, names no year of data taking: no year on the card in any deck. Metadata gives \"about 60k events\" and `number_events` 53 948; slides say \"candidates\" and \"rows\", never \"events\". Shared with P2 and P13. Opened by P11 on 17 Dec 2026 (its D7). File `MasterclassData.root`, 1 289 541 bytes; the `license` field of the record's metadata is empty. D0_KPi.csv is its four filled columns written as text by lectures/workbook/docs/data/root_to_csv.py, served from the workbook's data/ folder. No year and no branch count on the card: the year is said only in slide 54's **If asked:** ('during 2011 data taking' on the portal's masterclass page; 'the LHCb 2012 data set' in LHCb's proceedings). Common rows are written once in the shared brief for P2, P11, P13. Portal: candidates 'pre-selected using loose criteria', mass range 1816–1914 MeV, no requirement on `PT`. Sizes: CSV 3 926 142 bytes, ROOT 1 289 541 bytes."
   },
   "decks": {
    "p2": {
     "what": "pairs of a kaon and a pion recorded by LHCb: candidates for the decay D⁰ → K⁻π⁺",
     "columns_used": "all four: M (mass of the pair, MeV/c²), PT (MeV/c), TAU (ns), IPCHI2 (no unit)",
     "row_verbatim": "1880.649,3000.9534,0.00041271152,1299.1675",
-    "notes": "The first row; header M,PT,TAU,IPCHI2. Slide 3, 'The Data: K⁻π⁺ Pairs from LHCb'. Note's Say: each row is one pair of particles found together; four numbers were kept for it. 91 583 rows, four numbers each. If asked: the mass peaks at 1865 MeV/c², the D⁰; -100.0 marks a decay time that could not be computed. The brief words no row_reading line.",
-    "row_reading": "M 1880.649 MeV/c², PT 3000.9534 MeV/c, TAU 0.00041271152 ns, IPCHI2 1299.1675",
+    "notes": "The first row; header M,PT,TAU,IPCHI2. Slide 3, 'The Data: K⁻π⁺ Pairs from LHCb'. Note's Say: each row is one pair of particles found together; four numbers were kept for it. 91 583 rows, four numbers each. If asked: the mass peaks at 1865 MeV/c², the D⁰; -100.0 marks a decay time that could not be computed. The brief words no row_reading line.",
+    "row_reading": "M 1880.649 MeV/c², PT 3000.9534 MeV/c, TAU 0.00041271152 ns, IPCHI2 1299.1675",
     "use": "card"
    },
    "p11": {
     "what": "91 583 candidates: pairs of a kaon (K⁻) and a pion (π⁺) from proton–proton collisions at the LHC, one row per pair",
     "columns_used": "`M` mass of the pair, MeV/c²; `PT` momentum across the beam, MeV/c; `TAU` decay time, ns; `IPCHI2` how far the pair's path passes from the collision point, in uncertainties, squared",
     "row_verbatim": "1880.649,3000.9534,0.00041271152,1299.1675",
-    "row_reading": "a pair of mass 1880.649 MeV/c²",
+    "row_reading": "a pair of mass 1880.649 MeV/c²",
     "checked": "2026-12-17",
     "verify": "row_reading is not worded in the brief (proposed here from the columns: `M`, `PT` MeV/c, `TAU` ns, `IPCHI2`)",
-    "notes": "Columns: `M` mass of the pair, MeV/c²; `PT` momentum across the beam, MeV/c; `TAU` decay time, ns; `IPCHI2`, no unit. Slide 3, `<DataCard>` (adapt of L09 \"The Data: K⁻π⁺ Pairs from LHCb\"). Mass range 1766.2 to 2453.7 MeV/c²; 84 680 rows in 1820–1910 (the fit's range).",
+    "notes": "Columns: `M` mass of the pair, MeV/c²; `PT` momentum across the beam, MeV/c; `TAU` decay time, ns; `IPCHI2`, no unit. Slide 3, `<DataCard>` (adapt of L09 \"The Data: K⁻π⁺ Pairs from LHCb\"). Mass range 1766.2 to 2453.7 MeV/c²; 84 680 rows in 1820–1910 (the fit's range).",
     "use": "card"
    },
    "p13": {
     "what": "pairs of a kaon and a pion recorded by LHCb: candidates for the decay D⁰ → K⁻π⁺",
     "columns_used": "M, PT",
     "row_verbatim": "1880.649,3000.9534,0.00041271152,1299.1675",
-    "notes": "The card lights the row of `PT`. Mass window 1841–1889 and sidebands 1816–1836, 1894–1914 are P11's, so one D⁰ yield (21 735) in both decks. Slide 25: 69 candidates have `PT` below 2500 MeV/c (68 between 2250 and 2500, one at 755.3), 25 184 between 2500 and 2750: a selection leaves no mark. Answer slide and slide 51 label: 'LHCb masterclass file'.",
-    "row_reading": "M 1880.649 MeV/c², PT 3000.9534 MeV/c",
+    "notes": "The card lights the row of `PT`. Mass window 1841–1889 and sidebands 1816–1836, 1894–1914 are P11's, so one D⁰ yield (21 735) in both decks. Slide 25: 69 candidates have `PT` below 2500 MeV/c (68 between 2250 and 2500, one at 755.3), 25 184 between 2500 and 2750: a selection leaves no mark. Answer slide and slide 51 label: 'LHCb masterclass file'.",
+    "row_reading": "M 1880.649 MeV/c², PT 3000.9534 MeV/c",
     "use": "card"
    }
   },
@@ -182,11 +182,11 @@
    "maker": "collected by Jim Dumoulin, Kennedy Space Center; contributed to the Internet Traffic Archive by Martin Arlitt and Carey Williamson, University of Saskatchewan",
    "address": "page https://ita.ee.lbl.gov/html/contrib/NASA-HTTP.html; file https://ita.ee.lbl.gov/traces/NASA_access_log_Jul95.gz",
    "licence": "“The traces may be freely redistributed.” and “Please do not however attempt any analysis beyond general traffic patterns.”",
-   "size": "1 891 714 requests, one a line, and a piece of 8 bytes; 205 242 368 bytes; 20 676 672 bytes as .gz",
+   "size": "1 891 714 requests, one a line, and a piece of 8 bytes; 205 242 368 bytes; 20 676 672 bytes as .gz",
    "mark": "- for an unknown reply size, on 19 726 requests. Nothing marks the end: the file stops in the middle of a line on 28 July, where its description says 31 July",
    "checked": "2026-12-17",
    "sha256": "199109ed0f273e095da6ccd5fc9dc4cd8bb58daa06d62135e62090fea9d27488",
-   "notes": "Key proposed (the brief names none). The brief's row is 'Terms' (the page's words, verbatim). Both addresses 200 on 17 Dec 2026; the page itself links ftp://. sha256 is of the .gz; unpacked: 96551161b5bdcaacbc3c17fa108191c478fb35dfe87895c16e34a8f6552bf29a; CRC-32 stored in the .gz 6656c0d8. The piece after the last 0A: alyssa.p, 8 bytes. Data script figures/src/p03_data.py fetches the .gz into a cache outside the repository (never committed) and checks its SHA-256.",
+   "notes": "Key proposed (the brief names none). The brief's row is 'Terms' (the page's words, verbatim). Both addresses 200 on 17 Dec 2026; the page itself links ftp://. sha256 is of the .gz; unpacked: 96551161b5bdcaacbc3c17fa108191c478fb35dfe87895c16e34a8f6552bf29a; CRC-32 stored in the .gz 6656c0d8. The piece after the last 0A: alyssa.p, 8 bytes. Data script figures/src/p03_data.py fetches the .gz into a cache outside the repository (never committed) and checks its SHA-256.",
    "verify": "The address and the terms of the archive on the day of the lecture; the SHA-256 of the .gz against 199109ed…9d27488; the page's sentences still there"
   },
   "decks": {
@@ -194,8 +194,8 @@
     "what": "every request the web server answered, one line per request, 1 July 00:00:01 to 28 July 13:32:25",
     "columns_used": "host · two fields that are - on every line · time with the zone -0400 · request in quotes · status · bytes of the reply",
     "row_verbatim": "199.72.81.55 - - [01/Jul/1995:00:00:01 -0400] \"GET /history/apollo/ HTTP/1.0\" 200 6245",
-    "notes": "The brief's 'Columns' row lists all fields of a line; the deck uses all of them. Line 1: 86 characters and 0A = 87 bytes. The brief words no row_reading line.",
-    "row_reading": "a request from 199.72.81.55 at 00:00:01 on 1 July 1995 (−0400), answered 200, 6245 bytes",
+    "notes": "The brief's 'Columns' row lists all fields of a line; the deck uses all of them. Line 1: 86 characters and 0A = 87 bytes. The brief words no row_reading line.",
+    "row_reading": "a request from 199.72.81.55 at 00:00:01 on 1 July 1995 (−0400), answered 200, 6245 bytes",
     "use": "card"
    }
   }
@@ -206,25 +206,25 @@
    "maker": "C. D. Keeling, Scripps Institution of Oceanography, March 1958 to April 1974; NOAA Global Monitoring Laboratory since May 1974 (the file's header)",
    "address": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
    "licence": "“made freely available to the public and the scientific community” (the file's header); NOAA asks for a citation",
-   "size": "867 lines: 41 starting #, 1 header, 825 months (March 1958 to November 2026); 38 894 bytes",
+   "size": "867 lines: 41 starting #, 1 header, 825 months (March 1958 to November 2026); 38 894 bytes",
    "mark": "−1 in ndays (195 rows), −9.99 in sdev (196 rows), −0.99 in unc (194 rows); never in average",
    "checked": "2026-12-21",
    "sha256": "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6",
    "verify": "NOAA's citation text and terms on https://gml.noaa.gov/ccgg/trends/; the file on the build day (rows, last month, the yearly mean of 2025, every number reprinted)",
-   "notes": "Shared with P5's card; P5 takes this licence row (the file header's own words). Maker from the file's header. Address 200 on 17 and 21 Dec 2026. Size: LF line ends; one row is added a month. Rebuilt for P4 on 21 Dec 2026 from the file that says 'File Creation: Wed Dec 16 14:31:02 2026' (the fetch of 17 Dec had 40 # lines and 824 months; NOAA's December file adds a line to the terms, November 2026, and revises some monthly means in the second decimal; the yearly means of 1959, 1969, 2015 and 2025 are unchanged). Citation asked on gml.noaa.gov/ccgg/trends/data.html: 'Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).' Columns: year, month, decimal date, average, deseasonalized, ndays, sdev, unc. The header's rule for the marks, lines 33–35 (32–34 in the fetch of 17 Dec): '# Missing months have been interpolated, for NOAA data indicated by negative stdev' / '# and uncertainty. We have no information for SIO data about Ndays, stdv, unc' / '# so that they are also indicated by negative numbers'. The deck shows the numbers of one fetch and names its date on the data card. Data script figures/src/data2027/p4_04_python_and_environments.py → lectures/content/data2027/p4.json and p4_co2.json. P5 1.1 B (lines 133-147): the common rows are written once by the shared datasets brief from P4's entry and read the same in P4 and P5 (P7 For the Curious 6 takes its source line from them too). P5 states them as P4's, computed; no check date given in P5. No entry `co2-2024-table` (line 293)."
+   "notes": "Shared with P5's card; P5 takes this licence row (the file header's own words). Maker from the file's header. Address 200 on 17 and 21 Dec 2026. Size: LF line ends; one row is added a month. Rebuilt for P4 on 21 Dec 2026 from the file that says 'File Creation: Wed Dec 16 14:31:02 2026' (the fetch of 17 Dec had 40 # lines and 824 months; NOAA's December file adds a line to the terms, November 2026, and revises some monthly means in the second decimal; the yearly means of 1959, 1969, 2015 and 2025 are unchanged). Citation asked on gml.noaa.gov/ccgg/trends/data.html: 'Dr. Xin Lan, NOAA/GML (gml.noaa.gov/ccgg/trends/) and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu/).' Columns: year, month, decimal date, average, deseasonalized, ndays, sdev, unc. The header's rule for the marks, lines 33–35 (32–34 in the fetch of 17 Dec): '# Missing months have been interpolated, for NOAA data indicated by negative stdev' / '# and uncertainty. We have no information for SIO data about Ndays, stdv, unc' / '# so that they are also indicated by negative numbers'. The deck shows the numbers of one fetch and names its date on the data card. Data script figures/src/data2027/p4_04_python_and_environments.py → lectures/content/data2027/p4.json and p4_co2.json. P5 1.1 B (lines 133-147): the common rows are written once by the shared datasets brief from P4's entry and read the same in P4 and P5 (P7 For the Curious 6 takes its source line from them too). P5 states them as P4's, computed; no check date given in P5. No entry `co2-2024-table` (line 293)."
   },
   "decks": {
    "p4": {
     "what": "CO₂ in dry air at Mauna Loa Observatory, Hawaii, one value a month, in ppm (molecules of CO₂ per million molecules of air)",
     "columns_used": "year, average, sdev; ndays in quick check 9",
     "row_verbatim": "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99",
-    "notes": "Line 43, March 1958, 315.71 ppm. Slide 3 'The Data: Mauna Loa Monthly CO₂': the five rows and the first row verbatim; numbers 867 lines = 41 + 1 + 825; marks −1, −9.99, −0.99; Do: point at -9.99 in the row. The brief words no row_reading line.",
+    "notes": "Line 43, March 1958, 315.71 ppm. Slide 3 'The Data: Mauna Loa Monthly CO₂': the five rows and the first row verbatim; numbers 867 lines = 41 + 1 + 825; marks −1, −9.99, −0.99; Do: point at -9.99 in the row. The brief words no row_reading line.",
     "row_reading": "March 1958: 315.71 ppm; sdev −9.99, the mark for “not measured”",
     "use": "card"
    },
    "p5": {
     "what": "the twelve monthly mean CO₂ concentrations of 2024 at Mauna Loa, a nine-line script that averages them, a README",
-    "columns_used": "`year`, `month`, `average` of the twelve rows of 2024, saved as `month;co2_ppm` (`;` between columns, a decimal comma): 13 lines, 194 bytes",
+    "columns_used": "`year`, `month`, `average` of the twelve rows of 2024, saved as `month;co2_ppm` (`;` between columns, a decimal comma): 13 lines, 194 bytes",
     "row_verbatim": "2024-06;426,91",
     "notes": "Saved by a spreadsheet set to Lithuanian; the file is `data/raw/co2_2024.csv` of the practice repository `co2-2024`; the export is made for real when built. None of the marks falls in the twelve rows used (each month has 18 to 29 measured days). Sum 5095.25, mean 424.60 ppm; with June typed as `429,61`, mean 424.83 ppm. git hash-object 6c0d1c063f734e0814164f4f620c219269867ec5 (426,91) / 28bc89882b2cb6f4d36df41d411ad0f673566814 (429,61). No row_reading worded in the brief.",
     "row_reading": "June 2024: 426.91 ppm, with ; between the columns and a decimal comma",
@@ -248,18 +248,18 @@
    "maker": "the ROOT team at CERN and its contributors; 720 authors by GitHub's count (anonymous ones included)",
    "address": "github.com/root-project/root",
    "licence": "LGPL 2.1 or later (file `LICENSE`)",
-   "size": "one commit = id, author, date, message, lines changed; 99 890 commits on `master` on 21 Dec 2026; 1.6 GB on GitHub; 1653 forks",
+   "size": "one commit = id, author, date, message, lines changed; 99 890 commits on `master` on 21 Dec 2026; 1.6 GB on GitHub; 1653 forks",
    "mark": "a change that was never committed is not in it; the oldest commit names its author “Unknown Author”",
    "checked": "2026-12-21",
    "verify": "the maker wording; `git rev-list --count master` on a clone (grows by about 10 a day): recount on the build day and print the date of the count",
-   "notes": "P5 1.1 A (lines 45-117). Computed with GitHub's API on 17 Dec 2026 and again on 21 Dec 2026 (figures/src/data2027/p5_05_git_and_github.py, cache p5/2026-12-21): 99 811 → 99 890 commits, 1645 → 1653 forks, 718 → 720 contributor entries (accounts plus anonymous e-mail entries, not people). For reading only; nobody in the room clones it. First commit `16d6408`, 16 May 2000, author \"Unknown Author\", \"New repository initialized by cvs2svn.\"; 10.3 commits a day. Key `root-history` named by the brief (line 295)."
+   "notes": "P5 1.1 A (lines 45-117). Computed with GitHub's API on 17 Dec 2026 and again on 21 Dec 2026 (figures/src/data2027/p5_05_git_and_github.py, cache p5/2026-12-21): 99 811 → 99 890 commits, 1645 → 1653 forks, 718 → 720 contributor entries (accounts plus anonymous e-mail entries, not people). For reading only; nobody in the room clones it. First commit `16d6408`, 16 May 2000, author \"Unknown Author\", \"New repository initialized by cvs2svn.\"; 10.3 commits a day. Key `root-history` named by the brief (line 295)."
   },
   "decks": {
    "p5": {
     "what": "every change to the source of ROOT, CERN's data-analysis framework, since 16 May 2000",
     "columns_used": "the commit `cc20cb7`: id, author, dates, message, 4 files, +271 −35",
     "row_verbatim": "cc20cb7f84 [core] Fix Y2038 overflow in TTimeStamp",
-    "verify": "the zone `git show` prints is the author's, −0600 (04:12:27 = 10:12:27 UTC)",
+    "verify": "the zone `git show` prints is the author's, −0600 (04:12:27 = 10:12:27 UTC)",
     "notes": "row_verbatim is as `git log --oneline` prints it on a clone of 21 Dec 2026, Git 2.56.1 and 2.47.3: 10 digits (GitHub's pages show 7). columns_used and row_reading are not worded as card fields in the brief (proposed here from 1.1 A). The commit: Robert Hatcher, written 11-14 Dec, in `master` 15 Dec 2026 10:12 UTC (squash merge of PR #24588, 7 commits); line 55 of `core/base/inc/TTimeStamp.h`, `Int_t  fSec;` → `Long64_t fSec;`.",
     "row_reading": "commit cc20cb7: the first 10 of its id's 40 hexadecimal digits, then its message",
     "use": "card"
@@ -320,7 +320,7 @@
   }
  },
  "lhcb-figure-p7": {
-  "name": "LHCb: prompt charged-particle production in pp collisions at 13 TeV, one figure (P7's CERN link)",
+  "name": "LHCb: prompt charged-particle production in pp collisions at 13 TeV, one figure (P7's CERN link)",
   "common": {
    "maker": "LHCb collaboration, LHCb-PAPER-2021-010, JHEP 01 (2022) 166, arXiv:2107.10090, doi:10.1007/JHEP01(2022)166",
    "address": "https://lhcbproject.web.cern.ch/Publications/LHCbProjectPublic/LHCb-PAPER-2021-010.html",
@@ -363,14 +363,14 @@
    "maker": "R's `volcano`, digitised by Ross Ihaka",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/volcano.csv",
    "licence": "part of R's datasets package (R Core Team, GPL 2 or later); “These data should not be regarded as accurate.” (volcano.Rd)",
-   "size": "87 × 61 heights",
+   "size": "87 × 61 heights",
    "mark": "",
    "verify": "the licence line",
    "notes": "P7 gallery, slide 42 (line 197); source line only, no DataCard."
   },
   "decks": {
    "p7": {
-    "what": "87 × 61 heights of Maunga Whau (slide 42)",
+    "what": "87 × 61 heights of Maunga Whau (slide 42)",
     "use": "source line"
    }
   }
@@ -399,11 +399,11 @@
    "maker": "Kristen Gorman and the Palmer Station LTER programme (Gorman, Williams and Fraser 2014); packaged by Horst, Hill and Gorman, `palmerpenguins`, 2020",
    "address": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv",
    "licence": "CC0 (the package README, read 17 Dec 2026)",
-   "size": "344 rows, 8 columns; 15 241 bytes",
+   "size": "344 rows, 8 columns; 15 241 bytes",
    "mark": "the text `NA`: 19 cells in 11 rows",
    "checked": "2026-12-17",
    "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
-   "notes": "P8 1.1 (lines 50-75). Full maker row as the brief has it: \"Kristen Gorman and the Palmer Station Long Term Ecological Research programme (Gorman, Williams and Fraser, PLoS ONE 9(3): e90081, 2014); packaged by Allison Horst, Alison Hill and Kristen Gorman, `palmerpenguins`, 2020, doi:10.5281/zenodo.3960218\". Project page https://allisonhorst.github.io/palmerpenguins/ (200). The reasons for the `NA` come from the raw table of the same package (`…/inst/extdata/penguins_raw.csv`, 53 098 bytes, 344 rows, 17 columns, column `Comments`), cited on slide 9, not introduced as a second data set; it also shows 172 nests of two adults, every row `Stage` = \"Adult, 1 Egg Stage\" (slides 44, 58)."
+   "notes": "P8 1.1 (lines 50-75). Full maker row as the brief has it: \"Kristen Gorman and the Palmer Station Long Term Ecological Research programme (Gorman, Williams and Fraser, PLoS ONE 9(3): e90081, 2014); packaged by Allison Horst, Alison Hill and Kristen Gorman, `palmerpenguins`, 2020, doi:10.5281/zenodo.3960218\". Project page https://allisonhorst.github.io/palmerpenguins/ (200). The reasons for the `NA` come from the raw table of the same package (`…/inst/extdata/penguins_raw.csv`, 53 098 bytes, 344 rows, 17 columns, column `Comments`), cited on slide 9, not introduced as a second data set; it also shows 172 nests of two adults, every row `Stage` = \"Adult, 1 Egg Stage\" (slides 44, 58)."
   },
   "decks": {
    "p8": {
@@ -411,8 +411,8 @@
     "columns_used": "`species`, `island`, `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, `body_mass_g`, `sex`, `year`",
     "row_verbatim": "Adelie,Torgersen,39.1,18.7,181,3750,male,2007",
     "row_verbatim_2": "Adelie,Torgersen,NA,NA,NA,NA,NA,2007",
-    "notes": "Two rows shown verbatim on the data slide (row 1 and row 4). No row_reading worded in the brief; slide 5's diagram gives row 1's values 39.1 mm, 18.7 mm, 181 mm, 3750 g. Slide 3 caption: \"A sample: the 344 birds in the table, of all that nest on the three islands.\"",
-    "row_reading": "an Adelie on Torgersen: bill 39.1 mm long and 18.7 mm deep, flipper 181 mm, 3750 g, male, 2007",
+    "notes": "Two rows shown verbatim on the data slide (row 1 and row 4). No row_reading worded in the brief; slide 5's diagram gives row 1's values 39.1 mm, 18.7 mm, 181 mm, 3750 g. Slide 3 caption: \"A sample: the 344 birds in the table, of all that nest on the three islands.\"",
+    "row_reading": "an Adelie on Torgersen: bill 39.1 mm long and 18.7 mm deep, flipper 181 mm, 3750 g, male, 2007",
     "use": "card"
    }
   }
@@ -433,7 +433,7 @@
     "use": "source line"
    }
   },
-  "kind": "published 2 × 2 table, not a file"
+  "kind": "published 2 × 2 table, not a file"
  },
  "ucb-admissions-1973": {
   "name": "UC Berkeley graduate admissions, 1973",
@@ -441,7 +441,7 @@
    "maker": "Bickel, Hammel and O'Connell, Science 187 (1975) 398–404; R's `UCBAdmissions`, via Rdatasets",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/UCBAdmissions.csv",
    "licence": "no licence stated for the data; Rdatasets README: “My understanding is that these datasets are free to re-distribute” (read 17 Dec 2026)",
-   "size": "24 rows, 5 columns: `rownames`, `Admit`, `Gender`, `Dept`, `Freq`; 4526 applicants; 590 bytes",
+   "size": "24 rows, 5 columns: `rownames`, `Admit`, `Gender`, `Dept`, `Freq`; 4526 applicants; 590 bytes",
    "mark": "no mark; the departments are letters A to F, and the university's other departments are not in the table",
    "checked": "2026-12-17",
    "sha256": "92ae5a362fd3a09847ee388823286381b847b48fd1c9a1eca387c987a1b5eba3",
@@ -465,10 +465,10 @@
    "maker": "A. A. Michelson, US Naval Academy, Astronomical Papers of the American Ephemeris and Nautical Almanac 1 (1882) 109; the five blocks of 20 runs drawn by S. M. Stigler, Annals of Statistics 5 (1977) 1055; R's `morley`",
    "address": "https://vincentarelbundock.github.io/Rdatasets/csv/datasets/morley.csv",
    "licence": "measurements of 1879, public domain; R's `datasets` package is GPL",
-   "size": "`Expt` 1–5 (five blocks of 20 runs in a row), `Run` 1–20, `Speed` in km/s minus 299 000; 100 rows in time order",
+   "size": "`Expt` 1–5 (five blocks of 20 runs in a row), `Run` 1–20, `Speed` in km/s minus 299 000; 100 rows in time order",
    "mark": "no mark: every row has a value. The file does not say that the speeds are in air, nor which corrections were applied",
    "checked": "2026-12-17",
-   "notes": "Address returned 200 on 17 Dec 2026. `Speed` + 299 000 equals the column \"Velocity of light in air\" of Michelson's table (Project Gutenberg #11753), row by row. Each row is one set of ten readings; mirrors 1986.23 ft = 605.4 m apart. The blocks are Stigler's division (HistData help page), not Michelson's experiments; two block boundaries fall inside a day. Three values for light in air on the file's scale, 299 700.5 to 299 734.5 km/s (the highest from the MASS `michelson` and HistData `Michelson` help pages); derivations in lectures/workbook/docs/lectures/lecture_8.md. The volume's title page says 1882; Newcomb's note before Michelson's part is dated 20 February 1880. Data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py."
+   "notes": "Address returned 200 on 17 Dec 2026. `Speed` + 299 000 equals the column \"Velocity of light in air\" of Michelson's table (Project Gutenberg #11753), row by row. Each row is one set of ten readings; mirrors 1986.23 ft = 605.4 m apart. The blocks are Stigler's division (HistData help page), not Michelson's experiments; two block boundaries fall inside a day. Three values for light in air on the file's scale, 299 700.5 to 299 734.5 km/s (the highest from the MASS `michelson` and HistData `Michelson` help pages); derivations in lectures/workbook/docs/lectures/lecture_8.md. The volume's title page says 1882; Newcomb's note before Michelson's part is dated 20 February 1880. Data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py."
   },
   "decks": {
    "p9": {
@@ -477,7 +477,7 @@
     "row_verbatim": "001,1,1,850",
     "row_reading": "850 means 299 850 km/s",
     "use": "card",
-    "notes": "Slide 3. Mean 852.4, s = 79.01, s ÷ √100 = 7.90 (computed)."
+    "notes": "Slide 3. Mean 852.4, s = 79.01, s ÷ √100 = 7.90 (computed)."
    }
   }
  },
@@ -490,15 +490,15 @@
    "size": "particles in an interval (0 to 14); number of intervals; 15 rows; 2608 intervals, 10 097 particles",
    "mark": "no mark. The 0 beside 12 particles is a count of zero, not a missing value",
    "checked": "2026-12-17",
-   "notes": "Not on Rdatasets: the table is typed into the data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py, checked entry by entry against the scan (p. 701), with the four parts I–IV and their printed totals. Setup from the paper: polonium on a disk in an exhausted tube closed by a zinc sulphide screen; scintillations counted through a microscope on about 1 mm² and recorded on a chronograph tape by a hand key; 5 days; intervals of 7.5 s. The paper does not say which author counted."
+   "notes": "Not on Rdatasets: the table is typed into the data script figures/src/data2027/p9_09_uncertainty_of_a_measurement.py, checked entry by entry against the scan (p. 701), with the four parts I–IV and their printed totals. Setup from the paper: polonium on a disk in an exhausted tube closed by a zinc sulphide screen; scintillations counted through a microscope on about 1 mm² and recorded on a chronograph tape by a hand key; 5 days; intervals of 7.5 s. The paper does not say which author counted."
   },
   "decks": {
    "p9": {
-    "what": "flashes of α particles from a polonium source on a zinc-sulphide screen, seen through a microscope and marked by hand on a paper tape, then counted in intervals of 7.5 s",
+    "what": "flashes of α particles from a polonium source on a zinc-sulphide screen, seen through a microscope and marked by hand on a paper tape, then counted in intervals of 7.5 s",
     "columns_used": "particles in an interval; number of intervals",
     "row_verbatim": "4  532",
-    "row_reading": "532 intervals of 7.5 s held 4 particles each",
-    "notes": "Slide 8. Mean 10 097 ÷ 2608 = 3.8715; 326 min in all; rate 0.5162 ± 0.0051 per s (computed).",
+    "row_reading": "532 intervals of 7.5 s held 4 particles each",
+    "notes": "Slide 8. Mean 10 097 ÷ 2608 = 3.8715; 326 min in all; rate 0.5162 ± 0.0051 per s (computed).",
     "use": "card"
    }
   }
@@ -522,7 +522,7 @@
     "row_verbatim": "Earth | 149.598 | 365.256",
     "row_reading": "Earth: 149.598 million km from the Sun, a full turn against the stars in 365.256 days",
     "verify": "the brief gives no verbatim row: the whole data set (eight rows) is on slide 52 beside the card; row_verbatim and row_reading proposed here from its table",
-    "notes": "Slide 52, `<DataCard>`, 2 min. Slope 1.49902 ± 0.00060 on logarithmic axes (c).",
+    "notes": "Slide 52, `<DataCard>`, 2 min. Slope 1.49902 ± 0.00060 on logarithmic axes (c).",
     "use": "card"
    }
   }
@@ -535,12 +535,12 @@
    "address_file": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
    "address_short": "data.giss.nasa.gov/…/GLB.Ts+dSST.csv",
    "licence": "no licence stated; asks to be cited",
-   "size": "147 rows, 1880–2026; 19 columns; 12 890 bytes",
+   "size": "147 rows, 1880–2026; 19 columns; 12 890 bytes",
    "mark": "`***` in 4 cells: `Dec`, `J-D` of 2026; `D-N`, `DJF` of 1880",
    "checked": "2026-12-17",
    "sha256": "013cf13e48b738c7a15e702c780d85bcc35bb16903e3ad98e88c74850d739b6a",
    "cite_as": "GISTEMP Team, GISS Surface Temperature Analysis (GISTEMP), version 4, with the access date; Lenssen et al.",
-   "reference_period": "1951–1980 (its mean over those years: 0.0003 °C, computed)",
+   "reference_period": "1951–1980 (its mean over those years: 0.0003 °C, computed)",
    "verify": "licence wording on the GISTEMP page (page did not answer on 17 Dec 2026); Lenssen et al. year and journal; reference period 1951–1980 as stated on the page; what `***` stands for in its own words; inputs (GHCN v4, ERSST v5) and whether its code is published",
    "notes": "Columns: `Year`, 12 months, `J-D`, `D-N`, `DJF`, `MAM`, `JJA`, `SON`; values with two decimals, written `.87` and `-.19`. Table replaced in place about mid-month, past values revised: commit the copy of 17 Dec 2026 to figures/data/p12/ before 15 Jan 2027 (step 0). ASCII, one-byte line ends; data/raw/*.csv -text in .gitattributes (verify on Windows). GISTEMP data end in November 2026 (17 Dec)."
   },
@@ -550,7 +550,7 @@
     "columns_used": "`Year`, `J-D`: the mean of January to December",
     "row_verbatim": "2024,1.25,1.43, … ,1.29,1.26,1.28, …",
     "notes": "One card with two columns (GISTEMP and HadCRUT5). 'Anomaly' defined in one line on the data-set slide. The slide shows the short address; the full one is on the lecture page. The data-set slide is checked for overflow at CI font heights (the slide with the most text).",
-    "row_reading": "2024: January 1.25, December 1.26, the year 1.28 °C",
+    "row_reading": "2024: January 1.25, December 1.26, the year 1.28 °C",
     "use": "card"
    }
   }
@@ -561,8 +561,8 @@
    "maker": "Met Office Hadley Centre and the Climatic Research Unit, University of East Anglia",
    "address": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.annual.csv",
    "licence": "Open Government Licence v3",
-   "size": "178 lines: the header and 177 years 1850–2026; 7047 bytes",
-   "mark": "no mark: gives 2026 a value, 1.13 °C, from nine months",
+   "size": "178 lines: the header and 177 years 1850–2026; 7047 bytes",
+   "mark": "no mark: gives 2026 a value, 1.13 °C, from nine months",
    "checked": "2026-12-17",
    "sha256": "ef11ff5df760d5b80a80704379c055e0870e3a4d65aa1b840417ad514ead597c",
    "notes": "Address built from the brief's 'same folder, …summary_series.global.annual.csv'; the checksum at its address matched on 17 Dec."
@@ -571,7 +571,7 @@
    "p12": {
     "what": "yearly 95% limits of HadCRUT5, for the band in `TwoTeams` only; its values are not used",
     "columns_used": "the lower and upper limits",
-    "notes": "No card of its own (the card has two columns, GISTEMP and HadCRUT5). Its values for 1880–2025 equal the chain's yearly means within 4 × 10⁻⁸ °C (computed). Half-widths 0.123 (1880), 0.100 (1950), 0.042 °C (2024).",
+    "notes": "No card of its own (the card has two columns, GISTEMP and HadCRUT5). Its values for 1880–2025 equal the chain's yearly means within 4 × 10⁻⁸ °C (computed). Half-widths 0.123 (1880), 0.100 (1950), 0.042 °C (2024).",
     "verify": "full address assembled from 'same folder' wording",
     "use": "source line"
    }
@@ -585,13 +585,13 @@
    "address_file": "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.monthly.csv",
    "address_short": "metoffice.gov.uk/…/HadCRUT.5.2.0.0…monthly.csv",
    "licence": "Open Government Licence v3",
-   "size": "2121 months, 1850-01 to 2026-09; 89 673 bytes",
+   "size": "2121 months, 1850-01 to 2026-09; 89 673 bytes",
    "mark": "no mark: 2026 has nine rows",
    "checked": "2026-12-17",
    "sha256": "0374543a368f896c2d9da3ef03630aba1f3b7126fbe6d98f164128456e4ab922",
    "cite_as": "Morice et al. (2021), J. Geophys. Res. Atmos.",
-   "reference_period": "1961–1990 (stated on the page; its yearly mean over those years: 0.008 °C, computed)",
-   "verify": "DOI 10.1029/2019JD032361 of Morice et al.; whether the data set has a DOI of its own; that 5.2.0.0 is current on the build day and files are updated in place monthly; why the 1961–1990 mean is 0.008 °C and not 0",
+   "reference_period": "1961–1990 (stated on the page; its yearly mean over those years: 0.008 °C, computed)",
+   "verify": "DOI 10.1029/2019JD032361 of Morice et al.; whether the data set has a DOI of its own; that 5.2.0.0 is current on the build day and files are updated in place monthly; why the 1961–1990 mean is 0.008 °C and not 0",
    "notes": "Columns: `Time` (`1850-01`), `Anomaly (deg C)`, lower and upper confidence limit (2.5%, 97.5%). Version 5.2.0.0 released 18 Sep 2026 (read on the Met Office page 17 Dec). The version in an address names the method, not the month of the data (5.0.2.0 ends Feb 2025, 5.1.0.0 July 2026, 5.2.0.0 Sep 2026). Licence read on the HadCRUT5 page on 17 Dec."
   },
   "decks": {
@@ -599,7 +599,7 @@
     "what": "the same quantity, per month, with a 95% interval",
     "columns_used": "`Time`, `Anomaly (deg C)`, two limits",
     "row_verbatim": "2024-12,1.1313747,1.0743006,1.1884487",
-    "row_reading": "December 2024: 1.13 °C, 95% between 1.07 and 1.19",
+    "row_reading": "December 2024: 1.13 °C, 95% between 1.07 and 1.19",
     "use": "card"
    }
   }
@@ -610,10 +610,10 @@
    "maker": "NYC Taxi and Limousine Commission",
    "address": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
    "licence": "",
-   "size": "yellow January 2024: 49 961 641 bytes, 2 964 624 rows, 19 columns; green January 2024: 1 362 284 bytes, 56 551 rows, 20 columns",
+   "size": "yellow January 2024: 49 961 641 bytes, 2 964 624 rows, 19 columns; green January 2024: 1 362 284 bytes, 56 551 rows, 20 columns",
    "mark": "",
    "verify": "terms of use on the TLC's trip-record page",
-   "notes": "Seminar only (not in the lecture). Green files `…/trip-data/green_tripdata_2024-MM.parquet` (June 1 326 194, December 1 312 306 bytes). Footers read in the brief's session; no date given."
+   "notes": "Seminar only (not in the lecture). Green files `…/trip-data/green_tripdata_2024-MM.parquet` (June 1 326 194, December 1 312 306 bytes). Footers read in the brief's session; no date given."
   },
   "decks": {
    "p13": {
@@ -630,7 +630,7 @@
    "address": "https://www.gutenberg.org/ebooks/14474",
    "address_text": "https://www.gutenberg.org/cache/epub/14474/pg14474.txt",
    "licence": "public domain in the USA, Project Gutenberg licence",
-   "size": "33 236 words, 2450 different ones, in the six lectures; file 246 936 bytes",
+   "size": "33 236 words, 2450 different ones, in the six lectures; file 246 936 bytes",
    "mark": "it has no mark: a pair of words the text never holds has the count 0",
    "checked": "2026-12-17",
    "sha256": "ee17c709443e87dd8d36e2f8d7065e54344bc5182e0dc856c08f058fbd9b013f",
@@ -653,12 +653,12 @@
    "maker": "the CMS collaboration; CERN Open Data record 545",
    "address": "https://opendata.cern.ch/record/545, file Dimuon_DoubleMu.csv",
    "licence": "CC0-1.0",
-   "size": "100 000 rows × 21 columns: Run, Event, then type, E, px, py, pz, pt, eta, phi, Q for each muon (1 and 2), and M, the pair's mass in GeV; 13 935 840 bytes",
-   "mark": "none found; M from 0.3002 to 299.202 GeV",
+   "size": "100 000 rows × 21 columns: Run, Event, then type, E, px, py, pz, pt, eta, phi, Q for each muon (1 and 2), and M, the pair's mass in GeV; 13 935 840 bytes",
+   "mark": "none found; M from 0.3002 to 299.202 GeV",
    "checked": "2026-12-22",
    "sha256": "58caa45c580f8bcf4b457281c8525a56de0e0b8eb0e0b29e86a9b655a8e64d35",
    "verify": "the record page and its licence on the build day",
-   "notes": "First row M = 17.4922. 9658 rows in 2.6–3.5 GeV; 7283 in 3.0–3.2 GeV; 613 in the sidebands 2.8–2.9 and 3.3–3.4 GeV."
+   "notes": "First row M = 17.4922. 9658 rows in 2.6–3.5 GeV; 7283 in 3.0–3.2 GeV; 613 in the sidebands 2.8–2.9 and 3.3–3.4 GeV."
   },
   "decks": {
    "p11": {

@@ -64,15 +64,15 @@ class: fill
 
 <div class="card card-primary pad-compact">
 
-## **26.7 km**
+## **26.7 km**
 
-LHC ring, 100 m down
+LHC ring, 100 m down
 
 </div>
 
 <div class="card card-primary pad-compact">
 
-## **12 639**
+## **12 639**
 
 users in 2025
 
@@ -170,7 +170,7 @@ ROOT files read in Python by Uproot
 
 ## **Reproducibility**
 
-5 PB of open data, opendata.cern.ch
+5 PB of open data, opendata.cern.ch
 
 </div>
 
@@ -221,7 +221,7 @@ hideInToc: true
 
 ## **How many bytes?**
 
-6 119 696, as text
+6 119 696, as text
 
 </div>
 
@@ -271,7 +271,7 @@ hideInToc: true
 
 <div class="card card-primary pad-balanced mt-lg">
 
-## **24.7 °C**
+## **24.7 °C**
 
 from 26 of 31 days of `TMAX`
 
@@ -362,7 +362,7 @@ class: demo
 
 # Each Added Bit Doubles the Number of **Patterns**
 
-<div class="note-text">How many bits number 31 days? And 51 041 rows?</div>
+<div class="note-text">How many bits number 31 days? And 51 041 rows?</div>
 
 <Doublings src="p01_bits" :start="3" class="fig-fill mt-sm" />
 
@@ -438,7 +438,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">A place in the sum is 1, any other 0. A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
+<div class="note-text mt-sm">A place in the sum is 1, any other 0. A byte: 8 bits, 2⁸ = 256 patterns, the numbers 0 to 255.</div>
 
 <!--
 **Say:** eight places, each worth twice the place to its right, up to 2⁷ = 128. To read a byte, add the places whose bulb is on: 4 + 1 = 5, 64 + 1 = 65.
@@ -477,7 +477,7 @@ Cards 128 … 1; an arm up is 1.
 
 ## **3. Show 65**
 
-`01000001` = 64 + 1
+`01000001` = 64 + 1
 
 </div>
 
@@ -523,7 +523,7 @@ A leap year: 366 days. The fewest bits that give each day its own pattern.
 </template>
 <template #answer>
 
-9 bits: 2⁸ = 256 too few, 2⁹ = 512 enough.
+9 bits: 2⁸ = 256 too few, 2⁹ = 512 enough.
 
 </template>
 </QuickCheck>
@@ -572,7 +572,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm"><code>0100 0001</code> is written <code>41</code>: 4 × 16 + 1 = 65.</div>
+<div class="note-text mt-sm"><code>0100 0001</code> is written <code>41</code>: 4 × 16 + 1 = 65.</div>
 
 <!--
 **Say:** sixteen digits, 0 to 9 and A to F. A byte is always two hex digits, the first worth sixteen times the second; every view of a file's bytes writes them so.
@@ -674,7 +674,7 @@ class: demo
 
 # Vilnius and Šiauliai as **Bytes**
 
-<div class="note-text"><code>Vilnius</code>: 7 characters, 7 bytes. <code>Šiauliai</code>: 8 characters, 9 bytes.</div>
+<div class="note-text"><code>Vilnius</code>: 7 characters, 7 bytes. <code>Šiauliai</code>: 8 characters, 9 bytes.</div>
 
 <TextBytes text="Vilnius" class="fig-fill mt-sm" />
 
@@ -694,7 +694,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact">
 
-## **UTF-8 bytes, read as Windows-1257**
+## **UTF-8 bytes, read as Windows-1257**
 
 | Written | Shown |
 |--|--|
@@ -709,15 +709,15 @@ hideInToc: true
 
 | Line | Station |
 |--|--|
-| 41 641 | `SIAULIAI` |
-| 41 642 | `PANEVEZYS` |
-| 41 657 | `VARENA` |
+| 41 641 | `SIAULIAI` |
+| 41 642 | `PANEVEZYS` |
+| 41 657 | `VARENA` |
 
 </div>
 
 </div>
 
-<div class="note-text mt-md">The bytes are right; the file is opened again with the right table. NOAA's list: 133 041 lines, no byte above 7F.</div>
+<div class="note-text mt-md">The bytes are right; the file is opened again with the right table. NOAA's list: 133 041 lines, no byte above 7F.</div>
 
 <!--
 **Say:** a file does not say which table wrote it. NOAA avoids the question and loses the letters.
@@ -732,7 +732,7 @@ class: demo
 
 # One Line of the File, Byte by **Byte**
 
-<div class="note-text">The characters <code>204</code> are the bytes <code>32 30 34</code>. That they mean 20.4 °C is not in the file.</div>
+<div class="note-text">The characters <code>204</code> are the bytes <code>32 30 34</code>. That they mean 20.4 °C is not in the file.</div>
 
 <TextBytes mode="line" src="p01_lines" line="1915-07-31" :mark="[83, 89]" checksum-label="checksum (the last byte of the sum)" class="fig-fill mt-sm" />
 
@@ -749,7 +749,7 @@ class: demo
 hideInToc: true
 ---
 
-# Mariner 4: Coloured by Hand from 40 000 **Numbers**
+# Mariner 4: Coloured by Hand from 40 000 **Numbers**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -759,7 +759,7 @@ hideInToc: true
 
 14–15 July 1965
 
-200 × 200 = 40 000 numbers per picture
+200 × 200 = 40 000 numbers per picture
 
 A key from each number to a pastel shade
 
@@ -855,7 +855,7 @@ TMAX = Maximum temperature (tenths of degrees C)
   273 \div 10 = 27.3 \text{ °C}
 " />
 
-<div class="note-text mt-md">As °C, 170 to 282 is above boiling; as tenths, 17.0 to 28.2 °C. Unit: what one step is worth.</div>
+<div class="note-text mt-md">As °C, 170 to 282 is above boiling; as tenths, 17.0 to 28.2 °C. Unit: what one step is worth.</div>
 
 <!--
 **Say:** the rule lives at another address than the file: NOAA's readme, section III. The values confirm it: no afternoon in Vilnius reaches 170 °C.
@@ -910,7 +910,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">A share: the part divided by the whole. 26 over 31 is 26 ÷ 31. ≈ is read “is about”: 0.8387… rounded.</div>
+<div class="note-text mt-sm">A share: the part divided by the whole. 26 over 31 is 26 ÷ 31. ≈ is read “is about”: 0.8387… rounded.</div>
 
 <!--
 **Say:** the bar is ÷ with the two numbers where its dots were: the part on top, the whole underneath; read "26 over 31". A share always lies between 0 and 1; 84% is 84 of every 100.
@@ -993,14 +993,14 @@ hideInToc: true
 
 | Divided by 10 | Blank days | Mean |
 |--|--|--|
-| yes | left out | **24.7 °C** |
-| yes | counted as 0 | 20.7 °C |
+| yes | left out | **24.7 °C** |
+| yes | counted as 0 | 20.7 °C |
 | no | left out | 247.2 |
 | no | counted as 0 | 207.4 |
 
 </div>
 
-<div class="note-text mt-md">With the column <code>TAVG</code> taken for <code>TMAX</code>: 18.9 °C.</div>
+<div class="note-text mt-md">With the column <code>TAVG</code> taken for <code>TMAX</code>: 18.9 °C.</div>
 
 <!--
 **Say:** 247.2 and 207.4 are caught at a glance. 20.7 and 18.9 look like July in Vilnius: only the count of days and the name of the column catch them.
@@ -1028,7 +1028,7 @@ hideInToc: true
 
 | Quality flag | Maxima |
 |--|--|
-| empty (passed) | 42 439 |
+| empty (passed) | 42 439 |
 | `I` | 210 |
 | `D` | 62 |
 | `N` | 6 |
@@ -1040,8 +1040,8 @@ hideInToc: true
 
 | Source flag | Maxima |
 |--|--|
-| `r` | 26 989 |
-| `E` | 11 675 |
+| `r` | 26 989 |
+| `E` | 11 675 |
 | `S` | 4 055 |
 
 </div>
@@ -1063,7 +1063,7 @@ class: demo
 
 # Two Maxima That Failed the Bounds **Check**
 
-<div class="note-text">10 July 1904: <code>TMAX</code> <code> 1680</code>, flags <code>,X,E</code>: 168.0 °C. 27 August 1911: <code> 1980</code>, <code>,X,E</code>.</div>
+<div class="note-text">10 July 1904: <code>TMAX</code> <code> 1680</code>, flags <code>,X,E</code>: 168.0 °C. 27 August 1911: <code> 1980</code>, <code>,X,E</code>.</div>
 
 <TwoAnswers src="p01_flagged_months" flags class="fig-fill mt-sm" />
 
@@ -1084,12 +1084,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-280 of the 42 719 maxima carry a quality flag. Give the share.
+280 of the 42 719 maxima carry a quality flag. Give the share.
 
 </template>
 <template #answer>
 
-280 ÷ 42 719 ≈ 0.0066, 0.66%: 1 value in 153.
+280 ÷ 42 719 ≈ 0.0066, 0.66%: 1 value in 153.
 
 </template>
 </QuickCheck>
@@ -1108,7 +1108,7 @@ hideInToc: true
 
 | Kind | In this file | A mean? |
 |--|--|--|
-| continuous | `TMAX`, 20.4 °C | yes |
+| continuous | `TMAX`, 20.4 °C | yes |
 | discrete (a count) | days measured, 26 | yes |
 | nominal (a label) | `STATION`, source flag | no: counted |
 | a time | `DATE` | no: put in order |
@@ -1172,12 +1172,12 @@ hideInToc: true
 | Seen | Asked | Answer |
 |--|--|--|
 | no file given | how much two published temperature records differ in 2024; no file given | numbers from memory, no code |
-| three runs, three counts | “Plot the distribution of the daily maximum temperature”; this file, three runs | 42 439 maxima: none flagged<br>42 717, same model: `X` left out<br>42 661, smaller model: own rules |
+| three runs, three counts | “Plot the distribution of the daily maximum temperature”; this file, three runs | 42 439 maxima: none flagged<br>42 717, same model: `X` left out<br>42 661, smaller model: own rules |
 | a check read from the wrong place | the mean maximum of July 2025; this file | “none of the recorded values carries a quality flag”: true, but read from the wrong place |
 
 </div>
 
-<div class="note-text mt-md">Runs of 21 and 22 December 2026. The file has 42 719 maxima.</div>
+<div class="note-text mt-md">Runs of 21 and 22 December 2026. The file has 42 719 maxima.</div>
 
 <!--
 **Say:** each row is what was seen on 21 or 22 December 2026, not a rule about every model. First: one session, no file given; it said itself that the numbers were from memory. With the two files given, three sessions read them.
@@ -1235,8 +1235,8 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="21 December 2026"
   ran="yes, in all three"
-  hand="24.7 °C, from 26 of 31 days, 0 flagged"
-  machine="24.7 °C in all three, from 26 days; the 5 blank days named and left out"
+  hand="24.7 °C, from 26 of 31 days, 0 flagged"
+  machine="24.7 °C in all three, from 26 days; the 5 blank days named and left out"
 />
 
 <!--
@@ -1254,15 +1254,15 @@ hideInToc: true
 
 <MachineCheck part="check"
   verify="the days used; the quality flag, second place"
-  validate="15–35 °C for July; 26 days for a month of 31">
+  validate="15–35 °C for July; 26 days for a month of 31">
 
 | Kind | Check | By hand | The machine |
 |--|--|--|--|
 | verification | days used | 26 of 31 | 26 of 31, three |
 | verification | quality flag, second place | 0 of 26 | 2 unchecked, 1 read the first place |
-| validation | July afternoon, 15–35 °C | 24.7 °C | 24.7 °C, three of three |
+| validation | July afternoon, 15–35 °C | 24.7 °C | 24.7 °C, three of three |
 | validation | 26 days for a month of 31 | 5 blank | 5 blank, named and left out, three |
-| | as a specification | 24.7 °C | 24.72 °C, three of three |
+| | as a specification | 24.7 °C | 24.72 °C, three of three |
 
 </MachineCheck>
 
@@ -1329,7 +1329,7 @@ class: cern
 | title | ATLAS Higgs challenge, 2014 | GHCN-Daily `LH000026730` |
 | identifier | DOI `10.7483/OPENDATA.ATLAS.ZBP2.M5T8` | DOI `10.7289/V5D21VHZ` |
 | licence | CC0 | none named, not CC0 |
-| file | 65 630 848 bytes | 6 119 696 bytes |
+| file | 65 630 848 bytes | 6 119 696 bytes |
 | checksum | `adler32:e4717bbe` | none given |
 | description | on its page | at two other addresses |
 
@@ -1351,7 +1351,7 @@ class: demo
 
 # The Checksums of One Line of Record **328**
 
-<div class="note-text">Line 2 of the file, EventId 100000. The record's <code>adler32:e4717bbe</code> covers all 65 630 848 bytes.</div>
+<div class="note-text">Line 2 of the file, EventId 100000. The record's <code>adler32:e4717bbe</code> covers all 65 630 848 bytes.</div>
 
 <TextBytes mode="line" src="p01_record328" line="line2" digest="adler32,sha256" checksum-label="its last byte, hex" class="fig-fill mt-sm" />
 
@@ -1424,7 +1424,7 @@ EventId,DER_mass_MMC,DER_deltaeta_jet_jet,PRI_jet_num
 100002,-999.0,-999.0,1
 ```
 
-<div class="note-text mt-md"><code>DER_deltaeta_jet_jet</code>, the separation of two jets: −999.0 on 580 253 of 818 238 rows, a share of 0.71.</div>
+<div class="note-text mt-md"><code>DER_deltaeta_jet_jet</code>, the separation of two jets: −999.0 on 580 253 of 818 238 rows, a share of 0.71.</div>
 
 <!--
 **Say:** 4 of the 35 columns of simulated ATLAS collisions. The Vilnius file leaves a field empty when nothing was measured. This file writes a number, and for another reason: a collision with one jet has no separation between two. A mean with the marks in it would be mostly marks.
@@ -1446,7 +1446,7 @@ hideInToc: true
 </template>
 <template #answer>
 
-299.407 ÷ 2 ≈ 149.7; (299.407 − 999.0) ÷ 3 ≈ −233.2.
+299.407 ÷ 2 ≈ 149.7; (299.407 − 999.0) ÷ 3 ≈ −233.2.
 
 </template>
 </QuickCheck>
@@ -1477,7 +1477,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Five days at 17.0 °C, the month's lowest maximum: 5 × 170 = 850. At 28.2 °C, its highest: 5 × 282 = 1410.</div>
+<div class="note-text mt-sm">Five days at 17.0 °C, the month's lowest maximum: 5 × 170 = 850. At 28.2 °C, its highest: 5 × 282 = 1410.</div>
 
 <!--
 **Say:** nobody knows the five maxima. Suppose none was colder than the coldest measured day or warmer than the warmest: then the mean of all 31 days lies between these two numbers.
@@ -1492,7 +1492,7 @@ class: demo
 
 # The Mean as the Blank Days Take Each **Value**
 
-<div class="note-text">Mean of 31 days: 23.5 °C at 17.0, 25.3 °C at 28.2.</div>
+<div class="note-text">Mean of 31 days: 23.5 °C at 17.0, 25.3 °C at 28.2.</div>
 
 <TwoAnswers src="p01_july2025" blanks class="fig-fill mt-sm" />
 
@@ -1507,7 +1507,7 @@ class: demo
 hideInToc: true
 ---
 
-# What Goes with the **Number** 24.7 °C
+# What Goes with the **Number** 24.7 °C
 
 <div class="grid-3 gap-md mt-md">
 
@@ -1515,7 +1515,7 @@ hideInToc: true
 
 ## **The number**
 
-24.7 °C
+24.7 °C
 
 </div>
 
@@ -1523,7 +1523,7 @@ hideInToc: true
 
 ## **How far off it could be**
 
-23.5 to 25.3 °C, as the blank days allow
+23.5 to 25.3 °C, as the blank days allow
 
 </div>
 
@@ -1572,9 +1572,9 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-sm">
 
-## **24.7 °C**
+## **24.7 °C**
 
-26 of 31 days, none flagged; 23.5 to 25.3 °C as the blank days allow.
+26 of 31 days, none flagged; 23.5 to 25.3 °C as the blank days allow.
 
 ```text
 TMAX ÷ 10, blanks left out, LH000026730.csv fetched 17 December 2026
@@ -1686,7 +1686,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">TAVG on the five blank days: 18.2 °C; on the other 26: 19.0 °C. The blank days were cooler: 24.7 °C is more likely too high than too low.</div>
+<div class="note-text mt-md">TAVG on the five blank days: 18.2 °C; on the other 26: 19.0 °C. The blank days were cooler: 24.7 °C is more likely too high than too low.</div>
 
 ---
 hideInToc: true
@@ -1703,7 +1703,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">This file ends each of its 51 042 lines with <code>0A</code> and holds no <code>0D</code>.</div>
+<div class="note-text mt-md">This file ends each of its 51 042 lines with <code>0A</code> and holds no <code>0D</code>.</div>
 
 ---
 hideInToc: true
@@ -1757,7 +1757,7 @@ hideInToc: true
   \frac{240\,000 \times 3}{25} = 28\,800 \; \text{s} = 8 \; \text{h}
 " />
 
-<div class="note-text mt-md">6 bits per value; sent at 8⅓ = 25 ÷ 3 bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>
+<div class="note-text mt-md">6 bits per value; sent at 8⅓ = 25 ÷ 3 bits per second (NASA NSSDC). Sources disagree on the hours per picture.</div>
 
 ---
 layout: section
@@ -1776,7 +1776,7 @@ hideInToc: true
   question="How many patterns do 10 bits have?"
   :options="['20', '100', '512', '1024']"
   :correct="3"
-  explanation="Ten doublings: 2¹⁰ = 1024."
+  explanation="Ten doublings: 2¹⁰ = 1024."
 />
 
 ---
@@ -1784,7 +1784,7 @@ hideInToc: true
 ---
 
 <MCQ
-  question="The row of 31 July 1915 holds `204` for `TMAX`. What says that this is 20.4 °C?"
+  question="The row of 31 July 1915 holds `204` for `TMAX`. What says that this is 20.4 °C?"
   :options="['The file\'s first line', 'NOAA\'s readme, which gives TMAX in tenths of °C', 'The three flags after the value', 'The file\'s name']"
   :correct="1"
   explanation="The unit is not in the file: section III of NOAA's readme gives TMAX in tenths of degrees C."
@@ -1796,9 +1796,9 @@ hideInToc: true
 
 <MCQ
   question="July 2025 has `TMAX` on 26 of 31 days, and the values add up to 6428. Which is the mean daily maximum?"
-  :options="['247.2 °C', '207.4 °C', '24.7 °C', '20.7 °C']"
+  :options="['247.2 °C', '207.4 °C', '24.7 °C', '20.7 °C']"
   :correct="2"
-  explanation="6428 ÷ 26 ÷ 10 ≈ 24.7 °C; 20.7 counts the five blank days as 0."
+  explanation="6428 ÷ 26 ÷ 10 ≈ 24.7 °C; 20.7 counts the five blank days as 0."
 />
 
 ---

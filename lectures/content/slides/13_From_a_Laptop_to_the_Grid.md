@@ -44,9 +44,9 @@ hideInToc: true
 class: fill
 ---
 
-# A Cut on PT Keeps 3649 of 91 583 **Candidates**
+# A Cut on PT Keeps 3649 of 91 583 **Candidates**
 
-<div class="note-text">PT &gt; 6000 MeV/c: 4% of the candidates kept, 89% of the D⁰ lost. On the plot PT is written <em>p</em><sub>T</sub>.</div>
+<div class="note-text">PT &gt; 6000 MeV/c: 4% of the candidates kept, 89% of the D⁰ lost. On the plot PT is written <em>p</em><sub>T</sub>.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_cut_before_after.svg">
 
@@ -148,12 +148,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-CMS's first level keeps 110 000 of 40 million crossings a second: one in how many?
+CMS's first level keeps 110 000 of 40 million crossings a second: one in how many?
 
 </template>
 <template #answer>
 
-40 million ÷ 110 000 = 364: about 1 in 360.
+40 million ÷ 110 000 = 364: about 1 in 360.
 
 </template>
 </QuickCheck>
@@ -175,10 +175,10 @@ hideInToc: true
 | | Laptop CPU | Graphics card |
 |--|--|--|
 | Model | Apple M2 Pro | Nvidia RTX 4090 |
-| Cores | 12 | 16 384 |
+| Cores | 12 | 16 384 |
 | A core | fast, any program | simple: multiply, add |
 | Good at | different steps | one step on many numbers |
-| Memory | 16 GB, shared | 24 GB of its own |
+| Memory | 16 GB, shared | 24 GB of its own |
 
 </div>
 
@@ -186,7 +186,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Core: the part of a chip that runs one step at a time. 91 583 rows on 16 384 cores: six passes.</div>
+<div class="note-text mt-md">Core: the part of a chip that runs one step at a time. 91 583 rows on 16 384 cores: six passes.</div>
 
 <!--
 **Say:** a graphics card does not run Python; a program hands it an array and one operation, and the data is copied to the card first. 91 583 ÷ 16 384 = 5.6, so six passes of one comparison.
@@ -256,7 +256,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-A line through ten points; one comparison on 30 million crossings a second; a decision within 2.5 µs, always.
+A line through ten points; one comparison on 30 million crossings a second; a decision within 2.5 µs, always.
 
 </template>
 <template #answer>
@@ -310,7 +310,7 @@ hideInToc: true
 | first row | 3000.95 |
 | median | 3049 |
 | mean | 3449 |
-| largest | 64 510 |
+| largest | 64 510 |
 
 </div>
 
@@ -362,7 +362,7 @@ hideInToc: true
 class: demo
 ---
 
-# A Cut on PT, Moved from 0 to 10 000 **MeV/c**
+# A Cut on PT, Moved from 0 to 10 000 **MeV/c**
 
 <div class="note-text">Cut: a candidate is kept only if its PT is above a chosen value.</div>
 
@@ -378,19 +378,19 @@ class: demo
 hideInToc: true
 ---
 
-# The Cut at 6000 MeV/c as Four **Counts**
+# The Cut at 6000 MeV/c as Four **Counts**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
 | In the window | kept, PT &gt; 6000 | removed | all |
 |--|--|--|--|
-| D⁰ (N<sub>sig</sub>) | 2423 | 19 312 | 21 735 |
-| random pairs (N<sub>bkg</sub>) | 574 | 32 803 | 33 377 |
-| seen | 2997 | 52 115 | 55 112 |
+| D⁰ (N<sub>sig</sub>) | 2423 | 19 312 | 21 735 |
+| random pairs (N<sub>bkg</sub>) | 574 | 32 803 | 33 377 |
+| seen | 2997 | 52 115 | 55 112 |
 
 </div>
 
-<div v-click class="note-text mt-md">After the cut: sidebands 256 + 222 = 478; 478 × 48 ÷ 40 = 574.</div>
+<div v-click class="note-text mt-md">After the cut: sidebands 256 + 222 = 478; 478 × 48 ÷ 40 = 574.</div>
 
 <div class="note-text mt-sm">Truth in the rows, the cut's decision in the columns.</div>
 
@@ -446,7 +446,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The ± of a Kept **Share**
+# The ± of a Kept **Share**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -478,7 +478,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The ± of the Yield After the **Cut**
+# The ± of the Yield After the **Cut**
 
 <FormulaSteps steps="
   \text{seen} = 2997 \pm \sqrt{2997} = 2997 \pm 54.7
@@ -489,7 +489,7 @@ hideInToc: true
   61 \div 2423 = 2.5\%
 " />
 
-<div class="note-text mt-md">A factor scales the ±; independent ± add in squares. Without the cut: 21 735 ± 308, 1.4%.</div>
+<div class="note-text mt-md">A factor scales the ±; independent ± add in squares. Without the cut: 21 735 ± 308, 1.4%.</div>
 
 <!--
 **Say:** the yield is a count minus an expected count, and both were counted. The expected 574 comes from 478 candidates, so it carries their ±, scaled by the same 48 ÷ 40.
@@ -527,9 +527,9 @@ hideInToc: true
 class: demo
 ---
 
-# Purity, z and the ± at Every **Cut**
+# Purity, z and the ± at Every **Cut**
 
-<div class="note-text">z and the ± of the yield include the sidebands' own ±.</div>
+<div class="note-text">z and the ± of the yield include the sidebands' own ±.</div>
 
 <TriggerCut src="p13_d0_trigger" :cut="4000" view="z" sync-id="z" class="fig-fill mt-sm" />
 
@@ -545,7 +545,7 @@ hideInToc: true
 class: fill
 ---
 
-# 69 of 91 583 Candidates Lie Below 2500 **MeV/c**
+# 69 of 91 583 Candidates Lie Below 2500 **MeV/c**
 
 <div class="note-text">A file holds only what was selected into it: every share here is a share of those candidates.</div>
 
@@ -579,7 +579,7 @@ hideInToc: true
 
 | Work | Each step needs | On many cores |
 |--|--|--|
-| is PT above 6000, for 91 583 rows | only its own row | all at once: parallel |
+| is PT above 6000, for 91 583 rows | only its own row | all at once: parallel |
 | 1% interest for 12 months | last month's balance | one after another: sequential |
 
 </div>
@@ -588,7 +588,7 @@ hideInToc: true
 
 | Work | Each step needs | On many cores |
 |--|--|--|
-| the sum of 91 583 values of PT | the total so far | parallel, when added in pairs |
+| the sum of 91 583 values of PT | the total so far | parallel, when added in pairs |
 
 </div>
 
@@ -675,14 +675,14 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| N | 8 | 32 | 91 583 | 1 000 000 |
+| N | 8 | 32 | 91 583 | 1 000 000 |
 |--|--|--|--|--|
 | rounds | 3 | 5 | 17 | 20 |
-| additions in a row | 7 | 31 | 91 582 | 999 999 |
+| additions in a row | 7 | 31 | 91 582 | 999 999 |
 
 </div>
 
-<div class="note-text mt-sm">log₂ N: the halvings until one is left. 2¹⁶ = 65 536 &lt; 91 583 ≤ 2¹⁷ = 131 072.</div>
+<div class="note-text mt-sm">log₂ N: the halvings until one is left. 2¹⁶ = 65 536 &lt; 91 583 ≤ 2¹⁷ = 131 072.</div>
 
 <!--
 **Say:** each round halves how many numbers are left. The caption read aloud: "65 536 is less than 91 583, which is at most 131 072"; log₂ 91 583 = 16.48, so 17 rounds.
@@ -703,7 +703,7 @@ A billion numbers are added in pairs. How many rounds?
 </template>
 <template #answer>
 
-30: 2³⁰ = 1 073 741 824.
+30: 2³⁰ = 1 073 741 824.
 
 </template>
 </QuickCheck>
@@ -739,9 +739,9 @@ print(total)
 
 | | |
 |--|--|
-| additions | 91 583, one after another |
-| time | 0.63 ms |
-| per row | 6.9 ns |
+| additions | 91 583, one after another |
+| time | 0.63 ms |
+| per row | 6.9 ns |
 
 </div>
 
@@ -766,8 +766,8 @@ hideInToc: true
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
   date="22 December 2026"
   ran="yes, all three"
-  hand="the loop: 0.63 ms for 91 583 additions"
-  machine="all three: the sum on a pool of processes takes longer than the loop, 22 to 100 ms where it was timed alone; 93–96% of the run is reading the file"
+  hand="the loop: 0.63 ms for 91 583 additions"
+  machine="all three: the sum on a pool of processes takes longer than the loop, 22 to 100 ms where it was timed alone; 93–96% of the run is reading the file"
 />
 
 <!--
@@ -822,7 +822,7 @@ hideInToc: true
 class: fill
 ---
 
-# A Run of 100 s, of Which 95 s **Split**
+# A Run of 100 s, of Which 95 s **Split**
 
 <img class="fig fig-fill mt-md" src="/figures/viz_p13_amdahl_bar.svg">
 
@@ -859,17 +859,17 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Cores | The 95 s become | Whole run | Speed-up |
+| Cores | The 95 s become | Whole run | Speed-up |
 |--|--|--|--|
-| 1 | 95 s | 100 s | 1 |
-| 12 | 7.92 s | 12.92 s | 7.74 |
-| 100 | 0.95 s | 5.95 s | 16.8 |
-| 16 384 | 0.006 s | 5.006 s | 19.98 |
-| any number | more than 0 | more than 5 s | under 20 |
+| 1 | 95 s | 100 s | 1 |
+| 12 | 7.92 s | 12.92 s | 7.74 |
+| 100 | 0.95 s | 5.95 s | 16.8 |
+| 16 384 | 0.006 s | 5.006 s | 19.98 |
+| any number | more than 0 | more than 5 s | under 20 |
 
 </div>
 
-<div class="note-text mt-md">100 s ÷ 5 s = 20.</div>
+<div class="note-text mt-md">100 s ÷ 5 s = 20.</div>
 
 <!--
 **Say:** from 12 to 16 384 cores, 1365 times the cores, the speed-up grows 2.6 times.
@@ -932,8 +932,8 @@ clicks: 2
 
 | Processes | Predicted | Measured |
 |--|--|--|
-| 4 | 27 + 606 ÷ 4 = 178.5 ms | <span v-click="1">178 ms</span> |
-| 8 | 27 + 606 ÷ 8 = 102.8 ms | <span v-click="2">107 ms, 4% longer</span> |
+| 4 | 27 + 606 ÷ 4 = 178.5 ms | <span v-click="1">178 ms</span> |
+| 8 | 27 + 606 ÷ 8 = 102.8 ms | <span v-click="2">107 ms, 4% longer</span> |
 
 </div>
 
@@ -980,7 +980,7 @@ Half of a run splits, over 10 cores. The speed-up?
 </template>
 <template #answer>
 
-1 ÷ (0.5 + 0.05) = 1.82; at most 2.
+1 ÷ (0.5 + 0.05) = 1.82; at most 2.
 
 </template>
 </QuickCheck>
@@ -1028,7 +1028,7 @@ class: fill
 
 # Time to Move One **Terabyte**
 
-<div class="note-text">10¹² bytes ÷ 12.5 MB/s = 80 000 s = 22 hours. The axis is logarithmic.</div>
+<div class="note-text">10¹² bytes ÷ 12.5 MB/s = 80 000 s = 22 hours. The axis is logarithmic.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_move_1tb.svg">
 
@@ -1054,7 +1054,7 @@ hideInToc: true
   \times \, 2 = 16.5 \; \text{ms}
 " />
 
-<div class="note-text mt-md">Round trip: a request there and its answer back. Light in glass fibre: about 200 000 km/s.</div>
+<div class="note-text mt-md">Round trip: a request there and its answer back. Light in glass fibre: about 200 000 km/s.</div>
 
 </div>
 
@@ -1103,7 +1103,7 @@ Minimum = 42ms, ... Average = 42ms
 
 </div>
 
-<div class="note-text mt-md">Measured 42 ms; the limit is 16.5 ms. A read from memory takes about 100 ns: 420 000 times less.</div>
+<div class="note-text mt-md">Measured 42 ms; the limit is 16.5 ms. A read from memory takes about 100 ns: 420 000 times less.</div>
 
 <!--
 **Live:** run the command of the lecturer's system and compare with 16.5 ms.
@@ -1121,12 +1121,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-91 583 requests to CERN, one per row, 42 ms each: how long?
+91 583 requests to CERN, one per row, 42 ms each: how long?
 
 </template>
 <template #answer>
 
-91 583 × 0.042 s = 3846 s: 64 min. One request: 0.36 s.
+91 583 × 0.042 s = 3846 s: 64 min. One request: 0.36 s.
 
 </template>
 </QuickCheck>
@@ -1143,7 +1143,7 @@ class: demo
 
 # A File in Packets from Vilnius to **CERN**
 
-<div class="note-text">Packet: a piece of about 1500 bytes, sent on its own; 3.9 MB is 2618 packets.</div>
+<div class="note-text">Packet: a piece of about 1500 bytes, sent on its own; 3.9 MB is 2618 packets.</div>
 
 <PacketRoute src="p13_route" :size-bytes="3926142" :rtt-ms="42" :mbit="100" class="fig-fill mt-sm" />
 
@@ -1262,7 +1262,7 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Trigger | say why a trigger exists and which chip decides at each level; give a cut's four counts, its efficiency, and the z and the ± of the yield it leaves |
+| Trigger | say why a trigger exists and which chip decides at each level; give a cut's four counts, its efficiency, and the z and the ± of the yield it leaves |
 | Cores | tell parallel from sequential work, time a loop on one process and on four, get f from two times and predict a third |
 | Machines | estimate a transfer time from size, bandwidth and round trip, and say why a job is sent to the data and what a million cores do for one job |
 
@@ -1289,14 +1289,14 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Cut (MeV/c) | Kept share | Efficiency | Purity | z | ± of N<sub>sig</sub> |
+| Cut (MeV/c) | Kept share | Efficiency | Purity | z | ± of N<sub>sig</sub> |
 |--|--|--|--|--|--|
 | none | 100% | 100% | 39.4% | 80 | 1.4% |
-| 3 000 | 53.1% | 74.6% | 51.2% | 88 | 1.4% |
-| 4 000 | 18.3% | 40.2% | 69.6% | 95 | 1.5% |
-| **6 000** | **3.98%** | **11.1%** | **80.8%** | **68** | **2.5%** |
-| 7 000 | 2.26% | 6.4% | 81.6% | 53 | 3.3% |
-| 10 000 | 0.55% | 1.29% | 73.1% | 19 | 8.0% |
+| 3 000 | 53.1% | 74.6% | 51.2% | 88 | 1.4% |
+| 4 000 | 18.3% | 40.2% | 69.6% | 95 | 1.5% |
+| **6 000** | **3.98%** | **11.1%** | **80.8%** | **68** | **2.5%** |
+| 7 000 | 2.26% | 6.4% | 81.6% | 53 | 3.3% |
+| 10 000 | 0.55% | 1.29% | 73.1% | 19 | 8.0% |
 
 </div>
 
@@ -1312,9 +1312,9 @@ hideInToc: true
 
 | Rows | Count | Sum of PT (MeV/c) | Mean (MeV/c) |
 |--|--|--|--|
-| first 10 000 | 10 000 | 34 748 053 | 3474.8 |
-| the other 81 583 | 81 583 | 281 115 136 | 3445.8 |
-| all | 91 583 | 315 863 189 | 3448.9 |
+| first 10 000 | 10 000 | 34 748 053 | 3474.8 |
+| the other 81 583 | 81 583 | 281 115 136 | 3445.8 |
+| all | 91 583 | 315 863 189 | 3448.9 |
 
 </div>
 
@@ -1330,9 +1330,9 @@ hideInToc: true
 
 | Added | Sum of PT (MeV/c) |
 |--|--|
-| row by row, one loop | 315 863 189.718998 |
-| four quarters, then the four parts | 315 863 189.7190018 |
-| exactly, rounded once | 315 863 189.719 |
+| row by row, one loop | 315 863 189.718998 |
+| four quarters, then the four parts | 315 863 189.7190018 |
+| exactly, rounded once | 315 863 189.719 |
 
 </div>
 
@@ -1361,8 +1361,8 @@ hideInToc: true
 
 | | Today | High-Luminosity LHC, from June 2030 |
 |--|--|--|
-| ATLAS, first level | 100 kHz within 2.5 µs | 1 MHz within 10 µs |
-| CMS, first level | 110 kHz within about 4 µs | 750 kHz within 12.5 µs |
+| ATLAS, first level | 100 kHz within 2.5 µs | 1 MHz within 10 µs |
+| CMS, first level | 110 kHz within about 4 µs | 750 kHz within 12.5 µs |
 
 </div>
 
@@ -1378,9 +1378,9 @@ hideInToc: true
 
 | White Rabbit | |
 |--|--|
-| **under 1 ns** | between the clocks |
+| **under 1 ns** | between the clocks |
 | **picoseconds** | precision |
-| **10 km** | a typical link |
+| **10 km** | a typical link |
 | **thousands** | of nodes |
 
 </div>
@@ -1435,7 +1435,7 @@ hideInToc: true
 | Geant4 | |
 |--|--|
 | **milli-eV** | thermal neutrons, the lowest energies |
-| **100 TeV** | the highest, for some processes |
+| **100 TeV** | the highest, for some processes |
 | **2003** | its first paper |
 | **11.5** | release of 4 December 2026 |
 
@@ -1502,10 +1502,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A trigger keeps 100 000 of 40 million crossings a second. The share kept?"
+  question="A trigger keeps 100 000 of 40 million crossings a second. The share kept?"
   :options="['1 in 40', '1 in 400', '1 in 4000', '1 in 2.5']"
   :correct="1"
-  explanation="40 000 000 ÷ 100 000 = 400: one crossing in 400."
+  explanation="40 000 000 ÷ 100 000 = 400: one crossing in 400."
 />
 
 ---
@@ -1524,10 +1524,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="A cut keeps 8746 of 21 735 D⁰. Its efficiency?"
+  question="A cut keeps 8746 of 21 735 D⁰. Its efficiency?"
   :options="['18%', '40%', '60%', '2.5']"
   :correct="1"
-  explanation="Efficiency: kept D⁰ ÷ all D⁰ = 8746 ÷ 21 735 = 40.2%."
+  explanation="Efficiency: kept D⁰ ÷ all D⁰ = 8746 ÷ 21 735 = 40.2%."
 />
 
 ---
@@ -1535,10 +1535,10 @@ hideInToc: true
 ---
 
 <MCQ
-  question="90 s of a 100 s run split over 9 cores. The speed-up?"
+  question="90 s of a 100 s run split over 9 cores. The speed-up?"
   :options="['9', '4.5', '10', '5']"
   :correct="3"
-  explanation="The 90 s become 10 s, the 10 s stay: 20 s in all. 100 ÷ 20 = 5; the ceiling is 1 ÷ 0.1 = 10."
+  explanation="The 90 s become 10 s, the 10 s stay: 20 s in all. 100 ÷ 20 = 5; the ceiling is 1 ÷ 0.1 = 10."
 />
 
 ---
@@ -1549,7 +1549,7 @@ hideInToc: true
   question="1024 numbers are added in pairs. How many rounds?"
   :options="['512', '1023', '10', '32']"
   :correct="2"
-  explanation="Each round halves the numbers left: 2¹⁰ = 1024, so 10 rounds."
+  explanation="Each round halves the numbers left: 2¹⁰ = 1024, so 10 rounds."
 />
 
 ---
@@ -1557,8 +1557,8 @@ hideInToc: true
 ---
 
 <MCQ
-  question="1 GB over a link of 100 Mbit/s takes about how long?"
-  :options="['8 s', '10 s', '22 h', '80 s']"
+  question="1 GB over a link of 100 Mbit/s takes about how long?"
+  :options="['8 s', '10 s', '22 h', '80 s']"
   :correct="3"
-  explanation="100 Mbit/s ÷ 8 = 12.5 MB/s; 1000 MB ÷ 12.5 MB/s = 80 s."
+  explanation="100 Mbit/s ÷ 8 = 12.5 MB/s; 1000 MB ÷ 12.5 MB/s = 80 s."
 />
