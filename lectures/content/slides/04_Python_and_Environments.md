@@ -78,10 +78,10 @@ class: demo
 
 <div class="note-text"><code>sdev</code>: how much the days of one month differ, in ppm. Negative: no information (Scripps, to April 1974) or an interpolated month (NOAA).</div>
 
-<AverageWithMark src="p4_co2" class="fig-fill mt-sm" />
+<AverageWithMark src="p4_co2" :script="false" class="fig-fill mt-sm" />
 
 <!--
-**Do:** AVERAGE (12 cells lit, −3.11), AVERAGEIF (8 lit, 0.33), script (`8 0.33`), then the switch to "whole column": −1.99, 0.51, `629 0.51`.
+**Do:** AVERAGE (12 cells lit, −3.11), AVERAGEIF (8 lit, 0.33), then the switch to "whole column": −1.99 and 0.51.
 **Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. The sheet's rows 233 to 244 are the twelve months of 1974.
 **If asked:** some spreadsheets write `,` between arguments; a Lithuanian system may not read `315.71` as a number at all.
 (~4 min)
@@ -170,7 +170,7 @@ layout: section
 hideInToc: true
 ---
 
-# A Program, Grown in **Steps**
+# Steps of a **Program**
 
 From one value to the rise per decade.
 
@@ -318,35 +318,20 @@ print(parts[3] + "1")     # 315.711
 
 ---
 hideInToc: true
+class: demo
 ---
 
-# Text Is Not a **Number**: `float()`
+# Text to Number: `float()`
 
-````md magic-move {lines: true}
-```py
-text = "315.71"
-print(text + 1)
-# TypeError: can only concatenate str
-# (not "int") to str
-```
-```py
-text = "315.71"
-value = float(text)
-print(value + 1)          # 316.71
-print(int("1958") + 1)    # 1959
-```
-```py
-print(float("average"))
-# ValueError: could not convert string
-# to float: 'average'
-```
-````
+<div class="note-text"><code>str</code>: text. <code>float</code>: a number. <code>int</code>: a whole number, and <code>int("1958") + 1</code> gives <code>1959</code>.</div>
 
-<div class="note-text mt-sm">A value has a type: <code>"315.71"</code> is text (<code>str</code>), <code>315.71</code> a number (<code>float</code>), <code>1958</code> a whole number (<code>int</code>).</div>
+<PlusTypes src="p4_plustypes" class="fig-fill mt-sm" />
 
 <!--
-**Say:** Python does not guess. Where the sheet made `SEPT2` a date, `float` stops and names the text. `average` is the header's fourth part. `int()` does the same for a whole number such as the year.
-(~2.5 min)
+**Do:** "+" with both as read: `'315.71317.45'`, the two texts end to end. Left "float(…)", "+": TypeError, a number and a text. Right "float(…)", "+": 633.16. "1", "+": 316.71; left "as read", "+": TypeError again. "average", "+": ValueError, from `float()`; the `+` is not reached.
+**Say:** Python does not guess. Where the sheet made `SEPT2` a date, `float` stops and names the text. `average` is the header's fourth part.
+**If asked:** Python prints a text between single quotes; `'…'` and `"…"` write the same text.
+(~3 min)
 -->
 
 ---
@@ -1199,17 +1184,17 @@ class: demo
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # Where `import` Looks: Three **Places**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p04_import_places.svg">
-
-<div class="note-text mt-sm">In a new environment the third place holds one package, pip.</div>
+<SearchOrder src="p4_search" place="place" labels="analysis:new environment,installed:after the install" class="fig-fill mt-sm" />
 
 <!--
-**Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`.
-(~1.5 min)
+**Do:** `import co2` (place 1 lit, `co2.py`), `import math` (place 1 passed, place 2 lit), `import numpy` (all three passed, `ModuleNotFoundError` in the box); then the switch "after the install": the same import runs again, place 3 lit, `numpy`.
+**Say:** searched in order: the script's own folder (`co2.py`), the standard library that comes with Python (`math`, `csv`), the installed packages. A name found in none ends the program with `ModuleNotFoundError`. In a new environment the third place holds one package, pip.
+(~2.5 min)
 -->
 
 ---
@@ -1249,27 +1234,19 @@ $ conda install uproot
 
 ---
 hideInToc: true
+class: demo
 ---
 
 # An Environment: One Python and Its **Packages**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p04_environments.svg">
+<div class="note-text"><code>conda create -n analysis python=3.14</code>: a new environment, a folder of its own.</div>
 
-<div class="card card-primary pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-```text
-$ conda create -n analysis python=3.14
-```
-
-</div>
-
-<div class="note-text mt-sm"><code>conda create</code>: a new environment, a folder of its own.</div>
+<SearchOrder src="p4_search" mode="python" place="place" class="fig-fill mt-sm" />
 
 <!--
-**Say:** a project gets its own folder of Python and packages; an upgrade for one project cannot break another.
-(~2 min)
+**Do:** in "base": `python` (folder 1 of `PATH` lit, `python is …/bin/python`), `import numpy` (three places passed, `ModuleNotFoundError`); the switch "analysis" (folder 1 is now `…/envs/analysis/bin`, the same error); "analysis + install" (place 3 lit, `numpy`).
+**Say:** a project gets its own folder of Python and packages; an upgrade for one project cannot break another. The shell takes the first folder of `PATH` that holds a `python`; that Python searches its own three places.
+(~2.5 min)
 -->
 
 ---
@@ -1332,25 +1309,14 @@ class: demo
 
 # The Machine's **Script** in `analysis`: `ModuleNotFoundError`
 
-<TracebackSteps src="p4_tracebacks" case="2" class="fig-fill mt-sm" />
-
-<div v-click class="card card-primary pad-compact mt-sm">
-
-## 💻 **zsh · Git Bash**
-
-```text
-(analysis) $ conda install numpy pandas matplotlib
-```
-
-Three packages asked for, 115 installed (Linux). Our `rise.py` imports none of them.
-
-</div>
+<TracebackSteps src="p4_tracebacks" case="2" choose class="fig-fill mt-sm" />
 
 <!--
-**Do:** click the last line (what: `ModuleNotFoundError: No module named 'numpy'`), then the frame (where: `machine_rise.py`, line 2, the `import`).
+**Do:** click the last line (what: `ModuleNotFoundError: No module named 'numpy'`), then the frame (where: `machine_rise.py`, line 2, the `import`). The two buttons beside the traceback come on.
 **Ask:** what has to change, the script or the environment?
-**Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy.
-**Say:** on the click: the environment changes. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
+**Do:** press the room's choice, then the other; the traceback dims and the panel under it shows the change and the run after it. "edit the script": rewritten with the standard library only, as `rise.py`; `python rise.py` prints `825 8.64 26.34`. "install into analysis": `conda install numpy pandas matplotlib`, 3 packages asked for, 115 installed (Linux); `python machine_rise.py co2_mm_mlo.csv` gets past its three imports and gives the machine's fitted lines, 8.1 and 26.2 ppm per decade (slide 36): another method, so other numbers. The row "fixed by" says which of the two changed.
+**Say:** it ran where the machine wrote it and stops here: the script is the same, the environment is not. `analysis` holds Python and pip, no NumPy. The script imports NumPy, pandas and Matplotlib; NumPy comes first, so the traceback names it alone.
+**Say:** both ways work. `rise.py` imports none of the three packages, so the environment stays as it was; the install changes the environment, and a changed environment has to be written down: the next slide.
 (~3.5 min)
 -->
 
@@ -1459,18 +1425,18 @@ hideInToc: true
 
 # The Rise and the Mean of `sdev`, Rebuilt from a Folder of Text **Files**
 
-<div class="grid-2 gap-md mt-md">
-
-<div class="card card-primary pad-compact table-compact">
+<div class="card card-primary pad-compact table-compact mt-md">
 
 | | |
 |--|--|
-| Rise per decade | 8.64 and 26.34 ppm: 0.86 and 2.63 ppm per year, 3.05 times |
+| Rise per decade | 8.64 and 26.34 ppm |
+| Rise per year | 0.86 and 2.63 ppm |
+| Last decade ÷ first | 3.05 |
 | Mean of `sdev` | sheet −1.99; script 0.51 from 629 rows |
 
 </div>
 
-<div class="card card-primary pad-compact">
+<div class="card card-primary pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1482,8 +1448,6 @@ $ python rise.py
 $ python sdev_mean.py
 629 0.51
 ```
-
-</div>
 
 </div>
 
@@ -1504,7 +1468,7 @@ hideInToc: true
 | Part | You can now |
 |--|--|
 | Script | say what `AVERAGE` does with a mark, and what a script records that a sheet does not |
-| Steps | read a loop value by value; keep a running total and a count; skip a mark with `if`; read a file line by line; work out a rate |
+| Program | read a loop value by value; keep a running total and a count; skip a mark with `if`; read a file line by line; work out a rate |
 | Environments | say where `import` looks; make an environment and write it down; read a traceback from the last line up |
 
 </div>

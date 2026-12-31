@@ -16,6 +16,9 @@
     unit     "ppm"
     letter   the sheet's letter of the column (default: from `columns`; G for sdev)
     syncId   a suffix for a second copy on one slide
+    script   the third button, "script" (default true); false leaves AVERAGE
+             and AVERAGEIF alone, for a deck whose loop demo prints the
+             script's result later (L04, 31 Dec 2026: TraceLoop with-if)
 
   Draws the formula bar, the rows of the year (the sheet's row number, column
   A the year, B the month, the column itself) and, with "whole column", every
@@ -52,6 +55,7 @@ const props = defineProps({
   unit: { type: String, default: 'ppm' },
   letter: { type: String, default: '' },
   syncId: { type: String, default: '' },
+  script: { type: Boolean, default: true },
 })
 
 const data = useData(() => props.src)
@@ -71,7 +75,7 @@ const whole = computed(() => state.range === 'column')
 const span = computed(() => (whole.value ? [0, col.value.length - 1] : [i0.value, i0.value + 11]))
 const rangeText = computed(() => `${letter.value}${firstLine.value + span.value[0]}:${letter.value}${firstLine.value + span.value[1]}`)
 
-const KINDS = ['average', 'averageif', 'script']
+const KINDS = props.script ? ['average', 'averageif', 'script'] : ['average', 'averageif']
 const takes = { average: () => true, averageif: (v) => v > 0, script: (v) => !(v < 0) }
 function result(kind) {
   let total = 0
@@ -189,7 +193,7 @@ const label = computed(() => (ready.value ? `column ${letter.value}, rows ${firs
       </DemoPlot>
     </template>
     <template #controls>
-      <DemoButtons :buttons="[{ id: 'average', label: 'AVERAGE' }, { id: 'averageif', label: 'AVERAGEIF' }, { id: 'script', label: 'script' }]" :active="state.last" @press="press" />
+      <DemoButtons :buttons="[{ id: 'average', label: 'AVERAGE' }, { id: 'averageif', label: 'AVERAGEIF' }, ...(script ? [{ id: 'script', label: 'script' }] : [])]" :active="state.last" @press="press" />
       <DemoButtons :buttons="[{ id: 'cells', label: '12 cells' }, { id: 'column', label: 'whole column' }]" :active="state.range" reset @press="(id) => (state.range = id)" @reset="state.$reset()" />
     </template>
     <template #readout>

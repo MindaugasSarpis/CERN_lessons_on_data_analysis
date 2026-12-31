@@ -2840,5 +2840,67 @@
    "release": "CMSSW_10_6_26"
   },
   "agrees": true
+ },
+ "run.traceback_case2_fixes": {
+  "value": [
+   "script",
+   "env"
+  ],
+  "unit": "choices",
+  "how": "the two ways out of the ModuleNotFoundError: rise.py's output (run.rise_py); the install's count (conda.machine_imports_adds); run 1's fitted slopes, 8.10 and 26.15 ppm per decade (8.1 and 26.2 on the deck's machine-check slide), from the lecture page's record of run 1 (lectures/workbook/docs/lectures/lecture_4.md)",
+  "source": "local run + recorded run",
+  "status": "computed"
+ },
+ "search.sys_path": {
+  "value": [
+   "…/the folder of the script",
+   "…/lib/python314.zip",
+   "…/lib/python3.14",
+   "…/lib/python3.14/lib-dynload",
+   "…/lib/python3.14/site-packages"
+  ],
+  "unit": "folders",
+  "how": "sys.path of a script run from a folder holding co2.py, in the canonical env; the temporary folder cut to …/its name, sys.prefix to …",
+  "source": "local run",
+  "status": "computed"
+ },
+ "search.stdlib_names": {
+  "value": 297,
+  "unit": "module names",
+  "how": "len(sys.stdlib_module_names) of this Python; math and csv among them, numpy not",
+  "source": "local run",
+  "status": "computed"
+ },
+ "search.no_site_numpy": {
+  "value": "ModuleNotFoundError: No module named 'numpy'",
+  "unit": "error",
+  "how": "the same script run with -S (no site-packages): co2, math and csv are found, numpy is not",
+  "source": "local run",
+  "status": "computed"
+ },
+ "conda.miniforge_base": {
+  "value": "114 packages: python 3.14.11, conda, mamba and pip among them; no numpy",
+  "unit": "text",
+  "how": "micromamba create --dry-run -c conda-forge --override-channels python=3.14 conda=26.11 mamba=2.10.0 conda-libmamba-solver pip (linux-64), the specs of Miniforge3 26.11.1-0",
+  "source": "https://raw.githubusercontent.com/conda-forge/miniforge/main/Miniforge3/construct.yaml + local run",
+  "status": "computed"
+ },
+ "plus.results": {
+  "value": {
+   "str|field|str": "'315.71317.45'",
+   "str|field|float": "TypeError: can only concatenate str (not \"float\") to str",
+   "str|one|int": "TypeError: can only concatenate str (not \"int\") to str",
+   "str|header|str": "'315.71average'",
+   "str|header|float": "ValueError: could not convert string to float: 'average'",
+   "float|field|str": "TypeError: unsupported operand type(s) for +: 'float' and 'str'",
+   "float|field|float": "633.16",
+   "float|one|int": "316.71",
+   "float|header|str": "TypeError: unsupported operand type(s) for +: 'float' and 'str'",
+   "float|header|float": "ValueError: could not convert string to float: 'average'"
+  },
+  "unit": "values or errors",
+  "how": "`+` on the average of March 1958 (315.71) and of April 1958 (317.45), each as text or float, on 1 and on the header's word; every expression run in a child Python",
+  "source": "local run",
+  "status": "computed"
  }
 }

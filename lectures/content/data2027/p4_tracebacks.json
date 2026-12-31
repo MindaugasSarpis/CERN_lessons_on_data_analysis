@@ -83,6 +83,25 @@
    "message": "No module named 'numpy'",
    "row": 3
   },
-  "files": {}
+  "files": {},
+  "fixes": [
+   {
+    "id": "script",
+    "label": "edit the script",
+    "change": "the script: rewritten with the standard library only, as rise.py",
+    "command": "(analysis) $ python rise.py",
+    "output": "825 8.64 26.34",
+    "says": "the script changed; the environment did not"
+   },
+   {
+    "id": "env",
+    "label": "install into analysis",
+    "change": "the environment: (analysis) $ conda install numpy pandas matplotlib",
+    "installed": "3 packages asked for, 115 installed (Linux)",
+    "command": "(analysis) $ python machine_rise.py co2_mm_mlo.csv",
+    "output": "the imports run, then the machine's own method: lines fitted inside decades, 8.1 and 26.2 ppm per decade",
+    "says": "the environment changed; environment.yml records it"
+   }
+  ]
  }
 }
