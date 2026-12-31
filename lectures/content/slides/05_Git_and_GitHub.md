@@ -382,6 +382,7 @@ $ git status --short
 <div class="note-text mt-sm"><code>.git</code> is the new, empty repository. <code>??</code> marks an <strong>untracked</strong> file: Git has no version of it yet.</div>
 
 <!--
+**Prepared:** this laptop has `git config --global init.defaultBranch main`; without it `git init` first prints ten hint lines and names the branch `master`.
 **Say:** `git status` changes nothing; it is typed before and after every other command today. The name and e-mail a commit carries come from `git config`; the room sets its own in the seminar.
 **If asked:** without `--short` the same in sentences, with a hint for the next command.
 (~2 min)
