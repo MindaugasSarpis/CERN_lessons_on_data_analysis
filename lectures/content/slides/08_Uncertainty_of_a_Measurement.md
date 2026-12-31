@@ -1065,7 +1065,7 @@ hideInToc: true
 
 <!--
 **Say:** the statistical part is found from the data (s ÷ √N, block means); the systematic part is estimated from the instrument and the method (Michelson's, in vacuum). An uncertainty is stated before the true value is known; the offset is what turns out afterwards. Michelson's scatter could not show the offset; only later, different measurements did.
-**If asked:** Michelson's ± 51 km/s is his limit for errors all in the same direction, 45 km/s, plus the probable error of his mean, 6 km/s; he rounded his final value to 299 940 km/s; his value in vacuum, 299 944 ± 51 km/s, lies 151.5 km/s above c, 3.0 of his ±.
+**If asked:** Michelson's ± 51 km/s is his limit for errors all in the same direction, 45 km/s, plus the probable error of his mean, 6 km/s (the 19th-century ±: 0.674 standard errors, holding half the cases); he rounded his final value to 299 940 km/s; his value in vacuum, 299 944 ± 51 km/s, lies 151.5 km/s above c, 3.0 of his ±.
 (~2.5 min)
 -->
 
@@ -1554,7 +1554,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51 is his limit for errors all in one direction plus the probable error of his mean.</div>
+<div class="note-text mt-md">Michelson's value in vacuum: 299 852 + 12 + 80 = 299 944 ± 51 km/s, 151.5 km/s above c: 3.0 of his own ±. The ± 51: his limit for one-direction errors plus the statistical ± of his mean.</div>
 
 ---
 hideInToc: true

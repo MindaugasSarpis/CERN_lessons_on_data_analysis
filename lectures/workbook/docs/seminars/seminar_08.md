@@ -439,7 +439,7 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
       the ± of the mean by simulation against s ÷ √N; the first three
       values' mean by hand.
     - **Validate**, the specification against the question:
-        - The smallest and largest value by eye: two values lie far from the
+        - The smallest values by eye: two values lie far below the
           other 64. Did the machine keep them, drop them, or not say?
         - The result without them, and which way z moves.
 
@@ -477,7 +477,7 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
         print(f"{label}: N {x.size}  mean {x.mean():.2f}  s {x.std(ddof=1):.2f}"
               f"  ± {se:.2f}  z {z:+.1f}")
 
-    print("smallest and largest:", t.min(), t.max())
+    print("three smallest:", np.sort(t)[:3], " largest:", t.max())
     result(t, "all")
     result(t[t > 0], "without the two negative values")
 
@@ -489,7 +489,7 @@ Work in pairs, with any tools, an LLM too: the work is the idea and the checks, 
 
     ```text
     $ python newcomb.py
-    smallest and largest: -44.0 40.0
+    three smallest: [-44.  -2.  16.]  largest: 40.0
     all: N 66  mean 26.21  s 10.75  ± 1.32  z -5.1
     without the two negative values: N 64  mean 27.75  s 5.08  ± 0.64  z -8.3
     ± of the mean by simulation: 1.32

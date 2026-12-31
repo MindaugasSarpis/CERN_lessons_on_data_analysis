@@ -351,6 +351,11 @@ in vacuum, while the file holds speeds in air.
 | 2 | 299 852 ± 8 km/s; "a more honest uncertainty is about ± 15" | the same ANOVA; a 95% interval of ± 43 (t, 4 degrees of freedom) | the same: 7.6 and about 4 |
 | 3 | 299 852 ± 15 km/s; ± 8 "too optimistic" | the same ANOVA; ± 43 for 95% | "about 4 standard errors away" |
 
+Runs 2 and 3 widen ± 15.4 to ± 43 for 95%. With only five block means,
+their s is itself uncertain, and the t-distribution with 5 − 1 = 4 degrees
+of freedom allows for that: 95% lies within 2.78 standard errors, not
+1.96, and 2.78 × 15.4 = 43. The lecture does not use t.
+
 The answers in full:
 
 ??? note "Run 1"
@@ -482,7 +487,8 @@ be .00015. Adding to this the probable error of the result, .00002, we
 have for the limiting value of the error of the final result ±.00017.
 This corresponds to an error of ±51 kilometers." Of the 51, about 45 km/s
 are his systematic estimate (.00015 of the speed); the other 6 are the
-probable error of his mean, a statistical part. The offset, 118 to 152 km/s
+probable error of his mean, a statistical part (the 19th-century ±,
+0.674 standard errors, which holds half the cases). The offset, 118 to 152 km/s
 against light in air, was found only afterwards, against later, different
 measurements: a systematic error.
 
