@@ -278,7 +278,9 @@ both cases; the whiskers are 2700 and 6300 g with the −999 and 2700 and
 6050 g with the 63 000, and the wrong value is the one point beyond them. The median does not move: it
 reads a place in the sorted list. Whether an outlier is a mistake is found
 in the source, not in the plot. The lightest bird typed as 270 g in place
-of 2700 g: mean 4195 g, s 826 g; median and quartiles unchanged.
+of 2700 g: mean 4195 g, s 826 g; median and quartiles unchanged. On the box
+plot the lower whisker moves to 2850 g, the next-lightest bird, and 270 g
+lies beyond it.
 
 A percentile is the value a given share of the way along the sorted list;
 the quartiles are the 25th and 75th percentiles. The course's rule:
