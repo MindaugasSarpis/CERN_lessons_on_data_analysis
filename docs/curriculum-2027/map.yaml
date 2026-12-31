@@ -6,8 +6,8 @@ topics:
   - { id: L3, title: "The Command Line", level: BSc, hours: 4, kind: core, needs: [L1, L2] }
   - { id: L4, title: "Python and Environments", level: BSc, hours: 4, kind: core, needs: [L1, L2, L3] }
   - { id: L5, title: "Git and GitHub", level: BSc, hours: 4, kind: core, needs: [L1, L2, L3, L4] }
-  - { id: L6, title: "Data Visualisation", level: BSc, hours: 4, kind: core, needs: [L1, L3, L4, L5] }
-  - { id: L7, title: "Describing Data and Probability", level: BSc, hours: 4, kind: core, needs: [L1, L4] }
+  - { id: L6, title: "Data Visualisation", level: BSc, hours: 4, kind: core, needs: [L1, L2, L3, L4, L5] }
+  - { id: L7, title: "Describing Data and Probability", level: BSc, hours: 4, kind: core, needs: [L1, L2, L4] }
   - { id: L8, title: "Uncertainty of a Measurement", level: BSc, hours: 4, kind: core, needs: [L1, L2, L3, L4, L5, L6, L7] }
   - { id: L9, title: "Fitting by Gradient Descent", level: BSc, hours: 4, kind: core, needs: [L1, L2, L3, L4, L5, L6, L7, L8] }
   - { id: L10, title: "A Signal on a Background, and How a Collaboration Checks It", level: BSc, hours: 4, kind: core, needs: [L1, L2, L4, L5, L6, L8, L9] }

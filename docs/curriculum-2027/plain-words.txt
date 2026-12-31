@@ -77,3 +77,4 @@ L11 set — `set -e`, the shell command Lecture 11 explains
 L11 job — "does the same job": everyday
 L11 baseline (classifier) — a climate baseline, 1961–1990, not a classifier's baseline
 L11 temperature — the global temperature record
+L10 set — "Three, set by the room": everyday verb (chosen); the Python set is Lecture 12's

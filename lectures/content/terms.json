@@ -347,7 +347,7 @@
   {
    "term": "path",
    "meaning": "Where a file is: folder names joined by /; absolute from the top, relative from the working directory.",
-   "week": 3,
+   "week": 2,
    "other_names": [
     "absolute path",
     "relative path"
@@ -434,7 +434,7 @@
   {
    "term": "list",
    "meaning": "Values in order, in square brackets; each has a position, counted from 0.",
-   "week": 4
+   "week": 2
   },
   {
    "term": "method",
@@ -676,7 +676,7 @@
   {
    "term": "array",
    "meaning": "Values in numbered cells, side by side in memory.",
-   "week": 12
+   "week": 2
   },
   {
    "term": "dict",
@@ -1044,7 +1044,7 @@
   {
    "term": "nudge",
    "meaning": "A small change h of an input, to see how far the output moves.",
-   "week": 9,
+   "week": 8,
    "source": "P10 brief, proposed"
   },
   {
@@ -1369,7 +1369,7 @@
   {
    "term": "trigger",
    "meaning": "The decision, crossing by crossing, which to keep.",
-   "week": 13
+   "week": 12
   },
   {
    "term": "kept share",
@@ -1379,7 +1379,7 @@
   {
    "term": "GPU",
    "meaning": "The chip of a graphics card: thousands of small cores doing one step on many numbers at once.",
-   "week": 13
+   "week": 2
   },
   {
    "term": "FPGA",
@@ -1419,12 +1419,12 @@
   {
    "term": "batch system",
    "meaning": "A queue that runs jobs on many computers as they become free.",
-   "week": 13
+   "week": 3
   },
   {
    "term": "job",
    "meaning": "A program with its request for cores, memory and time, run with nobody watching.",
-   "week": 13
+   "week": 3
   },
   {
    "term": "grid",
