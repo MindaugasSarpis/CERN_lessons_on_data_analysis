@@ -97,3 +97,19 @@ Home fast-forwarded `main` a7dba823 → 8958ff01; run 52957578834 green (qa, bui
 | r27-l01c @48b07d02 (the Earth zoom-out as slide 3, "The Course and Its Project" on 15–20, the closing LHCb clip cut; check-style: the opening section may follow an opening clip) | qa:shots + demos 01 (91 slides, 80 states), timing:check (L01 141 min), check-style on the 14 decks (clean but the two known For-the-Curious warnings), curriculum, mkdocs strict |
 
 Not deployed: the owner's run-sheet questions (dates, credits, which clip to cut, the zoom length) are open.
+
+## Round 4 (iteration 4 of L02–L14)
+
+d449d585..40a50cc9 (first parent): it4 of L10, L07, L02, L05, L08, L12, L03, L13, L11, L04, L06, L09, L14; r27-l14-lag @1114e767 (the 14/19 lag: v-click targets no longer animate their size); d1cb8b59 (L01d's script commit: a deck's head file and the seminar form; all 31 generated entries unchanged); 77a0bc77 slide-words counts what a slide shows (table cells, components' visible props, DataCard fields; `--prose` = the old count, `--summary`); e3331cc9 PacketRoute and TriggerCut2027 instructions as plain sentences. Each merge: qa:shots + check-demos on its decks.
+
+Gates on 40a50cc9: qa:shots `--alone` 0 (31 decks, no overflow, fonts, word spaces); check-demos all decks 0 (1483 states, 172 slides, 15 decks); timing:check 0; curriculum:check 0; mkdocs strict 0; check-style clean but the two known For-the-Curious warnings (08 h, 09 \ln), tests pass; build-site + check-site 0 (`MKDOCS` must point at the workbook env's mkdocs, or the 2027 workbook is not built and check-site fails).
+
+## R1 (each lecture's first review fixes)
+
+Stacked on 40a50cc9 in the worktree `r1-int`, in Home's queue order: l02-r1 @d424df51, l06 @33fc785a, l05 @2e446b08, l10 @35d4d8e4, l11 @429028be, l03 @dd6f6233, l08 @9d6ac8e9, l09 @6deef13a, l07 @ca1dc961, l04 @71862b6d; f45837c2 (datasets.json: deck 02's DataCard note names its slide "K⁻π⁺ Candidates"); l14 @beb69f63; l02 @58b972d6 (ping 42 ms); l13 @9f5ceea4 (past tense for 2022–2026); l12 @0376da66, then @03206e69 (an If-asked line on 33). No conflicts but the generated glossary. Checks: qa:shots + check-demos 02–11 (1005 states); 14 (92 slides, 141 states); 02 + 13 (183 slides, 181 states); 12 (89 states); timing 02 129, 12 120, 13 125, 14 126 min.
+
+EUV clip (02, `EUV_Machine_3D.mp4`, H.264 High 1920×1080, 2:03, 45 MB in the `videos` release): plays in headless Edge on the live deck (`#/58`) and on a local build of 40a50cc9 served at its base, from the release URL (readyState 4, 1920 px, running). The "Video not available" on 02/35, 37, 58 in the QA shots is Playwright's Chromium, which has no H.264 decoder, with no local copies in a worktree. No fix needed.
+
+Word counts (`slide-words --summary`, what a slide shows, main path): mean 22.6–34.8 words for 01–13, 44.5 for 14; per-deck maxima 96–155, most of them DataCard slides ("The Data: …"); the heaviest is 14/41 "The Room Continues an Answer, One Word Each" (197).
+
+Gates on 877caa3f (all R1 in): qa:shots `--alone` 0 (31 decks + landing, fonts); check-demos all decks 0 (1483 states, 172 slides, 15 decks); timing:check 0; curriculum:check 0; mkdocs strict 0; check-style 0 (the two known warnings), its tests pass; build-site + check-site 0. Then l10-r1 @6e60bcd6 (notes only: the spoken "sigma" alias dropped on 21, the owner's choice): timing 0 (10: 125 min), mkdocs strict 0. blocks-2027 fast-forwarded to this.
