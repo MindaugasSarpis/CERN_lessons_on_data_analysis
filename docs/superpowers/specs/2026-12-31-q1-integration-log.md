@@ -76,4 +76,8 @@ Review 3: `survey-2026-12-31/visual-review-3.md`. After sheets and preview on th
 | 468b7252 FormulaSteps: thin space after ln, log, exp … before their argument (seen on 12/17 "log₂ 8"); unchanged before ( [ and after an explicit `\,` | in the run above |
 | r27-l03b @aa9aae58, r27-l04b @4640645a | qa + demos 03, 04 (153 states) |
 
-Waiting: r27-s1c; then 03/42 at every step with `~/.cache/r27/l03/steps42.mjs`, full gates, sheets, preview, round-3 report.
+| r27-s1c @095f2311 (word spaces + a qa check, code fit, °C in formulas, size floor 0.9) | full qa:shots `--alone` 0; check-demos all 0 (1485 states: demos opening part-played have fewer); 03/42 fits at all five steps (L03's probe: scrollWidth = clientWidth = 829) |
+| style guide §3: S1's round-3 type scale | docs |
+| r27-l06d @0c23d224 (with l06c), r27-l14c @69474f51, r27-l12d @8943deec, r27-l02c @a0f2ac97 | qa + demos 02, 04, 06, 12, 14 (490 states) |
+
+Round 3 closed. Left to the owner: style.py figures (serif, palette), sizes.json for 74 figures, MachineCheck's accent text (10/42).
