@@ -107,7 +107,7 @@ hideInToc: true
 class: demo
 ---
 
-# The 26 Maxima of July 2025 Walk into Their **Bins**
+# The 26 Maxima of July 2025, Sorted into **Bins**
 
 <div class="note-text">31 days, 26 values: 3, 9, 10, 14 and 30 July are empty fields.</div>
 
@@ -488,26 +488,21 @@ class: fill
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # A Pull: Distance from the Expected Count, in **Bars**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_pull.svg">
+<div class="note-text">pull = (count − expected count) ÷ bar · bins of 10 days or more</div>
 
-<FormulaSteps mode="morph" class="mt-sm" steps="
-  \text{20–21}\ °C : \; 67 − 52.7 = 14.3 \; \text{days}
-  14.3 \div 8.2 = +1.7 \; \text{bars}
-  \text{pull} = \frac{\text{count} − \text{expected count}}{\text{bar}}
-" />
-
-<div class="note-text mt-sm">37 bins of 10 days or more: 26 within one bar, all 37 within two.</div>
+<PullPanel src="p07_draws" class="fig-fill mt-sm" />
 
 <!--
-**Say:** a distance in days says little: 14 days is much for a bin of 36 and little for a bin of 2016. Counted in bars the bins can be compared. The bin 20–21 °C is the farthest of draw 1: expected 1490 ÷ 42 439 × 1500 = 52.7, counted 67, its bar 8.2.
-**Ask:** draw 2 has 24 days at 7–8 °C where 37.0 are expected: 2.7 bars low. Are cool days of spring and autumn missing from it? No: of 7701 bins in the 200 draws 309 are more than two bars away, 1 in 25, and 157 of the 200 draws have such a bin.
-**If asked:** ten bars away: the prediction, the bar or the value is wrong. 26 of 37 is 70%, as for the bars that reach the expected count. Three bins just miss one bar: 16–17, 24–25 and 18–19 °C, at 1.00, 1.02 and 1.03 bars.
-(~2.5 min)
+**Do:** it opens on draw 1 against the whole record: 37 bins of 10 days or more, 26 within one bar, all 37 within two; the farthest is 20–21 °C, (67 − 52.66) ÷ 8.19 = +1.75 bars. "draw again": draw 2, 36 of 38 within two; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars. "200 draws": 309 of 7701 bins beyond two bars, 1 in 25, and 157 of the 200 draws have such a bin. "1900–1915 only": 1454 bins, all 200 draws. "1 °C warmer": 966 bins, 197 draws.
+**Ask:** before "draw again": will every bin of the next draw stay within two bars? Before "1900–1915 only": the same 200 draws against the counts expected from those 16 years; what will the lower panel show?
+**Say:** a distance in days says little: 14 days is much for a bin of 36 and little for a bin of 2016. Counted in bars the bins can be compared. Draw 2 is 2.7 bars low at 7–8 °C, and no cool days of spring and autumn are missing from it: with the right prediction 157 of 200 draws have a bin that far. With a wrong prediction the pulls leave the bands in bin after bin, on one side.
+**If asked:** ten bars away: the prediction, the bar or the value is wrong. 26 of 37 is 70%, as for the bars that reach the expected count. Three bins of draw 1 just miss one bar: 16–17, 24–25 and 18–19 °C, at 1.001, 1.02 and 1.03 bars. 1900–1915: 5304 days, mean 9.0 °C against 10.4 °C. A triangle at the edge of the lower panel: a pull beyond five bars.
+(~4 min)
 -->
 
 ---
@@ -609,19 +604,22 @@ class: fill
 
 ---
 hideInToc: true
-class: fill
+class: demo
 ---
 
 # Counts from 1 to 2016 on a Logarithmic **Axis**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_log.svg">
+<div class="note-text">Each mark ten times the one below: 1, 10, 100, 1000 days.</div>
 
-<div class="note-text mt-sm">Each mark ten times the one below: 1, 10, 100, 1000 days. 35–36 °C: 1 day · 34–35 °C: 14 · 31–32 °C: 112.</div>
+<LogAxes src="p07_log" x="middle" y="days" labels="names" x-label="daily maximum (°C)" y-label="days" log-axes="y" mode="line" ruler bins="1–2 °C,31–32 °C,34–35 °C,35–36 °C" class="fig-fill mt-sm" />
 
 <!--
-**Say:** on the linear axis every bin beyond 32 °C lies on the floor; on the logarithmic axis the single day of 35.4 °C can be read. Equal distances are equal factors.
-**If asked:** points, not bars: a logarithmic axis has no zero for a bar to stand on.
-(~2 min)
+**Do:** it opens on the linear axis, 0 to 2500 days: the 42 439 daily maxima in 62 bins of 1 °C. The readout gives four of the counts: 2016 days in 1–2 °C, 112, 14 and 1 at the warm end.
+**Ask:** one day of the record reached 35.4 °C, alone in its bin: can it be seen on this axis? And the 14 days of 34–35 °C?
+**Do:** switch the y axis to "log". Press the dots of 35–36 °C and 34–35 °C: × 14, 1.1 tenfold steps. Then those of 31–32 °C and 34–35 °C: × 8.0, 0.9 steps; the first bracket stays in grey.
+**Say:** on the linear axis every bin beyond 32 °C lies on the floor; on the logarithmic axis the single day can be read. Equal distances are equal factors: the longer bracket is the larger factor.
+**If asked:** points, not bars: a logarithmic axis has no zero for a bar to stand on. The line breaks at −26 to −25 °C: no day fell in that bin.
+(~3 min)
 -->
 
 ---
@@ -862,17 +860,18 @@ hideInToc: true
 class: demo
 ---
 
-# Weekly Means 1921–2009 in Rainbow, Viridis, Diverging and **Grey**
+# Weekly Mean Maxima 1921–2009 in Four **Palettes**
 
 <div class="note-text">89 years × 52 weeks; a week with fewer than 4 measured days stays empty.</div>
 
-<PaletteHeatmap palette="jet" src="p07_weekgrid" class="fig-fill mt-sm" />
+<PaletteHeatmap palette="jet" src="p07_weekgrid" question class="fig-fill mt-sm" />
 
 <!--
-**Do:** start on the rainbow; three presses: viridis, the diverging palette, greys.
-**Ask:** on the rainbow, where are the sharp edges? In the palette, not in the weeks.
-**Say:** in viridis and greys the lightness rises with the value; the diverging palette marks 0 °C.
-**If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap on any week reads its mean.
+**Do:** it opens on the rainbow: one week outlined, its colour enlarged beside it, its value "?".
+**Ask:** what is this week's mean, read against the colour bar? Take three or four answers. Press "viridis": another week is outlined; ask again.
+**Do:** press "show the value": 10.5 °C, the week of 14 October 1960. Press "rainbow": 5.6 °C, the week of 19 November 1963. Then the diverging palette and greys: the week of 14 October 1960 stays outlined.
+**Say:** from about 1 to 16 °C the rainbow keeps one lightness and changes only its hue: nothing in a green says which is the warmer, and its sharp edges are in the palette, not in the weeks. In viridis and greys the lighter colour is the warmer at every value; the diverging palette marks 0 °C.
+**If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap picks any week; "show the value" reads it. The hatched weeks are empty: 12 in 1941, 30 in 1944, the last 4 of 2002.
 (~3 min)
 -->
 
@@ -902,11 +901,14 @@ class: demo
 
 <div class="note-text">87 × 61 heights on a 10 m grid, 94 to 195 m. R's <code>volcano</code>, digitised by Ross Ihaka.</div>
 
-<TurningSurface src="p07_volcano" class="fig-fill mt-sm" />
+<TurningSurface src="p07_volcano" question class="fig-fill mt-sm" />
 
 <!--
-**Do:** drag to turn; press "map": the same heights from above, a line every 10 m, 100 to 190 m. Drag the map: the lines lie on the hill.
-**Say:** height as a position in space shows the shape; height as colour and lines lets a value be read.
+**Do:** it turns by itself; a drag turns it by hand.
+**Ask:** the highest ground lies above 190 m: where on the rim is it? Press the hill where the room points: a mark stays there.
+**Do:** press "map": the same heights from above, a line every 10 m from 100 to 190 m, the 190 m line heavier than the rest. The readout says whether the mark lies inside that line and how far it is from the highest cell, 195 m. Drag the map: the lines lie on the hill.
+**Say:** height as a position in space shows the shape; height as colour and lines lets a value be read. The 190 m line closes around a strip 45 m by 130 m on one side of the crater.
+**If asked:** the rim across the crater reaches about 180 m; a mark there lies about 170 m from the highest cell.
 (~3 min)
 -->
 
@@ -1041,7 +1043,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Box Hides the Two **Peaks**
+# Box Plot, Mirrored Histogram and Strip of 1500 **Days**
 
 <div class="grid-3 gap-md mt-sm">
 
@@ -1104,22 +1106,22 @@ clicks: 1
 
 ---
 hideInToc: true
-class: fill
-clicks: 1
+class: demo
 ---
 
 # Anscombe's Four Tables with the Same **r**
 
 <div class="note-text">Four tables of 11 points: mean of x 9.0, mean of y 7.5, r = 0.82 in all four.</div>
 
-<img v-click class="fig fig-fill mt-sm" src="/figures/viz_p07_anscombe.svg">
+<DragOneR src="p07_anscombe" class="fig-fill mt-sm" />
 
 <!--
-**Do:** read the numbers first; then click.
-**Ask:** what do the four tables look like?
-**Say:** a line with scatter, a curve, a line with one point off it, ten points at one x and one point that makes the slope. The number r did not tell them apart; the plot does. The counts of same and opposite sides differ, 10 and 0, 9 and 1, 9 and 1, 7 and 4: r also weighs how far each point is from the means.
-**If asked:** F. J. Anscombe, The American Statistician 27 (1973) 17.
-(~2 min)
+**Do:** it opens on table I, a line with scatter: 10 points on the same side of both means, 0 on opposite sides. Then "II", "III", "IV", one press each: a curve (9 and 1), a line with one point off it (9 and 1), ten points at x = 8 and one at x = 19 (7 and 4). The readout stays at 9.00, 7.50 and 0.82.
+**Ask:** before each press: the same two means and the same r as table I; what does this table look like?
+**Do:** back on "III", drag the point (13, 12.74) straight down to (13, 8.5), onto the line of the other ten: r goes from 0.82 to 1.00.
+**Say:** r did not tell the four tables apart; the plot does. One point of the eleven moved r from 0.82 to 1.00: r also weighs how far each point lies from the two means.
+**If asked:** table IV, (19, 12.5) down to (19, 7.0): r = 0.00. Table I, (14, 9.96) down to (14, 2.5): r = 0.23. F. J. Anscombe, The American Statistician 27 (1973) 17.
+(~3 min)
 -->
 
 ---
@@ -1175,7 +1177,7 @@ layout: section
 hideInToc: true
 ---
 
-# Misleading and **Honest**
+# Misleading **Marks**
 
 Figures whose marks do not follow the numbers.
 
@@ -1264,13 +1266,13 @@ hideInToc: true
 class: fill
 ---
 
-# A Running Total Hides a **Fall**
+# Days of 25 °C or More, Added Up and per **Year**
 
 <div class="grid-2 gap-md mt-sm">
 
 <div>
 
-## Misleading: days of 25 °C or more, added up since 2003
+## Misleading: added up since 2003
 
 <img class="fig fig-fill" src="/figures/viz_p07_running_total.svg">
 
@@ -1392,7 +1394,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Histogram of the Start, with Its Choices **Stated**
+# The First Histogram and the Choices Behind **It**
 
 <div class="grid-side gap-md mt-sm">
 
@@ -1405,7 +1407,7 @@ class: fill
 | Values | 42 439 of 42 719, the flagged left out |
 | Bins | 1 °C, ten steps of the file |
 | Axis | days per 1 °C, from zero |
-| Mean 10.4 °C | 997 days; peaks 2016 and 1490 |
+| Mean 10.4 °C | 997 days at 10–11 °C, between peaks of 2016 and 1490 |
 
 </div>
 
@@ -1431,7 +1433,7 @@ hideInToc: true
 | Histogram | count values in bins; choose a bin width against the file's step; turn counts into a density |
 | Figure | read an expected count, an error bar on a count and a pull; name the parts of a plot; read a logarithmic axis |
 | Charts | put the main column on position; pick a palette; choose the chart for what is compared; draw a box plot from a sorted list; read r from a scatter plot |
-| Honest | start bars at zero; work out a lie factor; spot radius for area, a running total, a count from incomplete years, a line through a gap |
+| Marks | start bars at zero; work out a lie factor; spot radius for area, a running total, a count from incomplete years, a line through a gap |
 
 </div>
 

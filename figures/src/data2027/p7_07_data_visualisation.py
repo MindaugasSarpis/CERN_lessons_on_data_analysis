@@ -769,6 +769,55 @@ def main():
     put("draw2_7_8", [int(dr[1, edges1.index(7)]), float(ex_[edges1.index(7)]),
                       float(allp[1, edges1.index(7)])], "days, days, bars", "draw 2, bin 7-8 degC: count, expected, pull",
         nd=1)
+    # PullPanel (2027 rebuild): the same 200 draws against three predictions of the counts: the whole
+    # record (right), the days of 1900-1915 only, and the whole record 1 degC warmer (each day's bin
+    # moves one up). Bins of 10 days or more in the draw, as above.
+    early_c = Counter(tmax[d] // 10 for d in tmax if 1900 <= d.year <= 1915)
+    early1 = [early_c[e] for e in edges1]
+    n_early = sum(early1)
+    put("days_1900_1915", n_early, "days", "unflagged daily maxima of 1900-1915")
+    put("mean_1900_1915", sum(tmax[d] for d in tmax if 1900 <= d.year <= 1915) / n_early / 10, "degC",
+        "their mean", nd=1)
+    predictions = {"record": ex_,
+                   "early": np.array(early1) / n_early * 1500,
+                   "warmer": np.array([0] + counts1[:-1]) / n * 1500}
+    scen = {}
+    for key, ex_k in predictions.items():
+        pk = np.where(tall, (dr - ex_k) / np.sqrt(np.where(dr > 0, dr, 1)), 0.0)
+        a = np.abs(pk)
+        far_k = (a > 2) & tall
+        scen[key] = [int(tall[0].sum()), int(((a[0] <= 1) & tall[0]).sum()), int(((a[0] <= 2) & tall[0]).sum()),
+                     float(a[0].max()), int(far_k.sum()), int(tall.sum()), int(far_k.any(axis=1).sum()),
+                     float(np.median(far_k.sum(axis=1)))]
+    put("pull_predictions", scen, "bins, bins, bins, bars, bins, bins, draws, bins",
+        "PullPanel, each prediction (record; 1900-1915 only; 1 degC warmer): draw 1: bins of 10 days or more, "
+        "within one bar, within two bars, the largest |pull|; all 200 draws: bins farther than two bars, "
+        "bins of 10 days or more, draws with at least one such bin, median number of such bins per draw", nd=2)
+    # the other numbers the demo's readout shows (PullPanel.vue, "Numbers checked")
+    i20 = edges1.index(20)
+    d12, win, running, bin20, beyond5 = {}, {}, {}, {}, {}
+    for key, ex_k in predictions.items():
+        pk = np.where(tall, (dr - ex_k) / np.sqrt(np.where(dr > 0, dr, 1)), 0.0)
+        a = np.abs(pk)
+        far_k = (a > 2) & tall
+        d12[key] = [[int(tall[j].sum()), int(((a[j] <= 1) & tall[j]).sum()), int(((a[j] <= 2) & tall[j]).sum()),
+                     int(far_k[j].sum())] for j in (0, 1)]
+        win[key] = [int(((a <= 1) & tall).sum()), int(((a <= 2) & tall).sum())]
+        running[key] = [int(v) for v in np.cumsum(far_k.any(axis=1))[:6]]
+        bin20[key] = [int(dr[0, i20]), float(ex_k[i20]), math.sqrt(dr[0, i20]), float(pk[0, i20]),
+                      int(dr[:, i20].min()), int(dr[:, i20].max()), int(tall[:, i20].sum()), int(far_k[:, i20].sum())]
+        beyond5[key] = [int(((a > 5) & tall).sum()), float(a.max())]
+    put("pull_draws_1_2", d12, "bins", "PullPanel, each prediction, draw 1 and draw 2: bins of 10 days or more, "
+        "within one bar, within two bars, farther than two bars")
+    put("pull_within_all_draws", win, "bins", "PullPanel, each prediction, all 200 draws: bins of 10 days or more "
+        "within one bar, within two bars")
+    put("pull_running_draws", running, "draws", "PullPanel, each prediction: draws with a bin farther than two "
+        "bars, after each of draws 1-6")
+    put("pull_bin_20_21", bin20, "days, days, days, bars, days, days, draws, draws", "PullPanel, each prediction, "
+        "bin 20-21 degC: draw 1 count, expected count, bar (root of the count), pull; all 200 draws: lowest and "
+        "highest count, draws with 10 days or more, draws farther than two bars", nd=2)
+    put("pull_beyond_five", beyond5, "bins, bars", "PullPanel, each prediction, all 200 draws: bins farther than "
+        "five bars (the demo's pull axis ends there), the largest |pull|", nd=2)
     # draw 1 in bins of six widths: the fullest bin of the cold peak and the bin that holds 11.0 degC (the dip)
     widths = {}
     for w in (2, 5, 10, 20, 50, 100):
@@ -834,7 +883,14 @@ def main():
                                      "unflagged daily maxima) and 200 draws of 1500 days: numpy "
                                      "default_rng(7), rng.choice(42439, 1500, replace=False) 200 times.",
                             "edges": edges1 + [36], "record": counts1, "days": n, "size": 1500, "draws": draws,
-                            "middle": 136})
+                            "middle": 136, "record_1900_1915": early1, "days_1900_1915": n_early})
+    # LogAxes, line mode: the whole record's bins of 1 degC; a bin without a day is left out (no log of 0)
+    dump("p07_log.json", {"about": "Days in each bin of 1 degC of the whole record (42 439 unflagged daily "
+                                   "maxima, Vilnius 1900-2025; NOAA NCEI GHCN-Daily LH000026730), at the bin's "
+                                   "middle; the bin -26 to -25 degC holds no day and is left out.",
+                          "middle": [e + 0.5 for e, c in zip(edges1, counts1) if c],
+                          "days": [c for c in counts1 if c],
+                          "names": [f"{e}–{e + 1} °C".replace("-", "−") for e, c in zip(edges1, counts1) if c]})
 
     # Python's own generator, as the seminar's sample.py does it
     random.seed(7)
@@ -1156,6 +1212,30 @@ def gallery():
         brief=[[11, 9.0, 7.5, 0.82]] * 4, nd=2)
     put("anscombe_same_opposite", [same_side([r[f"x{i}"] for r in an], [r[f"y{i}"] for r in an]) for i in range(1, 5)],
         "points", "each table: same side of both means, opposite sides, on a mean line")
+    dump("p07_anscombe.json", {"about": "F. J. Anscombe, The American Statistician 27 (1973) 17: four tables of "
+                                        "11 points (R datasets::anscombe, via Rdatasets).",
+                               "tables": [{"x": [float(r[f"x{i}"]) for r in an], "y": [float(r[f"y{i}"]) for r in an]}
+                                          for i in range(1, 5)]})
+    # DragOneR: one point of a table dragged, as the lecturer's note of the demo slide gives it.
+    def one_moved(table, start, end):
+        x = [float(r[f"x{table}"]) for r in an]
+        y = [float(r[f"y{table}"]) for r in an]
+        k = [(a, b) for a, b in zip(x, y)].index(start)
+        rest = ([a for j, a in enumerate(x) if j != k], [b for j, b in enumerate(y) if j != k])
+        x[k], y[k] = end
+        return rest, [pearson(x, y), sum(x) / len(x), sum(y) / len(y)] + same_side(x, y)
+    moved_unit = "r, mean x, mean y, points on the same side, on opposite sides, on a mean line"
+    rest, after = one_moved(3, (13.0, 12.74), (13.0, 8.5))
+    slope = pearson(*rest) * float(np.std(rest[1]) / np.std(rest[0]))
+    put("anscombe_iii_line_at_13", sum(rest[1]) / 10 + slope * (13 - sum(rest[0]) / 10), "y",
+        "table III without (13, 12.74): the least-squares line of the other ten points, read at x = 13", nd=2)
+    put("anscombe_iii_r_of_ten", pearson(*rest), "r", "table III without (13, 12.74): r of the other ten points", nd=2)
+    put("anscombe_moved_iii", after, moved_unit,
+        "table III with (13, 12.74) moved to (13, 8.5), onto the line of the other ten", nd=2)
+    put("anscombe_moved_iv", one_moved(4, (19.0, 12.5), (19.0, 7.0))[1], moved_unit,
+        "table IV with (19, 12.5) moved down to (19, 7.0)", nd=2)
+    put("anscombe_moved_i", one_moved(1, (14.0, 9.96), (14.0, 2.5))[1], moved_unit,
+        "table I with (14, 9.96) moved straight down to (14, 2.5), as far as the demo lets a point go", nd=2)
     e = NUMBERS["anscombe"]
     e["shown"] = [[a, rnd(b, 1), rnd(c, 1), rnd(d, 2)] for a, b, c, d in stats]
     e["agrees"] = e["shown"] == e["brief"]
