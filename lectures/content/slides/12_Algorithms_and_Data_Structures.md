@@ -729,6 +729,7 @@ class: live
 **Live:** `python scan2000.py` prints `1403 169004756`, then 1403 in about 0.65 s; `python set2000.py` prints 1403 and about 0.0001 s to look up. The seconds depend on the laptop.
 **Say:** one change, a set of the station ids, `set(sid)` on slide 32: the 2000 lookups take thousands of times fewer seconds. Building the set costs 0.003 s once. Row 4 is the file out of order: 11 of the 2000 missed, with no error; only a second method shows it. The 1403 counts lines; six ids stand twice, so 1397 different ids.
 **If asked:** the halving loop makes 5200 times fewer comparisons than the scan and takes about 300 times fewer seconds: `in` runs inside Python's compiled code, the loop line by line.
+**If asked:** the table's 0.00003 s is the fastest of five repeats: from the second, each id's hash is already computed and kept with the text. One run, as in `set2000.py`, takes about 0.0001 s.
 (~3.5 min)
 -->
 

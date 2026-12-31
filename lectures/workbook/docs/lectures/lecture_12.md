@@ -474,7 +474,10 @@ order the two read different middles.
     ```
 
     The seconds of these runs differ from the table's, which are the
-    fastest of several repeats taken by the data script (below).
+    fastest of several repeats taken by the data script (below). The set
+    lookups differ most: 0.00003 s is the fastest of five repeats, and from
+    the second repeat on each id's hash is already computed and kept with
+    the text; `set2000.py` times one run, 0.00011 s, hashes included.
 
 ### Sorting (slides 34–49)
 
