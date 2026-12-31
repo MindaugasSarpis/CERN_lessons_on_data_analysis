@@ -1221,25 +1221,25 @@ hideInToc: true
 
 ````md magic-move
 ```text
-$ head -n 1 data/raw/jul95.log | awk '{print $1}'         # for each line, print field 1
+$ head -n 1 data/raw/jul95.log | awk '{print $1}'        # field 1
 199.72.81.55
 ```
 ```text
-$ head -n 1 data/raw/jul95.log | awk '{print NF}'         # print the number of fields
+$ head -n 1 data/raw/jul95.log | awk '{print NF}'        # number of fields
 10
 ```
 ```text
-$ head -n 1 data/raw/jul95.log | awk '{print $NF}'        # print the last field
+$ head -n 1 data/raw/jul95.log | awk '{print $NF}'       # last field
 6245
 ```
 ```text
-$ head -n 1 data/raw/jul95.log | awk '{print $(NF-1)}'    # print the field before the last
+$ head -n 1 data/raw/jul95.log | awk '{print $(NF-1)}'   # the one before it
 200
 ```
 ```text
 $ head -n 1421675 data/raw/jul95.log | tail -n 1 | awk '{print $(NF-1)}'
 400
-$ head -n 1421675 data/raw/jul95.log | tail -n 1 | cut -d' ' -f9   # prints an empty line
+$ head -n 1421675 data/raw/jul95.log | tail -n 1 | cut -d' ' -f9   # a blank line
 
 ```
 ````
