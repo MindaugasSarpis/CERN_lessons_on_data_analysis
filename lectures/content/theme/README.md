@@ -204,7 +204,13 @@ word) is drawn in `--mark`: mint, the value of `--c3` (`--demo-mark` in a
 demo, `style.MARK` in a figure). `--accent` has the value of `--c1`, the
 first series colour, so a mark in the accent would not show on a blue
 series; it stays for the deck's own furniture and the thing discussed in
-the text. On a slide that marks an item no series is mint. The other series
+the text. The mark is for one item among like items that are drawn plain
+or in a series colour: one bin of a histogram, one hour of a month, two
+fields of ten, one cell of a table, the squares left over. A whole series
+(the expected curve beside the counts, one stream beside another) keeps its
+series colour, and so does the one object a diagram is about (the box of a
+box plot, the bill being measured). On a slide that marks an item no series
+is mint. The other series
 colours tell series apart inside one figure or demo and carry no meaning
 across the course; `--c6` is used last and never beside `--warn`.
 
