@@ -251,7 +251,7 @@ the trend.**
 
 Does a straight line describe the years? The ± does not say (slides
 48, 49). From 1881 the slope has the smallest ± of all, +0.054 ± 0.020, and
-z = 2.6, but its misses run: 22 of the 32 years to 1920 lie above, 24 of
+z = 2.7, but its misses run: 22 of the 32 years to 1920 lie above, 24 of
 the 30 years 1961–1990 below (mean −0.68 °C), all of the last ten above
 (mean +1.17 °C), the last twelve in a row. A run of twelve or more somewhere
 in 134 fair coin tosses comes in 3% of cases. (Ten years named beforehand

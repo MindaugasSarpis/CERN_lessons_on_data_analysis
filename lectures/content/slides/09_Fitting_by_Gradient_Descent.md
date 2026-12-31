@@ -141,13 +141,14 @@ class: fill
   = +1.32 °C
 " />
 
-<div class="note-text mt-md">y<sub>i</sub> is the i-th value and d<sub>i</sub> its miss. The four misses add to +0.38 °C.</div>
+<div class="note-text mt-md">y<sub>i</sub> is the i-th value and d<sub>i</sub> its miss. </div>
 
 </div>
 
 </div>
 
 <!--
+**Say:** the four misses add to +0.38 °C.
 **Say:** read "d i equals y i minus mu". For the guess 8: −0.95, −0.45, +0.46, +1.32. Two years lie below the line, two above.
 **Ask:** which year does 8 °C miss most?
 (~2.5 min)
@@ -161,11 +162,12 @@ clicks: 2
 
 # Misses, Squares and S as the Guess **Moves**
 
-<div class="note-text">S, the sum of squared misses, is lowest at 8.095 °C. The sizes, signs dropped, add to 3.18 °C anywhere from 7.55 to 8.46.</div>
+<div class="note-text">S, the sum of squared misses, is lowest at 8.095 °C. </div>
 
 <MissSquares src="p10_yearly_means" :stage="$clicks" :mu="8" :tangent="false" sizes :presets="[7.55, 8, 8.46, 8.5]" class="fig-fill mt-sm" />
 
 <!--
+**Say:** the sizes, signs dropped, add to 3.18 °C anywhere from 7.55 to 8.46.
 **Do:** stage 1, the misses: press "8.5": only 2024 stays above; back to "8". Click: the squares. Click: the curve; "8": 3.06; "8.5": 3.68; "the mean": 3.02. Then "sizes": 7.55, 8, 8.46: 3.18 each time; back to "squares".
 **Say:** a plain sum lets a miss above cancel a miss below. The sizes do not cancel either, but every μ between the two middle values gives the same sum: no single best guess. The squares have one lowest point, the minimum of S, and a slope at every μ that tells which way it lies.
 **If asked:** the sum of sizes is smallest at the median; one wild value moves it less.
@@ -353,17 +355,18 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Values 1, 2, 6: the μ with the smallest S, and that S.
+Which μ gives 1, 2 and 6 the smallest S, and what is it?
 
 </template>
 <template #answer>
 
-3, the mean: 4 + 1 + 9 = 14. At 2: 17.
+The mean, $\mu = 3$, with $S = 4 + 1 + 9 = 14$.
 
 </template>
 </QuickCheck>
 
 <!--
+**Say:** at μ = 2, S is 17.
 (~1 min)
 -->
 
@@ -422,7 +425,7 @@ hideInToc: true
   5 − 0.1 \times (−24.76) = 7.476
 " />
 
-<div class="note-text mt-md">← means “becomes”. η, read “eta”, is the step size. Stepping against the gradient, the slope of S, is gradient descent.</div>
+<div class="note-text mt-md">← means “becomes”, η (eta) the step size. Stepping against the gradient, the slope of S, is gradient descent.</div>
 
 <!--
 **Say:** the rope in one line: the slope says which way, η says how far. The slope at 5 is −2 × (32.38 − 4 × 5) = −24.76; the step is against it, by a tenth of it: μ moves up to 7.476. The new value replaces the old.
@@ -437,11 +440,12 @@ class: demo
 
 # The Step Size **η**
 
-<div class="note-text">With η = 0.1 the steps settle, with 0.25 they swing between 5 and 11.19, with 0.3 they fly off.</div>
+<div class="note-text">At η = 0.1 the steps settle, at 0.25 they swing, at 0.3 they fly off.</div>
 
 <DescentSteps src="p10_yearly_means" :eta="0.1" :start="5" class="fig-fill mt-sm" />
 
 <!--
+**Say:** at 0.25 the steps swing between 5 and 11.19.
 **Do:** η = 0.1, five steps: 7.476, 7.971, 8.070, 8.090, 8.094. Then 0.2: zigzags and settles (9.95, 6.98, 8.76); 0.25: swings between 5 and 11.19; 0.3: flies off; 0.01: creeps.
 **Ask:** before 0.25 and before 0.3 only: settle, swing or fly off?
 **If asked:** each step multiplies the gap to 8.095 by 1 − 8η.
@@ -457,12 +461,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-From μ = 5, slope −24.76, step size 0.125: where does the first step land?
+At μ = 5 the slope is −24.76. Where does a step of size 0.125 land?
 
 </template>
 <template #answer>
 
-5 + 0.125 × 24.76 = 8.095: on the lowest point, in one step.
+On the lowest point: $5 + 0.125 \times 24.76 = 8.095$.
 
 </template>
 </QuickCheck>
@@ -503,26 +507,19 @@ class: fill
 | Year | x | °C |
 |--|--|--|
 | 2015 | 0 | 8.213 |
-| 2016 | 1 | 7.273 |
-| 2017 | 2 | 7.228 |
-| 2018 | 3 | 7.922 |
-| 2019 | 4 | 8.613 |
-| 2020 | 5 | 8.698 |
 | 2021 | 6 | 7.048 |
-| 2022 | 7 | 7.547 |
-| 2023 | 8 | 8.461 |
 | 2024 | 9 | 9.323 |
 
 </div>
 
-<div class="note-text mt-sm">x counts the years since 2015. The mean is 80.326 ÷ 10 = 8.03 °C.</div>
+<div class="note-text mt-sm">x counts the years since 2015. The mean of the ten is 8.03 °C.</div>
 
 </div>
 
 </div>
 
 <!--
-**Say:** every number of the fit comes from these ten values as printed.
+**Say:** every number of the fit comes from the ten values as printed (all ten: For the Curious, "The Ten Yearly Means and the Misses of the Flat Line"). 2021 is the coldest, 2024 the warmest. The mean: 80.326 ÷ 10 = 8.03 °C.
 (~1.5 min)
 -->
 
@@ -563,11 +560,12 @@ class: demo
 
 # The Misses of Two Trial **Lines**
 
-<div class="note-text">The miss d<sub>i</sub> = y<sub>i</sub> − f(x<sub>i</sub>) is also called the residual. S is 5.11 for line A and 6.28 for line B.</div>
+<div class="note-text">The miss is $d_i = y_i − f(x_i)$, also called the residual.</div>
 
 <FitLine src="p10_yearly_means" measure="S" :a="0" :b="8" :presets="[{ label: 'line A', a: 0, b: 8 }, { label: 'line B', a: 0.2, b: 7.5 }]" class="fig-fill mt-sm" />
 
 <!--
+**Say:** S is 5.11 for line A and 6.28 for line B.
 **Ask:** line A is flat at 8 (a = 0, b = 8), line B rises 0.2 °C a year from 7.5: which has the smaller S?
 **Do:** "line B": S = 6.28; click 2021: it misses by −1.65 °C, and that one square is 2.73 of the 6.28. "line A": 5.11. Then a nudge with b held at 8: the a slider one step to 0.001: S 5.1133 → 5.0933, a change of −20.0 per unit of a. Drag a on: the lowest S of this cut is at a = 0.036, S = 4.75.
 **If asked:** the change ÷ h comes closer to −20.30 as the nudge shrinks; it differs from it by 285 h.
@@ -599,11 +597,15 @@ hideInToc: true
 
 ## **Checked on 2024**
 
-d = 1.323, h = 0.001:
+$d = 1.323, \; h = 0.001$
 
-(1.314² − 1.323²) ÷ 0.001 = −23.73
+$(1.314^2 − 1.323^2) \div 0.001$
 
-−18 × 1.323 + 81 × 0.001 = −23.73
+$= −23.73$
+
+$−18 \times 1.323$
+
+$+ \, 81 \times 0.001 = −23.73$
 
 </div>
 
@@ -626,9 +628,10 @@ hideInToc: true
   \frac{\partial S}{\partial b} = −2 \sum d_i = −2 \times 0.326 = −0.65
 " />
 
-<div class="note-text mt-md">∂, read “partial”, is the change of S when one parameter moves and the other is held. The two together are the gradient of S.</div>
+<div class="note-text mt-md">∂, read “partial”, is the change of S when one parameter moves and the other is held.</div>
 
 <!--
+**Say:** the two together are the gradient of S.
 **Say:** the misses are those of the flat line at 8, summed over the ten years (year by year in "For the Curious"). 2024 alone gives 11.907 of the 10.149; the other nine together give −1.758. The nudge on the demo gave −20.0.
 **If asked:** b nudged by 0.001 gives −0.642 = −0.652 + 10 × 0.001.
 (~2.5 min)
@@ -653,9 +656,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">A contour joins the (a, b) with equal S. The first step lowers S from 5.11 to 4.94.</div>
+<div class="note-text mt-md">A contour joins the (a, b) with equal S.</div>
 
 <!--
+**Say:** the first step lowers S from 5.11 to 4.94.
 **Ask:** before the first click: from (0, 8), with S = 5.11, which way is downhill? The arrow has 20.30 along a and 0.65 along b; the lowest point is at (0.105, 7.56), S = 4.19.
 **Say:** close contours: S changes fast. η = 0.003, a in °C per year. The update rule, once for each parameter, each with its own partial derivative. The step goes mostly along a, because S changes much faster that way.
 (~2 min)
@@ -721,17 +725,18 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Largest settling η: 0.25 on four values, 0.0034 on the line. Their ratio, and which direction sets it.
+Why must η stay below 0.25 on four values but 0.0034 on the line?
 
 </template>
 <template #answer>
 
-73; the steep direction, across the valley.
+The steep direction across the valley.
 
 </template>
 </QuickCheck>
 
 <!--
+**Say:** 0.25 ÷ 0.0034 = 73: across its valley the line's S curves 73 times more sharply than S of the four values, and the sharpest direction caps the step.
 (~1 min)
 -->
 
@@ -917,9 +922,10 @@ hideInToc: true
   = \frac{S}{\sigma_i^2} = \frac{5.103}{0.567}
 " />
 
-<div class="note-text mt-md">2024 alone adds 2.94, its pull of 1.71 squared. χ² is 9.00 = N − 1 because σ<sub>i</sub> came from these ten values.</div>
+<div class="note-text mt-md">χ² is 9.00 = N − 1 because σ<sub>i</sub> came from these ten values.</div>
 
 <!--
+**Say:** 2024 alone adds 2.94, its pull of 1.71 squared.
 **Say:** χ², read "chi squared": the squared pulls added. One error bar away adds 1, two add 4. Year by year: 0.06, 1.02, 1.14, 0.02, 0.59, 0.78, 1.71, 0.42, 0.32, 2.94. S divided by one number: the same minimum as S.
 (~2.5 min)
 -->
@@ -970,12 +976,12 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-The lowest χ² of a fit is 20.0. Its value one standard error away, and two.
+A fit's lowest χ² is 20.0. What is χ² one and two standard errors away?
 
 </template>
 <template #answer>
 
-21.0 and 20.0 + 2² = 24.0.
+21.0, and $20.0 + 2^2 = 24.0$.
 
 </template>
 </QuickCheck>
@@ -1004,7 +1010,7 @@ class: fill
   = 0.724 °C
 " />
 
-<div class="note-text mt-md">N − 2 because a and b were fitted. With σ<sub>i</sub> = 0.724, χ² is 8.00 for the line and 9.74 for the flat line.</div>
+<div class="note-text mt-md">N − 2, as a and b were fitted. The line's χ² is 8.00, the flat line's 9.74.</div>
 
 </div>
 
@@ -1027,7 +1033,7 @@ hideInToc: true
   a = 0 : \quad 4.189 + 82.5 \times 0.10524^2 = 5.103
 " />
 
-<div class="note-text mt-md">The line turns about the mean point (4.5, 8.033). 82.5 is Σ (x<sub>i</sub> − 4.5)².</div>
+<div class="note-text mt-md">The line turns about the mean point (4.5, 8.033). $82.5 = \sum (x_i − 4.5)^2$.</div>
 
 <!--
 **Say:** for every slope the best b is the one whose misses add to 0, so the line always passes the mean point. A slope larger by one unit lowers the miss of a year by that year's distance from the middle, x − 4.5. Squared and added, the squares give 4.189 and 82.5 (a − 0.1052)²; the doubled products add to 0, as they did for the mean.
@@ -1063,11 +1069,12 @@ class: demo
 
 # χ² Around the Best **Slope**
 
-<div class="note-text">One σ<sub>a</sub> raises χ² by 1, from 8.00 to 9.00. The slope is +1.05 ± 0.80 °C per decade.</div>
+<div class="note-text">One σ<sub>a</sub> raises χ² by 1. The slope is +1.05 ± 0.80 °C per decade.</div>
 
 <SlopeChi2 src="p10_yearly_means" :x0="2015" class="fig-fill mt-sm" />
 
 <!--
+**Say:** one σ<sub>a</sub> takes χ² from 8.00 to 9.00.
 **Do:** "best": +1.05, χ² = 8.00. Drag to each side: the line tilts around the mean point. "−1σₐ", "+1σₐ": +0.26 and +1.85, χ² = 9.00. "no trend": 8.00 + 1.32² = 9.74.
 **Say:** the intercept follows the slope; χ² rises by 1 one standard error away, as it did for the mean.
 **If asked:** Minuit reports a parameter's ± the same way: where χ² has risen by 1.
@@ -1146,11 +1153,12 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">A term stays if χ² falls by more than 3.84. An unneeded term does so 1 time in 20.</div>
+<div class="note-text mt-sm">A term stays if χ² falls by more than 3.84.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p10_line_and_bend.svg">
 
 <!--
+**Say:** an unneeded term falls by that much 1 time in 20.
 **Say:** the fall is (number ÷ its ±)²: 1.32² = 1.74. One rule for both rows: a term stays if χ² falls by more than 3.84 = 1.96²; an unneeded one takes off 1 on average, and passes 3.84 in 1 case of 20. Ten years: neither; they do not establish the trend. From 1991: the slope, no bend: a line is enough. From 1961 the bend stays too, 5.21: its slope runs from −0.1 °C per decade in 1961 to +0.9 in 2024, and the line's +0.39 is the average. From 1881 the bend takes off 23: not a straight line.
 **If asked:** with σᵢ from the same ten points the 1-in-20 fall is 2.31² = 5.3; 3.84 is its value for many points (4.15 for 34 years, 4.0 for 64). Every row keeps its answer.
 **If asked:** the 1994 change of source taken out, the bend from 1991 gives 4.4; neighbouring years alike (the next slide) bring that to 2.8 to 3.6, below the limit. From 1961 the same allowance turns 5.2 into 3.2 to 4.2: the record does not settle that bend, and the answer from 1991 does not use it.
@@ -1189,11 +1197,12 @@ class: demo
 
 # **Overfitting**: a Polynomial Through Every Point
 
-<div class="note-text">A polynomial adds powers of x. A left-out year is missed by about 0.79 °C (flat line), 0.82 (line) and 38.7 (degree 8).</div>
+<div class="note-text">A polynomial adds powers of x. Degree 8 misses a left-out year by 38.7 °C.</div>
 
 <PolyDegree src="p10_yearly_means" :degree="1" :check="2014" leave-out class="fig-fill mt-sm" />
 
 <!--
+**Say:** a left-out year is missed by about 0.79 °C with a flat line and 0.82 with the line.
 **Do:** degree 1: χ² = 8.00, 2014 missed by +0.25 °C (measured 7.70). Degree 9: χ² = 0, 2014 missed by +124 °C. Then "one left out", degree 1 and degree 8: 2024 missed by +1.25 and +86.
 **Say:** ten parameters for ten points pass through every year and say nothing about a year outside. χ² falls with every degree; the miss of a year left out does not.
 **Say:** the typical miss, the root of the mean squared miss of the ten years, each left out once, is 0.79 °C for a flat line and 0.82 for a sloped one: ten years do not establish the trend, the same answer as before.
@@ -1260,11 +1269,12 @@ class: demo
 
 # Period Against Distance on Linear and Logarithmic **Axes**
 
-<div class="note-text">On a logarithmic axis each mark is ten times the one below. The fit's largest miss is 0.45%, for Uranus.</div>
+<div class="note-text">On a logarithmic axis each mark is ten times the one below.</div>
 
 <LogAxes src="p10_planets" x="semimajor_axis_1e6km" y="sidereal_period_days" labels="names" x-label="distance (10⁶ km)" y-label="period (days)" :line="true" :fit="true" :descend="true" :eta="0.1" misses class="fig-fill mt-sm" />
 
 <!--
+**Say:** the fit's largest miss is 0.45%, for Uranus.
 **Do:** linear: four planets in the corner. "best line": Mercury at −2443 days. Switch both axes to log: the points line up. "slope 1": S = 0.857. "descend", η = 0.1, six presses: 1.34, 1.45, 1.48, 1.494, 1.498, 1.499; the misses appear under the plot, in %.
 **Ask:** before the descent: is the slope above or below 1?
 **Say:** the update rule of the four yearly means, with the slope of this line in μ's place.
@@ -1309,19 +1319,21 @@ class: fill
 | From | °C per decade | z |
 |--|--|--|
 | 2015 | +1.05 ± 0.80 | 1.3 |
-| 1991 | +0.55 ± 0.11 | 4.9 |
+| 1991 | +0.548 ± 0.112 | 4.9 |
 | 1961, bend | +0.393 ± 0.057 | 6.9 |
-| 1881, bend | +0.054 ± 0.020 | 2.6 |
+| 1881, bend | +0.054 ± 0.020 | 2.7 |
 
 </div>
 
-<div class="note-text mt-sm">All years run to 2024. The ± leaves out the start year, the 1994 change of source and the missing days.</div>
+<div class="note-text mt-sm">The ± leaves out the start year, the 1994 change of source and the missing days.</div>
 
 </div>
 
 </div>
 
 <!--
+**Say:** z is the slope ÷ its ± as shown. The 1991 row carries one more figure, 0.548 ÷ 0.112 = 4.9, as on the plot; from 1881, 0.054 ÷ 0.020 = 2.7 (unrounded 0.0536 ÷ 0.0204 = 2.6).
+**Say:** all years run to 2024.
 **Say:** yes, Vilnius has warmed: +0.55 ± 0.11 °C per decade since 1991, five standard errors from zero, and a line is enough for these years (the bend's fall of 3.29 is below 3.84); with its start year and what the ± leaves out written beside it.
 **Say:** the machine fitted a line from 1881. From 1961 and from 1881 a bend stays: there the slope is the average over the years, not the pace of any one of them.
 **Say:** the same valley and the same step fit a peak on a background, where the error bars come from counting, and train a classifier.
@@ -1363,12 +1375,14 @@ Derivations and second examples, for after the lecture.
 hideInToc: true
 ---
 
-# The Misses of the Flat Line, Year by **Year**
+# The Ten Yearly Means and the Misses of the Flat **Line**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| x<sub>i</sub> | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Σ |
+| Year | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | |
 |--|--|--|--|--|--|--|--|--|--|--|--|
+| x<sub>i</sub> | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | Σ |
+| y<sub>i</sub> (°C) | 8.213 | 7.273 | 7.228 | 7.922 | 8.613 | 8.698 | 7.048 | 7.547 | 8.461 | 9.323 | 80.326 |
 | d<sub>i</sub> | 0.213 | −0.727 | −0.772 | −0.078 | 0.613 | 0.698 | −0.952 | −0.453 | 0.461 | 1.323 | 0.326 |
 | d<sub>i</sub> x<sub>i</sub> | 0 | −0.727 | −1.544 | −0.234 | 2.452 | 3.490 | −5.712 | −3.171 | 3.688 | 11.907 | 10.149 |
 
