@@ -210,11 +210,14 @@ the same words.
 - The minus sign is U+2212 (−16.3), never a hyphen; a hyphen stays only
   where the bytes of the hyphen are the point.
 - A space before every unit (7.16 °C, 3.9 MB, 1864.84 MeV), none before %
-  (84%).
+  (84%). The theme keeps a number with its unit, ±, operators and ranges on
+  one line at display time; a unit it does not list (min, h, ppm, bits,
+  fb⁻¹, MB/s, km/s, m², …) gets a no-break space (U+00A0) in the source.
 - Division in prose and captions is ÷ (6428 ÷ 26); a quantity a step
   defines is a stacked fraction; "/" stays in code, paths, addresses and
   unit symbols (km/s, MeV/c²).
-- A thin space in thousands from five digits up (87 672); four-digit
+- A narrow no-break space (U+202F) in thousands from five digits up
+  (87 672), so a number never breaks across lines; four-digit
   numbers closed (5847), except in a column that mixes four and five
   digits; a decimal point (7.16); never "−0".
 - ± with a space on each side (7.16 ± 0.22 °C).
