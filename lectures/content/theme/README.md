@@ -78,12 +78,12 @@ plots of demos keep Figure Serif.
 | `--fg` | `#f6f8fa` | text | 18 : 1 |
 | `--fg-2` | `#d5dbe3` | captions, labels of demos | 14 : 1 |
 | `--dim` | `#9ca7b6` | table headings, axis labels | 8 : 1 |
-| `--accent` | `#7dd3fc` | the answer of a quick check, the chosen button, the axis, the section slide's ground | 11.7 : 1 |
+| `--accent` | `#7dd3fc` | the answer of a quick check, the chosen button, the axis, the text of a section slide | 11.7 : 1 |
 | `--hair`, `--hair-strong` | `#2b323e`, `#4c5666` | lines | |
 | `--surface`, `--surface-2` | `#141922`, `#1f2633` | cards and code; buttons and code chips | |
 
-On a card (`--surface`) the same texts have 16.5, 12.6, 7.2 and 10.6 : 1. The
-ink of a section slide on the accent has 11.7 : 1. Lines and surfaces are
+On a card (`--surface`) the same texts have 16.5, 12.6, 7.2 and 10.6 : 1.
+Lines and surfaces are
 solid colours, since a projector in a lit room does not show white at 2 %
 opacity. The series colours `--c1` to `--c6`, `--warn` and
 `--ok` are those of `styles/tokens.css` and `figures/src/style.py`: the
@@ -93,13 +93,13 @@ committed figures carry them.
 
 A thin axis at the foot of a content slide has one tick per slide and a
 longer one where a part begins (`layout: section`); the part being taught is
-drawn in the accent, up to the present slide. A section slide is the one
-light slide of a deck: the accent as its ground, the part's title, and the
-same axis with the names of the parts. Its two colours are the tokens
+drawn in the accent, up to the present slide. A section slide is dark with
+its text in the accent: the part's title, one line under it, and the same
+axis with the names of the parts. Its two colours are the tokens
 `--section-ground` and `--section-ink` in `styles/course-2027.css`; with
-`var(--bg)` and `var(--accent)` the section slide is dark with its title in
-the accent. The cover shows the 14 lectures on
-that axis.
+`var(--accent)` and `var(--ink)` the slide is a light field with dark text,
+which glares in a dimmed room after a run of dark slides. The cover shows
+the 14 lectures on that axis.
 
 ### presentation-style v0.1.3
 

@@ -14,8 +14,8 @@ const label = computed(() => {
   } catch { return 'Section' }
 })
 
-// A 2027 deck (`courseWeek` in its headmatter): the section slide is the one
-// light slide of the lecture, the accent as its ground, and it draws the
+// A 2027 deck (`courseWeek` in its headmatter): the section slide has its
+// text in the accent on the dark ground, and it draws the
 // lecture's axis (../axis.ts) with the names of the parts: the part that
 // begins is marked, the parts taught are filled.
 const is2027 = computed(() => $slidev?.configs?.courseWeek != null)
@@ -151,12 +151,12 @@ onMounted(() => {
    Its ground and its ink are the tokens --section-ground and --section-ink
    of styles/course-2027.css. */
 .course-2027 .slidev-layout.section-2027 {
-  --ink: var(--section-ink, #0a0c10);
+  --ink: var(--section-ink, var(--accent));
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100%;
   padding: 1.85rem 3.25rem 1.5rem;
-  background: var(--section-ground, var(--accent));
+  background: var(--section-ground, var(--bg));
   color: var(--ink);
 }
 .course-2027 .section-2027 .s27-head { font-size: 1rem; font-weight: 600; color: var(--ink); }
@@ -195,7 +195,7 @@ onMounted(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: color-mix(in srgb, var(--ink) 72%, var(--section-ground, var(--accent)));
+  color: color-mix(in srgb, var(--ink) 72%, var(--section-ground, var(--bg)));
 }
 .course-2027 .section-2027 .s27-name.now { color: var(--ink); font-weight: 700; }
 .course-2027 .section-2027 .s27-name.out { visibility: hidden; }
