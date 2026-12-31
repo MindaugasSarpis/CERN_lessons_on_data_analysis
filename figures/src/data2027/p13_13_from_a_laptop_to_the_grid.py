@@ -14,7 +14,8 @@ sum of the column PT on this machine (each time the smallest of five runs) and
 writes p13_overhead.json, then does the plain run. It waits for a quiet
 machine and repeats a round during which other programs used more than one
 core, so the file says how busy the machine was. `--ping` (with `--measure`)
-also pings cern.ch; without it the recorded ping lines stay. Run it once on the
+also pings cern.ch; without it the recorded ping lines stay. `--measure-read`
+times only the read and the sum of the CSV (JobToData) and writes p13_read.json. Run it once on the
 lecturer's laptop before the lecture; the committed file holds the times of the
 machine named inside it.
 
@@ -46,6 +47,10 @@ Writes (lectures/content/data2027/)
   p13_route.json         PacketRoute: the route Vilnius - CERN (the routers on
                          it are a drawing, not a count), the two files, the
                          stops of the two sliders
+  p13_read.json          only with --measure-read: the time to read D0_KPi.csv
+                         and sum PT on this machine (JobToData's rate)
+  p13_jobs.json          JobToData: the round trip, the job script, the rate,
+                         the sizes and the stops of its controls
   p13_memory.json        MemoryScale: the levels of p02_memory.json with this
                          week's measured round trip to CERN as the row apart
 and docs/research/2027/P13-numbers.md (every number, the sources, what
@@ -568,6 +573,16 @@ def sources():
     quote("cms_l1", "cms_run3", "select events at a rate of up to 110 kHz within a fixed latency of about 4 µs.")
     quote("cms_hlt", "cms_run3", "During Run 3, the L1 trigger and HLT operate at typical output rates of "
                                  "110 kHz and 5 kHz, respectively.")
+    quote("atlas_event_size", "atlas_trigger", "LHC collision rate & event size 40 MHz 3.0 MB", value=3.0,
+          unit="MB", how=f"Figure 1 of the source (the ATLAS TDAQ system in Run 3), opened {OPENED}")
+    quote("atlas_compressed", "atlas_trigger", "Data are compressed prior to processing from the original event "
+                                               "size of about 3 MB to below 2 MB.")
+    quote("atlas_storage", "atlas_trigger", "High Level Trigger 3 kHz 6 GB/s", value=6, unit="GB/s",
+          how=f"Figure 1 of the source: the HLT output to storage, opened {OPENED}")
+    quote("cms_event_size", "cms_run3", "The event size in Run 3 at the planned peak luminosity of L = 2 × 1034 "
+                                        "cm−2 s−1 (⟨PU⟩ = 56) is 1.6 MB.", value=1.6, unit="MB")
+    quote("cms_compression", "cms_run3", "reduces the total event size to about 70% of the input event size for "
+                                         "proton runs", value=0.7, unit="")
     quote("cms_ep_l1", "cms_ep", "In Run 3, the L1T outputs events at a peak rate of 100 – 110 kHz")
     quote("lhcb_readout", "allen", "the full bunch crossing rate of 30 MHz, or a maximum data rate of 40 Tbit/s.")
     quote("lhcb_gpus_allen", "allen", "500 GPUs are able to consume the")
@@ -648,24 +663,37 @@ def trigger_rates():
         "bunch_crossings_hz": 40_000_000,
         "bunch_spacing_ns": 25,
         "note": "every number with its source and quoted line; LHCb's stored rate in crossings a second is "
-                "not sourced and is null",
+                "not sourced and is null. LHCb first: RateFunnel opens on the first experiment. ATLAS and "
+                "CMS bytes: crossings a second × the published event size; stored: ATLAS's published "
+                "6 GB/s, CMS's 5 kHz × 1.6 MB × 0.70 (its compression)",
         "experiments": [
-            {"id": "atlas", "name": "ATLAS", "in_hz": 40_000_000, "first_level_hz": 100_000,
-             "first_level_time_us": 2.5, "first_level_time_text": "below 2.5 µs", "stored_hz": 3000,
-             "keep_first": 400, "keep_second": 100_000 / 3000, "keep_all": 40_000_000 / 3000,
-             "sources": [src("atlas_l1"), src("atlas_hlt")]},
-            {"id": "cms", "name": "CMS", "in_hz": 40_000_000, "first_level_hz": 110_000,
-             "first_level_time_us": 4, "first_level_time_text": "about 4 µs", "stored_hz": 5000,
-             "keep_first": 40_000_000 / 110_000, "keep_second": 110_000 / 5000, "keep_all": 40_000_000 / 5000,
-             "sources": [src("cms_l1"), src("cms_hlt")]},
             {"id": "lhcb", "name": "LHCb", "in_hz": 30_000_000, "first_level_hz": 1_000_000,
              "first_level_time_us": None, "first_level_time_text": "graphics cards, every crossing",
              "stored_hz": None, "keep_first": 30, "keep_first_range": [20, 60],
              "bytes_in_per_s": 5e12, "bytes_in_text": "40 Tbit/s = 5 TB a second",
+             "bytes_in_label": "read out a second",
              "bytes_stored_per_s": 10e9, "bytes_stored_source": "LHCb, arXiv:2502.09557",
              "disk_bytes": 1e12, "gpus": 500,
              "sources": [src("lhcb_readout"), src("lhcb_hlt1"), src("lhcb_hlt1_tunings"), src("lhcb_gpus"),
                          src("lhcb_storage")]},
+            {"id": "atlas", "name": "ATLAS", "in_hz": 40_000_000, "first_level_hz": 100_000,
+             "first_level_time_us": 2.5, "first_level_time_text": "below 2.5 µs", "stored_hz": 3000,
+             "keep_first": 400, "keep_second": 100_000 / 3000, "keep_all": 40_000_000 / 3000,
+             "event_bytes": 3.0e6, "bytes_in_per_s": 40_000_000 * 3.0e6,
+             "bytes_in_text": "40 MHz × 3.0 MB = 120 TB a second", "bytes_in_label": "all crossings, a second",
+             "bytes_stored_per_s": 6e9, "bytes_stored_source": "ATLAS, arXiv:2401.06630, Figure 1",
+             "disk_bytes": 1e12,
+             "sources": [src("atlas_l1"), src("atlas_hlt"), src("atlas_event_size"), src("atlas_compressed"),
+                         src("atlas_storage")]},
+            {"id": "cms", "name": "CMS", "in_hz": 40_000_000, "first_level_hz": 110_000,
+             "first_level_time_us": 4, "first_level_time_text": "about 4 µs", "stored_hz": 5000,
+             "keep_first": 40_000_000 / 110_000, "keep_second": 110_000 / 5000, "keep_all": 40_000_000 / 5000,
+             "event_bytes": 1.6e6, "bytes_in_per_s": 40_000_000 * 1.6e6,
+             "bytes_in_text": "40 MHz × 1.6 MB = 64 TB a second", "bytes_in_label": "all crossings, a second",
+             "bytes_stored_per_s": 5000 * 1.6e6 * 0.7,
+             "bytes_stored_source": "CMS, arXiv:2309.05466: 5 kHz × 1.6 MB × 0.70",
+             "disk_bytes": 1e12,
+             "sources": [src("cms_l1"), src("cms_hlt"), src("cms_event_size"), src("cms_compression")]},
         ],
         "slider_marks": [{"value": 30, "label": "LHCb"}, {"value": 364, "label": "CMS"},
                          {"value": 400, "label": "ATLAS"}],
@@ -693,6 +721,12 @@ def rates_numbers():
     add("lhcb_disk_full_60_s", r(1e12 / (5e12 / 60), 0), "s", "1 TB ÷ 83 GB/s", brief="12")
     add("laptop_disk_full_s", r(1e12 / 5e12, 1), "s", "1 TB ÷ 5 TB a second", brief="0.2")
     add("lhcb_bytes_kept", 5e12 / 10e9, "", "5 TB ÷ 10 GB", brief="500")
+    add("atlas_bytes_all_tb", 40e6 * 3.0e6 / 1e12, "TB/s", "40 MHz × 3.0 MB (every crossing, if read out)")
+    add("atlas_bytes_after_l1_gb", 100e3 * 3.0e6 / 1e9, "GB/s", "100 kHz × 3.0 MB")
+    add("atlas_disk_full_s", r(1e12 / (100e3 * 3.0e6), 1), "s", "1 TB ÷ 300 GB/s")
+    add("cms_bytes_all_tb", 40e6 * 1.6e6 / 1e12, "TB/s", "40 MHz × 1.6 MB (every crossing, if read out)")
+    add("cms_bytes_after_l1_gb", r(110e3 * 1.6e6 / 1e9, 0), "GB/s", "110 kHz × 1.6 MB")
+    add("cms_bytes_stored_gb", r(5e3 * 1.6e6 * 0.7 / 1e9, 1), "GB/s", "5 kHz × 1.6 MB × 0.70 (compressed)")
 
 
 # ---------------------------------------------------------------- the times (--measure)
@@ -947,6 +981,80 @@ def overhead_numbers(ov):
     add("brief_46ms_per_row_min", r(91583 * 0.046 / 60, 0), "min", "4213 s ÷ 60", brief="70")
 
 
+# ---------------------------------------------------------------- a job on the data (JobToData)
+
+def read_and_sum():
+    """The job of JobToData's model: read D0_KPi.csv with the csv module and sum PT."""
+    with open(CSV, newline="") as f:
+        rows = csv.reader(f)
+        col = next(rows).index("PT")
+        total = 0.0
+        for row in rows:
+            total += float(row[col])
+    return total
+
+
+def measure_read():
+    """--measure-read: the time of read_and_sum on this machine, the smallest of
+    five on a quiet machine; writes p13_read.json (only this file)."""
+    log = []
+    t = rounds({"read_sum": read_and_sum}, log)["read_sum"]
+    out = {"machine": {"cpu": cpu_name(), "logical_cores": os.cpu_count(), "system": platform_text(),
+                       "python": platform.python_version(), "date": date.today().isoformat(),
+                       "rule": "the smallest of five runs, in ms, on a quiet machine: a run is repeated when "
+                               f"other programs used more than {QUIET:g} core during it",
+                       "other_programs_cores_max": r(max(log, default=0), 2)},
+           "job": "read lectures/workbook/docs/data/D0_KPi.csv with the csv module and sum the column PT "
+                  "(read_and_sum in this script)",
+           "file_bytes": CSV_BYTES, "read_sum_ms": t, "sum": read_and_sum()}
+    write_json(OUT / "p13_read.json", out)
+    return out
+
+
+def job_to_data(ov):
+    """JobToData: the data copied to one site and computed there, against the
+    job sent to the sites that hold the data. The parts: round trips, bytes at
+    the link's rate, and the computing at the measured rate of read_and_sum,
+    split over the jobs. No queue: a site's queue is not modelled."""
+    path = OUT / "p13_read.json"
+    rd = json.loads(path.read_text()) if path.exists() else None
+    script = REPO / "lectures/workbook/docs/data/root_to_csv.py"
+    if rd is None:
+        return None
+    rate = rd["file_bytes"] / (rd["read_sum_ms"] / 1000)
+    rtt = ping_ms(ov)
+    add("job_read_sum_ms", r(rd["read_sum_ms"], 1), "ms", "read D0_KPi.csv and sum PT, the smallest of five "
+        f"({rd['machine']['cpu']}, {rd['machine']['date']}; p13_read.json)")
+    add("job_rate_mb_s", r(rate / 1e6, 0), "MB/s", "3 926 142 bytes ÷ the time to read and sum")
+    add("job_script_bytes", script.stat().st_size, "bytes", "root_to_csv.py, the script that wrote the CSV")
+    pb = 1e15
+    add("job_pb_one_s", r(pb / rate, 0), "s", "1 PB ÷ the rate, one job")
+    add("job_pb_one_days", r(pb / rate / 86400, 0), "days", "the same in days")
+    add("job_pb_10000_min", r(pb / 10000 / rate / 60, 0), "min", "1 PB ÷ 10 000 jobs ÷ the rate")
+    add("job_pb_copy_100g_h", r(pb * 8 / 100e9 / 3600, 1), "h", "1 PB × 8 ÷ 100 Gbit/s")
+    add("job_script_100m_ms", r(script.stat().st_size * 8 / 100e6 * 1000, 2), "ms", "the script × 8 ÷ 100 Mbit/s")
+    return {
+        "model": "data to the job: round trip + size × 8 ÷ bandwidth + (size ÷ jobs) ÷ rate; job to the data: "
+                 "round trip + script × 8 ÷ bandwidth + (size ÷ jobs) ÷ rate + round trip for the answer. "
+                 "The jobs run side by side; no queue, no lost packets, no slow start",
+        "round_trip_ms": rtt,
+        "round_trip_source": f"`ping cern.ch` from Vilnius, the mean of four answers, {ov['ping_date']} "
+                             "(p13_overhead.json)",
+        "script": {"name": "root_to_csv.py", "bytes": script.stat().st_size,
+                   "what": "the script that wrote D0_KPi.csv from the ROOT file"},
+        "rate_bytes_per_s": rate,
+        "rate_source": f"{rd['job']}: {rd['file_bytes']} bytes in {r(rd['read_sum_ms'], 1)} ms, "
+                       f"{rd['machine']['cpu']}, {rd['machine']['date']} (p13_read.json)",
+        "sizes": [{"id": "file", "label": "3.9 MB", "bytes": CSV_BYTES},
+                  {"id": "tb", "label": "1 TB", "bytes": 10 ** 12},
+                  {"id": "pb", "label": "1 PB", "bytes": 10 ** 15}],
+        "mbit_stops": [100, 1000, 10_000, 100_000],
+        "job_stops": [1, 10, 100, 1000, 10_000, 100_000],
+        "grid_cores": 1_400_000,
+        "grid_cores_source": NUM["grid_cores_storage"]["source"],
+    }
+
+
 # ---------------------------------------------------------------- the route and the memory levels
 
 def ping_ms(ov):
@@ -1060,6 +1168,9 @@ def main():
     if "--measure" in sys.argv:
         print("measuring (each time the smallest of five) ...", flush=True)
         measure(pt_list, json.loads(ov_path.read_text()) if ov_path.exists() else {})
+    if "--measure-read" in sys.argv:
+        print("timing the read and the sum (the smallest of five) ...", flush=True)
+        measure_read()
     ov = json.loads(ov_path.read_text()) if ov_path.exists() else None
     cuts, c0 = lecture(m, pt_list, tau, first)
     mass_hist, pt_hist, pt_shown = histograms(m, pt_list)
@@ -1089,6 +1200,9 @@ def main():
         "what": "the first 32 digits of π, one per card of the room",
         "cards": NUM["cards_32"]["value"], "sum": NUM["cards_sum_32"]["value"]})
     write_json(OUT / "p13_route.json", route(ov))
+    jobs = job_to_data(ov)
+    if jobs:
+        write_json(OUT / "p13_jobs.json", jobs)
     memory = memory_levels(ov)
     if memory:
         write_json(OUT / "p13_memory.json", memory)

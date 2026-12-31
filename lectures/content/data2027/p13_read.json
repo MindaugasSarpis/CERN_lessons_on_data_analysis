@@ -1,0 +1,15 @@
+{
+ "machine": {
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "logical_cores": 16,
+  "system": "Linux 6.18.58.1-microsoft-standard-WSL2 (WSL2)",
+  "python": "3.14.4",
+  "date": "2026-12-31",
+  "rule": "the smallest of five runs, in ms, on a quiet machine: a run is repeated when other programs used more than 1 core during it",
+  "other_programs_cores_max": 0.35
+ },
+ "job": "read lectures/workbook/docs/data/D0_KPi.csv with the csv module and sum the column PT (read_and_sum in this script)",
+ "file_bytes": 3926142,
+ "read_sum_ms": 31.663166999351233,
+ "sum": 315863189.718998
+}
