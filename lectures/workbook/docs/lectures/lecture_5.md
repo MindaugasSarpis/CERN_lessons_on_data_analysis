@@ -30,30 +30,30 @@ agent's diff.
 1. **The data and the question** (slides 1–5): the history of ROOT as a
    data set; commit `cc20cb7` read line by line; the line of `TTimeStamp.h`
    that changed from 32 to 64 bits.
-2. **Keeping a history** (slides 6–24): the practice repository and its
-   three files; versions kept as copies; a file as a sequence of changes;
+2. **Keeping a history** (slides 6–26): the practice repository and its
+   three files; what its script prints; versions kept as copies; a file as a sequence of changes;
    a diff (demo); a diff of ROOT; the four places of a change; `git init`,
    `git status`; `add` and `commit` (live); what a commit keeps, and its
    id recomputed for another June, name or message (demo); `git diff`;
    where the README is after each command (demo); the branch `main`, which
-   moves with each commit (demo); `git log` on both histories; a remote and
+   moves with each commit (demo); `git log` on the practice history, then ROOT's count of commits; a remote and
    the first push to it (demo); `push` (live).
-3. **Undoing** (slides 25–31): `restore`; the commit to take back found in
+3. **Undoing** (slides 27–34): `restore`; the commit to take back found in
    the history, then `revert`; the machine check: an
-   agent asked to "clean the data and update the README" (demo), and the
-   check under `data/raw`.
-4. **Working together** (slides 32–46): two ways to work together; two
+   agent asked to "clean the data and update the README" (demo), the
+   check under `data/raw`, and the restore of the script it changed unasked.
+4. **Working together** (slides 35–51): two ways to work together; two
    edits of one printed page merged by hand (with the room); clone, push,
    pull; the refused push, in both orders (demo); which edit of the README
-   gives a conflict (demo); a merge conflict; the merge and its two parents
-   (demo); a fork and a second branch; pull request #24588 of ROOT opened, reviewed, merged and
+   gives a conflict (demo); a merge conflict, then settling it; the merge and its two parents
+   (demo); a fork; a second branch on the fork; pull request #24588 of ROOT opened, reviewed, merged and
    drawn as a graph (demo); merge requests of LHCb and ATLAS.
-5. **Questions a history answers** (slides 47–52): who changed line 7 of
+5. **Questions a history answers** (slides 52–57): who changed line 7 of
    the raw table; a key that is still in the history; `.gitignore`; the
    answer; the recap.
-6. **For the Curious** (53–70), **Check Yourself** (71–77), Glossary.
+6. **For the Curious** (58–75), **Check Yourself** (76–82), Glossary.
 
-Four **Quick Check** slides (12, 20, 28, 46) state a task; the answer
+Four **Quick Check** slides (13, 21, 30, 51) state a task; the answer
 appears on a click.
 
 ## Mathematics used for the first time
@@ -63,13 +63,13 @@ symbols:
 
 | Notion | Slides | The number |
 |--|--|--|
-| a diff: lines that went, lines that came | 9–12, 26, 30 | one `-` and one `+` for a changed line: 424.60 → 424.83 ppm |
-| the four places of a change | 13–20 | 8 and 22 insertions; `2e63716`, 4 insertions |
-| a history as a graph: parent, branch, merge | 17, 21, 22, 39, 40, 43, 44 | `aad8806` has no parent, `f89c96f` one, `027d3e9` two |
+| a diff: lines that went, lines that came | 10–13, 28, 32 | one `-` and one `+` for a changed line: 424.60 → 424.83 ppm |
+| the four places of a change | 14–21 | 8 and 22 insertions; `2e63716`, 4 insertions |
+| a history as a graph: parent, branch, merge | 18, 22, 23, 43, 44, 45, 48, 49 | `aad8806` has no parent, `f89c96f` one, `027d3e9` two |
 
 For the Curious adds two: where a 32-bit count of seconds ends
 (2³¹ − 1 = 2 147 483 647 s, 19 January 2038), and halving a history
-(17 tests for 99 890 commits). On the halving slide (55) Git leaves 49 991
+(17 tests for 99 890 commits). On the halving slide (60) Git leaves 49 991
 commits after its first test, not half of 99 889 (all but the one known to
 be right). It takes the first commit it finds within about 0.1% of the
 half: the one it tests, `cf454c2`, has 49 897 commits up to it. If it is
@@ -107,12 +107,12 @@ Line 55 of `core/base/inc/TTimeStamp.h` was `Int_t  fSec;      // seconds`
 and became `Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038
 overflow)`. `fSec` counts seconds since 1 January 1970, 00:00 UTC; a
 32-bit signed count ends at 2³¹ − 1 = 2 147 483 647 s, which is
-19 January 2038, 03:14:07 UTC (For the Curious, slide 53). Line 2 of the
+19 January 2038, 03:14:07 UTC (For the Curious, slide 58). Line 2 of the
 file reads `// Author: R. Hatcher   30/9/2001`: the class's author widened
 its counter 25 years later. The commit is dated 15 December, the day it
-entered `master`; it was written from 11 to 14 December (slides 40–44).
+entered `master`; it was written from 11 to 14 December (slides 44–49).
 
-### Keeping a history (slides 6–24)
+### Keeping a history (slides 6–26)
 
 The practice repository is a folder of three text files. The table,
 `data/raw/co2_2024.csv`, holds the twelve monthly means of 2024 from
@@ -134,7 +134,7 @@ that went (`-`) and the lines that came (`+`); a changed line is one of
 each, and the unchanged lines around them, marked by a space, show where
 the change is. `@@ -4,7 +4,7 @@` means seven lines from line 4, before and
 after. A diff works on lines: in ROOT's block a line whose spaces moved
-counts as one removed and one added (slide 12).
+counts as one removed and one added (slide 13).
 
 A change passes through four places. The working folder is the files as
 they are on disk. `git add` copies a file as it is into the staging area,
@@ -181,7 +181,7 @@ private one kept on the laptop, the public one given to GitHub. `git push
 -u origin main` sends the commits and remembers `origin main` for later
 pushes and pulls.
 
-### Undoing (slides 25–31)
+### Undoing (slides 27–34)
 
 An edit that was never committed is taken back with `git restore FILE`;
 Git has no copy of it, so it is gone for good: read `git diff` first.
@@ -200,7 +200,7 @@ this one file, the one that removed it included.) `git revert --no-edit
 ad42fb5` made `007e2ba`, which added the 13 lines back, and the script
 printed `12 424.6` again.
 
-### The machine check (slides 29–31)
+### The machine check (slides 31–34)
 
 By kind ([Course map of the checks](../checks.md)): verification against
 the request and the rule that a raw table is not edited: nothing under
@@ -351,7 +351,7 @@ and `git diff --stat` when you are done."
     status. Every output, diff and new file of the three sessions is kept
     in the repository under `docs/research/2027/P5-machine-check/`.
 
-### Working together (slides 32–46)
+### Working together (slides 35–51)
 
 Two ways to work together: a group that works together every day shares
 one repository, where each member may push; anyone else proposes a change
@@ -436,7 +436,7 @@ main offline software repository", has 3009 forks (GitLab gives no total
 of merge requests above 10 000). Counts of 21 December 2026, through
 GitLab's public API.
 
-### Questions a history answers (slides 47–52)
+### Questions a history answers (slides 52–57)
 
 `git log --oneline -- data/raw` keeps the commits that changed a file
 under `data/raw`: four, where a raw table should have one. `git blame -L
@@ -466,7 +466,7 @@ answers none of these questions.
 
 ??? info "For the lecturer"
 
-    **The prepared folder** for the live slides 15, 16 and 24: run this
+    **The prepared folder** for the live slides 16, 17 and 26: run this
     in the home folder before the lecture (it makes `co2-2024` with its
     three files and no `.git`; the bytes are those of the slides:
     194, 289 and 257).
@@ -516,12 +516,12 @@ answers none of these questions.
     git@github.com` greets the account). The lecturer's ids differ from
     the slides' (another name, another minute).
 
-    **Live slides:** 15 (`init`, `status`, `add`: 3 min), 16 (two commits:
-    3 min), 24 (`remote add`, `push`, the page reloaded: 4 min). Each
-    carries the recorded lines; if the network is down, slide 23 plays the
+    **Live slides:** 16 (`init`, `status`, `add`: 3 min), 17 (two commits:
+    3 min), 26 (`remote add`, `push`, the page reloaded: 4 min). Each
+    carries the recorded lines; if the network is down, slide 25 plays the
     push.
 
-    **Props for slide 34:** two rounds of three A4 sheets with the same
+    **Props for slide 37:** two rounds of three A4 sheets with the same
     three numbered lines, two pens of different colours, a blank sheet for
     the merger:
 
@@ -539,11 +539,11 @@ answers none of these questions.
     **Machine check:** run the student's request in the room's own coding
     agent (another tool may do otherwise than the recorded sessions of
     Claude) on a copy of `co2-2024` at the revert (five commits), before the
-    lecture, and replace the rows of slides 29 and 31 if it does
+    lecture, and replace the rows of slides 31 and 33 if it does
     otherwise. Before each run `git status` is clean; after it save
     `git status --short`, `git diff --stat`, `git diff` and a copy of every
     new file, then `git restore .` and `git clean -fd`. If a run changes
-    the raw table, slide 31's magic-move becomes `git restore data/raw`,
+    the raw table, slide 34's magic-move becomes `git restore data/raw`,
     `git clean -n -- data/raw`, `git clean -f -- data/raw`.
 
     **Recount on the day:** ROOT's commits (`git rev-list --count
@@ -552,14 +552,14 @@ answers none of these questions.
     two GitLab counts; the data script
     `figures/src/data2027/p5_05_git_and_github.py` prints them all.
 
-    **Skip list, in this order (5 min):** slide 46 (1 min), 10 (2 min; its
-    caption is then said on slide 11), 12 (2 min). The machine check, the live slides and the CERN slide stay.
+    **Skip list, in this order (5 min):** slide 51 (1 min), 11 (2 min; its
+    caption is then said on slide 12), 13 (2 min). The machine check, the live slides and the CERN slide stay.
 
-    **Two parts.** Alone is slides 1–31 (73 min) and stands by itself.
-    Together (slides 32–52, 50.5 min) uses add, commit and push, parent and
+    **Two parts.** Alone is slides 1–34 (74.5 min) and stands by itself.
+    Together (slides 35–57, 51.5 min) uses add, commit and push, parent and
     branch, and the practice repository; a block that starts there opens
-    with slides 8, 21 and 23 as a recall of about 7 min.
-    Say on slide 21 that a parent is the commit before a commit.
+    with slides 8, 9, 22 and 25 as a recall of about 7.5 min.
+    Say on slide 22 that a parent is the commit before a commit.
 
 ## Check yourself
 
