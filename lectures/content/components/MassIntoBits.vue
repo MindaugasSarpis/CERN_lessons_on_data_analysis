@@ -15,6 +15,10 @@
     src          the data file (data2027/<src>.json, written by
                  figures/src/data2027/p2_moment.py): one entry of `steps` a click
     instruction  the line at the foot
+    start        the step shown at click 0 (default 0); the slide then has
+                 `clicks:` 27 − start. Lecture 2 opens on 2: 1024 and 512
+                 taken, so the room sees the rule at work (review 3, 31 Dec
+                 2026). "reset" goes back to it.
 
   The lecturer sets the pace: the state is Slidev's click (→, or the buttons,
   which move the click), so the presenter's and the audience's windows agree.
@@ -25,24 +29,26 @@
   What a click sets is in the accent until the next click; the square the
   next click fills has a solid outline.
 
-    click 0       24 empty squares, the binary point after the 11th, the
+  The steps (step = click + start):
+
+    step 0        24 empty squares, the binary point after the 11th, the
                   places 1024 … 1 over the whole part
-    clicks 1–9    the whole part 1880, the largest place first: a place that
+    steps 1–9     the whole part 1880, the largest place first: a place that
                   fits is taken off (1), one that does not is skipped (0);
-                  click 9 sets the last three (4, 2, 1) at once
-    clicks 10–22  after the point, 0.649: doubled; the digit before the point
-                  is the next digit. After click 22 the 24 squares are full
-    click 23      one more doubling: the 25th digit, in a dashed square
+                  step 9 sets the last three (4, 2, 1) at once
+    steps 10–22   after the point, 0.649: doubled; the digit before the point
+                  is the next digit. After step 22 the 24 squares are full
+    step 23       one more doubling: the 25th digit, in a dashed square
                   outside the 24
-    click 24      the rounding: the last digit goes up, the 25th square goes
-    click 25      the point moves 10 places left, the leading 1 leaves its
+    step 24       the rounding: the last digit goes up, the 25th square goes
+    step 25       the point moves 10 places left, the leading 1 leaves its
                   square, and the row becomes the 32 bits: sign, power of
                   two (8 bits), digits (23 bits)
-    click 26      the four bytes, bracketed, in hexadecimal
-    click 27      the 24 digits read back as one whole number, the stored
+    step 26       the four bytes, bracketed, in hexadecimal
+    step 27       the 24 digits read back as one whole number, the stored
                   value, and the number line with the two floats beside it
 
-  Motion: only on click 25, when it is reached from click 24 in the slide or
+  Motion: only on step 25, when it is reached from step 24 in the slide or
   the presenter view: the point slides under the squares (0.6 s), then the
   leading 1 leaves its square and the row re-forms (0.5 s). None under
   prefers-reduced-motion; in print, export and the overview every click
@@ -87,6 +93,8 @@ import { MINUS, THIN, fmt } from './demo/fmt.js'
 const props = defineProps({
   src: { type: String, required: true },
   instruction: { type: String, default: 'Press → for the next digit.' },
+  // the step the slide opens on (click 0); the slide's `clicks:` is the last step minus it
+  start: { type: Number, default: 0 },
 })
 
 const data = useData(() => props.src)
@@ -118,7 +126,7 @@ const M = computed(() => {
     decide: steps[iDecide - 1], round: steps[iRound - 1], pack: steps[iPack - 1], bytes: steps[iBytes - 1], back: steps[iBack - 1],
   }
 })
-const step = computed(() => (ready.value ? Math.max(0, Math.min(M.value.last, $clicks?.value ?? 0)) : 0))
+const step = computed(() => (ready.value ? Math.max(0, Math.min(M.value.last, ($clicks?.value ?? 0) + props.start)) : 0))
 
 // ---- motion: the point slides (t1), then the leading 1 leaves its square and the row re-forms (t2)
 const t1 = ref(0)
@@ -432,7 +440,7 @@ function MibLine(p) {
 MibLine.props = ['segs', 'size']
 
 // ---- the side column ---------------------------------------------------------------------------
-const go = (k) => $nav?.value?.go($page.value, Math.max(0, Math.min(M.value.last, k)))
+const go = (k) => $nav?.value?.go($page.value, Math.max(0, Math.min(M.value.last, k) - props.start))
 const buttons = computed(() => {
   const m = M.value
   const s = step.value
@@ -539,7 +547,7 @@ const label = computed(() => {
     </template>
 
     <template #controls>
-      <DemoButtons :buttons="buttons" :active="active" reset @press="press" @reset="go(0)" />
+      <DemoButtons :buttons="buttons" :active="active" reset @press="press" @reset="go(props.start)" />
     </template>
 
     <template #readout>

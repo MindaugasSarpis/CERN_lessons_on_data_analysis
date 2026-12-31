@@ -458,24 +458,22 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
-clicks: 7
+clicks: 5
 ---
 
 # Powers of Ten, Each a Tenth of the One **Before**
 
-<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_0.svg">
-<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_1.svg">
-<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_2.svg">
-<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_3.svg">
-<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_4.svg">
-<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_5.svg">
-<img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_6.svg">
-<img v-if="$clicks === 7" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_7.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_2.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_3.svg">
+<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_4.svg">
+<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_5.svg">
+<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_6.svg">
+<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_powers_7.svg">
 
-<div v-click="7" class="note-text mt-sm">10⁻⁴: four divisions by ten from 1, so 0.0001 = 1 ÷ 10 000.</div>
+<div v-click="5" class="note-text mt-sm">10⁻⁴: four divisions by ten from 1, so 0.0001 = 1 ÷ 10 000.</div>
 
 <!--
-**Do:** seven clicks, one power each; say both arrows aloud: the value 1000 ÷ 10 = 100, the power 3 − 1 = 2.
+**Do:** opens on 10³, 10² and 10¹; five clicks, one power each; say both arrows aloud: the value 1000 ÷ 10 = 100, the power 3 − 1 = 2.
 **Ask:** after 10¹: what must 10⁰ be? 10 ÷ 10 = 1.
 **Say:** one step to the right divides by ten and takes one off the power. The rule does not stop at 1: the minus counts the steps below it.
 (~1.5 min)
@@ -569,24 +567,22 @@ About 7 decimal digits:
 ---
 hideInToc: true
 class: fill
-clicks: 7
+clicks: 5
 ---
 
 # Binary Places, Each Half of the One **Before**
 
-<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_0.svg">
-<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_1.svg">
-<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_2.svg">
-<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_3.svg">
-<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_4.svg">
-<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_5.svg">
-<img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_6.svg">
-<img v-if="$clicks === 7" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_7.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_2.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_3.svg">
+<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_4.svg">
+<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_5.svg">
+<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_6.svg">
+<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_places_7.svg">
 
-<div v-click="7" class="note-text mt-sm">The mass's digits, 1.8365713, begin <code>1.1101</code> in binary; each further digit comes closer.</div>
+<div v-click="5" class="note-text mt-sm">The mass's digits, 1.8365713, begin <code>1.1101</code> in binary; each further digit comes closer.</div>
 
 <!--
-**Do:** four clicks for the places, a division by two each; then one number a click, its ones added up.
+**Do:** opens on 2⁰, 2⁻¹ and 2⁻²; two clicks for the other places, a division by two each; then one number a click, its ones added up.
 **Ask:** before `0.11`: which places are added?
 **Say:** right of the point each place is half the one before, as in decimal it is a tenth. 1.8125 is 0.024 short of the mass's digits after four places; 23 places leave less than one ten-millionth.
 (~1.5 min)
@@ -595,27 +591,25 @@ clicks: 7
 ---
 hideInToc: true
 class: fill
-clicks: 8
+clicks: 6
 ---
 
 # 0.1 Has No End in **Binary**
 
 <div class="note-text">Doubling moves every binary digit one place left: the digit that arrives before the point is the next one.</div>
 
-<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_0.svg">
-<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_1.svg">
-<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_2.svg">
-<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_3.svg">
-<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_4.svg">
-<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_5.svg">
-<img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_6.svg">
-<img v-if="$clicks === 7" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_7.svg">
-<img v-if="$clicks === 8" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_8.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_2.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_3.svg">
+<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_4.svg">
+<img v-if="$clicks === 3" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_5.svg">
+<img v-if="$clicks === 4" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_6.svg">
+<img v-if="$clicks === 5" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_7.svg">
+<img v-if="$clicks === 6" class="fig fig-fill mt-sm" src="/figures/viz_p02_doubling_8.svg">
 
-<div v-click="8" class="note-text mt-sm">Rounded to 24 binary digits: 0.100000001490116.</div>
+<div v-click="6" class="note-text mt-sm">Rounded to 24 binary digits: 0.100000001490116.</div>
 
 <!--
-**Do:** two clicks for the rest of 0.625 = `0.101`: when nothing is kept, the digits end. Then 0.1, a row a click: 0.2, 0.4 and 0.8 give 0; 1.6 gives 1 and keeps 0.6; 1.2 gives 1 and keeps 0.2. The last click draws the way back to the start of the second row.
+**Do:** opens on 0.625 = `0.101`: when nothing is kept, the digits end. Then 0.1, a row a click: 0.2, 0.4 and 0.8 give 0; 1.6 gives 1 and keeps 0.6; 1.2 gives 1 and keeps 0.2. The last click draws the way back to the start of the second row.
 **Ask:** after the fifth row: what comes next?
 **Say:** 0.2 was there before, so the same four digits, 0011, come again and never stop; the zero of the first row stands alone. One third does it in decimal: 10 ÷ 3 = 3 and 1 is kept, always 1.
 **Say:** a computer keeps 24 digits, counted from the first 1. The 25th is a 1, so the last one is rounded up and the stored number lies above 0.1.
@@ -626,15 +620,15 @@ clicks: 8
 ---
 hideInToc: true
 class: demo
-clicks: 27
+clicks: 25
 ---
 
 # The First Mass, 1880.649, Written into a **float32**
 
-<MassIntoBits src="p02_moment" class="fig-fill mt-sm" />
+<MassIntoBits src="p02_moment" :start="2" class="fig-fill mt-sm" />
 
 <!--
-**Do:** one click a digit; before each, the room calls 1 or 0. Whole part, the largest place first: 1880 − 1024 = 856, 1; 856 − 512 = 344, 1; 344 − 256 = 88, 1; 88 < 128, 0; 88 − 64 = 24, 1; 24 < 32, 0; 24 − 16 = 8, 1; 8 − 8 = 0, 1; nothing left: 4, 2, 1 take 0. After the point, double and read the digit before the point: 0.649 → 1.298, 1; 0.596, 0; 1.192, 1; 0.384, 0; 0.768, 0; 1.536, 1; 1.072, 1; 0.144, 0; 0.288, 0; 0.576, 0; 1.152, 1; 0.304, 0; 0.608, 0. The 24 squares are full. One more doubling, 1.216: the 25th digit is 1 with 0.216 left, more than half a place, so the last digit goes up, `…100` to `…101`. Then the point moves 10 places left, × 2¹⁰: sign 0, power 10 + 127 = 137 = `10001001`; the leading 1 is always 1 and is not stored. Then the bytes: `44 EB 14 C5`. Last click: back.
+**Do:** opens with the first two digits set: 1880 − 1024 = 856, 1; 856 − 512 = 344, 1. Then one click a digit; before each, the room calls 1 or 0, the largest place first: 344 − 256 = 88, 1; 88 < 128, 0; 88 − 64 = 24, 1; 24 < 32, 0; 24 − 16 = 8, 1; 8 − 8 = 0, 1; nothing left: 4, 2, 1 take 0. After the point, double and read the digit before the point: 0.649 → 1.298, 1; 0.596, 0; 1.192, 1; 0.384, 0; 0.768, 0; 1.536, 1; 1.072, 1; 0.144, 0; 0.288, 0; 0.576, 0; 1.152, 1; 0.304, 0; 0.608, 0. The 24 squares are full. One more doubling, 1.216: the 25th digit is 1 with 0.216 left, more than half a place, so the last digit goes up, `…100` to `…101`. Then the point moves 10 places left, × 2¹⁰: sign 0, power 10 + 127 = 137 = `10001001`; the leading 1 is always 1 and is not stored. Then the bytes: `44 EB 14 C5`. Last click: back.
 **Ask:** before each digit: 1 or 0? Before the 25th: up or down? Before the last click: above or below 1880.649?
 **Say:** at the end: with 13 places after the point, the 24 digits read as one whole number count steps of 1 ÷ 8192: 15 406 277 ÷ 8192 = 1880.6490478515625, 0.0000479 above the mass in the file. These four bytes are the mass as a number: 4 bytes, where the text took 8.
 **If asked:** the floats beside it are 1880.64892578125 and 1880.649169921875. Above 2048 one more digit stands before the point and one fewer after it: the step doubles to 0.000244. For 0.1 the step is 1 ÷ 2²⁷: 0.1 × 2²⁷ = 13 421 772.8, rounded to 13 421 773.
@@ -830,10 +824,10 @@ class: demo
 
 <div class="note-text">NOT takes 2 transistors, AND 6, OR 6 (Wikipedia, “Transistor count”, read 22 December 2026).</div>
 
-<SwitchGates src="p02_switches" mode="count" class="fig-fill mt-sm" />
+<SwitchGates src="p02_switches" mode="count" :start="2" sync-id="count" class="fig-fill mt-sm" />
 
 <!--
-**Do:** press "build" four times: XOR 6 + 6 + 2 + 6 = 20; half adder 20 + 6 = 26; full adder 2 × 26 + 6 = 58; eight columns 8 × 58 = 464. Then "4004": 2300 / 464, about 5 adders. Then "M2 Pro": 40 billion / 464, about 86 million.
+**Do:** opens with XOR 6 + 6 + 2 + 6 = 20 and the half adder 20 + 6 = 26 built. Press "build" twice: full adder 2 × 26 + 6 = 58; eight columns 8 × 58 = 464. Then "4004": 2300 / 464, about 5 adders. Then "M2 Pro": 40 billion / 464, about 86 million.
 **Ask:** before "M2 Pro": how many of these adders would this laptop's 40 billion transistors make?
 **Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates. The first processor on one chip had about as many transistors as five such adders (4.96).
 **If asked:** designers draw a full adder directly, with 24 transistors: 192 for eight columns.

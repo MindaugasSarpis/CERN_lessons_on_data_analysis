@@ -357,6 +357,40 @@ z
      <use xlink:href="#SpaceGroteskDiagram-400-38" transform="translate(129.5 0)"/>
     </g>
    </g>
+   <g id="text_14">
+    <!-- 10 × 10 × 10 -->
+    <g style="fill: #f2f5f9" transform="translate(23.283876 287.826035) scale(0.128 -0.128)">
+     <defs>
+      <path id="SpaceGroteskDiagram-400-13f" d="M 1050 966 
+L 717 1299 
+L 1658 2240 
+L 717 3181 
+L 1050 3514 
+L 1984 2573 
+L 2918 3514 
+L 3251 3181 
+L 2310 2240 
+L 3251 1299 
+L 2918 966 
+L 1984 1914 
+L 1050 966 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#SpaceGroteskDiagram-400-39"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-38" transform="translate(41.796875 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-3" transform="translate(105.890625 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-13f" transform="translate(131.59375 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-3" transform="translate(193.59375 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-39" transform="translate(219.296875 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-38" transform="translate(261.09375 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-3" transform="translate(325.1875 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-13f" transform="translate(350.890625 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-3" transform="translate(412.890625 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-39" transform="translate(438.59375 0)"/>
+     <use xlink:href="#SpaceGroteskDiagram-400-38" transform="translate(480.390625 0)"/>
+    </g>
+   </g>
   </g>
  </g>
  <defs>

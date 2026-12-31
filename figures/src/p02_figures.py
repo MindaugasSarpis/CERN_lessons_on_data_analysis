@@ -466,7 +466,7 @@ def _powers(state):
         if k:
             _steps(ax, xs[k - 1], xs[k], 66, 190, 10, k == state)
         value /= 10
-    if state == 0:  # what 10³ means, while it stands alone; the steps below explain the rest
+    if state <= 2:  # what 10³ means, up to the frame the slide opens on (2)
         style.dtext(ax, xs[0], 250, "10 × 10 × 10", size=16, ha="center", va="center")
     _save(fig, name)
 
