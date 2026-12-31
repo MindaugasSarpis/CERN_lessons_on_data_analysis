@@ -65,3 +65,15 @@ Kept T1's commits on my files: 4448e869 (subscripts in terms.json/notation.json)
 | (L10b) | r27-l10b @426a41e6 (slide 74 label) | qa + demos 10 |
 
 Review 3: `survey-2026-12-31/visual-review-3.md`. After sheets and preview on this state.
+
+## Round 3 (review 3's follow-ups)
+
+| Branch @ head | Checked |
+|--|--|
+| r27-l08b @dd1d77e0 (08/61 slopes as signs) | qa 08 |
+| r27-l11c @614f7c04 (11/27 ToleranceWindow on the palette) | qa + demos 11 |
+| r27-l05c @2393331b, r27-l14b @5fffe31f, r27-l09c @8cae110b (terms.json x<sup>k</sup>, reviewed), r27-l12c @299a41ed, r27-l02b @c6175065 | qa 02, 05, 09, 12, 13, 14; demos those + 06 (693 states); mkdocs strict |
+| 468b7252 FormulaSteps: thin space after ln, log, exp … before their argument (seen on 12/17 "log₂ 8"); unchanged before ( [ and after an explicit `\,` | in the run above |
+| r27-l03b @aa9aae58, r27-l04b @4640645a | qa + demos 03, 04 (153 states) |
+
+Waiting: r27-s1c; then 03/42 at every step with `~/.cache/r27/l03/steps42.mjs`, full gates, sheets, preview, round-3 report.
