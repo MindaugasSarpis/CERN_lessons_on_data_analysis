@@ -67,7 +67,10 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 hideInToc: true
 class: s01 stage-kit
+clicks: 2
 space: { at: open, dim: 0.15 }
+radii: ['0.88 fm', '0.88 fm', '0.84 fm']
+ways: ['', ', measured before 2010', ', by another method in 2010']
 steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
@@ -75,14 +78,19 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b v-click="1">0.84 fm</b><span>the radius of a proton<span v-click="1">, 60 000 times smaller than an atom</span><span v-click="2">; 0.88 fm before 2010</span></span></div>
+<div class="big">
+<b v-click="1" v-text="$frontmatter.radii[
+$clicks]"></b>
+<span>the radius of a proton<span v-text="$frontmatter.ways[
+$clicks]"></span></span>
+</div>
 
 <!--
 **Ask:** an atom is enlarged to the length of a football pitch. How large is the proton in it? Take three guesses. 2 mm across.
-**Do:** click: 0.84 fm.
-**Say:** a femtometre is 10⁻¹⁵ m. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured.
-**Do:** click: 0.88 fm before 2010.
-**Ask:** for years the measurements said 0.88. In 2010 another method gave 0.84, 4% less. Which would you rely on, and what would you ask for before you decide? Leave it open; slide 13 comes back to it.
+**Do:** click: 0.88 fm, measured before 2010.
+**Say:** about 60 000 times smaller than an atom. A femtometre is 10⁻¹⁵ m. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured.
+**Do:** click: 0.84 fm, by another method in 2010, 4% less.
+**Ask:** which would you rely on, and what would you ask for before you decide? Leave it open; slide 13 comes back to it.
 **Say:** to study what is this small, people build accelerators and detectors. The laboratory with the largest accelerator is CERN.
 **If asked:** an atom's radius is about 0.05 nm: 0.05 nm ÷ 0.84 fm ≈ 60 000. A pitch is 105 m long: 105 m ÷ 60 000 ≈ 1.8 mm.
 **If asked:** neither number is CERN's. Before 2010: 0.8768 ± 0.0069 fm from the light of hydrogen, and about the same from electrons scattered on protons. 2010: 0.8418 ± 0.0007 fm from muonic hydrogen, at the Paul Scherrer Institute (R. Pohl et al., Nature 466 (2010) 213). The value recommended today is 0.84075 ± 0.00064 fm (CODATA 2022).
@@ -131,7 +139,7 @@ steps: { det: 0, pq: 0, globe: 0, crossing: 0 }
   :pose="$frontmatter.labelsPose"
   :class="{ whole: $clicks > 4 }" />
 
-<div class="note-text head">eV: what one electron gains across 1 volt. c: the speed of light.</div>
+<div class="note-text head">eV: the energy one electron gains across 1 volt. c: the speed of light.</div>
 
 <div class="big low">
 <b v-text="$frontmatter.shares[
@@ -297,16 +305,19 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageVideoPlayer src="ATLAS-VIDEO-2021-001-001-1080p.mp4" />
 
-<AtClipEnd :lead="8"><div class="big low"><b>126.0 and 125.3 GeV</b><span>the Higgs boson's mass from ATLAS and from CMS, 2012: 0.7 apart, each ± 0.6</span></div></AtClipEnd>
+<AtClipEnd :lead="8"><div class="big low"><b>126.0 and 125.3 GeV</b><span>the Higgs boson's mass from ATLAS and CMS, 2012</span></div></AtClipEnd>
+
+<div v-click class="note-text head">Difference ÷ uncertainty. Higgs boson: 0.7 ÷ 0.85 ≈ 0.8. Proton: 0.035 ÷ 0.007 = 5.</div>
 
 <div class="by">CERN / ATLAS</div>
 
 <!--
 **Say:** another of the four, ATLAS: 46 m long, 25 m high. CMS, on the other side of the ring, is built to another design and studies the same kind of collisions.
 **Do:** let the film run to its end, 49 s; the two numbers come in its last seconds.
-**Say:** in July 2012 each of them gave the mass of a new particle, the Higgs boson: 126.0 GeV from ATLAS, 125.3 GeV from CMS. A GeV is a billion of the eV of slide 6. Two detectors, two teams, two sets of programs, and each number could be off by about 0.6 GeV. How far apart may two such numbers lie by chance? About 0.85 GeV, both uncertainties taken together. They are 0.7 apart, less than that: the two do not disagree. Everything was exchanged, from the detector to the program, and the answer stayed.
-**Say:** the two radii of slide 4, 0.88 and 0.84 fm, lay 0.035 apart, five times what chance explains: 0.007. They did disagree, so the proton was measured again, by several methods. Those measurements gave about 0.84.
-**If asked:** ATLAS 126.0 ± 0.4 ± 0.4 GeV, CMS 125.3 ± 0.4 ± 0.5 GeV, both in Phys. Lett. B 716 (2012). The two parts of each, combined as √(0.4² + 0.4²) and √(0.4² + 0.5²), give 0.57 and 0.64; for the difference √(0.57² + 0.64²) ≈ 0.85, and 0.7 ÷ 0.85 ≈ 0.8. For the proton: 0.8768 − 0.8418 = 0.035, √(0.0069² + 0.0007²) ≈ 0.007, and 0.035 ÷ 0.007 = 5. Slide 91 draws them side by side. The film is of ATLAS: home.cern, the ATLAS experiment's page.
+**Say:** in July 2012 each of them gave the mass of a new particle, the Higgs boson: 126.0 GeV from ATLAS, 125.3 GeV from CMS. A GeV is a billion of the eV of slide 6. Two detectors, two teams, two sets of programs, and each number could be off by about 0.6 GeV. Two such numbers typically lie about 0.85 GeV apart by chance alone, both uncertainties taken together. These are 0.7 apart: nothing unusual, so they do not disagree. Everything was exchanged, from the detector to the program, and the answer stayed.
+**Do:** click, the two ratios.
+**Say:** the two radii of slide 4, 0.88 and 0.84 fm, lay 0.035 apart, five times the 0.007 that is typical for their uncertainties. By chance alone that almost never happens, so one of them had to be off. The proton was measured again, by several methods, and most gave about 0.84.
+**If asked:** ATLAS 126.0 ± 0.4 ± 0.4 GeV, CMS 125.3 ± 0.4 ± 0.5 GeV, both in Phys. Lett. B 716 (2012). The two parts of each, combined as √(0.4² + 0.4²) and √(0.4² + 0.5²), give 0.57 and 0.64; for the difference √(0.57² + 0.64²) ≈ 0.85, and 0.7 ÷ 0.85 ≈ 0.8. For the proton: 0.8768 − 0.8418 = 0.035, √(0.0069² + 0.0007²) ≈ 0.007, and 0.035 ÷ 0.007 = 5. Slide 91 draws the two masses side by side. The film is of ATLAS: home.cern, the ATLAS experiment's page.
 (~2.5 min)
 -->
 
@@ -494,7 +505,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <!--
 **Say:** what such data are for. The film is the lecturer's drawing, made from the counts LHCb published beside its paper, bin by bin: anyone can draw the peaks again. This is reproducibility: another person, with the same files and the same method, gets the same number.
-**Say:** decay candidates land one by one in a histogram, each placed by the mass of two of its products together, a J/ψ and a proton. Three narrow peaks stand above the smooth part. σ is the size of the random up-and-down of the counts; the first peak stands 7.3 of them above the smooth part, and physicists ask for 5 before they speak of a discovery.
+**Say:** decay candidates land one by one in a histogram, each placed by the mass of two of its products together, a J/ψ and a proton. Three narrow peaks stand above the smooth part. σ measures how hard it is for the random up-and-down of the counts to make such a peak by itself: 7.3 for the first peak, and physicists ask for 5 before they speak of a discovery. The 7.3 comes from LHCb's own analysis of the whole peak, not from this drawing.
 **If asked:** the first peak is at 4312 MeV. The picture holds 27 292 candidates between 4250 and 4600 MeV, the part of LHCb's 246 000 decays of the Λb with a K⁻p mass above 1.9 GeV. LHCb, Phys. Rev. Lett. 122 (2019) 222001; bins from HEPData ins1728691, table 2. The 800 TB of slide 21 are of 2011 and 2012; this paper also used data of 2015 to 2018.
 (~2.5 min)
 -->
@@ -1016,7 +1027,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 # Each Added Bit Doubles the Number of **Patterns**
 
-<div class="note-text">One more bit: every old pattern, with the new bit off and again with it on. 5 bits: 2 × 2 × 2 × 2 × 2 = 32.</div>
+<div class="note-text">One more bit: every old pattern, with the new bit off and again with it on. 3 bits: 2 × 2 × 2 = 8.</div>
 
 <Doublings src="p01_bits" :start="3" class="fig-fill mt-sm" />
 
@@ -1274,7 +1285,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 ## **How far off it could be**
 
-23.5 to 25.3 °C
+23.5 to 25.3 °C, if the blank days were within 17.0 to 28.2 °C
 
 </div>
 
@@ -1302,7 +1313,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** click, the second card, with the sum for five days as cold as the coldest: 7278 ÷ 310. Click, for five as warm as the warmest: 7838 ÷ 310. 310 is 31 days × 10 for the tenths.
 **Say:** the file has no maximum for the five blank days. If none of them was colder than the coldest measured day of the month, 17.0 °C, or warmer than the warmest, 28.2 °C, the mean of all 31 days lies between 23.5 and 25.3 °C.
 **Do:** back to the board's answers of slide 41: each belongs in the third card. Click: what is still missing from them?
-**Say:** a result is a number with these two beside it: with the third card another person gets 24.7 again; with the second they know how far to trust it.
+**Say:** a result is a number with these two beside it: with the third card another person gets 24.7 again; with the second they know how far the five missing days could move it.
 **Say:** the range covers the blank days only. How well the thermometer measured is not in the file.
 **If asked:** it is an "if": a blank day may have been colder than 17.0 °C. Slides 89 and 90 work out the two ends.
 (~2.5 min)
@@ -1328,7 +1339,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 </div>
 
 <!--
-**Say:** back to the board. Two people get the same 24.7 from this file only with its rule: `TMAX` is in tenths of a degree, the five days of July 2025 with an empty field are left out, and it is this file, 6 119 696 bytes, fetched 17 December 2026. None of that is in the bytes: it is kept beside the file, as Mariner 4's key was.
+**Say:** back to the board. Two people get the same 24.7 from this file only with its rule: `TMAX` is in tenths of a degree, the five days of July 2025 with an empty field are left out, and it is this file, 6 119 696 bytes, fetched 17 December 2026. The unit, and the rule to leave the blanks out, are not in the bytes: they are kept beside the file, as Mariner 4's key was.
 **Say:** and the question of slide 1, how people come to rely on one measurement: another tool gives it again, a program makes it, another person gets it, and the files and their rule are kept. The peaks of slide 22 can be drawn again in this way, and 24.7 °C worked out again.
 **Say:** the next lecture: how a machine holds a number such as 24.7 in its bits.
 (~1.5 min)

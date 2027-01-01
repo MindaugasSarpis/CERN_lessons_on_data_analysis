@@ -125,7 +125,7 @@ and described. These four practices are the aims of this course, and each
 part of CERN in the seminar shows one of them. After the seminar come the
 course itself and one file of a weather station.
 
-The film of slide 2, about four and a half minutes long, moves out in
+The film of slide 2, 4 min 42 s long, moves out in
 steps, each a larger length: the building, Saulėtekis, Vilnius, the Earth,
 the Sun among its neighbours, then the whole galaxy, the Milky Way, about
 100 000 light-years across; then black (Earth imagery: Google Earth).
@@ -143,8 +143,8 @@ how it was measured. Before 2010 the measurements gave 0.88 fm (0.8768 ±
 0.0069 fm, from the light of hydrogen). In 2010 another method, muonic
 hydrogen at the Paul Scherrer Institute, gave 0.8418 ± 0.0007 fm, 4% less
 (R. Pohl et al., Nature 466 (2010) 213). The two lie 0.035 fm apart, five
-times the 0.007 fm that both uncertainties together explain, so the proton was
-measured again, by several methods; those measurements gave about 0.84 fm, and
+times the 0.007 fm typical for their two uncertainties, so the proton was
+measured again, by several methods; most of those measurements gave about 0.84 fm, and
 the value recommended today is 0.84075 ± 0.00064 fm (CODATA 2022,
 <https://physics.nist.gov/cgi-bin/cuu/Value?rp>). None of these numbers is
 CERN's. To study what is this small, people build accelerators and detectors;
@@ -162,7 +162,7 @@ seminar. On the aerial photograph of slide 5 (M. Brice/CERN, CC BY-SA 4.0)
 the yellow line is the LHC, under the ground.
 
 **The accelerator chain** (slide 6). Energy is given in electronvolts (eV):
-what one electron gains across 1 volt; c is the speed of light. A proton
+the energy one electron gains across 1 volt; c is the speed of light. A proton
 reaches the LHC through five machines, drawn in light one a click (a
 schematic: the rings are not to scale). The slide opens at the source, fed
 from a bottle of hydrogen: 45 keV, 0.979% of c. Each click adds one machine
@@ -238,9 +238,9 @@ same kind of collisions. In July 2012 each of them gave the mass of a new
 particle, the Higgs boson: 126.0 GeV from ATLAS and 125.3 GeV from CMS (a
 GeV is a billion eV). Two detectors, two teams, two sets of programs, and
 each number could be off by about 0.6 GeV: 0.57 for ATLAS, √(0.4² + 0.4²),
-and 0.64 for CMS, √(0.4² + 0.5²). For the difference the two combine to
-√(0.57² + 0.64²) ≈ 0.85 GeV, more than the 0.7 GeV between the numbers, so
-the two do not disagree, unlike the two proton radii of slide 4 (Phys. Lett. B 716 (2012) 1 and 30; slide 91 draws them side by side, with
+and 0.64 for CMS, √(0.4² + 0.5²). Two such numbers typically
+lie √(0.57² + 0.64²) ≈ 0.85 GeV apart by chance alone. These are 0.7 GeV
+apart, 0.7 ÷ 0.85 ≈ 0.8 of that, so they do not disagree, unlike the two proton radii of slide 4, 0.035 ÷ 0.007 = 5 (Phys. Lett. B 716 (2012) 1 and 30; slide 91 draws them side by side, with
 their uncertainties). Everything was exchanged, from the detector to the
 program, and the answer stayed.
 
@@ -319,8 +319,9 @@ between 4250 and 4600 MeV, the part of LHCb's 246 000 decays of the Λb with
 a K⁻p mass above 1.9 GeV. Three narrow peaks stand above the smooth part; the
 first, at 4312 MeV, stands out by 7.3 standard deviations (7.3 σ) (LHCb,
 Phys. Rev. Lett. 122 (2019) 222001; the bins from HEPData ins1728691). σ,
-a standard deviation, is the size of the random up-and-down of the counts;
-physicists ask for 5 before they speak of a discovery. The film is the
+a standard deviation, measures how hard it is for the random up-and-down of
+the counts to make such a peak by itself; the 7.3 comes from LHCb's own
+analysis of the whole peak, not from the drawing; physicists ask for 5 before they speak of a discovery. The film is the
 lecturer's drawing, made from the counts LHCb published beside its paper,
 bin by bin (<https://www.hepdata.net/record/ins1728691>, table 2), so
 anyone can draw the peaks again. This is reproducibility: another person,
@@ -563,7 +564,8 @@ and with every place written 0 × 128 + 0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 +
 On slide 51 eight volunteers stand in a row, each with a card, 128 to 1 from
 the room's left; an arm up is 1. They show 0 to 5, then work out 26,
 `00011010`, as on slide 50; then they show 65, `01000001`, as in the slide's
-table, and it goes on the board; with every arm up the row shows 255.
+table, and it goes on the board; with every arm up the row shows 255. When every
+arm of the 26 changes, the row shows 255 − 26 = 229.
 **Characters** (slide 52). ASCII (1963) is a table of 128 characters, the
 numbers 0 to 127 in 7 bits: space 32, `"` 34, `,` 44, `0` 48, `2` 50, `4` 52,
 `A` 65, `H` 72, `L` 76: nine of the characters of one row of the Vilnius file.
@@ -628,7 +630,7 @@ things beside it: how far off it could be, and how it was made. Here: 24.7
 °C; 23.5 to 25.3 °C, the range the blank days allow; `LH000026730.csv`
 fetched 17 December 2026, `TMAX ÷ 10`, 26 of 31 days. The board's answers
 from slide 41 go into the third card. With the third, another person gets
-24.7 again; with the second, they know how far to trust it. The file has no
+24.7 again; with the second, they know how far the five missing days could move it. The file has no
 maximum for the five blank days. If none of them was colder than the coldest
 measured day of the month, 17.0 °C, or warmer than the warmest, 28.2 °C, the
 mean of all 31 days lies between (6428 + 5 × 170) ÷ 31 ÷ 10 ≈ 23.5 °C and
@@ -644,8 +646,9 @@ doubling and read a byte; read bytes as ASCII and find the rule beside
 them. It closes the question of slide 41: two people get the same 24.7
 from this file only with its rule. `TMAX` is in tenths of a degree, the
 five days of July 2025 with an empty field are left out, and it is this
-file, 6 119 696 bytes, fetched 17 December 2026. None of that is in the
-bytes: it is kept beside the file, as Mariner 4's key was. It also
+file, 6 119 696 bytes, fetched 17 December 2026. The unit, and the
+rule to leave the blanks out, are not in the bytes: they are kept beside the
+file, as Mariner 4's key was. It also
 comes back to the question of slide 1, how people come to rely on one
 measurement: another tool gives it again, a program makes it, another person
 gets it, and the files and their rule are kept. The next lecture: how
