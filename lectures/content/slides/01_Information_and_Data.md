@@ -1260,7 +1260,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 </div>
 
-<div v-click class="card card-primary pad-compact">
+<div v-click="1" class="card card-primary pad-compact">
 
 ## **How far off it could be**
 
@@ -1268,7 +1268,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 </div>
 
-<div v-click class="card card-primary pad-compact">
+<div v-click="3" class="card card-primary pad-compact">
 
 ## **How it was made**
 
@@ -1278,11 +1278,18 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 </div>
 
-<div v-click="1" class="note-text mt-md">Five blank days at 17.0 °C: (6428 + 850) ÷ 310 ≈ 23.5. At 28.2 °C: (6428 + 1410) ÷ 310 ≈ 25.3.</div>
+<div v-click="1" class="mt-md">
+
+<FormulaSteps at="2" steps="
+  \text{blank days at 17.0 °C: } \frac{6428 + 5 \times 170}{31 \times 10} \approx 23.5
+  \text{blank days at 28.2 °C: } \frac{6428 + 5 \times 282}{31 \times 10} \approx 25.3
+" />
+
+</div>
 
 <!--
 **Ask:** the five blank days had some temperature. How far could they move the mean? Guess before the click.
-**Do:** click, the second card and its two sums. 5 × 170 = 850 and 5 × 282 = 1410; 310 is 31 days × 10 for the tenths.
+**Do:** click, the second card, with the sum for five days as cold as the coldest: 7278 ÷ 310. Click, for five as warm as the warmest: 7838 ÷ 310. 310 is 31 days × 10 for the tenths.
 **Say:** the file has no maximum for the five blank days. If none of them was colder than the coldest measured day of the month, 17.0 °C, or warmer than the warmest, 28.2 °C, the mean of all 31 days lies between 23.5 and 25.3 °C.
 **Do:** back to the board's answers of slide 41: each belongs in the third card. Click: what is still missing from them?
 **Say:** a result is a number with these two beside it: with the third card another person gets 24.7 again; with the second they know how far to trust it.
