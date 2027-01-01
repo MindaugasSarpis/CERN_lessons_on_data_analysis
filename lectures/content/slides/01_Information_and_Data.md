@@ -19,7 +19,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <!--
 **Before the lecture:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1 in large digits (slide 53); a board and a marker (slides 46, 53, 61); the room's sound on for the films and the music.
 **If late, skip in this order:** 18 (ATLAS film), 22 (data-centre film), 17 (decay film), 56 (Quick Check), 59 (Mariner 4 demo).
-**Say:** the first part is about CERN and one question: nobody can see inside a proton, so how is it known what is in it? The answer goes through machines, collisions, bytes and counting. The second part starts the course, where the same work is done on one file of a weather station.
+**Say:** thousands of people at CERN rely on one result because of how the work is done: the tools can be exchanged, programs do the routine steps, others can repeat the analysis, and the files are kept and described. These four practices are the aims of this course, and the first part shows them at CERN. The second part starts the course, with one file of a weather station.
 (~1 min)
 -->
 
@@ -94,7 +94,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="big"><b>0.84 fm</b><span>the radius of a proton, 60 000 times smaller than an atom</span></div>
 
 <!--
-**Say:** a femtometre is 10⁻¹⁵ m. Enlarge an atom to the length of a football pitch, and the proton in it is 2 mm across. No microscope shows what is inside it. The instrument for this length is an accelerator and a detector, and the laboratory that builds them is CERN.
+**Say:** a femtometre is 10⁻¹⁵ m. Enlarge an atom to the length of a football pitch, and the proton in it is 2 mm across. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured. The instrument for this length is an accelerator and a detector, and the laboratory that builds them is CERN.
 **If asked:** an atom's radius is about 0.05 nm: 0.05 nm ÷ 0.84 fm ≈ 60 000. A pitch is 105 m long.
 (~1.5 min)
 -->
@@ -424,7 +424,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** opening state, LHCb: 30 MHz of crossings, 1 MHz after the first level.
 **Ask:** keep fewer: how long until a 1 TB disk is full?
 **Do:** drag to 1 in 10 000: 3 kHz, 33 min. Reset.
-**Say:** a crossing dropped here is gone, so the rule is written and tested before the data come.
+**Say:** a crossing dropped here is gone, so the rule is written and tested before the data come. This is automation: a program makes the same choice, by the same rule, for every crossing.
 **If asked:** press "ATLAS": 120 TB a second; press "CMS": 64 TB a second.
 **If asked:** LHCb read out 5 TB a second; its first level, software on graphics cards (HLT1), kept 1 in 30: 167 GB a second, a 1 TB disk full in 6 s. These wait on a disk buffer of about 30 PB, and a second program makes the final choice hours to days later. At ATLAS 100 kHz went on, about 6 GB a second stored.
 **If asked:** 40 million is every 25 ns slot; at LHCb about 30 million of them a second hold two colliding bunches.
@@ -483,7 +483,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="big"><b>1 EB</b><span>of LHC data stored: a million 1 TB disks</span></div>
 
 <!--
-**Say:** an exabyte is 10¹⁸ bytes. In December 2025 the stored data of the LHC experiments passed that, on about 60 000 tapes. At LHCb's 10 GB a second it takes three years without a stop to write as much.
+**Say:** an exabyte is 10¹⁸ bytes. In December 2025 the stored data of the LHC experiments passed that, on about 60 000 tapes. At LHCb's 10 GB a second it takes three years without a stop to write as much. The files are kept so that a result can be looked at again years later.
 **If asked:** 10¹⁸ ÷ 10¹⁰ = 10⁸ s ≈ 3.2 years.
 **If asked:** source: home.cern, "CERN hits one exabyte of stored experimental data", 17 December 2025.
 (~1 min)
@@ -522,7 +522,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="big"><b>800 TB</b><span>of LHCb data, open to everyone</span></div>
 
 <!--
-**Say:** and the data do not stay inside CERN. LHCb has released the data of its first run, about 800 TB, on opendata.cern.ch, for anyone: 800 disks of 1 TB. The LHCb decay candidates used in this course's later lectures come from that portal.
+**Say:** and the data do not stay inside CERN. LHCb has released the data of its first run, about 800 TB, on opendata.cern.ch, for anyone: 800 disks of 1 TB. Each data set has a description and a DOI, a lasting address, so that others can find it and repeat an analysis. The LHCb decay candidates used in this course's later lectures come from that portal.
 **If asked:** the portal as a whole holds more than 5 PB.
 (~1.5 min)
 -->
@@ -541,7 +541,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <AtClipEnd :lead="5"><div class="big low"><b>7.3 σ</b><span>the first peak; a discovery needs 5 σ</span></div></AtClipEnd>
 
 <!--
-**Say:** what such data are for: counting. Decay candidates land one by one in a histogram, each placed by the mass of two of its products together, a J/ψ and a proton. Three narrow peaks stand above the smooth part. σ is the size of the random up-and-down of the counts; the first peak stands 7.3 of them above the smooth part, and physicists ask for 5 before they speak of a discovery.
+**Say:** what such data are for. Decay candidates land one by one in a histogram, each placed by the mass of two of its products together, a J/ψ and a proton. Three narrow peaks stand above the smooth part. σ is the size of the random up-and-down of the counts; the first peak stands 7.3 of them above the smooth part, and physicists ask for 5 before they speak of a discovery.
 **If asked:** the first peak is at 4312 MeV. The picture holds 27 292 candidates between 4250 and 4600 MeV, the part of LHCb's 246 000 decays of the Λb with a K⁻p mass above 1.9 GeV. LHCb, Phys. Rev. Lett. 122 (2019) 222001; bins from HEPData ins1728691.
 (~2.5 min)
 -->
@@ -560,7 +560,7 @@ steps: { det: 0, pq: 1, globe: 0, chain: 0, crossing: 0 }
 <div class="big low"><b>5 quarks</b><span>in one particle: a pentaquark</span></div>
 
 <!--
-**Say:** the film from a person inwards ended on the three quarks of a proton. Each of these peaks is read as a particle of five, four quarks and an antiquark. It was not seen directly; it was found by counting. This is a drawing of the idea: how tightly the five are bound is still argued. The quark model of 1964 allowed such states; LHCb reported the first in 2015, and the 2019 data showed it as narrow peaks.
+**Say:** the film from a person inwards ended on the three quarks of a proton. Each of these peaks is read as a particle of five, four quarks and an antiquark. LHCb reported the first in 2015 and looked again in 2019 with nine times more decays: the peak of 2015 was two, and the one at 4312 MeV was new. A result is relied on when it is repeated, also by those who found it. This is a drawing of the idea: how tightly the five are bound is still argued. The quark model of 1964 allowed such states.
 (~2 min)
 -->
 
@@ -580,7 +580,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="by">Patrice Loïez/CERN, CC BY-SA 4.0</div>
 
 <!--
-**Say:** four parts of this work are used outside physics. The first is sharing: the web was proposed at CERN in 1989 so that scientists in many institutes could share information, and by Christmas 1990 the first browser, server and site ran on this computer. The internet is older; the web is what CERN added to it.
+**Say:** a tool that does not depend on one machine. The web was proposed at CERN in 1989 so that scientists in many institutes could share information, and by Christmas 1990 the first browser, server and site ran on this computer. That browser worked only on a machine of this kind; in 1991 a simpler one followed that could run on any computer. The internet is older; the web is what CERN added to it.
 **If asked:** source: home.cern, "The birth of the web" and "A short history of the web".
 (~1.5 min)
 -->
@@ -601,7 +601,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="by">Sophia Elizabeth Bennett/CERN, CC BY 4.0</div>
 
 <!--
-**Say:** the second is the control room. The SPS, the last ring before the LHC on slide 7, needed more buttons than its control desks could hold. Bent Stumpe proposed a screen of programmable buttons in 1972; it worked in the consoles by 1976. Earlier touchscreens existed; this is an early capacitive one.
+**Say:** three of CERN's tools are used outside physics; the first is from a control room. The SPS, the last ring before the LHC on slide 7, needed more buttons than its control desks could hold. Bent Stumpe proposed a screen of programmable buttons in 1972; it worked in the consoles by 1976. Earlier touchscreens existed; this is an early capacitive one.
 **If asked:** source: CERN Courier; CERN Knowledge Transfer.
 (~1.25 min)
 -->
@@ -622,7 +622,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="by">CERN, CERN-HOMEWEB-PHO-2021-020-1</div>
 
 <!--
-**Say:** the third is the accelerator. This ring, a source, a linac and a synchrotron as on slide 7, treats patients at MedAustron and is built on CERN's PIMMS design study. Europe's four ion-therapy centres had treated more than 10 000 patients by 2020. A beam of ions stops inside the tumour and spares what lies behind it.
+**Say:** the second is the accelerator. This ring, a source, a linac and a synchrotron as on slide 7, treats patients at MedAustron and is built on CERN's PIMMS design study. Europe's four ion-therapy centres had treated more than 10 000 patients by 2020. A beam of ions stops inside the tumour and spares what lies behind it.
 **If asked:** the four are CNAO (Pavia), MedAustron (Wiener Neustadt), HIT (Heidelberg) and MIT (Marburg); CNAO and MedAustron are built on PIMMS. Source: CERN Courier, "CERN takes next step for hadron therapy", 15 December 2020.
 (~1.25 min)
 -->
@@ -643,7 +643,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="by">A hospital scanner of today. Photo: Romainbehar, CC0</div>
 
 <!--
-**Say:** the fourth is the detector. A PET scanner records photons, as the ECAL of slide 16 does, and a program finds where they came from. PET was invented elsewhere; CERN's detectors and reconstruction programs went into it. The first PET image at CERN, of a mouse, was made in 1977; the scanner in the picture is a hospital one of today. The same detector ideas now count radiation on spacecraft, in the Timepix chip of 2006.
+**Say:** the third is the detector. A PET scanner records photons, as the ECAL of slide 16 does, and a program finds where they came from. PET was invented elsewhere; CERN's detectors and reconstruction programs went into it. The first PET image at CERN, of a mouse, was made in 1977; the scanner in the picture is a hospital one of today. The same detector ideas now count radiation on spacecraft, in the Timepix chip of 2006.
 (~1.25 min)
 -->
 
@@ -661,7 +661,7 @@ steps: { det: 0, pq: 0, globe: 1, chain: 0, crossing: 0 }
 <div class="big low"><b>1 891 members</b><span>of the LHCb collaboration, in 28 countries</span></div>
 
 <!--
-**Say:** who does all this. The institutes of LHCb light up from CERN outward: 1 891 members in September 2026. The last light to come on is Vilnius.
+**Say:** the people who rely on each other's work. The institutes of LHCb light up from CERN outward: 1 891 members in September 2026. The last light to come on is Vilnius.
 **If asked:** the scene lights the institutes from CERN outward, and Vilnius last, after all the others. Institutes from the CERN Greybook.
 **If asked:** source: T. Gershon, "Report on LHCb", 353rd meeting of CERN's Scientific Policy Committee, 22 September 2026: 1 891 members from 112 institutes in 28 countries.
 (~2 min)
@@ -681,7 +681,7 @@ steps: { det: 0, pq: 0, globe: 1, chain: 0, crossing: 0 }
 <div class="big low"><b>2024</b><span>LHCb Vilnius joins the collaboration</span></div>
 
 <!--
-**Say:** Vilnius University was accepted by the LHCb Collaboration Board on 2 September 2024 as an associate member institute. The data, the programs and the methods of this course are the ones that group works with. After the break: the course, and one file that fits on any laptop, with the same questions asked of it.
+**Say:** Vilnius University was accepted by the LHCb Collaboration Board on 2 September 2024 as an associate member institute. The data, the programs and the methods of this course are the ones that group works with, and so are the four practices. After the break: the course, and one file that fits on any laptop, with the same questions asked of it.
 **If asked:** the credits of the films and pictures of this part are on the last slide of For the Curious. Source: Vilnius University Faculty of Physics news, September 2024; LHCb report to the Resources Review Board, 29 April 2025.
 (~1.5 min)
 -->

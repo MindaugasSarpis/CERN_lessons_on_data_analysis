@@ -2,13 +2,16 @@
 
 The lecture has two parts. The first is a seminar about CERN for a general
 audience, made of films, 3D scenes, three interactive figures and one
-number per slide. It follows one question: nobody can see inside a proton,
-so how is it known what is in it? From the Faculty of Physics out to the
+number per slide. Its line: thousands of people at CERN
+rely on one result because of how the work is done: the tools can be
+exchanged, programs do the routine steps, others can repeat the analysis,
+and the files are kept and described. These four practices are the aims of
+this course. The seminar goes from the Faculty of Physics out to the
 Milky Way and down to the quarks of a proton; the LHC and the way a proton
 reaches it; the detectors and which of their layers record each particle;
 the data, 5 TB a second read out of LHCb, 10 GB a second kept, one exabyte
-stored; the peaks of 2019, where counting showed particles of five quarks;
-four parts of this work used outside physics; and LHCb Vilnius, a member
+stored; the peaks of 2019 and the particles of five quarks; the
+first website and three of CERN's tools used outside physics; and LHCb Vilnius, a member
 since 2024. The second part starts the course: its four aims, its plan and its one
 graded project; then one file, NOAA's daily record of the Vilnius weather
 station since 1881, whose mean daily maximum in July 2025 is 24.7 °C from
@@ -112,11 +115,12 @@ number from the file pushed through, and a check.
 ### The opening (slides 1–5)
 
 The cover is an aerial picture of the Faculty of Physics of Vilnius
-University (Google Earth). The first part is about CERN and one question:
-nobody can see inside a proton, so how is it known what is in it? The
-answer goes through machines, collisions, bytes and counting. The second
-part starts the course itself, where the same work is done on one file of a
-weather station.
+University (Google Earth). Thousands of people at CERN rely on one result
+because of how the work is done: the tools can be exchanged, programs do
+the routine steps, others can repeat the analysis, and the files are kept
+and described. These four practices are the aims of this course, and the
+first part shows them at CERN. The second part starts the course itself,
+with one file of a weather station.
 
 The film of slide 2, about four and a half minutes long, moves out in
 steps, each a larger length: the building, Saulėtekis, Vilnius, the Earth,
@@ -133,8 +137,9 @@ and its quarks. An atom is about 0.1 nm across; its nucleus is 10 000 to
 100 000 times smaller. Slide 5 gives the size at the end of that film: the radius
 of a proton, 0.84 fm, a femtometre being 10⁻¹⁵ m: about 60 000 times
 smaller than an atom, whose radius is about 0.05 nm. In an atom enlarged to
-the length of a football pitch (105 m) the proton is 2 mm across. No
-microscope shows what is inside it; the instrument for this length is an
+the length of a football pitch (105 m) the proton is 2 mm across. No microscope
+reaches this length, so nobody can check the number by eye: people rely on
+it because of how it was measured. The instrument for this length is an
 accelerator and a detector, and the laboratory that builds them is CERN.
 
 ### CERN and the LHC (slides 6–12)
@@ -243,8 +248,9 @@ second). It opens on LHCb: 30 MHz of crossings, 5 TB a second read out;
 the first level, software on graphics cards (HLT1), keeps 1 crossing in
 30: 1 MHz, 167 GB a second, which fills a 1 TB disk in 6 s. These wait on a
 disk buffer of about 30 PB, and a second program makes the final choice
-hours to days later. A dropped crossing is gone, so the rule is written
-and tested before the data come. Dragged to 1 in
+hours to days later. A dropped crossing is gone, so the rule is
+written and tested before the data come. This is automation: a program
+makes the same choice, by the same rule, for every crossing. Dragged to 1 in
 10 000, the rate is 3 kHz and the disk lasts 33 min. ATLAS: 40 MHz ×
 3.0 MB = 120 TB a second, of which 100 kHz go on and about 6 GB a second
 are stored. The 3.0 MB is the size of an ATLAS crossing before
@@ -263,14 +269,17 @@ worked on, tape for what is kept. An exabyte (EB) is 10¹⁸ bytes, a million
 disks of 1 TB; in December 2025 the stored data of the LHC experiments
 passed one exabyte, on about 60 000 tapes (slide 23; home.cern, "CERN hits
 one exabyte of stored experimental data", 17 December 2025). At LHCb's
-10 GB a second it takes about three years without a stop to write as much.
+10 GB a second it takes about three years without a stop to write as
+much. The files are kept so that a result can be looked at again years
+later.
 
 **Shared.** No single centre analyses this. The Worldwide LHC Computing
 Grid joins about 170 sites in 42 countries (slide 24; wlcg.web.cern.ch); a
 physicist in Vilnius sends a program to the data and does not choose where
 it runs. The data do not stay inside CERN: LHCb
 has released the data of its first run, about 800 TB, on opendata.cern.ch,
-for anyone (slide 25); the portal as a whole holds more than 5 PB. The
+for anyone (slide 25), each data set with a description and a DOI, a lasting
+address, so that others can find it and repeat an analysis; the portal as a whole holds more than 5 PB. The
 LHCb decay candidates used in this course's later lectures come from that
 portal.
 
@@ -283,22 +292,24 @@ Phys. Rev. Lett. 122 (2019) 222001; the bins from HEPData ins1728691). σ,
 a standard deviation, is the size of the random up-and-down of the counts;
 physicists ask for 5 before they speak of a discovery. Each
 peak is read as a state of five quarks, a pentaquark: four quarks and an
-antiquark; a proton has three. It was not seen directly; it was found by
-counting. Slide 27 is a drawing of the idea; how
+antiquark; a proton has three. LHCb reported the first in 2015 and looked
+again in 2019 with nine times more decays: the peak
+of 2015 was two, and the one at 4312 MeV was new.
+A result is relied on when it is repeated, also by those who found it.
+Slide 27 is a drawing of the idea; how
 tightly the five are bound is still argued. The quark model of 1964
-allowed such states; LHCb reported the first in 2015, and the 2019 data
-showed it as narrow peaks.
+allowed such states.
 
 ### What CERN gave, and who does the work (slides 28–33)
 
-Four parts of this work are used outside physics: sharing, the control
-room, the accelerator and the detector. **The web** (slide 28): proposed at
+**The web** (slide 28) is a tool that does not depend on one machine: proposed at
 CERN in 1989 so that scientists in many institutes could share information,
 with the first browser, server and site running
 by Christmas 1990, on the computer in the photograph (Patrice Loïez/CERN,
 CC BY-SA 4.0), whose sticker reads "This machine is a server. DO NOT POWER
-IT DOWN!!". The internet is older; the web is what CERN added to it (home.cern, "The birth of
-the web" and "A short history of the web"). **A touchscreen** (slide 29): the control room of the SPS needed
+IT DOWN!!". That browser worked only on a machine of this kind; in 1991 a
+simpler one followed that could run on any computer. The internet is older; the web is what CERN added to it (home.cern, "The birth of
+the web" and "A short history of the web"). Three of CERN's tools are used outside physics. **A touchscreen** (slide 29): the control room of the SPS needed
 more buttons than its desks could hold; Bent Stumpe proposed a screen of
 programmable buttons in 1972, and it worked in the consoles by 1976. Earlier
 touchscreens existed; this is an early capacitive one (CERN Courier;
@@ -318,7 +329,7 @@ photograph shows a hospital scanner of today. The same
 detector ideas now count radiation on spacecraft, in the Timepix chip of
 2006 (photo of a PET-CT scanner: Romainbehar, CC0).
 
-**Who does this.** On the globe of slide 32 the institutes of the LHCb
+**The people.** On the globe of slide 32 the institutes of the LHCb
 collaboration light up from CERN outward: 1 891 members from 112
 institutes in 28 countries in September 2026 (T. Gershon, "Report on
 LHCb", 353rd meeting of CERN's Scientific Policy Committee, 22 September
@@ -328,7 +339,7 @@ LHCb Collaboration Board on 2 September 2024 as an associate member
 institute (slide 33; Vilnius University Faculty of Physics news, September
 2024; LHCb report to the Resources Review Board, 29 April 2025). The data,
 the programs and the methods of this course are the ones that group works
-with. The credits of the films, pictures and music of the CERN part are
+with, and so are the four practices. The credits of the films, pictures and music of the CERN part are
 on slide 116.
 
 ### The course and its project (slides 34–43)
