@@ -197,7 +197,7 @@ const runButtons = computed(() => runs.value.map((r) => ({ id: r.run, label: Str
 
 const rows = computed(() => (isStat ? statRows.value : pairRows.value))
 const instruction = isStat
-  ? 'Compare the list with what was asked for, then press the button. Open a file.'
+  ? 'Judge the list, then press “against the request”.'
   : 'Find the line that differs, then press the buttons in turn.'
 </script>
 
