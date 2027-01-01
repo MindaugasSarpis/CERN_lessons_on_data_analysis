@@ -11,7 +11,7 @@ computed here from the monthly means and compared with p4.json; a
 difference stops the build (_same).
 
 The slide of each figure (brief P4, section 3.7, numbered as the brief):
-co2_record 4, command_starts 11, months_grid and months_grid_years 29 (two
+co2_record_first and co2_record 4 (two states of one slide), command_starts 11, months_grid and months_grid_years 29 (two
 states of one slide), import_places 42, environments 44; decades, added on 22 December 2026, on the
 slide after the checks of the machine's script. co2_rate was slide
 31 until 22 December 2026, when the demo RiseStep took its place; its SVG
@@ -79,7 +79,7 @@ def yearly_means():
     first, last, n = num("co2.full_years")
     assert (min(means), max(means), len(means)) == (first, last, n)
     assert means == {int(k): v for k, v in CO2["yearly"].items()}, "p4_co2.json: yearly"
-    for year in FOUR:
+    for year in (y for y in FOUR if y <= last):
         _same(means[year], f"co2.yearly_mean.{year}")
     return means
 
@@ -109,16 +109,20 @@ def _counts():
 
 # ---- slide 4 --------------------------------------------------------------------------
 
-def _co2_record():
+def _co2_record(name="viz_p04_co2_record", last=2026):
     """The 825 monthly means as a line; the yearly means of 1959, 1969, 2015
     and 2025 as points with their numbers; the two ten-year rises as steps,
-    to one decimal."""
+    to one decimal. `last`: the last year drawn, on the same axes (1969 for
+    the slide's first state, before the room has guessed the rest)."""
     means = yearly_means()
     r1, r2 = rises(means)
     _same(len(AVERAGE), "co2.rows")
     fig, ax = plt.subplots(figsize=RECORD)
-    ax.plot(WHEN, AVERAGE, color=style.C1, lw=1.1, zorder=2)
+    drawn = YEAR <= last
+    ax.plot(WHEN[drawn], AVERAGE[drawn], color=style.C1, lw=1.1, zorder=2)
     for (a, b), rise, dx in zip(STEPS, (r1, r2), (0.9, 0.9)):
+        if b > last:
+            continue
         xa, xb = a + 0.5, b + 0.5
         ax.plot([xa, xb, xb], [means[a], means[a], means[b]], color=style.C2, lw=2.0,
                 zorder=4, solid_joinstyle="miter")
@@ -132,7 +136,11 @@ def _co2_record():
         ax.annotate(f"{year}: {means[year]:.2f}", xy=(year + 0.5, means[year]), xytext=(dx, dy),
                     textcoords="offset points", color=style.FG, fontsize=12, ha=ha, va=va)
     ax.set(xlabel="year", ylabel=f"monthly mean {PPM}", xlim=(1946.5, 2033.5), ylim=(304, 441))
-    style.save(fig, "viz_p04_co2_record")
+    style.save(fig, name)
+
+
+def _co2_record_first():
+    _co2_record("viz_p04_co2_record_first", last=1969)
 
 
 # ---- the static stand-in of slide 31's demo (RiseStep) ---------------------------------
@@ -399,6 +407,7 @@ def _environments():
 
 FIGURES = {
     "viz_p04_co2_record": _co2_record,
+    "viz_p04_co2_record_first": _co2_record_first,
     "viz_p04_command_starts": _command_starts,
     "viz_p04_months_grid": _months_grid,
     "viz_p04_months_grid_years": _months_grid_years,

@@ -44,17 +44,21 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
+clicks: 1
 ---
 
 # The Rise of CO₂ in the First and the Last **Decade**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_record.svg">
+<img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_record_first.svg">
+<img v-else class="fig fig-fill mt-sm" src="/figures/viz_p04_co2_record.svg">
 
-<div class="note-text">8.6 ppm in the first ten years, 26.3 ppm in the last ten.</div>
+<div class="note-text">8.6 ppm in the first ten years<span v-if="$clicks >= 1">, 26.3 ppm in the last ten</span>.</div>
 
 <!--
+**Ask:** the record runs to 2026. At the pace of its first ten years, where is it in 2025? 8.6 ppm in ten years is 57 ppm in 66: about 373. Each writes down a guess: higher, lower or the same.
+**Do:** click: 427.35 ppm, 54 above the straight line. The last ten years rose 26.3 ppm.
 **Ask:** how would another person get these two numbers from the file, in a spreadsheet and in a script? Left open; slide 53 answers it, file by file.
-**Say:** a script is a text file of steps the computer runs. The zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means, 315.98 ppm (1959) and 427.35 ppm (2025).
+**Say:** a script is a text file of steps the computer runs. The zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means.
 (~3 min)
 -->
 
@@ -913,7 +917,7 @@ class: demo
 <RiseStep src="p4_co2" :from="1959" :years="10" unit="ppm" y-label="yearly mean CO₂ (ppm)" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** from 1959 the step is 8.64 ppm. Will a later start give more, less or the same?
+**Ask:** the first step is the smaller of the opening's two. Does each later start give more than the one before it? Drag and watch for a step that gets shorter: 1989 gives 15.33, less than the 16.37 of 1979.
 **Do:** drag "from" to 1987: +14.57 ppm.
 **Do:** drag on to 2015: +26.34 ppm, the largest of the 57 start years; 1959 gives the smallest.
 **Do:** "1959", then "years" to 20: +20.86 ppm.
@@ -1014,12 +1018,12 @@ hideInToc: true
   machine="Runs 1 and 2: 8.1 and 26.2 ppm per decade, lines fitted inside 1960–1969 and 2020–2026, and 4.64 ppm, the change of the decade means from the 1950s to the 1960s. Run 3: 17, one line through all months."
 />
 
-<div class="note-text mt-sm">A fitted line is the straight line closest to the monthly points: 8.1 ppm is its climb in ten years. 8.64 ppm is 1969 minus 1959.</div>
+<div class="note-text mt-sm">The fitted line lies closest to the points of <code>deseasonalized</code>: 8.1 ppm is its climb in ten years. 8.64 ppm is 1969 minus 1959.</div>
 
 <!--
 **Say:** the prompt as a student writes it, with the file, in three new sessions; all three ran code. Two runs, of one model, fitted a line inside each calendar decade; the third, a smaller model, one line through all 825 months.
-**Ask:** 8.64, 8.1 and 4.64 ppm for the first decade, and 17 for all of it. Which of them answer the question? Left open until the checks.
-**Say:** 8.1 and 8.64 are two fair readings of "rise per decade": a slope from the 120 months of 1960 to 1969, and a difference from 1959 to 1969. The prompt did not say which. Run 1's own difference, 1960 to 1970, is 8.77.
+**Ask:** 8.64, 8.1 and 4.64 ppm for the first decade, and 17 for all of it. Which of them answer the question?
+**Say:** 8.1 and 8.64 are two fair readings of "rise per decade": a slope from the 120 months of 1960 to 1969, and a difference from 1959 to 1969. The prompt did not say which. The line also uses another column, `deseasonalized`, with the yearly cycle taken out; by hand we took `average`. 17 is one slope for the whole record and hides that the rise has tripled. 4.64 is for the checks. Run 1's own difference, 1960 to 1970, is 8.77.
 (~4 min)
 -->
 
@@ -1031,8 +1035,9 @@ clicks: 1
 # Three Checks of the Machine's **Script**
 
 <MachineCheck part="check"
-  :verify="$clicks < 1 ? '' : 'All 825 rows are read. The mean of 1959 by hand is 315.98 ppm.'"
-  :validate="$clicks < 1 ? '' : 'A decade is 120 months. Two runs give the first 22, and all three give the last 83.'">
+  :class="{ 'check-held': $clicks < 1 }"
+  verify="All 825 rows are read. The mean of 1959 by hand is 315.98 ppm."
+  validate="A decade is 120 months. Two runs give the first 22, and all three give the last 83.">
 
 | Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
@@ -1042,6 +1047,10 @@ clicks: 1
 | Mean of 1959 | 3791.78 ÷ 12 = 315.98 | – | 315.98 | 315.98 |
 
 </MachineCheck>
+
+<style>
+.check-held :deep(.machine-check-line) { visibility: hidden; }
+</style>
 
 
 <!--
@@ -1079,13 +1088,13 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
 
-<div v-click="4" class="note-text mt-sm">Runs 1 and 2: 4.64 and 4.6 ppm, between means 11 + 60 = 71 months apart. For 120 months: 4.64 ÷ 71 × 120 = 7.8 ppm.</div>
+<div v-click="4" class="note-text mt-sm">Runs 1 and 2: 4.64 and 4.6 ppm in 71 months. In 120 months: 4.64 ÷ 71 × 120 = 7.8 ppm.</div>
 
 <!--
 **Say:** `//` divides and keeps the whole number: `1958 // 10` is 195; times 10, 1950, the group's name. The clicks: 10 + 12 = 22 months, and 6 × 12 + 11 = 83.
 **Ask:** the two means differ by 4.64 ppm. Is that the rise of ten years? Read the distance between them off the figure: a mean stands in the middle of its months, and the middles are 71 months apart, not 120.
-**Do:** the last click: 11 + 60 = 71.
-**Say:** scaled to 120 months it is 7.8 ppm, near the 8.64 by hand.
+**Do:** the last click scales it to 120 months.
+**Say:** 7.8 ppm is near the 8.64 by hand.
 **If asked:** the machine's line: `d["decade"] = (d["year"] // 10) * 10`.
 **If asked:** the 7.8 takes the rise as a straight line; the climb is getting steeper, and the 22 months are not whole years.
 (~2 min)
@@ -1451,7 +1460,7 @@ dependencies:
 </div>
 
 <!--
-**Say:** the environment as a text file, kept beside the script: first as `rise.py` needs it; on the click, after the install for the machine's script. Only what was asked for is listed, not the 115.
+**Say:** the environment as a text file, kept beside the script: first as `rise.py` needs it; on the click, after the install for the machine's script. Only what was asked for is listed, not the 115. Python is held at 3.14; the three packages carry no version, so a rebuild next year takes the versions of that day. A version written after a name, as Python's is, would hold it.
 **If asked:** delete the last line, `prefix:`, which names a folder on this laptop.
 (~2 min)
 -->
@@ -1470,12 +1479,13 @@ Laptop 2 stops on `import uproot` with `ModuleNotFoundError`; laptop 1 runs it.
 </template>
 <template #answer>
 
-Laptop 2's environment lacks `uproot`: install it, or rebuild from `environment.yml`.
+Laptop 2 has another environment active, or `uproot` was never installed there.
 
 </template>
 </QuickCheck>
 
 <!--
+**Say:** first `type python`, to see which environment answers. Then activate the right one, or install `uproot` and write it into `environment.yml`.
 (~1 min)
 -->
 
@@ -1552,9 +1562,8 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Spreadsheet | say why `AVERAGE` gave −1.99 ppm for a spread |
-| Program | follow a loop's total and count, skip a mark with `if`: 0.51 ppm from 629 months |
-| Rate | divide a rise by its time: 0.86 and 2.63 ppm per year |
+| Script | say why a sheet's `AVERAGE` gave −1.99 ppm for a spread, and a script 0.51 |
+| Program | follow a loop's total and count, skip a mark with `if`, work out a rate: 0.86 and 2.63 ppm per year |
 | Environments | say where `import` looks, and write an environment down |
 
 </div>

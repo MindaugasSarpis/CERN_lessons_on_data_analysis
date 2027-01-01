@@ -94,7 +94,9 @@ eruption of Mauna Loa in November 2022 the months December 2022 to June
 
 The opening figure shows the 825 monthly means, with the yearly means of
 1959 (315.98 ppm), 1969 (324.62), 2015 (401.01) and 2025 (427.35): a rise
-of 8.6 ppm in the first ten years and 26.3 ppm in the last ten. The zigzag
+of 8.6 ppm in the first ten years and 26.3 ppm in the last ten. At the
+pace of the first ten years, 0.864 ppm a year, the 66 years from 1959 would
+have brought 57 ppm and a mean of 373 ppm in 2025; it was 427.35, 54 ppm more. The zigzag
 is the year: plants of the northern hemisphere take CO₂ up in summer.
 
 ### A spreadsheet and a script (slides 5–10)
@@ -273,7 +275,7 @@ yearly means of 1959 (315.98) and 2025 (427.35).
 Why 8.1 and 8.64 differ: the line is fitted to the 120 months of 1960 to
 1969, and 8.10 ppm is how far it climbs in ten years; 8.64 ppm is the
 yearly mean of 1969 minus that of 1959. The years and the method are not the
-same, and the prompt named neither. Run 1's difference of yearly means from
+same, nor is the column (`deseasonalized` for the line, `average` by hand), and the prompt named neither. Run 1's difference of yearly means from
 1960 to 1970 is 8.77 ppm.
 
 None read the `#` lines as data (pandas with `comment="#"`, or the lines
@@ -359,8 +361,11 @@ runs on to its fitted lines. The second way changes the environment, and
 `conda env export --from-history > environment.yml` writes down what was
 asked for: `python=3.14` from conda-forge, and after that install also
 `pandas`, `numpy` and `matplotlib`, not the 115. After deleting its last
-line, `prefix:`, `conda env create -f environment.yml` makes the same
-environment on another laptop.
+line, `prefix:`, `conda env create -f environment.yml` makes an environment
+from the same list on another laptop. The list holds Python at 3.14; the
+other three names carry no version, so a later rebuild takes the newest
+versions of that day, which may differ. A version written into the line, as
+in `python=3.14`, holds it.
 
 CMS Open Data record 6004 (`/DoubleMuParked/Run2012B-22Jan2013-v1/AOD`,
 2012, 8 TeV, 29 308 627 events in 2 279 files, 8.65 TB, CC0) names the
