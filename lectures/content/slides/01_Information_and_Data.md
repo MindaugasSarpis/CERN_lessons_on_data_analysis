@@ -714,7 +714,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <div class="big words">
   <b>ROOT files in Python</b>
-  <span>read by Uproot, without CERN's own ROOT program</span>
+  <span>read by Uproot, without ROOT itself</span>
 </div>
 
 <!--
@@ -731,8 +731,8 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 # Reproducibility at **CERN**
 
 <div class="big words">
-  <b>The 2019 peaks, drawn again</b>
-  <span>from the counts LHCb published on HEPData</span>
+  <b>The peaks, redrawn</b>
+  <span>from LHCb's published counts</span>
 </div>
 
 <!--
