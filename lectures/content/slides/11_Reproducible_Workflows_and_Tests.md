@@ -1336,7 +1336,7 @@ hideInToc: true
 **Say:** the two trends are not independent: a warm year is warm in both series. Subtract first, year by year, then fit. Most of each miss cancels in the subtraction. The ± of a slope is the scatter about the line over the root of the summed squares of the years' distances from their mean. Both fits use the same 56 years, so the root is the same, 121 years, and σ goes as the scatter. Now the ratio is 2.9.
 **Ask:** which of the two slides describes these data? This one: it uses that the years are the same.
 **If asked:** the check on GISTEMP: 0.1053 ÷ 121 = 0.00087 °C per year, 0.0087 per decade. Neighbouring years are alike too: a year's miss and the next year's correlate with r = 0.51, so the 56 years count as about 18; the σ becomes 0.0028 and the ratio 1.6 (For the Curious).
-**If asked:** where the formula comes from: the slope is Σ (x − x̄)·y ÷ Σ (x − x̄)², so a miss d in the year x moves it by (x − x̄)·d ÷ Σ (x − x̄)². Independent misses add in squares: σ² = scatter² × Σ (x − x̄)² ÷ (Σ (x − x̄)²)² = scatter² ÷ Σ (x − x̄)². For 56 years in a row Σ = 56 × (56² − 1) ÷ 12 = 14 630, and its root is 121.
+**If asked:** where the formula comes from: the slope is Σ (x − $\bar{x}$)·y ÷ Σ (x − $\bar{x}$)², so a miss d in the year x moves it by (x − $\bar{x}$)·d ÷ Σ (x − $\bar{x}$)². Independent misses add in squares: σ² = scatter² × Σ (x − $\bar{x}$)² ÷ (Σ (x − $\bar{x}$)²)² = scatter² ÷ Σ (x − $\bar{x}$)². For 56 years in a row Σ = 56 × (56² − 1) ÷ 12 = 14 630, and its root is 121.
 **If asked:** the ± of the difference with the shared part kept: σ² = σ₁² + σ₂² − 2 r σ₁ σ₂; the misses of the two series correlate with r = 0.983, which gives 0.0016 again.
 (~2 min)
 -->

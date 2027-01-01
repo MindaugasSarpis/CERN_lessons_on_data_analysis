@@ -374,7 +374,7 @@ hideInToc: true
 
 <!--
 **Say:** they add to 0 for any values, so their mean says nothing about the spread.
-**If asked:** why 0: Σ(xᵢ − x̄) = Σxᵢ − N × x̄ = 155.6 − 4 × 38.9 = 0, since x̄ is Σxᵢ ÷ N.
+**If asked:** why 0: Σ(xᵢ − $\bar{x}$) = Σxᵢ − N × $\bar{x}$ = 155.6 − 4 × 38.9 = 0, since $\bar{x}$ is Σxᵢ ÷ N.
 **Ask:** how can a spread be measured if the deviations always cancel? Square them first.
 (~1.5 min)
 -->
@@ -388,7 +388,7 @@ class: demo
 
 <div class="note-text">A square is never negative, so nothing cancels. The squares add to 7.20 mm².</div>
 
-<MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" mean-label="x̄" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line: the squares grow away from the mean." class="fig-fill mt-sm" />
+<MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line: the squares grow away from the mean." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: the line on the mean, 38.9 mm; the squares add to 7.20 mm².
@@ -1483,7 +1483,7 @@ Four bills drawn from the 342, whose mean is 43.92 mm and Σ ÷ 342 is 29.72 mm
 </div>
 
 <!--
-**If asked:** why one quarter: x̄ − 43.92 is the four deviations added and divided by 4. In its square the cross terms average 0 (independent draws); four squares of 29.72 mm² on average, divided by 16, leave 7.43 mm²; times 4 that is 29.72, one of the four parts of the left side. Counted: 29.74.
+**If asked:** why one quarter: $\bar{x}$ − 43.92 is the four deviations added and divided by 4. In its square the cross terms average 0 (independent draws); four squares of 29.72 mm² on average, divided by 16, leave 7.43 mm²; times 4 that is 29.72, one of the four parts of the left side. Counted: 29.74.
 -->
 
 ---

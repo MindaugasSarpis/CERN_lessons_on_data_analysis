@@ -70,7 +70,11 @@ class: fill
 
 <img class="fig" src="/figures/viz_p09_four_runs.svg">
 
-<div class="note-text">x̄ is the mean. s is how far one value typically lies from it.</div>
+<div class="note-text">
+
+$\bar{x}$ is the mean. s is how far one value typically lies from it.
+
+</div>
 
 </div>
 
@@ -87,7 +91,7 @@ class: fill
 </div>
 
 <!--
-**Say:** the first four runs, in km/s minus 299 000. x̄ is read "x bar". Below the line of s² stands N − 1, one less than the number of values, here 3. The deviations from 890.0 are −40, −150, +10, +180; the squares keep the signs from cancelling, and the root brings back km/s.
+**Say:** the first four runs, in km/s minus 299 000. $\bar{x}$ is read "x bar". Below the line of s² stands N − 1, one less than the number of values, here 3. The deviations from 890.0 are −40, −150, +10, +180; the squares keep the signs from cancelling, and the root brings back km/s.
 (~2.5 min)
 -->
 
@@ -490,7 +494,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact">
 
-z: how many widths (s) a value lies from the centre (x̄).
+z: how many widths (s) a value lies from $\bar{x}$, the centre.
 
 </div>
 
@@ -539,7 +543,7 @@ The curve takes its centre μ and width σ from the runs. Its height ÷ top is $
 **Do:** "widths": 0.607 of the top one width out, 0.135 two out, 0.011 three out.
 **Do:** 50 under the σ slider: the top rises to 39.9 per bin.
 **Do:** 150: the top falls to 13.3.
-**Say:** μ = x̄ = 852.4 and σ = s = 79.0 km/s; read μ "mu" and σ "sigma": Greek for the curve, Latin for the data. The square makes left and right alike; the minus makes it fall, faster and faster. e = 2.718… is a fixed number, as π is.
+**Say:** μ = $\bar{x}$ = 852.4 and σ = s = 79.0 km/s; read μ "mu" and σ "sigma": Greek for the curve, Latin for the data. The square makes left and right alike; the minus makes it fall, faster and faster. e = 2.718… is a fixed number, as π is.
 **If asked:** the curve per bin at 1, 2, 3 widths: 15.3, 3.4, 0.28; the file's bins there: 12 and 10; 1 and 3; 1 and 1. Why e and not 10: with e the areas come out simplest; any base gives the same shape with another width.
 (~4.5 min)
 -->
@@ -613,9 +617,9 @@ hideInToc: true
 
 | Range | Gaussian | File |
 |--|--|--|
-| x̄ ± s | 68.3% | 67 of 100 |
-| x̄ ± 2s | 95.4% | 97 of 100 |
-| x̄ ± 3s | 99.7% | 100 of 100 |
+| $\bar{x} \pm s$ | 68.3% | 67 of 100 |
+| $\bar{x} \pm 2s$ | 95.4% | 97 of 100 |
+| $\bar{x} \pm 3s$ | 99.7% | 100 of 100 |
 
 </div>
 

@@ -28,10 +28,11 @@
     field     the key of a plain list of values in the file; x is i = 1 … N
     min, max, step   the slider (in place of muMin, muMax, muStep)
     lineLabel, meanLabel   the words on the line: "line at 39.5 mm" off the
-              mean, "x̄ = 38.9 mm" on it; the slider is "line (mm)"
-    valueSymbol, diffLabel, diffLabelMean   the table's heads, in the kit's
-              symbol markup: "*x_i*", "*x_i* − line", and on the mean
-              "*x_i* − *x̄* (deviation)"
+              mean, and on it "= 38.9 mm" after the letter meanLabel ("x")
+              with a bar over it (MeanBar.vue); the slider is "line (mm)"
+    valueSymbol, diffLabel   the table's heads, in the kit's symbol markup:
+              "*x_i*", "*x_i* − line"; on the mean the second is x_i minus
+              the barred letter, "(deviation)"
     diffSumLabel, sumLabel   the two readouts ("sum of the differences",
               "sum of the squares")
     instruction   the line at the foot
@@ -79,6 +80,7 @@ import DemoAxes from 'slidev-addon-course/components/demo/DemoAxes.vue'
 import DemoSlider from 'slidev-addon-course/components/demo/DemoSlider.vue'
 import DemoButtons from 'slidev-addon-course/components/demo/DemoButtons.vue'
 import DemoReadout from 'slidev-addon-course/components/demo/DemoReadout.vue'
+import MeanBar from '../MeanBar.vue'
 import DemoSym from 'slidev-addon-course/components/demo/DemoSym.vue'
 import { useData } from 'slidev-addon-course/demo/useData.js'
 import { useDemoSync } from 'slidev-addon-course/demo/useDemoSync.js'
@@ -107,10 +109,9 @@ const props = defineProps({
   max: { type: Number, default: null },
   step: { type: Number, default: null },
   lineLabel: { type: String, default: 'line at' },
-  meanLabel: { type: String, default: 'x̄' },
+  meanLabel: { type: String, default: 'x' },
   valueSymbol: { type: String, default: '*x_i*' },
   diffLabel: { type: String, default: '*x_i* − line' },
-  diffLabelMean: { type: String, default: '*x_i* − *x̄* (deviation)' },
   diffSumLabel: { type: String, default: 'sum of the differences' },
   sumLabel: { type: String, default: 'sum of the squares' },
   instruction: { type: String, default: '' },
@@ -301,7 +302,7 @@ const leftLabel = computed(() => (byField.value
           <line v-for="s in sticks" :key="'s' + s.i" class="mss-stick" :class="`mss-${s.side}`" :x1="s.px" :x2="s.px" :y1="s.yl" :y2="s.yp" />
           <circle v-for="s in sticks" :key="'p' + s.i" class="dm-point" :cx="s.px" :cy="s.yp" r="4.5" />
           <text v-for="s in sticks" :key="'l' + s.i" class="mss-lab dm-halo ixf-text" :class="`mss-${s.side}`" :x="s.lab.x" :y="s.lab.y">{{ s.miss }}</text>
-          <text v-if="byField" class="mss-line-text dm-halo" :x="lax.box.r - 8" :y="lax.y(mu) - 7" text-anchor="end"><template v-if="onMean"><tspan class="ixf-it">{{ meanLabel }}</tspan> = {{ lineText }}</template><template v-else>{{ lineLabel }} {{ lineText }}</template></text>
+          <text v-if="byField" class="mss-line-text dm-halo" :x="lax.box.r - 8" :y="lax.y(mu) - 7" text-anchor="end"><template v-if="onMean"><MeanBar svg :letter="meanLabel" /> = {{ lineText }}</template><template v-else>{{ lineLabel }} {{ lineText }}</template></text>
           <text v-else class="dm-text-accent dm-halo" :x="lax.box.r - 8" :y="lax.y(mu) - 7" text-anchor="end"><tspan class="ixf-it">μ</tspan> = {{ muText }}</text>
         </g>
         <DemoAxes :axis="lax" :clip="id" />
@@ -350,7 +351,8 @@ const leftLabel = computed(() => (byField.value
           <tr v-if="byField">
             <th>{{ xLabel }}</th>
             <th><DemoSym :text="valueSymbol" /></th>
-            <th><DemoSym :text="onMean ? diffLabelMean : diffLabel" /></th>
+            <th v-if="onMean"><DemoSym text="*x_i* − " /><MeanBar :letter="meanLabel" /> (deviation)</th>
+            <th v-else><DemoSym :text="diffLabel" /></th>
             <th :class="{ 'mss-off': stage < 1 }">squared</th>
           </tr>
           <tr v-else>
