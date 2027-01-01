@@ -64,15 +64,15 @@ class: fill
 clicks: 1
 ---
 
-# 342 of 344 Birds Measured; Three **Species**
+# Flipper Lengths of 342 of the 344 **Birds**
 
 <img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
 <img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist_species.svg">
 
-<div class="note-text mt-sm">Each bin is 5 mm wide. The two peaks hold 62 and 36 birds.</div>
+<div class="note-text mt-sm">Each bar counts the birds in a bin 5 mm wide. The two peaks hold 62 and 36 birds.</div>
 
 <!--
-**Ask:** which numbers describe this column, and which rows do they leave out? The mean 200.9 mm and s = 14.1 mm, over 342 rows; 2 left out. Slide 62, before the recap, comes back to them.
+**Ask:** which numbers describe this column, and which rows do they leave out? The mean, 200.9 mm, and the spread, s = 14.1 mm, over 342 rows; 2 left out. Slide 62, before the recap, comes back to them.
 **Say:** the bars hold 342 birds, not 344. The peaks are at 190–195 mm and 215–220 mm; the mean, 200.9 mm, lies between them.
 **Do:** click: the bars split by species. The 62 are 47 Adelie and 15 Chinstrap; the 36 are all Gentoo.
 **If asked:** the median is 197 mm.
@@ -134,7 +134,6 @@ hideInToc: true
 <div class="note-text mt-sm">19 cells in 11 rows are NA. 342 of the 344 birds have measurements.</div>
 
 <!--
-**Say:** the count comes before any mean.
 **Ask:** how many rows have no NA at all? 344 − 11 = 333.
 (~2 min)
 -->
@@ -222,7 +221,7 @@ class: cern
 <div class="note-text mt-sm">95.6% of the recorded proton–proton data at 13 TeV was certified for physics (arxiv.org/abs/1911.04632).</div>
 
 <!--
-**Say:** the same two steps as the five checks: a rule per part of the detector, and a count of what passed. Data are flagged in luminosity blocks, about one minute each; the good blocks go into the Good Runs List, which every analysis reads.
+**Say:** ATLAS is an experiment at CERN's Large Hadron Collider. The same two steps as the five checks: a rule per part of the detector, and a count of what passed. Data are flagged in luminosity blocks, about one minute each; the good blocks go into the Good Runs List, which every analysis reads.
 **If asked:** CMS publishes its lists of validated runs with its open data, for example opendata.cern.ch/record/14211.
 (~2 min)
 -->
@@ -375,7 +374,7 @@ hideInToc: true
 
 <!--
 **Say:** they add to 0 for any values, so their mean says nothing about the spread.
-**Ask:** how can a spread be measured if the deviations always cancel? Square them first: the next slide.
+**Ask:** how can a spread be measured if the deviations always cancel? Square them first.
 (~1.5 min)
 -->
 
@@ -420,7 +419,7 @@ The variance is the sum of the squares divided by N − 1. Its unit is mm².
 </div>
 
 <!--
-**Say:** N − 1, since $\bar{x}$ came from these same values; not N: the next slide checks why. The four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it.
+**Say:** the divisor is N − 1, since $\bar{x}$ came from these same values. The four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it.
 **If asked:** the reason, with the numbers of a draw, is in For the Curious.
 (~2.5 min)
 -->
@@ -432,7 +431,7 @@ class: demo
 
 # The Variance of Four Bills, Drawn 100 000 **Times**
 
-<div class="note-text">Divide by 4 or by 3: which matches 29.72 mm² on average?</div>
+<div class="note-text">The target, 29.72 mm², is the mean squared deviation of all 342 bills.</div>
 
 <FourDraws src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" count-label="bills" :size="4" :seed="8" :batches="[1000, 100000]" instruction="Draw four bills, then many: compare ÷ 4 with ÷ 3." class="fig-fill mt-sm" />
 
@@ -670,7 +669,7 @@ class: demo
 **Do:** press "63 000 for 6300": the upper whisker stops at 6050 g.
 **Do:** press "mean and s": s 3277 g; the dimmed box has not moved.
 **If asked:** the box is 1200 g wide and holds the middle half of the birds; the median is 4050 g; the limits 1.5 box lengths out are 1750 and 6550 g, and no mass lies beyond them. With 63 000 g the mean is 4368 g and the band 1090–7645 g.
-**Say:** a value beyond the whiskers is a value to look up in the source, not one to delete.
+**Say:** look up a value beyond the whiskers in the source before deciding whether to delete it.
 (~2 min)
 -->
 
@@ -715,7 +714,7 @@ hideInToc: true
 
 <!--
 **Prepared:** the prompt run on the room's chat tools before the lecture, `penguins.csv` attached; replace the machine's line if it differs.
-**Say:** the number may be right. The count says which mean it is. Here all three runs read the file, left the 2 NA out and said so.
+**Say:** the count, 342, shows which rows went into the mean. Here all three runs read the file, left the 2 NA out and said so.
 **If asked:** the same question as a specification (344 rows, NA is missing, the mean over the rows with a value, the counts, the code) gave the same 43.92 mm, 342 used, 2 left out, with a script of eleven lines.
 (~3.5 min)
 -->
@@ -739,10 +738,10 @@ hideInToc: true
 
 </MachineCheck>
 
-<div class="note-text mt-sm">A mean goes with its count and its treatment of NA.</div>
+<div class="note-text mt-sm">Report the count and the treatment of NA with the mean.</div>
 
 <!--
-**Say:** each line is one decision in a script; a machine's answer is one of these lines. The three runs took the first; a script that drops every row with any NA takes the third without a word.
+**Say:** each line is one decision in a script; a machine's answer is one of these lines. The three runs took the first; a script that drops every row with any NA takes the third without a warning.
 **If asked:** filling the 2 with their species' means gives 43.92 mm again and makes s smaller.
 (~2.5 min)
 -->
@@ -929,7 +928,7 @@ hideInToc: true
 <div class="note-text mt-md">Both have 56 birds above the line, but 124 or 152 below it.</div>
 
 <!--
-**Say:** swapping A and B is the most common mistake with a conditional probability.
+**Say:** swapping A and B is a common mistake with a conditional probability.
 (~2 min)
 -->
 
@@ -949,11 +948,11 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">People without symptoms, from Cochrane review CD013705 (2025).</div>
+<div class="note-text mt-sm">Rates for people without symptoms, from Cochrane review CD013705 (2025), applied to 100 000 people.</div>
 
 <!--
 **Say:** a rapid antigen test on people without symptoms, from a Cochrane review: a new table, of people. A 2 × 2 table: truth in the rows, decision in the columns.
-**Ask:** a person tests positive. How likely are they infected? Collect two or three guesses; the next slide counts it: 0.40.
+**Ask:** a person tests positive. How likely are they infected? Collect two or three guesses. The answer is 0.40.
 (~1.5 min)
 -->
 
@@ -1142,7 +1141,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Nobody with Five Heads Among 1, 2, 3 … 30 **People**
+# Nobody with Five Heads Among 1 to 30 **People**
 
 <div class="grid-main gap-md mt-sm">
 
@@ -1192,10 +1191,10 @@ hideInToc: true
   P(\text{at least one}) = 1 − 0.36 = 0.64
 " />
 
-<div class="note-text mt-md">A false find is a result on pure noise. Here <em>p</em> is its chance in one look.</div>
+<div class="note-text mt-md">A look tries one column or group. A false find is a result on pure noise, with chance <em>p</em>.</div>
 
 <!--
-**Say:** a find is a result that looks like something is there; a false find is one on pure noise. Here each look gives one with probability 0.05. A look: another column, group, threshold or binning. The same steps as the coins, with 0.95 in place of 31 ÷ 32; k counts the looks as it counted the people. One look 0.05, two 0.10, three 0.14; from 14 looks on (0.51), a false find is more likely than not.
+**Say:** a find is a result that looks like something is there; a false find is one on pure noise, in data where nothing is there. Here each look gives one with probability 0.05. A look: another column, group, threshold or binning. The same steps as the coins, with 0.95 in place of 31 ÷ 32; k counts the looks as it counted the people. One look 0.05, two 0.10, three 0.14; from 14 looks on (0.51), a false find is more likely than not.
 (~2.5 min)
 -->
 
@@ -1223,7 +1222,7 @@ class: demo
 hideInToc: true
 ---
 
-# Ten Looks at **Noise**
+# At Least One False Find in Ten **Looks**
 
 <QuickCheck>
 <template #task>
@@ -1249,9 +1248,10 @@ hideInToc: true
 
 # A Table Split into **Groups**
 
-Means and *r* within groups and over the whole table.
+Means, and how two columns go together, within groups and over the whole table.
 
 <!--
+**Say:** after chance, groups: a mean over a whole table can differ from the means of its groups.
 (~0.5 min)
 -->
 
@@ -1305,9 +1305,9 @@ class: demo
 
 # Mean Body Mass on Three Islands, Split by **Species**
 
-<div class="note-text">Bar width is the number of birds. A confounder is a third column that goes with both.</div>
+<div class="note-text">Bar width is the number of birds. A confounder is a third column that goes with both columns compared.</div>
 
-<SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Split the islands by species; watch the widths." class="fig-fill mt-sm" />
+<SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Split the islands by species, then press a bar." class="fig-fill mt-sm" />
 
 <!--
 **Ask:** does living on Biscoe make a penguin 1000 g heavier? No: an Adelie weighs the same on every island; Biscoe has the Gentoo.
@@ -1316,7 +1316,7 @@ class: demo
 **Do:** press the Biscoe bar: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g.
 **Do:** press "merge".
 **If asked:** the counts are 167, 124 and 51 birds; the Chinstrap on Dream weigh 3733 g (68), the Gentoo on Biscoe 5076 g (123).
-**Say:** an Adelie weighs the same on every island, within 22 g. The 1000 g between the islands is gone inside a species: nothing reverses, the difference vanishes. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared. Watch the widths, not the heights.
+**Say:** an Adelie weighs the same on every island, within 22 g. The 1000 g between the islands is gone inside a species: nothing reverses, the difference vanishes. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared.
 (~3 min)
 -->
 
@@ -1329,7 +1329,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p08_r_two.svg">
 
-<div class="note-text mt-sm">Filled points lie on one side of both means. Here the larger count has the sign of <em>r</em>.</div>
+<div class="note-text mt-sm"><em>r</em>, from −1 to +1, measures how closely two columns follow a line. Filled points lie on one side of both means.</div>
 
 <!--
 **Say:** now two columns at once. r runs from −1 to +1. It says how closely two columns follow a line: its size, how close to a line; its sign here, the larger count, same side or opposite. The two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24. r adds the products of the two deviations, so a bird far from both means counts more than one near them; the count agrees with the sign here, it does not have to.
@@ -1354,7 +1354,7 @@ class: demo
 **Do:** press "show the sides": 107 same, 235 opposite, r = −0.24.
 **Do:** press "split by species": r = +0.39, +0.65 and +0.64.
 **If asked:** the mean lines of all birds are at 43.92 and 17.15 mm. By species: Adelie 151 birds, 93 and 58; Chinstrap 68, 55 and 13; Gentoo 123, 96 and 27; sum 244 and 98. Pressing "Gentoo" shows that species alone, its means 47.50 and 14.98 mm.
-**Ask:** the same birds, and the sign turned. Where does the minus come from? The step between the species.
+**Ask:** where does the minus over all birds come from? The step between the species.
 **Do:** press "species means": from Adelie to Gentoo, 8.7 mm longer and 3.4 mm shallower.
 **Do:** click: the definition of Simpson's paradox.
 **If asked:** the species means are Adelie 38.79 and 18.35 mm, Chinstrap 48.83 and 18.42, Gentoo 47.50 and 14.98.
@@ -1390,7 +1390,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Opening Histogram: 200.9 mm, s = 14.1 **mm**
+# Mean and s of the Flipper Lengths by **Species**
 
 <div class="grid-side fig-fill gap-md mt-sm">
 
@@ -1523,7 +1523,7 @@ class: demo
 
 <div class="note-text">Applicants to the six largest departments, 1973.</div>
 
-<SimpsonSplit src="p8_tables" field="berkeley" unit="%" split-label="split by department" instruction="Split the applicants by department; watch the widths." class="fig-fill mt-sm" />
+<SimpsonSplit src="p8_tables" field="berkeley" unit="%" split-label="split by department" instruction="Split the applicants by department, then press a bar." class="fig-fill mt-sm" />
 
 <!--
 **Ask:** is this bias against women? Not in this table: women are admitted more often in A, B, D and F; more of them applied to the departments that admit fewer.
@@ -1531,7 +1531,7 @@ class: demo
 **Do:** press "split by department": women higher in A, B, D and F.
 **Do:** press "merge".
 **If asked:** men 1198 of 2691, women 557 of 1835. By department, men 62.1, 63.0, 36.9, 33.1, 27.7, 5.9%; women 82.4, 68.0, 34.1, 34.9, 23.9, 7.0% (A to F); bar width = applicants.
-**Say:** watch the widths, not the heights.
+**Say:** the width of a bar is its number of applicants.
 -->
 
 ---
@@ -1575,7 +1575,7 @@ class: demo
 
 <div class="note-text">Severe COVID patients in hospital, 15 August 2021, Israeli Ministry of Health; table by J. Morris, 17 August 2021, counts as printed.</div>
 
-<SimpsonSplit src="p8_tables" field="israel" unit="per 100 000" split-label="split by age" instruction="Split by age; watch the widths." class="fig-fill mt-sm" />
+<SimpsonSplit src="p8_tables" field="israel" unit="per 100 000" split-label="split by age" instruction="Split by age, then press a bar." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: 5.3 vaccinated against 16.4 not vaccinated, per 100 000.
