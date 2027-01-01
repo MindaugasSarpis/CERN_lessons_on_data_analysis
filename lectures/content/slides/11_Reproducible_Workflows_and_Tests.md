@@ -67,7 +67,7 @@ hideInToc: true
 <!--
 **Say:** two teams, each with its own method and code, answer one question: how much warmer the Earth's surface is than it was. Every hand-in so far was one script and an environment file; today several scripts are put in a chain that one command runs. A signal is believed when a test with a known answer and a second analysis agree; here a second team is the second analysis. The first team: NASA's Goddard Institute.
 **Do:** point at the last row of the card: `***` in December and the year of 2026.
-**If asked:** GISTEMP starts in 1880. The link opens the data set's page; the file's own address is on the lecture page. GISTEMP's page states no licence; it asks to be cited with the date of access, with Lenssen et al. (2024).
+**If asked:** `D-N` is the mean of December to November, `DJF` of December to February. GISTEMP starts in 1880. The link opens the data set's page; the file's own address is on the lecture page. GISTEMP's page states no licence; it asks to be cited with the date of access, with Lenssen et al. (2024).
 (~2 min)
 -->
 
@@ -113,7 +113,7 @@ difference 0.0046 °C per decade
 
 <!--
 **Ask:** what must another person have to get this line on their own laptop? Leave it open.
-**Say:** the two teams differ by 0.0046 °C per decade, 2% of the trend. Slide 19 deletes the file and makes it again.
+**Say:** a trend is the slope of a line through the yearly values: the rise in ten years. The two teams differ by 0.0046 °C per decade, 2% of the trend.
 **Ask:** which number in the file has no ±? The difference. Leave that open too.
 (~2.5 min)
 -->
@@ -225,7 +225,7 @@ hideInToc: true
 <div class="note-text mt-sm">A <strong>checksum</strong> is one number computed from every byte of a file.</div>
 
 <!--
-**Say:** the README records each checksum with the date. A download is the one step the chain cannot repeat: both files grow every month, and the same address serves another file. So the two raw files are kept, never edited, with the day they were fetched.
+**Say:** sha256 is the rule that computes it: 64 hexadecimal digits, which two different files practically never share. The README records each checksum with the date. A download is the one step the chain cannot repeat: both files grow every month, and the same address serves another file. So the two raw files are kept, never edited, with the day they were fetched.
 **If asked:** the download is one line, `curl -L -o data/raw/gistemp.csv https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv`. The version in an address names the method, not the month: HadCRUT 5.2.0.0 ends in September 2026, GISTEMP (v4) in November.
 (~2 min)
 -->
@@ -245,7 +245,7 @@ class: demo
 **Skip if late.**
 **Do:** opening state, the row of December 2024: sum 1865 = 7 × 256 + 73, checksum 73.
 **Do:** press "1884487 → 1884488": checksum 74.
-**Say:** a sum of bytes is a checksum one can do by hand; sha256 does the same job with 64 hexadecimal digits (`0374543a368f896c…` for the HadCRUT5 file) and is the one used, because two different files practically never share it. Equal checksums: equal files.
+**Say:** a sum of bytes is a checksum one can do by hand; sha256 does the same job with 64 hexadecimal digits (`0374543a368f896c…` for the HadCRUT5 file) and is the one used, because two different files practically never share it. Two files with the same sha256 are taken as equal.
 (~1.5 min)
 -->
 
@@ -268,7 +268,7 @@ $ python scripts/yearly_hadcrut.py
 
 </div>
 
-<div class="note-text mt-md">HadCRUT5's own annual file gives 2026 1.13 °C from nine months, unmarked.</div>
+<div class="note-text mt-md">HadCRUT5's own annual file gives 1.13 °C for 2026, from nine months, unmarked.</div>
 
 <!--
 **Say:** `yearly_gistemp.py` reads `data/raw/gistemp.csv` from line 2, keeps `Year` and `J-D`, drops a row with `***`; `yearly_hadcrut.py` reads 2121 months and keeps a year only with all 12. Every step prints what it kept and what it dropped, with the reason. The two files mark an unfinished year in two ways: one with `***`, one not at all.
@@ -303,7 +303,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Baseline: the Mean of a Reference **Period**
+# Two Reference Periods in the GISTEMP **Series**
 
 <div v-click class="note-text">The <strong>baseline</strong> is the mean over a reference period.</div>
 
@@ -521,12 +521,12 @@ class: demo
 <SeededDraws src="p12_seeds" class="fig-fill mt-sm" />
 
 <!--
-**Say:** another way to a ±, the bootstrap again, here on years: draw 56 of the 56 years at random, a year may come twice; fit the line; do it 1000 times; the slopes scatter by about 0.010.
+**Say:** a step that draws at random writes another checksum on every run. The example is another way to a ±, the bootstrap: draw 56 of the 56 years at random, a year may come twice; fit the line; do it 1000 times; the slopes scatter by about 0.010.
 **Do:** "no seed", press "run" twice: 0.0101, then 0.0099.
 **Ask:** before the next press: the program is started with the seed 2027, twice. What happens? The same years and the same ± both times.
 **Do:** "seed 2027", "run" twice: 0.0094 both times.
 **Do:** "seed 1": 0.0098.
-**Say:** a computer's random numbers come from a rule, each from the one before; the seed is where the rule starts. A seed makes the digits repeat; it does not make them truer. So the script names its seed, and a second seed is tried once: here the ± stays at 0.009 to 0.010.
+**Say:** a computer's random numbers come from a rule, each from the one before; the seed is where the rule starts. A seed makes the digits repeat; the ± is no more accurate for it. So the script names its seed, and a second seed is tried once: here the ± stays at 0.009 to 0.010.
 **If asked:** each run without a seed writes another checksum; seed 2027 draws 1976, 1995, 1970, … and writes `ba818f81bce68d1b` both times. These ± are a little above the 0.0087 of the trend's slide: the formula takes one scatter for all years, and the last 14 years scatter more about the line, 0.12 °C against 0.09 to 0.10. 1000 draws leave the ± itself uncertain by about 2%. Python keeps the sequence of `random()` for a seed from version to version; 3.11 and 3.14 give this checksum. The runs without a seed were recorded on 31 December 2026.
 (~3.5 min)
 -->
@@ -546,7 +546,7 @@ class: demo
 **Do:** click `plot.py` (saved at 10, its figure at 9), press "run": only `plot.py` runs.
 **Do:** reset; click `trend.py`, "run all": `trend`, then `plot`.
 **Do:** reset; click `yearly_hadcrut.py`, "run all": four steps run, `yearly_gistemp.py` does not.
-**Say:** a step is out of date when its script or one of its inputs was saved after its output. The panel writes the clicked step as a rule: input, output, script.
+**Say:** the panel writes the clicked step as a rule: input, output, script.
 **Ask:** after an edit to `baseline.py`, which steps run? `baseline.py`, `trend.py`, `plot.py`; the two yearly tables do not run.
 (~3 min)
 -->
@@ -609,7 +609,7 @@ hideInToc: true
 
 # **Tests**
 
-A test: an answer known in advance, checked on every run.
+A test checks a result against an answer known in advance, on every run.
 
 <!--
 (~0.5 min)
@@ -689,7 +689,7 @@ assert mean(four) == 1.0475, mean(four)   # AssertionError
 <!--
 **Ask:** before ▶: does it pass? No, on the Python 3.12 of this page.
 **Do:** press ▶: `AssertionError: 1.0474999999999999`.
-**Ask:** is `mean` wrong, or the test? The test: `==` on floats; the next slide shows why.
+**Ask:** is `mean` wrong, or the test? The test: it uses `==` on floats, decimal numbers that the computer stores in bits and rounds.
 (~2 min)
 -->
 
@@ -816,7 +816,7 @@ class: demo
 **Do:** "No constant term": 2 of 4, GISTEMP 0.1556.
 **Do:** "Position used as the year": 3 of 4, GISTEMP still 0.2021.
 **If asked:** under "no constant term" the constant returns 0.135 and the shifted line 0.227. Under "position" only the missing year catches it (0.205): no year is missing in the real table.
-**Say:** each test catches some mistakes; the line alone lets two of the three through. The third mistake gives the right trend on the real table and waits for the first table with a gap.
+**Say:** each test catches some mistakes; the line alone lets two of the three through. The third mistake gives the right trend on the real table and shows only on a table with a gap.
 **Ask:** which of the three mistakes would you have noticed from the GISTEMP number alone? Per year (0.0202, ten times too small); perhaps the constant term (0.1556); never the position.
 (~3 min)
 -->
@@ -868,7 +868,7 @@ AssertionError: 147
 <div class="note-text mt-sm"><code>rebuild.sh</code> runs the tests last. With <code>set -e</code>, a failed test stops it.</div>
 
 <!--
-**Say:** four tests check one function on cases made by hand; three check the files against the numbers the README states. With `***` read as 0.0 in `yearly_gistemp.py`, the count next to it stops the rebuild, exit status 1. The end of the chain does not see it: `baseline.py` keeps only the years in both tables, HadCRUT5 has no 2026, so `anomalies.csv` still has 146 rows and the trend is still 0.2021. 0.00005 is half of the last digit written.
+**Say:** four tests check one function on cases made by hand; three check the files against the numbers the README states. With `***` read as 0.0 in `yearly_gistemp.py`, the count next to it stops the rebuild, exit status 1. The final trend does not show it: `baseline.py` keeps only the years in both tables, HadCRUT5 has no 2026, so `anomalies.csv` still has 146 rows and the trend is still 0.2021. 0.00005 is half of the last digit written.
 **If asked:** a test runner such as pytest finds and runs every function named `test_…`; the idea is the same.
 (~3 min)
 -->
@@ -912,7 +912,7 @@ hideInToc: true
 />
 
 <!--
-**Say:** the question as a student types it, with the two files, in three new sessions. All three ran code, saw the two reference periods in the data unasked, and moved both series to 1961–1990: 1.18 and 1.18. All three then added that on other periods it is up to about 0.03 (one run: 0.07 on 1880–1900).
+**Say:** back to the two values for 2024, now asked of a machine: the question as a student types it, with the two files, in three new sessions. All three ran code, saw the two reference periods in the data unasked, and moved both series to 1961–1990: 1.18 and 1.18. All three then added that on other periods it is up to about 0.03 (one run: 0.07 on 1880–1900).
 **Ask:** which reference period is each of the machine's numbers on? 0.09: each on its own; 1.18 and 1.18: both on 1961–1990.
 (~3.5 min)
 -->
@@ -975,7 +975,7 @@ hideInToc: true
 
 <!--
 **Skip if late.**
-**Say:** the same numbers, the same line of code, another last digit: their `sum` is 4.19 on 3.11 and 4.1899999999999995 on 3.12; the trend 0.2067 stays 0.2067. The test of the mean with `==` failed here today and passes on a laptop with Python 3.11. An exact comparison of the table does not survive the upgrade; the four digits written in `trends.txt` do. The version of Python is part of the result.
+**Say:** the same numbers, the same line of code, another last digit: their `sum` is 4.19 on 3.11 and 4.1899999999999995 on 3.12; the trend 0.2067 stays 0.2067. The test of the mean with `==` failed here today and passes on a laptop with Python 3.11. After the upgrade an exact comparison of the table fails; the four digits written in `trends.txt` are the same. The version of Python is part of the result.
 **Ask:** which two things keep that test passing on both laptops? A tolerance, or the same Python on both.
 (~2 min)
 -->
@@ -985,14 +985,14 @@ hideInToc: true
 class: fill
 ---
 
-# Two Packages Asked For, 80 to 86 **Installed**
+# The Packages Installed for Python and **Matplotlib**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p12_packages.svg">
 
 <div class="note-text mt-sm">A <strong>dependency</strong> is what a step or a package needs before it can run.</div>
 
 <!--
-**Say:** a package names the packages it needs, each with a range of versions; they name theirs. The word is the one used for a step's input files: what must be there first. Nobody chose the grey squares.
+**Say:** a package is code written by others and installed beside your own. It names the packages it needs, each with a range of versions; they name theirs. The word is the one used for a step's input files: what must be there first. The grey squares are packages nobody asked for.
 **If asked:** counted by a dry-run solve of `python=3.14 matplotlib-base=3.11` on conda-forge, 17 December 2026.
 (~1.5 min)
 -->
@@ -1013,7 +1013,7 @@ class: demo
 **Do:** drag to 30 April 2026 (or press its button): no version and `=3.10` get 3.10.9.
 **Ask:** before the last drag: which of the three lines gives the same program in a year? The pin, `=3.10.8`.
 **Do:** drag to 17 December 2026: no version gets 3.11.2; the pin stays at 3.10.8.
-**Say:** a line without a version follows every release; a range follows the releases inside it; a pin names one version. `conda list` prints the exact versions to pin.
+**Say:** conda installs what `environment.yml` lists, from conda-forge, a public collection of packages. A line without a version follows every release; a range follows the releases inside it; a pin names one version. `conda list` prints the exact versions to pin.
 **If asked:** 3.10.8 reads major 3, minor 10, patch 8. By the semantic-versioning convention a major release may break old code, a minor one adds, a patch fixes; Python and Matplotlib also change behaviour in minor releases, as `sum` did in 3.12.
 (~3 min)
 -->
@@ -1122,7 +1122,7 @@ $ shasum -a 256 results/trends.txt
 **Live:** `git clone` in it; seconds, no network.
 **Do:** after `ls`, point at the missing `results`; if the terminal fails, click through the recorded steps.
 **Ask:** before `bash rebuild.sh`: will the checksum be the one of the earlier live slide, `63f5d02d…`? Yes: the clone holds all the chain needs.
-**Say:** cloning a folder on the same laptop is the stranger's copy without the network: only what is in Git arrives, and a commit is a recorded version of every staged file.
+**Say:** cloning a folder on the same laptop is the stranger's copy without the network: only what is in Git arrives. Git keeps the recorded versions of a folder, each one a commit; the folder with its versions is a repository.
 (~3 min)
 -->
 
@@ -1170,7 +1170,7 @@ class: cern
 <div class="note-text mt-sm"><strong>Analysis preservation</strong> keeps the code, workflow and environment, so the analysis can run again.</div>
 
 <!--
-**Say:** ATLAS searched for dark matter with a Higgs boson decaying to two b quarks (ATLAS-CONF-2018-039, 79.8 fb⁻¹), its own data and background kept. In 2019 the same analysis, kept with RECAST, was run on REANA on a model its authors had not looked at, a dark Higgs boson, and excluded mediator masses up to 3.2 TeV (ATL-PHYS-PUB-2019-032). The old search gave a new result without being written again.
+**Say:** ATLAS, one of the four large detectors of the LHC at CERN, searched for dark matter with a Higgs boson decaying to two b quarks (ATLAS-CONF-2018-039, 79.8 fb⁻¹), its own data and background kept. In 2019 the same analysis, kept with RECAST, was run on REANA on a model its authors had not looked at, a dark Higgs boson, and excluded mediator masses up to 3.2 TeV (ATL-PHYS-PUB-2019-032). The old search gave a new result without being written again.
 **If asked:** reana.io, analysispreservation.cern.ch, zenodo.org. CERN Analysis Preservation keeps the code, workflow and notes of the LHC collaborations; REANA runs CWL, Serial, Snakemake and Yadage workflows; Zenodo, launched by CERN in 2013, gives each version of a deposit its own identifier.
 (~2.5 min)
 -->
@@ -1236,7 +1236,7 @@ class: room
 
 <!--
 **Do:** read each row aloud; a show of hands before each click; say the count of hands aloud. Expected: rows 2 and 3 split the room.
-**Say:** the two temperature files have no person in them; a photo of a face, a voice or a GPS track can each identify one. Most data in most fields has people in it. Such a file does not go into a public repository as it is: grades with student numbers stay out even with the names removed. A row is personal as long as someone can link it back, with a key or with another table: row 3 needs no name for that.
+**Say:** GDPR is the EU's General Data Protection Regulation. The two temperature files have no person in them; a photo of a face, a voice or a GPS track can each identify one. Most data in most fields has people in it. Such a file does not go into a public repository as it is: grades with student numbers stay out even with the names removed. A row is personal as long as someone can link it back, with a key or with another table: row 3 needs no name for that.
 **If asked:** the university's data protection officer answers questions on a real project; this slide is not legal advice.
 (~4 min)
 -->
@@ -1259,7 +1259,7 @@ hideInToc: true
 <div class="note-text mt-sm">In an <strong>independent analysis</strong>, a second team works alone and compares only at the end.</div>
 
 <!--
-**Say:** the first cell can be reached in an afternoon and is a property of a folder. The two teams of today sit in the cell below it: independent in method, not in data, since both start from mostly the same thermometers.
+**Say:** back to the two temperature series: they are one case of an analysis done twice, and there are four. The first cell can be reached in an afternoon and is a property of a folder. The two teams of today sit in the cell below it: independent in method, not in data, since both start from mostly the same thermometers.
 **If asked:** the four words are those of The Turing Way. The US National Academies' report of 2019 uses "reproducible" and "replicable" the same way; some older papers swap the two words.
 (~2.5 min)
 -->
@@ -1303,7 +1303,7 @@ hideInToc: true
 <div class="note-text mt-md">σ₁ and σ₂ are the trends' ±. The ratio divides the difference by σ.</div>
 
 <!--
-**Say:** for two independent numbers the squares add, for a difference as for a sum. The ratio is then 0.4: nothing to see.
+**Say:** for two independent numbers the squares add, for a difference as for a sum. The ratio is then 0.4: the difference is smaller than its ±.
 **Ask:** are the two independent? In 2024 both series stand above their lines, by 0.26 and 0.23 °C: a warm year is warm in both.
 (~1.5 min)
 -->
@@ -1324,7 +1324,7 @@ hideInToc: true
 <div class="note-text mt-md">x is the year. Both fits use the same 56 years, so the root, 121, is the same.</div>
 
 <!--
-**Say:** the two trends are not independent: a warm year is warm in both series. Subtract first, year by year, then fit. The two misses are not independent, and most of each cancels in the subtraction. The ± of a slope is the scatter about the line over the root of the summed squares of the years' distances from their mean. Both fits use the same 56 years, so the root is the same, 121 years, and σ goes as the scatter. Now the ratio is 2.9.
+**Say:** the two trends are not independent: a warm year is warm in both series. Subtract first, year by year, then fit. Most of each miss cancels in the subtraction. The ± of a slope is the scatter about the line over the root of the summed squares of the years' distances from their mean. Both fits use the same 56 years, so the root is the same, 121 years, and σ goes as the scatter. Now the ratio is 2.9.
 **Ask:** which of the two slides describes these data? This one: it uses that the years are the same.
 **If asked:** the check on GISTEMP: 0.1053 ÷ 121 = 0.00087 °C per year, 0.0087 per decade. Neighbouring years are alike too: a year's miss and the next year's correlate with r = 0.51, so the 56 years count as about 18; the σ becomes 0.0028 and the ratio 1.6 (For the Curious).
 (~2 min)
@@ -1350,7 +1350,7 @@ hideInToc: true
 <div class="note-text mt-sm">Misses of neighbouring years correlate, r = 0.51. With that, the ± from 1970 is 0.0028.</div>
 
 <!--
-**Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild makes the number repeat; it does not decide what the number shows. For the Curious derives the 0.0028.
+**Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild repeats the number; whether the two teams differ depends on its ± and the start year. For the Curious derives the 0.0028.
 **Say:** this came from a fresh clone, with the same checksum, and 7 of 7 tests passing. The clone and the tests are verification; the second team, 0.04 °C apart on one baseline, is validation.
 **Say:** five of the seven tests were seen to fail today: the four known answers on slide 32, the count on slide 33.
 (~2 min)
@@ -1641,7 +1641,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">GitHub Actions and GitLab CI are two services that do this; the fresh clone of the lecture, run by a machine on every commit.</div>
+<div class="note-text mt-md">GitHub Actions and GitLab CI are two services that rebuild a fresh clone on every push.</div>
 
 ---
 hideInToc: true

@@ -179,8 +179,8 @@ gave 0.0090 to 0.0101. With the seed 2027 both runs drew 1976,
 computer's random numbers come from a rule, each from the one before, and
 the seed is where the rule starts (slide 60 runs such a rule by hand: 7 → 6
 → 1 → 8 → …; a number becomes a year by the whole part of number ÷ 16 × 56,
-so 1 gives 3.5, 3, and 1973). A seed makes the digits repeat; it does not
-make them truer: seed 1 gives 0.0098. A ± from 1000 draws is itself
+so 1 gives 3.5, 3, and 1973). A seed makes the digits repeat; the ± is no
+more accurate for it: seed 1 gives 0.0098. A ± from 1000 draws is itself
 uncertain by about 1 ÷ √2000 = 2%, 0.0002, which is the size of these
 differences. All of them lie a little above the 0.0087 of slide 17, which
 takes the scatter as the same in every year; the last 14 years scatter more
@@ -206,7 +206,7 @@ On Python 3.12 and later, `assert mean(four) == 1.0475` fails with
 `AssertionError: 1.0474999999999999`: 0.85 has no exact form in bits
 (stored as 0.84999999999999997780), the four values are each a hair off,
 and their sum is rounded once more. The function is right; `==` asks for
-more digits than a floating-point number can promise. The comparison that
+more digits than a floating-point number holds. The comparison that
 works asks for the size of the difference, |result − expected|, to be at
 most a tolerance (slides 28, 29). On slide 28 the room drags the
 tolerance along a logarithmic axis: at 0 (`==`) and up to 2.2 × 10⁻¹⁶
@@ -234,14 +234,14 @@ with a missing year must give 0.20. Three planted mistakes:
 | the position used as the year | 3 of 4 (only the missing year catches it: 0.205) | +0.2021 |
 
 The third mistake gives the right trend on the real table, because no year
-is missing there, and waits for the first table with a gap.
+is missing there, and shows only on a table with a gap.
 
 `test_trend.py` (slide 33) has seven tests: the four above and three on
 the files (146 rows in `gistemp.csv`, 146 in `anomalies.csv`, GISTEMP's
 trend 0.2021 within 0.00005, half the last digit written). With `***`
 read as 0.0, the first file test stops the rebuild with
-`AssertionError: 147`, exit status 1; the end of the chain does not see
-it, because `baseline.py` keeps only the years in both tables.
+`AssertionError: 147`, exit status 1; the final trend does not show it,
+because `baseline.py` keeps only the years in both tables.
 
 ### The machine check (slides 35–36)
 
@@ -461,8 +461,8 @@ version. `conda list` prints the exact versions to pin.
 Reading a version number: 3.10.8 is major 3, minor 10, patch 8. By the
 semantic-versioning convention a major release may break old code, a
 minor one adds, a patch fixes. Python and Matplotlib also change behaviour
-in minor releases, as `sum` did in 3.12, so the convention is a hint, not
-a promise.
+in minor releases, as `sum` did in 3.12, so the convention does not always
+hold.
 
 An environment made from the file alone (slide 42) is the colleague's
 laptop tried on one's own: the laptop's own environment holds everything
@@ -473,7 +473,7 @@ the same.
 
 A fresh clone (slide 43) holds only what was committed: `git clone` of the
 folder beside itself, `ls` shows no `results/`, `bash rebuild.sh` makes
-them, with the morning's checksum. What goes into Git (slide 44): what
+them, with the checksum of slide 19. What goes into Git (slide 44): what
 cannot be made again (the raw files with their date, the scripts, the
 environment file, the README); not what can (`results/`, named in
 `.gitignore`). A raw file too large for Git stays where it was published;
@@ -579,8 +579,8 @@ agree within 4%.
 The answer (slide 53): the raw files with their date and checksum, the
 scripts and their order, the environment file with pins, the tests, all
 committed; the difference with its ± and its start year, rebuilt in a fresh
-clone. The rebuild makes the number repeat; it does not decide what the
-number shows.
+clone. The rebuild repeats the number; whether the two teams differ
+depends on its ± and the start year.
 
 ### A data plan on one page
 
