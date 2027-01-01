@@ -14,27 +14,26 @@ should be centralized and even across the entire slide deck").
 
 ## Where each part of the style lives
 
+The theme, the figure style, the demo kit and the gates are packages
+(`node_modules/<package>/`, pinned in `package.json`); this file says what the
+course decides, their READMEs how the parts work.
+
 | What | The one source | Applied by |
 |--|--|--|
 | Rules of language, structure, slides, figures, numbers (this file) | `docs/style-guide.md` | the skill `writing-lecture-slides` (the procedure and its title test) |
-| Colours and fonts of slides and the landing | `lectures/content/theme/styles/tokens.css`, `fonts.css` | the theme; never a deck |
-| Heading scale and layouts | `theme/styles/layouts.css` | the theme |
-| Cards, grids, spacing, tables | `theme/styles/custom-slides.css` | the theme |
-| The 2027 look: colours, type, tables, cards, grids, corner tags, quiz | `theme/styles/course-2027.css`; `theme/layouts/section.vue`, `cover.vue`, `quote.vue` | the theme, on a deck marked `"style": 2027` |
-| Text size of each 2027 slide; numbers, short cells and inline code kept on one line | `theme/fit.ts` (rules in `theme/README.md`) | the theme; never a deck |
-| Lecture Sans and Lecture Mono | `theme/styles/fonts/`, `fonts-2027-faces.css`, `fonts-2027-signs.css` | the theme; checked by `scripts/check-fonts.mjs` |
-| Sliders, buttons and readouts of demos | `lectures/content/components/demo/demo.css` | the demo components |
-| Static figures (Matplotlib) | `figures/src/style.py` | `figures/src/build.py` |
-| Interactive demos (2D) | `lectures/content/components/figure-look/figure-look.css` | the demo components |
-| 3D scenes | the toolkit's `explain3d` palette | `slidev-addon-explain3d` |
+| Colours of decks, figures, demos, 3D scenes, code, diagrams, list page and workbook | the look: `course.yml` `slides.look`, a file `looks/<name>.json` of presentation-style or `lectures/content/looks/<name>.json` | the build; never a deck. Checked by `pnpm look check` |
+| Heading scale, layouts, cards, grids, spacing, tables, corner tags, quiz, typefaces | presentation-style: README, "Slides", and `docs/theme.md` | the theme |
+| Text size of each 2027 slide; numbers, short cells and inline code kept on one line | presentation-style: `docs/theme.md`, "Sizes and the fit" | the theme; never a deck |
+| Sliders, buttons and readouts of demos | slidev-addon-course: README, "The demo kit" | the demo components |
+| Static figures (Matplotlib) | presentation-style: `mpl/style.py` | `pnpm figures` |
+| The plots of interactive demos (2D) | presentation-style: `slidev/figure-look/figure-look.css` | the demo components |
+| 3D scenes | `slidev-addon-explain3d` (the engine) | `Explain3D`, and `DemoScene3D` of the demo kit |
 | Seminar pages | this file (voice); `docs/seminar-page-recipe.md` (page shape) | – |
-| Code runners | `docs/python-runner-recipe.md` | `setup/` |
+| Code runners | `docs/python-runner-recipe.md` | slidev-addon-course |
 
-The four visual sources (theme tokens, `style.py`, `figure-look.css`, the
-explain3d palette) are kept in step by hand today. The plan of 8 December
-2026 (`docs/superpowers/specs/2026-12-08-presentation-tools-style-and-2d-engine-plan.md`)
-makes one `tokens.json` in the toolkit generate all four; until then a colour
-or font changes in all four in one commit.
+A colour is changed in one place, the look: slides and demos take it, and the
+build recolours the committed figures (presentation-style README, "Looks").
+To see a change first: `pnpm look preview --look course-2027,<name>`.
 
 ## 1. Voice and language
 
@@ -73,7 +72,7 @@ section 6.1; the components are those of the kit contract,
 | 4 | Opening statement | by slide 4: one real number of the file, as a statement; its question in the note as `**Ask:**` |
 | 5 | Parts | two to four, each opened by `layout: section`, `# Section **KeyWord**`, at most one statement line; no "Part N ·", no question; each part stands alone; the keyword is the part's name on the lecture's axis: one or two words |
 | 6 | Quick check | `<QuickCheck>`: the task, the answer on a click, under a title naming its topic; 4–6 a deck, 1 min each |
-| 7 | Demo | `class: demo`; a title naming what is shown; at most one `note-text` caption; the component with `fig-fill`; the note gives `**Do:**` (the presses and the numbers they give), `**Say:**`, `(~N min)`. At least 3 a deck; no upper limit as long as the lecture fits its time (owner, 22 Dec 2026): `timing-report.mjs --check` fails a 2027 deck over its band |
+| 7 | Demo | `class: demo`; a title naming what is shown; at most one `note-text` caption; the component with `fig-fill`; the note gives `**Do:**` (the presses and the numbers they give), `**Say:**`, `(~N min)`. At least 3 a deck; no upper limit as long as the lecture fits its time (owner, 22 Dec 2026): `pnpm timing:check` fails a 2027 deck over its band |
 | 8 | With the room | `class: room`: a three-step diagram with the expected number; the props in the lecture page's "For the lecturer" block; at least 1 a deck, 5 min |
 | 9 | Live | `class: live`: the lecturer types in a terminal; at most 3 a deck |
 | 10 | Machine check | `<MachineCheck>`: "By hand" and "The machine" (what was asked, the tool, the date, whether code ran), then `<MachineCheck part="check">` with two lines, `verify` (the result against its specification) and `validate` (the specification against the question); right after the part whose number it checks, between minutes 50 and 80 (Lecture 1: about minute 96, after its opening part), never in the last part |
@@ -134,7 +133,7 @@ through four things (design, section 3.1):
 - A title (or none, when the boxes already say it), the boxes, at most one
   caption, the note. Nothing else.
 - **At most 25 words of prose** on the slide (rule 17;
-  `node scripts/slide-words.mjs <slug> --max 25`); the explanation goes into
+  `pnpm exec course slides words <slug> --max 25`); the explanation goes into
   the "Lecture notes" section of the workbook's lecture page. Every important
   number stays on the slide.
 - **One card style**: `card card-primary` with a padding class:
@@ -158,10 +157,8 @@ through four things (design, section 3.1):
   and `fig-fill` on the grid; `fig-fill` only on the block that holds the
   figure.
 - **One type scale**: sizes follow the markdown level; no one-off
-  `font-size`. In a 2027 deck the theme sets each slide's text between 0.9
-  and 1.6 of 18 px (a quick check up to 1.8, a machine check up to 1.5,
-  quiz answers and a slide with a terminal or file up to 1.25, a glossary
-  page at 1); code is 0.8 of the slide's text, from 13 to 18 px. A slide that reads
+  `font-size`. In a 2027 deck the theme fits the text of each slide to its
+  room (the limits: presentation-style `docs/theme.md`). A slide that reads
   small is changed in its layout or content (fewer rows, a shorter cell),
   never by a size.
 
@@ -208,12 +205,11 @@ the same words.
   of a card. On a slide that marks an item no series is mint. Series colours
   c2–c6 tell series apart inside one figure or demo and carry no meaning
   across the course; a quantity keeps its colour within a lecture; `--c6` is
-  used last and never beside `--warn` (S1, 31 Dec 2026; the `--mark` aliases
-  come with r27-s1b).
+  used last and never beside `--warn` (S1, 31 Dec 2026).
 - **Anything a figure shows for the first time** (an error bar, a fit, a
   residual, a log axis, a density, a box plot's whiskers) gets its explainer
   slide where it first appears (10 Nov 2026).
-- **Interactive demos** use `figure-look.css` and the figures' typeface,
+- **Interactive demos** use the demo kit and the figures' typeface,
   carry one line of instruction on screen, and sync presenter and audience.
 - **Videos** fill the frame (`object-fit: cover`), credited on the slide.
 
@@ -235,11 +231,10 @@ the same words.
 - ± with a space on each side (7.16 ± 0.22 °C).
 - Ranges with an en dash (2016–2025); dates as "8 December 2026".
 - Quantities in italics only in formulas (KaTeX); units upright.
-- **Short pieces are not broken over two lines** in a 2027 deck: a column
-  heading or a cell with a number up to 16 characters, inline code up to 32
-  characters (a longer one breaks between its words only), a sum up to 24
-  characters. The class `nobr` is for anything else that must stay on one
-  line.
+- **Short pieces are not broken over two lines** in a 2027 deck: the theme
+  keeps a heading or cell with a number, a short sum and inline code whole
+  (up to which length: presentation-style `docs/theme.md`). The class `nobr`
+  is for anything else that must stay on one line.
 
 ## 6. Code on a slide
 
@@ -272,13 +267,19 @@ showcase, a problem in pairs, show and discuss) is in
 
 ## 9. What checks it
 
+What each gate looks at is in the README of presentation-course and in
+`pnpm exec course help`; the rules they hold a deck to are those of this file.
+
 | Check | Command | Since |
 |--|--|--|
-| Zero overflow (2027 decks also: content in the slide's padding, a column out of its grid, a line of code longer than its block), fidelity (vector figures), fonts (2027: `scripts/check-fonts.mjs`), landing | `pnpm qa` | 2026 |
+| The gates below on the slides an edit touches | `pnpm check --changed`, `pnpm check --slides 07:20-25` | Jan 2027 |
+| Zero overflow (also content in the slide's padding, a column out of its grid, a line of code longer than its block), fidelity (vector figures), style, look, fonts, list page | `pnpm qa` | 2026 |
 | Timing band | `pnpm timing:check` | 2026 |
-| Words per slide | `node scripts/slide-words.mjs <slug> --max 25` | Dec 2026 |
-| Titles, emoji, card classes, layouts, inline styles, minus signs, %, thousands, deck order | `node scripts/check-style.mjs` (tests: `node scripts/check-style.test.mjs`) | Dec 2026: reports on every deck, fails a deck marked `"style": 2027` in `decks.json` |
-| The 2027 rules: `card-glass`; words naming another lecture; retired, early or unknown symbols (`notation.json`); a `$$` without `FormulaSteps`; demos (≥ 3), with the room (≥ 1), live (≤ 3), clips (≤ 3, each with `credit`); Recap rows = section keywords; a `DataCard` in the first four slides, or right after an opening part; 4–6 Quick checks; no machine check in the last part, both lines on its check slide | `node scripts/check-style.mjs` | Dec 2026, decks with `"style": 2027` |
+| Words per slide | `pnpm exec course slides words <slug> --max 25` | Dec 2026 |
+| Titles, emoji, card classes, layouts, inline styles, minus signs, %, thousands, deck order | `pnpm style --only <slug>` | Dec 2026; fails a deck marked `"style": 2027` in `decks.json` |
+| The 2027 rules: `card-glass`; words naming another lecture; retired, early or unknown symbols (`notation.json`); a `$$` without `FormulaSteps`; demos (≥ 3), with the room (≥ 1), live (≤ 3), clips (≤ 3, each with `credit`); Recap rows = section keywords; a `DataCard` in the first four slides, or right after an opening part; 4–6 Quick checks; no machine check in the last part, both lines on its check slide | `pnpm style --only <slug>` | Dec 2026, decks with `"style": 2027` |
+| No colour typed by hand; every shown figure follows the look | `pnpm look check` | Jan 2027 |
+| Every control of every demo | `pnpm qa:demos --only <slug>` | Dec 2026 |
 | Titles by reading | the skill `writing-lecture-slides` | Oct 2026 |
 
 ## 10. Mathematics

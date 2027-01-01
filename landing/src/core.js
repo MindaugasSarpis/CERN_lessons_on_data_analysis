@@ -1,3 +1,4 @@
+import { TINT } from './tint.js';
 import {
   Group, Points, BufferGeometry, BufferAttribute,
   ShaderMaterial, AdditiveBlending, Vector3,
@@ -52,7 +53,7 @@ varying float vAlpha;
 void main() {
   float d = length(gl_PointCoord - 0.5);
   float a = smoothstep(0.5, 0.08, d) * vAlpha;
-  vec3 col = mix(vec3(0.45, 0.72, 0.88), vec3(1.0), smoothstep(0.6, 1.6, vAlpha));
+  vec3 col = mix(vec3(0.45, 0.72, 0.88) * ${TINT}, vec3(1.0), smoothstep(0.6, 1.6, vAlpha));
   gl_FragColor = vec4(col * a, a);
 }`;
 

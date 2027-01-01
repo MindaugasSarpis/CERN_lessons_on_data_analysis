@@ -14,7 +14,7 @@ comma, a last line with the mean). The figures draw what plot.py
 
 Build them with
 
-    python figures/src/build.py --only workflows
+    pnpm figures --only workflows
 """
 import csv
 

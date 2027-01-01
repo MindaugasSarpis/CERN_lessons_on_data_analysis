@@ -24,7 +24,7 @@ the functions in the first half of this file. Print them all with
 skipped without it). The second half draws public/figures/viz_ml_*.svg;
 build them with
 
-    python figures/src/build.py --only ml
+    pnpm figures --only ml
 """
 from functools import lru_cache
 

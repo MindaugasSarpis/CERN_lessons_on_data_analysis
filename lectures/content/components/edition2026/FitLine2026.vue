@@ -45,7 +45,6 @@ function fmt(v, d) {
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // The points: by default the ten yearly means of the weather log.

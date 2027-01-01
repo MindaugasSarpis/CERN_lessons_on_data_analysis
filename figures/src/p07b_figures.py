@@ -6,7 +6,7 @@ Family p07b: public/figures/viz_p07_*.svg (part A, p07_figures.py, draws the
 week's histograms, the parts of a figure, the logarithmic axis, LHCb and the
 machine's figure), built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p07b
+    pnpm figures --only p07b
 
 Every number comes from lectures/content/data2027/: the week's numbers
 (p7.json), the days at each tenth of a degree (p07_hist.json), the 26 values

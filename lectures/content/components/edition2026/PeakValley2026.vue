@@ -181,7 +181,6 @@ const HY_TICKS = [0, 1000, 2000, 3000, 4000]
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
 import { prepareScene, drawFrame, createMotion, createPainter, openSync } from 'slidev-addon-explain3d'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   eta: { type: Number, default: 0.001 },

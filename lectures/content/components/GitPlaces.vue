@@ -44,16 +44,16 @@
 -->
 <script setup>
 import { computed } from 'vue'
-import DemoFrame from './demo/DemoFrame.vue'
-import DemoPlot from './demo/DemoPlot.vue'
-import DemoButtons from './demo/DemoButtons.vue'
-import DemoReadout from './demo/DemoReadout.vue'
-import { useData } from './demo/useData.js'
-import { useDemoSync } from './demo/useDemoSync.js'
-import { usePlotBox } from './demo/useAxis.js'
-import { fmt } from './demo/fmt.js'
-import { arrowHead, plural } from './demo/gitDiagram.js'
-import './demo/git-diagram.css'
+import DemoFrame from 'slidev-addon-course/components/demo/DemoFrame.vue'
+import DemoPlot from 'slidev-addon-course/components/demo/DemoPlot.vue'
+import DemoButtons from 'slidev-addon-course/components/demo/DemoButtons.vue'
+import DemoReadout from 'slidev-addon-course/components/demo/DemoReadout.vue'
+import { useData } from 'slidev-addon-course/demo/useData.js'
+import { useDemoSync } from 'slidev-addon-course/demo/useDemoSync.js'
+import { usePlotBox } from 'slidev-addon-course/demo/useAxis.js'
+import { fmt } from 'slidev-addon-course/demo/fmt.js'
+import { arrowHead, plural } from 'slidev-addon-course/demo/gitDiagram.js'
+import 'slidev-addon-course/demo/git-diagram.css'
 
 const props = defineProps({
   stage: { type: String, default: 'laptop' },

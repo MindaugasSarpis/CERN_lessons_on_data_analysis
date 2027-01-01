@@ -1,14 +1,16 @@
 ---
-theme: ./theme
+theme: ../../node_modules/presentation-style/slidev
 colorSchema: dark
 class: text-left
 hideInToc: true
 addons:
+  - slidev-addon-course
   - slidev-addon-python-runner
+  - slidev-addon-explain3d
 
 # Combined "everything" deck: imports the nine lectures (01–09) for authoring/preview and
 # PDF export. NOT the deployed artifact — GitHub Pages ships one deck per lecture
-# (see decks.json + scripts/build-all.mjs). Lazy-mount imported slides so the
+# (see decks.json, `course slides build`). Lazy-mount imported slides so the
 # initial load and navigation stay fast despite the size.
 defaults:
   preload: false

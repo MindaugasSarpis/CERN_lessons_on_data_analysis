@@ -35,10 +35,10 @@
 -->
 <script setup>
 import { computed } from 'vue'
-import DemoPlot from '../demo/DemoPlot.vue'
-import DemoAxes from '../demo/DemoAxes.vue'
-import DemoSym from '../demo/DemoSym.vue'
-import { TICK, useAxis, usePlotBox } from '../demo/useAxis.js'
+import DemoPlot from 'slidev-addon-course/components/demo/DemoPlot.vue'
+import DemoAxes from 'slidev-addon-course/components/demo/DemoAxes.vue'
+import DemoSym from 'slidev-addon-course/components/demo/DemoSym.vue'
+import { TICK, useAxis, usePlotBox } from 'slidev-addon-course/demo/useAxis.js'
 
 const props = defineProps({
   sel: { type: Object, required: true },

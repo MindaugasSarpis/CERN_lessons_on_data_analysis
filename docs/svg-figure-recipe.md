@@ -1,12 +1,21 @@
 # SVG Diagram Recipe
 
-Reusable template + palette for hand-built SVG figures that match the deck's dark, glass-card aesthetic. Used by `git_staging.svg`, `data_types.svg`. (`git_flow.svg` and the other Lecture 6 diagrams are drawn by `figures/src/git.py` since 27 Oct 2026: a hand-built SVG with live text falls back to a system font inside `<img>`, while the matplotlib pipeline embeds Space Grotesk as outlines.)
+Reusable template + palette for hand-built SVG figures that match the deck's dark, glass-card aesthetic. Used by `data_types.svg`. (`git_flow.svg` and the other Lecture 6 diagrams are drawn by `figures/src/git.py` since 27 Oct 2026: a hand-built SVG with live text falls back to a system font inside `<img>`, while the matplotlib pipeline embeds Space Grotesk as outlines.)
 
 ## Scripted figures and diagrams (2027 edition)
 
-A new figure is scripted, not hand-built: `figures/src/style.py` is the one
-source of its look, and `figures/src/build.py --only <family>` (canonical
-environment `~/micromamba/envs/figures/bin/python`) writes the SVG.
+A new figure is scripted, not hand-built: the module `style` of
+presentation-style (`node_modules/presentation-style/mpl/style.py`; README,
+"Figures") is the one source of its look, and a family is a module of
+`figures/src/` listed in `figures/src/families.json`. To write its SVGs, in
+the canonical environment:
+
+```bash
+pnpm figures --only <family> --python ~/micromamba/envs/figures/bin/python
+```
+
+Colours are taken from `style`, never typed: the build recolours the
+committed SVG when the look changes one.
 
 - **Plots**: a 2027 family `pNN` is the module `figures/src/pNN_figures.py`,
   makes `viz_pNN_<name>.svg` and reads `lectures/content/data2027/`.
@@ -29,10 +38,11 @@ environment `~/micromamba/envs/figures/bin/python`) writes the SVG.
   still empty.
 - Sizes: `explainers.SIDE` (6.2 × 4.3 in, a plot beside its caption),
   `WIDE` (9.4 × 3.5, the full width under a title and a caption), `FULL`
-  (10.9 × 6.1, a slide of its own); `scripts/measure-figures.mjs` then
-  records the exact box in `figures/src/sizes.json`.
+  (10.9 × 6.1, a slide of its own); `pnpm exec course figures measure
+  --only <slug>` then records the exact box in `figures/src/sizes.json`.
 
-The rest of this page is the older recipe for hand-built SVG.
+The rest of this page is the older recipe for hand-built SVG, in the colours
+of 2026: a look does not change them.
 
 ## Canvas
 
@@ -41,7 +51,7 @@ The rest of this page is the older recipe for hand-built SVG.
 
 ## Palette (semantic)
 
-Match the `card-*` classes in `custom-slides.css`:
+Close to the `card-*` classes of the theme:
 
 | Role        | Accent (stroke/title) | Fill-top    | Fill-bot    |
 |-------------|-----------------------|-------------|-------------|
@@ -167,5 +177,4 @@ Or inline for small inserts:
 ## Existing diagrams as references
 
 - `git_flow.svg` — 4-lane swim diagram, solid+dashed arrows (now drawn by `figures/src/git.py`).
-- `git_staging.svg` — 3-zone hub-and-spoke with commit chain.
 - `data_types.svg` — hierarchy tree with colored branches and leaf chips.

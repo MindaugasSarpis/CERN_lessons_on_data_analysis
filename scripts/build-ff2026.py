@@ -40,6 +40,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from importlib.util import find_spec
 from pathlib import Path
 
 import yaml
@@ -476,6 +477,8 @@ def main() -> None:
     ap.add_argument("--only", default="", help="folders to build (a quick local build; default all)")
     ap.add_argument("--extra", default="", help="a YAML list of project entries that replace or add to projects.yml's (local tests)")
     a = ap.parse_args()
+    if not a.no_lab and any(find_spec(n) is None for n in ("jupyterlite_core", "jupyterlite_pyodide_kernel")):
+        sys.exit(f"build-ff2026: {sys.executable} has no JupyterLite (pip install -r ff2026/build-requirements.txt), or --no-lab")
     out = Path(a.out).resolve()
     base_url = a.base.rstrip("/")
     cfg = yaml.safe_load((FF / "projects.yml").read_text(encoding="utf-8"))
@@ -490,7 +493,7 @@ def main() -> None:
 
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    css = fonts(out) + "\n" + (ROOT / "lectures/content/theme/styles/tokens.css").read_text(encoding="utf-8") \
+    css = fonts(out) + "\n" + (ROOT / "node_modules/presentation-style/slidev/styles/tokens.css").read_text(encoding="utf-8") \
         + "\n" + (FF / "site.css").read_text(encoding="utf-8")
     (out / "ff.css").write_text(css, encoding="utf-8")
 

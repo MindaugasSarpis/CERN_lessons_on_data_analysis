@@ -1,171 +1,31 @@
 name: QA gates + deploy
 
-# One branch, one pipeline. Every push to `main` runs the course's two blocking
-# gates, and only a green run goes on to build + deploy the site to GitHub Pages:
-#   - pnpm qa           zero-overflow check of the rendered decks + landing smoke test
-#                       + the student projects page ff2026/
-#   - pnpm timing:check every week's content sized to the 2h lecture + 2h seminar slots
-# `pnpm qa` is scoped to what changed: a push to `main` diffs against the last
-# GREEN run's commit (so a deck broken by an earlier red push is re-checked, not
-# skipped), a pull request diffs against its base, and anything shared — theme,
-# components, scripts, public/, decks.json, deps, this file — widens to every
-# deck (scripts/changed-decks.mjs). Pull requests run the gates only (no deploy).
-# A red run deploys nothing — the previous site stays up. `workflow_dispatch`
-# (gh workflow run qa.yml --ref main) re-runs the whole pipeline on the chosen
-# ref with every deck under QA: the manual redeploy escape hatch.
+# The gates, the site build and the deploy are the reusable workflow of presentation_tools (course-site.yml there), at the
+# commit package.json pins the packages to: change the two together.
+#   qa      the workbook (MkDocs, strict), the timing gate, and `course slides qa` on the decks a change touches: a pull
+#           request against its base, a push to main against the newest green run, a manual run every deck
+#   build   `course site build`: the frozen parts of 2026 from their release assets, the 2027 edition, the checks of every
+#           old address; not on pull requests
+#   deploy  GitHub Pages, from main only. A red job deploys nothing: the site stays as it was.
+# `gh workflow run qa.yml --ref main` runs it all again.
 on:
   workflow_dispatch:
   push:
     branches: [main]
   pull_request:
 
-permissions:
-  contents: read
-  actions: read    # "Pick the QA base" lists this workflow's runs
-  pages: write
-  id-token: write
-
-# Cancel superseded runs on PR branches; let `main` runs finish so a deploy is
-# never cut off half-way (the newest queued push still runs afterwards).
+# A newer run on a pull request cancels the one before; runs on main finish, so that no deploy is cut off.
 concurrency:
   group: qa-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  qa:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0   # --changed-since needs the base commit's history (merge-base)
-
-      # pnpm version: the `packageManager` field of package.json (one pin for
-      # CI and every laptop, so the lockfile's patch hash always agrees).
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 'lts/*'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      # Explicitly install the browser binaries (not just system libraries):
-      # relying on playwright-chromium's postinstall is flaky — pnpm's
-      # side-effects cache can skip it on a warm store, leaving
-      # ~/.cache/ms-playwright empty and every browser launch failing.
-      - name: Install Chromium (browser + system libraries)
-        run: pnpm exec playwright install --with-deps chromium
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.14'
-
-      - name: Workbook builds strictly (MkDocs)
-        run: |
-          pip install 'mkdocs<2' mkdocs-material   # MkDocs 2.0 drops plugins + themes
-          mkdocs build --strict -f lectures/workbook/mkdocs.yml -d /tmp/workbook-qa
-
-      # The student projects page (scripts/build-ff2026.py), checked by `pnpm qa`
-      - name: Install the ff2026 build's Python packages
-        run: pip install -r ff2026/build-requirements.txt
-
-      - name: Timing gate (fast)
-        run: pnpm timing:check
-
-      # Base for `pnpm qa --changed-since`: a PR diffs against its base; a push
-      # to main against the newest green run's commit. No base (workflow_dispatch,
-      # or no green run yet) = every deck.
-      - name: Pick the QA base
-        id: base
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            ref="${{ github.event.pull_request.base.sha }}"
-          elif [ "${{ github.event_name }}" = "push" ]; then
-            # fail-open: any lookup error leaves ref empty → every deck
-            ref="$(gh run list --workflow qa.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // empty' || true)"
-          else
-            ref=""
-          fi
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-          echo "QA base: ${ref:-<none: every deck>}"
-
-      - name: Build + overflow-check the changed decks (pnpm qa)
-        env:
-          NODE_OPTIONS: --max-old-space-size=4096
-          QA_BASE: ${{ steps.base.outputs.ref }}
-        run: |
-          if [ -n "$QA_BASE" ]; then pnpm qa --changed-since "$QA_BASE"; else pnpm qa; fi
-
-  build:
-    # Only a green `qa` job reaches here, and never from a pull request.
-    needs: qa
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6   # version from package.json `packageManager`
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 'lts/*'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.14'
-
-      - name: Install MkDocs (student workbook)
-        run: pip install 'mkdocs<2' mkdocs-material   # MkDocs 2.0 drops plugins + themes
-
-      - name: Install the ff2026 build's Python packages (student projects page)
-        run: pip install -r ff2026/build-requirements.txt
-
-      # The site of two editions (docs/site-editions.md):
-      #   /, /0N-…/, /all/, /workbook/, /ataskaita/: autumn 2026, unpacked from the release
-      #     asset edition-2026.tar.gz, its SHA-256 checked against scripts/archive-2026.sha256
-      #   /2027/: every 2027 deck, the list and the 2027 workbook, built from this tree
-      #   /ff2026/: the student projects of autumn 2026, from their pinned commit
-      # then the checks (scripts/check-site.mjs): every 2026 address of
-      # scripts/addresses-2026.json with its title and anchors, every archive file
-      # unchanged, nothing new outside /2027/ and /ff2026/, each 2027 deck and workbook
-      # page, at most 0.9 GB unpacked. One failure: nothing is uploaded or deployed.
-      - name: Build the site (2026 archive, 2027 under /2027/, ff2026) and check it
-        env:
-          NODE_OPTIONS: --max-old-space-size=4096
-          GH_TOKEN: ${{ github.token }}
-        run: node scripts/build-site.mjs --out dist --base "/${{ github.event.repository.name }}"
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    # only main deploys: a manual run on another branch (gh workflow run qa.yml --ref <branch>)
-    # builds and checks the site, and stops here
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+  site:
+    uses: MindaugasSarpis/presentation_tools/.github/workflows/course-site.yml@a61b02411b4c4b28d83f1f047d597fb4d616af90
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    with:
+      workflow-file: qa.yml

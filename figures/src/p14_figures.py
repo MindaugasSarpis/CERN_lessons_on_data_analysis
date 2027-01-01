@@ -2,7 +2,7 @@
 
 Family p14: public/figures/viz_p14_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p14
+    pnpm figures --only p14
 
 Every number comes from lectures/content/data2027/: the brief's numbers as
 the week's data script wrote them (p14.json), the 2000 training rows of the

@@ -278,7 +278,7 @@ The idea in one sentence.
 
 - The comment `<!-- ~120 min ... -->` under the header line must stay:
   `pnpm timing:check` reads it (a week with a `split` in decks.json, such as
-  week 5 at 60 + 180, declares its seminar minutes). No clock or minutes
+  week 4 at 105 + 135, declares its seminar minutes). No clock or minutes
   are visible anywhere on the page.
 - The paragraph under the two labels is indented by four spaces: with three
   the list ends there and **Hand in** is numbered 1. A check is classed by
@@ -329,4 +329,6 @@ The idea in one sentence.
   `## Optional, if the room is fast`.
 - The extensions for tabs and collapsed boxes (`pymdownx.tabbed`,
   `pymdownx.details`) are switched on in `lectures/workbook/mkdocs.yml`.
-  Check a page with `mkdocs build --strict -f lectures/workbook/mkdocs.yml`.
+  Check a page with `pnpm exec course slides workbook-check` (MkDocs,
+  strict; it first writes the workbook's stylesheet and step view from the
+  packages).

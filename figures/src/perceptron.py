@@ -22,7 +22,7 @@ it, from the weather log `lectures/workbook/docs/data/weather.csv`:
 Run directly to print every number the slides state:
     python figures/src/perceptron.py
 Draw the figures:
-    python figures/src/build.py --only perceptron
+    pnpm figures --only perceptron
 
 Three figures of the old Lecture 11 (the XOR network) are kept unchanged at
 the end for Lecture 11, From Neurons to Language Models.

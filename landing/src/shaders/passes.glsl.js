@@ -1,3 +1,4 @@
+import { TINT } from '../tint.js';
 import { NOISE } from './noise.glsl.js';
 
 // Fullscreen-quad vertex shader shared by all sim passes.
@@ -88,7 +89,7 @@ void main() {
   gl_Position = projectionMatrix * mv;
   gl_PointSize = uSize * uPixelRatio * mix(0.5, 1.6, fract(seed * 7.31)) * (12.0 / max(-mv.z, 0.1));
   float sp = clamp(length(vel) * 0.9, 0.0, 1.0);
-  vColor = mix(vec3(0.30, 0.55, 0.72), vec3(0.98, 0.99, 1.0), sp);  // dim cyan -> white by speed
+  vColor = mix(vec3(0.30, 0.55, 0.72) * ${TINT}, vec3(0.98, 0.99, 1.0), sp);  // dim cyan -> white by speed
   float fog = exp(-0.04 * max(length(mv.xyz) - 6.0, 0.0));
   vAlpha = mix(0.25, 0.9, sp) * mix(0.4, 1.0, fract(seed * 3.17)) * fog;
 }`;

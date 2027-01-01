@@ -53,7 +53,6 @@ function niceDate(iso) {
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // The starting neuron: Lecture 10's "below 3.8 °C".

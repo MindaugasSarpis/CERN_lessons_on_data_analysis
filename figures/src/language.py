@@ -8,7 +8,7 @@ plain Python (no NumPy). Print them all with
 
 The second half draws lectures/content/public/figures/viz_language_*.svg:
 
-    python figures/src/build.py --only language
+    pnpm figures --only language
 
 The numbers:
 

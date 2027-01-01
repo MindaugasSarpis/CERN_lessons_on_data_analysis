@@ -55,7 +55,6 @@ const ELEV = [-5, 75]            // the tilt is clamped to this, degrees
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   azim: { type: Number, default: -55 },
@@ -508,7 +507,7 @@ onBeforeUnmount(() => {
   padding: 0;
   border: 1px solid var(--hair-strong);
   border-radius: 50%;
-  background: rgba(5, 5, 7, 0.6);
+  background: rgba(5, 5, 7, 0.6);  /* palette-ignore: a 2026 slide, kept as it was */
   color: var(--fg-2);
   cursor: pointer;
   transition: color 0.3s var(--ease), border-color 0.3s var(--ease);

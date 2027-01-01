@@ -2,7 +2,7 @@
 
 Family p02: public/figures/viz_p02_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p02
+    pnpm figures --only p02
 
 Every number comes from lectures/content/data2027/: the week's numbers
 (p2.json), the sizes of the table's files (p02_sizes.json) and the nine

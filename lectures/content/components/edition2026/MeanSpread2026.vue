@@ -65,7 +65,6 @@ function niceStep(span, count) {
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // Hours in each mean at the start (1 … 1000).

@@ -12,7 +12,7 @@
  *   sigRound(dec, n)          a decimal text to n significant digits
  *   storedText, stepText, digitsText, shareText, askedText: as the readout prints them
  */
-import { MINUS, THIN, fmt } from '../demo/fmt.js'
+import { MINUS, THIN, fmt } from 'slidev-addon-course/demo/fmt.js'
 
 const view = new DataView(new ArrayBuffer(4))
 export function patternOf(x) { view.setFloat32(0, x); return view.getUint32(0) }

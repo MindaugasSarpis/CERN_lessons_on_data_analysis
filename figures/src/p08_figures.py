@@ -2,7 +2,7 @@
 
 Family p08: public/figures/viz_p08_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p08
+    pnpm figures --only p08
 
 Every number comes from lectures/content/data2027/: the week's numbers
 (p8.json) and the measured columns of the 342 birds (p8_penguins.json: the

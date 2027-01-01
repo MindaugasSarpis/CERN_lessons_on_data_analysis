@@ -63,7 +63,6 @@ function people(p) {
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   src: { type: String, default: 'data/l07_gapminder.json' },

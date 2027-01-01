@@ -2,7 +2,7 @@
 
 Family p10: public/figures/viz_p10_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p10
+    pnpm figures --only p10
 
 Every number comes from lectures/content/data2027/: the yearly means of
 Vilnius, three decimals, as printed on the slides (p10_yearly_means.json),

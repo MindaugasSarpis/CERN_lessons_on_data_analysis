@@ -99,7 +99,6 @@ const BEST = (() => {
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useIsSlideActive, useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   eta: { type: Number, default: null },

@@ -1,3 +1,4 @@
+import { TINT } from './tint.js';
 import {
   Group, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial,
   AdditiveBlending, Vector3,
@@ -67,7 +68,7 @@ void main() {
   float near = exp(-dot(toP, toP) / 6.0) * 0.6;
   float ends = smoothstep(0.0, 0.06, vT) * smoothstep(1.0, 0.985, vT);
   float b = (uBaseAlpha + near) * (core + glow) * ends * (1.0 + pulse * 2.6) * uIntro;
-  vec3 col = mix(vec3(0.35, 0.62, 0.78), vec3(1.0), clamp(pulse * 0.8 + near * 0.3, 0.0, 1.0));
+  vec3 col = mix(vec3(0.35, 0.62, 0.78) * ${TINT}, vec3(1.0), clamp(pulse * 0.8 + near * 0.3, 0.0, 1.0));
   gl_FragColor = vec4(col * b, b);
 }`;
 

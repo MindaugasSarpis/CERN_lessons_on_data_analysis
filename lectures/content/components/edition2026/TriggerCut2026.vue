@@ -82,7 +82,6 @@ function niceStep(top) {
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // The cut shown first, MeV/c: 0 to 10 000, in steps of 250.

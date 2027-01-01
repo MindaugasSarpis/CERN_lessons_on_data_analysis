@@ -29,7 +29,7 @@ the functions in the first half of this file. Print them all with
 (needs numpy and scipy). The second half draws the figures
 public/figures/viz_fitting_*.svg; build them with
 
-    python figures/src/build.py --only fitting
+    pnpm figures --only fitting
 """
 from datetime import date, timedelta
 

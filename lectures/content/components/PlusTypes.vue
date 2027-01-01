@@ -56,13 +56,13 @@
 -->
 <script setup>
 import { computed } from 'vue'
-import DemoFrame from './demo/DemoFrame.vue'
-import DemoPlot from './demo/DemoPlot.vue'
-import DemoButtons from './demo/DemoButtons.vue'
-import DemoReadout from './demo/DemoReadout.vue'
-import { useData } from './demo/useData.js'
-import { useDemoSync } from './demo/useDemoSync.js'
-import { usePlotBox } from './demo/useAxis.js'
+import DemoFrame from 'slidev-addon-course/components/demo/DemoFrame.vue'
+import DemoPlot from 'slidev-addon-course/components/demo/DemoPlot.vue'
+import DemoButtons from 'slidev-addon-course/components/demo/DemoButtons.vue'
+import DemoReadout from 'slidev-addon-course/components/demo/DemoReadout.vue'
+import { useData } from 'slidev-addon-course/demo/useData.js'
+import { useDemoSync } from 'slidev-addon-course/demo/useDemoSync.js'
+import { usePlotBox } from 'slidev-addon-course/demo/useAxis.js'
 
 const props = defineProps({
   src: { type: String, required: true },

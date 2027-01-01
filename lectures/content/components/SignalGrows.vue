@@ -54,14 +54,14 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import DemoFrame from './demo/DemoFrame.vue'
-import DemoPlot from './demo/DemoPlot.vue'
-import DemoAxes from './demo/DemoAxes.vue'
-import DemoButtons from './demo/DemoButtons.vue'
-import DemoSym from './demo/DemoSym.vue'
-import { useData } from './demo/useData.js'
-import { useAxis, usePlotBox } from './demo/useAxis.js'
-import { fmt } from './demo/fmt.js'
+import DemoFrame from 'slidev-addon-course/components/demo/DemoFrame.vue'
+import DemoPlot from 'slidev-addon-course/components/demo/DemoPlot.vue'
+import DemoAxes from 'slidev-addon-course/components/demo/DemoAxes.vue'
+import DemoButtons from 'slidev-addon-course/components/demo/DemoButtons.vue'
+import DemoSym from 'slidev-addon-course/components/demo/DemoSym.vue'
+import { useData } from 'slidev-addon-course/demo/useData.js'
+import { useAxis, usePlotBox } from 'slidev-addon-course/demo/useAxis.js'
+import { fmt } from 'slidev-addon-course/demo/fmt.js'
 
 const props = defineProps({
   src: { type: String, required: true },

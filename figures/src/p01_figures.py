@@ -2,7 +2,7 @@
 
 Family p01: public/figures/viz_p01_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p01
+    pnpm figures --only p01
 
 Every number comes from lectures/content/data2027/: the daily maxima of
 July 2025 at the Vilnius station as the file holds them, in tenths of °C

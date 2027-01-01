@@ -1,17 +1,10 @@
-/* Easing, the accent and the backdrop come from the tokens the decks share. */
-@import '../../lectures/content/theme/styles/tokens.css';
-/* The faces and the colours of the 2027 decks (theme/styles/course-2027.css):
-   the list of lectures and a lecture's cover are set alike. */
-@import '../../lectures/content/theme/styles/fonts-2027-signs.css';
-@import '../../lectures/content/theme/styles/fonts-2027-faces.css';
+/* Easing, the accent and the backdrop: the tokens the decks share. The faces: the 2027 decks'. The colours of the
+   course's look (course.yml `slides.look`) come from `course landing build`, in a <style> after this file. */
+@import 'presentation-style/slidev/styles/tokens.css';
+@import 'presentation-style/slidev/looks/course-2027/fonts-2027-signs.css';
+@import 'presentation-style/slidev/looks/course-2027/fonts-2027-faces.css';
 :root {
   color-scheme: dark;
-  --bg: #0a0c10;
-  --fg: #f6f8fa;
-  --fg-2: #d5dbe3;
-  --dim: #9ca7b6;
-  --hair: #2b323e;
-  --hair-strong: #4c5666;
   --font-sans: 'Lecture Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 * { box-sizing: border-box; }

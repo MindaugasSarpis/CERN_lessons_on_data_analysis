@@ -47,7 +47,6 @@ function r3(v) {
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // The step size shown first: 0.01 to 0.30.

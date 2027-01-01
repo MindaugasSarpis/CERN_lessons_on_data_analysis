@@ -46,7 +46,6 @@ function fmt(v, d = 6) {
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // μ shown first, °C: 23.5 to 27, in steps of 0.025.

@@ -68,7 +68,6 @@ const lerp = (a, b, t) => a + (b - a) * t
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // The view shown first: 'time', 'human' (one register access = 1 s) or 'size'.

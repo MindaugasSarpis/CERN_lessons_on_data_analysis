@@ -28,9 +28,9 @@ MONO = FontProperties(fname=FONTS / "SpaceMono-Regular.ttf")
 MONOB = FontProperties(fname=FONTS / "SpaceMono-Bold.ttf")
 
 # the deck's tokens (lectures/content/theme/styles/tokens.css)
-FG, FG2, DIM = "#f2f5f9", "#c3ccd8", "#8b97a6"
-ACC, WARN = "#7dd3fc", "#fbbf24"
-BG = "#050507"
+FG, FG2, DIM = style.FG, style.FG2, style.DIM
+ACC, WARN = style.ACCENT, style.WARN
+BG = style.BG
 HAIR = (139 / 255, 151 / 255, 166 / 255, 0.26)
 HAIR_SOFT = (139 / 255, 151 / 255, 166 / 255, 0.16)
 LINE = (139 / 255, 151 / 255, 166 / 255, 0.55)

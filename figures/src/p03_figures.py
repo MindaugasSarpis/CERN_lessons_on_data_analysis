@@ -2,7 +2,7 @@
 
 Family p03: public/figures/viz_p03_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p03
+    pnpm figures --only p03
 
 Every number comes from lectures/content/data2027/: the week's numbers
 (p3.json), the bytes of line 1 of the log (p3_line1.json) and the tally by

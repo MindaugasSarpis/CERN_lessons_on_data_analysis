@@ -63,8 +63,8 @@ def _num(n):
 # ---------------------------------------------------------------------------
 
 TAN = "#d9b77e"                     # Minard's tan: the advance
-RETREAT = "#c3ccd8"                 # the retreat: Minard's black, light on a dark slide
-SLIDE_BG = "#050507"                # the theme's --bg, for the thin label halos
+RETREAT = style.FG2                 # the retreat: Minard's black, light on a dark slide
+SLIDE_BG = style.BG                # the theme's --bg, for the thin label halos
 LON, LAT = (22.55, 38.45), (53.72, 56.16)
 MAP_RECT = [0.05, 0.355, 0.94, 0.635]      # figure fractions
 TEMP_RECT = [0.05, 0.095, 0.94, 0.20]
@@ -366,7 +366,7 @@ MACHINES = [  # name, label, circumference or length (m), colour
     ("PSB", "Booster", 157, "#e88bc4"),
     ("PS", "PS", 628, "#66d9ab"),
     ("SPS", "SPS", 6900, "#f5b95f"),
-    ("LHC", "LHC", 26659, "#7dd3fc"),
+    ("LHC", "LHC", 26659, style.ACCENT),
 ]
 COLOUR = {m[0]: m[3] for m in MACHINES}
 SIZE_M = {m[0]: m[2] for m in MACHINES}
