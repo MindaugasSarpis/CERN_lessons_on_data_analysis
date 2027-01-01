@@ -47,7 +47,7 @@ agent's diff.
    edits of one printed page merged by hand (with the room); clone, push,
    pull; the refused push, in both orders (demo); which edit of the README
    gives a conflict (demo); a merge conflict, then settling it; the merge and its two parents
-   (demo); a fork; a second branch on the fork; pull request #24588 of ROOT opened, reviewed, merged and
+   (demo); a fork; a second branch on the fork, and how a branch is made; pull request #24588 of ROOT opened, reviewed, merged and
    drawn as a graph (demo); merge requests of LHCb and ATLAS.
 5. **Reading a history for answers** (slides 52–57): who changed line 7 of
    the raw table; a key that is still in the history; `.gitignore`; the
@@ -155,8 +155,8 @@ edited, `M ` staged, `MM` staged and edited again. `git diff` compares the
 working folder with the staging area; `git diff --staged` the staging area
 with the last commit.
 
-A commit keeps a snapshot of every file as staged (the second commit,
-`f89c96f`, holds all three files, 30 lines, though it added two), the id
+A commit keeps every file whole, as staged; its diff is computed from it and the commit before when somebody asks. The second commit, `f89c96f`,
+holds all three files, 30 lines, though it added two. It also keeps the id
 of its parent, the commit before it (`aad8806`), who and when, and why. Its id is a checksum: the
 SHA-1 of its content, 40 hexadecimal digits. The table's own checksum is
 `6c0d1c06…` with June at `426,91`, `55d0bb81…` with `426,90` (one digit
@@ -413,7 +413,7 @@ puts everything back as before the pull.
 
 A fork is a clone that GitHub makes, on GitHub, under another account. A
 repository may hold several branches, each a name on its own newest commit;
-a commit on one leaves the others where they were. Robert Hatcher's fork is
+a commit on one leaves the others where they were. `git switch -c fix-unit` in `co2-2024` makes the name `fix-unit` and moves to it; `main` and `fix-unit` then stand on one commit, `027d3e9`, until the next commit, which moves `fix-unit` only. Robert Hatcher's fork is
 `nusense/root`; his branch `rhatcher/fix_year_2038` left `master` at
 `e9d8214` (10 December, 19:39 UTC). On 11 December he pushed three commits
 to it and opened pull request #24588, "[core] Widen TTimeStamp::fSec to
@@ -467,8 +467,7 @@ changes.
 The property that answers this question also keeps what should never have
 been committed. `.env` with `LLM_API_KEY=abc123-not-a-real-key` was
 committed (`19c1ff3`) and deleted in the next commit (`88d29a4`); `git
-show 19c1ff3:.env` still prints the key, in every clone. A pushed secret is
-public: revoke it at its provider. GitHub's blog of 1 April 2025 counts
+show 19c1ff3:.env` still prints the key, in every clone. Everyone who can read the repository can read a pushed secret: revoke it at its provider. GitHub's blog of 1 April 2025 counts
 "more than 39 million secrets" leaked across GitHub in 2024. A
 `.gitignore` lists what Git does not offer to add (here `.env`,
 `results/`, `__pycache__/`, `.DS_Store`); it hides only files Git does not
@@ -572,8 +571,8 @@ answers none of these questions.
     **Skip list, in this order (5 min):** slide 51 (1 min), 12 (2 min; its
     caption is then said on slide 14), 13 (2 min). The machine check, the live slides and the CERN slide stay.
 
-    **Two parts.** Alone is slides 1–34 (74.5 min) and stands by itself.
-    Together (slides 35–57, 51.5 min) uses add, commit and push, parent and
+    **Two parts.** Alone is slides 1–34 (76 min) and stands by itself.
+    Together (slides 35–57, 52 min) uses add, commit and push, parent and
     branch, and the practice repository; a block that starts there opens
     with slides 8, 9, 22 and 25 as a recall of about 7.5 min.
     Say on slide 22 that a parent is the commit before a commit.

@@ -1059,6 +1059,11 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     g(P, "push", key="push_merge")
     g(P, "log", "--oneline", "--graph", key="log_graph")
     g(P, "log", "--oneline", "--graph", "--decorate", "-4", key="log_graph_4")
+    # a branch is a second name on the same commit, until a commit is made on it
+    g(P, "switch", "-c", "fix-unit", key="switch_create")
+    g(P, "log", "--oneline", "--decorate", "-1", key="log_two_names")
+    g(P, "switch", "-q", "main")
+    g(P, "branch", "-q", "-d", "fix-unit")
     g(P, "log", "--oneline", "--", "data/raw", key="log_raw")
     out["blame_line7"] = g(P, "blame", "-L", "7,7", "data/raw/co2_2024.csv").rstrip("\n")
     if Path(GIT_OLD).exists():

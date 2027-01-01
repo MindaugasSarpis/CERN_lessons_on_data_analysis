@@ -93,6 +93,8 @@
   "push_merge": "To git@github.com:smilte-example/co2-2024.git\n   983a52e..027d3e9  main -> main",
   "log_graph": "*   027d3e9 Merge branch 'main' of github.com:smilte-example/co2-2024\n|\\  \n| * 983a52e Say where Mauna Loa is in the README\n* | 2e9914a Give the unit in the first paragraph\n|/  \n* 2bf681e Correct June to 429,61\n* 007e2ba Revert \"Remove the raw table, the README has the mean\"\n* ad42fb5 Remove the raw table, the README has the mean\n* 2e63716 Give the mean of 2024 in the README\n* f89c96f Add the table of 2024 and the script\n* aad8806 Add the README",
   "log_graph_4": "*   027d3e9 (HEAD -> main, origin/main, origin/HEAD) Merge branch 'main' of github.com:smilte-example/co2-2024\n|\\  \n| * 983a52e Say where Mauna Loa is in the README\n* | 2e9914a Give the unit in the first paragraph\n|/  \n* 2bf681e Correct June to 429,61",
+  "switch_create": "Switched to a new branch 'fix-unit'",
+  "log_two_names": "027d3e9 (HEAD -> fix-unit, origin/main, origin/HEAD, main) Merge branch 'main' of github.com:smilte-example/co2-2024",
   "log_raw": "2bf681e Correct June to 429,61\n007e2ba Revert \"Remove the raw table, the README has the mean\"\nad42fb5 Remove the raw table, the README has the mean\nf89c96f Add the table of 2024 and the script",
   "blame_line7": "2bf681e (Tomas 2027-10-05 11:30:00 +0300 7) 2024-06;429,61",
   "blame_line7_old_git": "2bf681ef (Tomas 2027-10-05 11:30:00 +0300 7) 2024-06;429,61",

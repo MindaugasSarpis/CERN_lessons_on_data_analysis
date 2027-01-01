@@ -34,8 +34,8 @@ Next Commit: add"; branch "The Branch main Moves with Each Commit"; commit
 "Store the Staged Files as a Commit: commit"; remote_empty, remote_pushed "A
 Remote Is a Second Copy"; push "Send the Commits to GitHub: push"; restore
 "Undo an Edit: restore"; revert "Take Back a Commit: revert"; ways_shared, ways_fork "Two Ways to Work Together";
-remote_clone "Tomas Clones and Pushes, Smiltė Pulls"; merge "The Parents
-of the Merge Commit"; fork_branch "Fork: a Copy on GitHub Under Your Own Name";
+remote_clone "Tomas Clones and Pushes, Smiltė Pulls"; merge "The Merge
+Commit on the Graph"; fork_branch "Fork: a Copy on GitHub Under Your Own Name";
 halving_16, halving_bar "Find the Commit That Broke a Result by Halving".
 """
 import json

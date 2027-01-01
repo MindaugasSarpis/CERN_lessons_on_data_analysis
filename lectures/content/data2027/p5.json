@@ -1608,6 +1608,13 @@
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
   "status": "computed"
  },
+ "practice.out.log_two_names": {
+  "value": "027d3e9 (HEAD -> fix-unit, origin/main, origin/HEAD, main) Merge branch 'main' of github.com:smilte-example/co2-2024",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
  "practice.out.merge_msg_before_fix": {
   "value": "Merge branch 'main' of <folder of the run>/remote/co2-2024\n\n# Conflicts:\n#\tREADME.md\n",
   "unit": "",
@@ -1939,6 +1946,13 @@
  },
  "practice.out.status_untracked": {
   "value": "?? README.md\n?? data/\n?? scripts/",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.switch_create": {
+  "value": "Switched to a new branch 'fix-unit'",
   "unit": "",
   "how": "Git's or Python's output, temp path written as the brief's",
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",

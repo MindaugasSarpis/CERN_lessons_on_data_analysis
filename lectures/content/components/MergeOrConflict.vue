@@ -34,7 +34,7 @@
   lines"); an edited line and a line of the block are always shown. Under it
   what Git printed at the pull, as printed.
   Readout: the place of each edit, the unchanged lines between them, the
-  result of the pull (merged with the number of parents of the merge commit,
+  result of the pull (merged,
   or conflict) and the line of `git status --short`.
 
   The places of the edits and the number of lines between them are counted
@@ -285,7 +285,7 @@ const rows = computed(() => {
     { label: `${NAMES.hers}’s edit`, value: `line ${fmt(h.from)}`, cls: 'gd-c1' },
     { label: `${NAMES.his}’s edit`, value: c ? where(c) : '–', cls: c ? 'gd-c2' : '' },
     { label: 'unchanged lines between', value: n == null ? '–' : fmt(n) },
-    { label: 'after the pull', value: !done ? '–' : c.conflict ? 'conflict' : `merged, ${plural(c.merge_parents.length, 'parent')}`, cls: done && c.conflict ? 'demo-tone-warn' : '' },
+    { label: 'after the pull', value: !done ? '–' : c.conflict ? 'conflict' : 'merged', cls: done && c.conflict ? 'demo-tone-warn' : '' },
     done && c.status
       ? { label: 'git status --short', value: c.status, cls: 'gd-mono data-verbatim' }
       : { label: 'git status --short', value: done ? 'prints nothing' : '–', cls: done ? 'demo-tone-dim' : '' },

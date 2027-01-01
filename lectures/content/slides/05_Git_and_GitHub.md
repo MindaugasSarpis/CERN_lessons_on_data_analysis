@@ -89,10 +89,10 @@ $ git show --stat cc20cb7
 
 </div>
 
-<div class="note-text mt-md">A <strong>commit</strong> is one recorded change: who, when, why and which lines.</div>
+<div class="note-text mt-md">A <strong>commit</strong> is one recorded state of the project: who, when and why. Git counts its lines against the commit before.</div>
 
 <!--
-**Say:** Git is the program that keeps the history; `git show` prints one commit. Every commit of the 99 890 carries these four. 04:12 −0600 is the author's own clock, 10:12 UTC; the change was written 11–14 December and entered the history on the 15th.
+**Say:** Git is the program that keeps the history; `git show` prints one commit. Each of the 99 890 has an author, a date and a message; in the oldest the author is "Unknown Author". 04:12 −0600 is the author's own clock, 10:12 UTC; the change was written 11–14 December and entered the history on the 15th.
 **If asked:** Git prints as many digits of the id as this large history needs; `cc20cb7` is enough to name it.
 **If asked:** 7 digits make 16⁷ = 268 million ids. 99 890 commits form 4.99 billion pairs, so about 19 pairs would share their first 7 digits; with 10 digits, 0.005.
 (~3 min)
@@ -272,12 +272,12 @@ co2_2024_final_v2_corrected.csv
 
 </div>
 
-<div class="note-text mt-md">Smiltė's <code>co2_2024.csv</code> came back from Tomas as <code>…_corrected.csv</code>. Neither file says what changed, or why.</div>
+<div class="note-text mt-md">Smiltė's <code>co2_2024.csv</code> came back from Tomas as <code>…_corrected.csv</code>. <span v-click>Neither file says what changed, or why.</span></div>
 
 <!--
 **Do:** a show of hands: who has files named final, final_v2?
 **Say:** Smiltė keeps the project; Tomas, a classmate, checks her table. He sent back a copy, 194 bytes like hers, with June changed.
-**Ask:** which copy holds NOAA's value? Neither file can say.
+**Ask:** two files of 194 bytes, one of them with June as NOAA gives it. What tells you which one was changed, by whom and why? Click: nothing in the files.
 (~3 min)
 -->
 
@@ -311,7 +311,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p05_changes.svg">
 
-<div class="note-text">The <strong>history</strong> records each change with its author, date and reason.</div>
+<div class="note-text">The <strong>history</strong> keeps every version whole, with its author, date and reason. A diff is computed from two of them.</div>
 
 <!--
 **Skip if late.**
@@ -483,14 +483,14 @@ class: demo
 
 # What a Commit **Keeps**
 
-<div class="note-text">A <strong>commit id</strong> is a checksum of all the bytes, 40 hexadecimal digits. The <strong>parent</strong> is the commit before.</div>
+<div class="note-text">A commit keeps every file whole. Its <strong>id</strong> is a checksum of its content, 40 hexadecimal digits; the <strong>parent</strong> is the commit before.</div>
 
 <div v-click class="note-text">A digit stays the same by chance 1 time in 16: 40 × 15 ÷ 16 = 37.5 digits change.</div>
 
 <CommitId src="p5_commit_id" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the second commit, `f89c96f`, added the table and the script; this is that commit.
+**Say:** the second commit, `f89c96f`, added two files and keeps all three, 30 lines: a commit is the whole project as staged, and its diff is worked out from two commits when somebody asks.
 **Ask:** June changes by one digit, 91 to 90. How many of the 40 digits of the id change?
 **Do:** June `426,90`: the commit id changes, 36 of 40 digits.
 **Do:** June `426,91` again: the old id, 0 of 40.
@@ -767,7 +767,7 @@ nothing to commit, working tree clean
 
 <!--
 **Say:** the edit deleted the README's two lines that start with `- `. `--stat`: one line per file, the count of lines, a `-` or `+` for each.
-**Ask:** can the discarded edit be brought back, as a commit can? Click: no, so read the diff first.
+**Ask:** the four places again: from which of them could the discarded edit come back? Click: from none, so read the diff first.
 **If asked:** `git restore --staged README.md` unstages a file and keeps the edit.
 (~2 min)
 -->
@@ -861,7 +861,7 @@ hideInToc: true
   date="21 December 2026"
   ran="yes, in all three; nothing committed"
   hand="one file changed, README.md; under data/raw no line changed and no file added"
-  machine="session 3: README.md and scripts/mean_co2.py changed, 2 new files; session 2: README.md, 2 new files; session 1: nothing changed"
+  machine="session 1: nothing changed; sessions 2 and 3: README.md changed, and more than was asked"
 />
 
 <!--
@@ -883,6 +883,7 @@ class: demo
 <DiffHunks mode="stat" src="p5_agent_diff" guard="data/raw" class="fig-fill mt-sm" />
 
 <!--
+**Ask:** before opening anything: four entries for one file asked for. Which would you accept unread?
 **Do:** open `README.md`: asked for, +11 −2.
 **Do:** open `scripts/mean_co2.py`: not asked for, +12 −7; it now reads `data/clean`.
 **Do:** open "new files": 2, a cleaned table and the script that made it.
@@ -1030,7 +1031,7 @@ class: room
 **Ask:** before each round: how many questions will the third volunteer have to ask?
 **Do:** click: the rule the third volunteer followed.
 **Ask:** could the two edited sheets be merged without the printed page? No: where they differ, nothing says which of the two was edited.
-**Say:** Git does the same: a line edited in one copy is taken from that copy; a line edited in both is left to a person. Its printed page is the newest commit both copies hold.
+**Say:** Git does the same: a line edited in one copy is taken from that copy; a line edited in both is left to a person. Edits on neighbouring lines it leaves to a person too. Its printed page is the newest commit both copies hold.
 (~7 min)
 -->
 
@@ -1039,8 +1040,6 @@ hideInToc: true
 ---
 
 # Tomas Clones and Pushes, Smiltė **Pulls**
-
-<img class="fig mt-sm" src="/figures/viz_p05_remote_clone.svg">
 
 <div class="card card-primary pad-compact mt-sm">
 
@@ -1069,6 +1068,8 @@ Fast-forward
 ````
 
 </div>
+
+<img v-click="2" class="fig mt-sm" src="/figures/viz_p05_remote_clone.svg">
 
 <div class="note-text mt-sm">A <strong>clone</strong> is a copy with every commit. A <strong>pull</strong> brings in the commits this copy lacks.</div>
 
@@ -1112,7 +1113,7 @@ class: demo
 
 <!--
 **Ask:** for each place, before "pull": does Git merge the two edits by itself, or stop? The answers are the lines below.
-**Do:** "line 1", "pull": merged, 2 parents.
+**Do:** "line 1", "pull": merged.
 **Do:** "line 12", "pull": merged.
 **Do:** "new line 4", "pull": a conflict, though her line is untouched.
 **Do:** "line 3", "pull": the story's commit `983a52e`, a conflict.
@@ -1196,7 +1197,7 @@ hideInToc: true
 class: demo
 ---
 
-# The Parents of the **Merge** Commit
+# The Merge Commit on the **Graph**
 
 <div v-click class="note-text">Git compared both edits with <code>2bf681e</code>, the newest commit both histories hold.</div>
 
@@ -1243,12 +1244,24 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p05_fork_branch.svg">
 
-<div class="note-text">The branch <code>rhatcher/fix_year_2038</code> holds 3 commits made on 11 December.</div>
+<div class="card card-primary pad-compact mt-sm">
+
+```text
+$ git switch -c fix-unit
+Switched to a new branch 'fix-unit'
+$ git log --oneline --decorate -1
+027d3e9 (HEAD -> fix-unit, origin/main, origin/HEAD, main) Merge branch 'main' of …
+```
+
+</div>
+
+<div class="note-text mt-sm">A new branch is a second name on the same commit, here in <code>co2-2024</code>. It moves with the commits made on it.</div>
 
 <!--
-**Say:** a repository may hold many branches, each a name on its own newest commit; this one left `master` at `e9d8214`, 10 December. Commits on it do not move `master`.
-**If asked:** `git switch -c NAME` makes a branch and moves to it.
-(~1.5 min)
+**Say:** above, ROOT's `master` and the branch of the fork, `rhatcher/fix_year_2038`: it left `master` at `e9d8214`, 10 December, and holds 3 commits of 11 December.
+**Say:** below, how a branch begins, in the practice repository: `git switch -c NAME` makes the name and moves to it. `main` and `fix-unit` stand on one commit, `027d3e9`.
+**Ask:** one commit is made now. Which of the two names moves? `fix-unit`, where `HEAD` is; `main` stays, as `master` does above.
+(~2 min)
 -->
 
 ---
@@ -1343,7 +1356,8 @@ class: demo
 <!--
 **Do:** "pull request": the arrow #24588, opened 11 December.
 **Do:** "commit": four more commits, 14 December.
-**Do:** "squash merge": one dot `cc20cb7` on `master`, "1 parent".
+**Ask:** how many lines will lead into the new dot on `master`, and from where?
+**Do:** "squash merge": one dot `cc20cb7` on `master`, "1 parent": no line from the branch.
 **If asked:** "7 commits → 1 commit", merged 15 December, 10:12 UTC; 54 other commits entered `master` meanwhile, 53 on the dashed stretch, then `25e9e46`.
 **Say:** a line joins each commit to its parent. The merge `027d3e9` of Smiltė and Tomas has two parents, hers and his; the squash merge has one.
 **If asked:** the last dot of the branch has two lines into it: "spline long line" was corrected to "split long line" after it had been pushed, and the two copies were joined by a merge; all three commits hold the same files.
@@ -1405,7 +1419,7 @@ hideInToc: true
 
 # Reading a History for **Answers**
 
-Who changed a line, and a deleted key that can still be read.
+Who changed a line, and a file that was deleted.
 
 <!--
 (~0.5 min)
@@ -1481,7 +1495,7 @@ LLM_API_KEY=abc123-not-a-real-key
 
 </div>
 
-<div v-click class="note-text mt-sm">A pushed <strong>secret</strong> is public, so revoke it. GitHub counted over 39 million leaked in 2024.</div>
+<div v-click class="note-text mt-sm">Everyone who can read the repository can read a pushed <strong>secret</strong>: revoke it. GitHub counted over 39 million leaked in 2024.</div>
 
 <!--
 **Say:** a secret is a key or a password; to revoke it is to have its provider cancel it. An API key lets a program use a service; this one is in `.env`, a file of settings. 
@@ -1564,6 +1578,7 @@ cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec; …
 | When | in `master` since 15 December 2026 |
 | Why | a 32-bit count of seconds ends on 19 January 2038 |
 | Read first by | the reviewer of pull request #24588 |
+| Found by | one command; 99 890 commits read one a minute take 1665 hours |
 
 </div>
 
@@ -1582,12 +1597,12 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Part | You can now |
-|--|--|
-| History | say where `add`, `commit` and `push` put a change, and read a diff and a log |
-| Undoing | take back an edit (`restore`) or a commit (`revert`), and check what an agent changed before committing |
-| Together | share a repository, settle a conflict, and propose a change by fork and pull request |
-| Answers | find who changed a line, when and why, and keep keys out of a repository |
+| Part | You can now | Example |
+|--|--|--|
+| History | say where `add`, `commit` and `push` put a change; read a diff and a log | June: 424.60 → 424.83 ppm |
+| Undoing | take back an edit (`restore`) or a commit (`revert`); check an agent's changes | `ad42fb5`, undone by `007e2ba` |
+| Together | share a repository, settle a conflict, propose a change from a fork | `027d3e9`, 2 parents |
+| Answers | find who changed a line, when and why; keep keys out | line 55: `cc20cb7`, 15 December 2026 |
 
 </div>
 
@@ -1775,7 +1790,7 @@ hideInToc: true
 | Git prints | Means | Fix |
 |--|--|--|
 | `! [rejected] … (fetch first)` | GitHub has commits this copy lacks | `git pull`, then `git push` |
-| `CONFLICT (content)` | both changed the same line | write the line, `git add`, `git commit` |
+| `CONFLICT (content)` | both changed the same or neighbouring lines | write the line, `git add`, `git commit` |
 | `Need to specify how to reconcile divergent branches` | no `pull.rebase` setting | `git config --global pull.rebase false` |
 | `Permission denied (publickey)` | GitHub does not know this laptop's key | add the public key on GitHub |
 | `nothing added to commit` | nothing was staged | `git add` first |
