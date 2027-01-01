@@ -5,7 +5,6 @@ aims: [tool-agnosticism, data-and-files]
 ---
 
 <!--
-**Ask:** how much memory does your laptop have, and how large is the largest file on it?
 **Say:** three parts: how numbers are kept and added in bits; the machine that does it; how large a table is, on disk and in memory.
 **If late, skip in this order:** 37 (the FinFET clip), 59–60 (Timepix4), 73 (Quick Check), 68 (the size demo); saves 8 min.
 **Before the lecture:** the 16 paper cards for slide 10 (8 bit cards, 4 answer cards, 4 carry cards); Activity Monitor, and a terminal in the folder of `D0_KPi.csv`, for slides 72 and 74; the table ready to open in an editor and a spreadsheet.
@@ -35,7 +34,7 @@ hideInToc: true
 <DataCard id="lhcb-d0-401" deck="p2" />
 
 <!--
-**Say:** last week ended on the size of the Vilnius weather file, 6 119 696 bytes, one byte a character; today's number is 1880.649, the first mass of this table. A line of a text file is bytes, and a rule kept elsewhere says what they mean; today a table of numbers from LHCb is followed down to its bytes, and then the machine that holds it.
+**Say:** last week ended on the size of a text file, one byte a character. Today's file is a table of numbers; it is followed down to its bits, and the adder is built from the same bits.
 **Say:** LHCb is a detector at CERN's Large Hadron Collider (LHC). Each row is one candidate: a kaon and a pion found together, 91 583 rows. Four numbers are kept for it: `M` the mass, `PT` the momentum across the beam, `TAU` the decay time, `IPCHI2` how far its path passes from the collision point, in uncertainties, squared.
 **If asked:** the mass peaks at 1865 MeV/c², the D⁰; `-100.0` marks a decay time that could not be computed. The record counts 53 948 events: one collision can give more than one pair.
 (~2.5 min)
@@ -48,13 +47,13 @@ class: fill
 
 # The Sizes of the Table as CSV, Compressed and **ROOT**
 
-<div class="note-text">91 583 rows × 4 numbers = 366 332 values, the same in every file.</div>
+<div class="note-text">91 583 rows × 4 numbers = 366 332 values. As CSV text: 3 926 142 bytes.</div>
 
 <img v-click class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes.svg">
 
 <!--
-**Say:** a bit is a 0 or a 1; a byte is eight bits. CSV is the text table, a row a line, commas between the fields: 3.9 MB. ROOT is the binary file format of CERN's experiments; it holds the same values.
-**Ask:** before the click: how large is the ROOT file: the same, half, a third, a tenth? A show of hands for each; write the counts on the board, they are read again at the end.
+**Say:** a bit is a 0 or a 1; a byte is eight bits. CSV is the text table, a row a line, commas between the fields. ROOT is the binary file format of CERN's experiments; its file holds the same values.
+**Ask:** before the click: about how many bytes does the CSV take for one value (3.9 million ÷ 0.37 million, about 11)? How few could be enough for a number such as 1880.649? So how large is the ROOT file: the same, half, a third, a tenth? A show of hands for each; write the counts on the board, they are read again at the end.
 **Do:** click: the four bars.
 **Say:** CSV is 3.0 times ROOT, and nothing was lost. Compressed is the same text made smaller by the program gzip. The hatched bar is a prediction: four numbers of 4 bytes a row.
 **Ask:** two things to explain: where do two thirds of the CSV's bytes go, and how can ROOT be smaller than the prediction? Collect two guesses, answer none.
@@ -187,8 +186,8 @@ class: room
 
 <!--
 **Props:** 8 bit cards (A = 0 1 1 1, B = 0 0 0 1), 4 answer cards (0 on one side, 1 on the other), 4 carry cards; about 2 min to set up.
-**Do:** four volunteers in a row, one column each; each holds one bit card of A and one of B. The rightmost person goes first; each waits for a carry card from the right. Run 7 + 1 (the row shows `1000` = 8; three carry cards passed), then 7 + 7 (`1110` = 14; the second and third person hold three ones), then 15 + 1: the row shows `0000` and the leftmost person holds a carry card with nobody to give it to. Put that card on the desk; it comes back at 255 + 1 in the adder demo.
-**Ask:** before each sum: what will the row show?
+**Do:** four volunteers in a row, one column each; each holds one bit card of A and one of B. The rightmost person goes first; each waits for a carry card from the right. Run 7 + 1 first, as a rehearsal, since its answer is known (the row shows `1000` = 8; three carry cards passed), then 7 + 7 (`1110` = 14; the second and third person hold three ones), then 15 + 1: the row shows `0000` and the leftmost person holds a carry card with nobody to give it to. Put that card on the desk; it comes back at 255 + 1 in the adder demo.
+**Ask:** before 7 + 7 and before 15 + 1: what will the row show?
 **Say:** each of you did the same small job and knew nothing about the others' numbers.
 (~7 min)
 -->
@@ -294,8 +293,9 @@ hideInToc: true
 </div>
 
 <!--
-**Ask:** before the click: which rows give 1? (The two with exactly one 1.)
-**Say:** 1 when exactly one input is 1. Column by column: A OR B is 0 1 1 1; A AND B is 0 0 0 1; NOT (A AND B) is 1 1 1 0; both of the first and the third give 0 1 1 0.
+**Say:** XOR gives 1 when exactly one input is 1.
+**Ask:** after the click: where was this column before? (The digit written down when two bits are added.)
+**Say:** it can be built from the three gates. Column by column: A OR B is 0 1 1 1; A AND B is 0 0 0 1; NOT (A AND B) is 1 1 1 0; both of the first and the third give 0 1 1 0.
 (~0.5 min)
 -->
 
@@ -366,7 +366,7 @@ class: demo
 
 <!--
 **Do:** full adder: click A, B and the carry in: sum 1, carry 1 (three ones, `11`), the last row of the table lit. Press "chain". "7 + 1": `00000111` + `00000001` = `00001000`, 8. Press "step" three times: the carry moves one column a press and the sum row reads `00000100`, `00000000`, `00001000`. "127 + 1": `01111111` + `00000001` = `10000000`, the readout says 128, after 7 carry moves. "255 + 1": `00000000`, the carry out of the last block in the warning colour. "run" plays the carry moves again.
-**Ask:** before each of the four presses (1 + 1 + 1, 7 + 1, 127 + 1, 255 + 1): what will the readout show?
+**Ask:** before 1 + 1 + 1: sum and carry? Before "step" on 7 + 1: what will the row read after one move, with the carry still on its way? Before 127 + 1: how many carry moves (7)? Before 255 + 1: what will the readout show?
 **Say:** the table is the rule card of the four volunteers: count the ones, show the last bit, pass the carry. The chain has eight columns and no ninth, so the last carry has no place, like the card on the desk.
 (~4 min)
 -->
@@ -407,6 +407,7 @@ class: fill
 
 <!--
 **Say:** unsigned runs from 0 to 255, signed from −128 to 127. Half of the patterns are given to the negative numbers, the ones that start with 1: a pattern from `10000000` on stands for its value − 256.
+**Say:** why 256: `11111111` + 1 is `00000000`, as the last press of the adder showed, so `11111111` has to be the number that gives 0 when 1 is added, −1 = 255 − 256. The same adder then works for both readings.
 (~1 min)
 -->
 
@@ -422,20 +423,19 @@ hideInToc: true
 |--|--|
 | `01111111` + 1 | `10000000` |
 | unsigned | 128 |
-| signed | <span v-click="1">128 − 256 = −128</span> |
+| signed | 128 − 256 = −128 |
 
 </div>
 
 <div class="note-text mt-md">No error is raised.</div>
 
-<div v-click="2" class="note-text mt-md">Boeing 787, 2015: a counter in the generators' control units overflows after 248 days. 2³¹ × 0.01 s = 248.6 days.</div>
+<div v-click class="note-text mt-md">Boeing 787, 2015: a counter in the generators' control units overflows after 248 days. A signed 32-bit counter of hundredths of a second would: 2³¹ × 0.01 s = 248.6 days.</div>
 
 <!--
-**Ask:** before the first click: read as signed, what is `10000000`?
 **Say:** the adder has eight columns, and both readings are of the same eight bits. The program sets which one applies, unsigned or signed.
-**Ask:** a 16-bit unsigned counter shows 65 535; add 1, what does it show? (0.)
-**Say:** after the second click: the American aviation authority (FAA) ordered in 2015 that every 787 be switched off and on before its generator control units had run for 248 days. All four would have stopped at the same time, and with them the aircraft's alternating current. A signed 32-bit counter that adds 1 every hundredth of a second passes its largest value, 2³¹ − 1, after 21 474 836 s, 248.6 days.
-**If asked:** the directive, 2015-09-07, gives the 248 days and "software counter"; the 32 bits and the hundredth of a second are worked back from the 248 days. New software replaced the order in 2018.
+**Ask:** a 16-bit unsigned counter shows 65 535; add 1, what does it show? (0.) Before the click: a signed 32-bit counter adds 1 every hundredth of a second; after how long does it overflow: hours, days, months, years?
+**Say:** the American aviation authority (FAA) ordered in 2015 that every 787 be switched off and on before its generator control units had run for 248 days. With all four units started together, all four would stop together, and with them the aircraft's alternating current. A signed 32-bit counter that adds 1 every hundredth of a second passes its largest value, 2³¹ − 1, after 21 474 836 s, 248.6 days.
+**If asked:** the directive, 2015-09-07, gives the 248 days and "software counter"; the 32 bits and the hundredth of a second are worked back from the 248 days. A directive of 2018, 2018-20-15, replaced it with new software.
 (~1.5 min)
 -->
 
@@ -535,7 +535,8 @@ hideInToc: true
 <div class="note-text mt-md">A floating-point number (float) is a sign, digits and a power. A float32 keeps one in 32 bits.</div>
 
 <!--
-**Say:** a float is the triple of the slide before: sign +, digits 1.8365713, power 10. float32 is the name of the 32-bit form; its 24 binary digits tell apart 16 777 216 values, about 7 decimal digits.
+**Say:** a float is the triple of the slide before: sign +, digits 1.8365713, power 10. float32 is the name of the 32-bit form; with 24 binary digits every whole number up to 16 777 216 is kept exactly, so about 7 decimal digits.
+**Say:** how a fraction is written in binary digits is still missing: what stands to the right of the point.
 (~1 min)
 -->
 
@@ -569,7 +570,7 @@ class: fill
 clicks: 6
 ---
 
-# The Repeating Binary Digits of **0.1**
+# The Binary Digits of **0.1**
 
 <div class="note-text">Double it: the digit that arrives before the point is the next digit.</div>
 
@@ -627,7 +628,7 @@ class: demo
 **Do:** press 0.1: stored 0.100000001490116.
 **Do:** press −100.0: the sign square turns on; stored exactly.
 **Do:** press 16 777 217: stored 16 777 216.
-**Ask:** before each press: 0.1, above or below (above)? −100.0, exact (yes, −1.5625 × 2⁶)? 16 777 217, what is stored (16 777 216, the step is 2)?
+**Ask:** before each press: 0.1: is the step there larger or smaller than at 1880 (smaller, 0.0000000075)? −100.0: exact (yes, −1.5625 × 2⁶)? 16 777 217, what is stored (16 777 216, the step is 2)?
 **Say:** the step grows with the number; its share of the number stays near one part in ten million. 0.1 lies between two patterns, and the float keeps the nearer one.
 **If asked:** the line under the bits shows "asked" between two floats, the nearer one stored; the step near 0.1 is 0.0000000075. 16 777 217 is exactly halfway between two floats; the rule then takes the pattern whose last bit is 0. The field takes the room's own numbers.
 **Say:** the leading 1 is always 1, so 23 bits hold 24 digits.
@@ -810,6 +811,7 @@ class: demo
 **Do:** opens with XOR 6 + 6 + 2 + 6 = 20 and the half adder 20 + 6 = 26 built. Press "build" twice: full adder 2 × 26 + 6 = 58; eight columns 8 × 58 = 464. Then "4004": 2300 / 464, about 5 adders. Then "M2 Pro": 40 billion / 464, about 86 million.
 **Ask:** before "M2 Pro": how many of these adders would this laptop's 40 billion transistors make?
 **Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates. The Intel 4004 of 1971, the first processor on one chip, had about as many transistors as five such adders (4.96).
+**Say:** an adder only adds what it is given. Something has to bring it the numbers, one pair after another: the cycle of the processor.
 **If asked:** designers draw a full adder directly, with 24 transistors: 192 for eight columns.
 (~2.5 min)
 -->
@@ -1117,7 +1119,7 @@ hideInToc: true
 <div v-click="3" class="note-text mt-md">Half a step: × 3.16, since 3.16 × 3.16 ≈ 10.</div>
 
 <!--
-**Say:** each mark is × 10; 2300 and 208 billion are about 8 steps apart. The middle of a step is not 5. Two equal distances are two equal factors, and the factor that gives 10 when used twice is 3.16 (3.16 × 3.16 = 9.99). On a linear scale from 1 million to 10 million, 3.1 million would stand 23% of the way up.
+**Say:** each mark is × 10. The middle of a step is not 5. Two equal distances are two equal factors, and the factor that gives 10 when used twice is 3.16 (3.16 × 3.16 = 9.99). On a linear scale from 1 million to 10 million, 3.1 million would stand 23% of the way up.
 **If asked:** 2300 stands 36% of the way up from 10³ to 10⁴, on a linear scale 14%. The small marks are 2 to 9 times the mark below.
 (~1.5 min)
 -->
@@ -1157,7 +1159,7 @@ hideInToc: true
 " />
 
 <!--
-**Ask:** before the first step: eight tenfold steps, how many doublings? (Ten doublings make about three steps, so about 27.)
+**Say:** the ruler read 26.4 doublings; the same number without it, from two powers of two.
 **Say:** ten doublings are about three tenfold steps, so a million is about twenty doublings; what is left, 90, is six to seven more. One doubling every two years for 53 years: Moore's observation.
 (~1.5 min)
 -->
@@ -1205,6 +1207,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
+**Say:** three tenfold steps in 22 years, mostly by printing the same switch smaller. How that is done is in the clip.
 (~1 min)
 -->
 
@@ -1233,7 +1236,7 @@ class: fill
 
 <!--
 **Skip if late.**
-**Say:** built for particle detectors by the Medipix4 collaboration at CERN.
+**Say:** chips printed in this way are not only processors: this one was built for particle detectors by the Medipix4 collaboration at CERN.
 **If asked:** the chip's page: medipix.web.cern.ch. The photo shows a Timepix4 on its carrier board.
 (~1 min)
 -->
@@ -1355,7 +1358,7 @@ hideInToc: true
 | Prefix | Bytes | In this lecture |
 |--|--|--|
 | kB | 10³ | the first row: 43 bytes, 0.043 kB |
-| MB | 10⁶ | the CSV: 3.9 MB |
+| MB | 10⁶ | the ROOT file: 1.3 MB |
 | GB | 10⁹ | this laptop's memory: 16 GB |
 | TB | 10¹² | its storage: 1 TB; a tape: 18 TB |
 | EB | 10¹⁸ | CERN's LHC data on tape |
@@ -1409,7 +1412,7 @@ hideInToc: true
 </div>
 
 <!--
-**Ask:** before the first click: no row is shorter than 32 bytes or longer than 48; between which two sizes must the file lie? Before the last: nearer to 3.94 or to 3.89 MB?
+**Ask:** before the first click: no row is shorter than 32 bytes or longer than 48; between which two sizes must the file lie? Before the last: how far off is a prediction from one row: 1%, 10%, 100%?
 **Say:** the first row predicts 0.3% too much, the first eight, 340 ÷ 8 = 42.5 bytes a row, 0.9% too little. The shortest and the longest row put the file between 2.9 and 4.4 MB.
 **Say:** the mean row is 42.87 bytes and the header adds 16. When a measured size is far from the prediction, something about the file is not understood.
 (~1.5 min)
@@ -1429,7 +1432,7 @@ class: demo
 <!--
 **Skip if late.**
 **Do:** the measured size is drawn at 91 583 rows. Opens on "CSV text": 91 583 × 43, predicted 3 938 069, measured 3 926 142. "four float32": 91 583 × 16 = 1 465 328; the measured ROOT file, 1 289 541, is smaller. "CSV compressed": no prediction, measured 1 742 225. "CSV text" again and the rows to 1 billion: 43 GB, past the memory line; "four float32": 16 GB, the whole memory of this laptop.
-**Ask:** before "four float32": larger or smaller than ROOT? Before "CSV compressed" and before 1 billion rows: how large?
+**Ask:** before "CSV compressed": why can no prediction be made? Before 1 billion rows: does the table still fit into this laptop's 16 GB as text, and as float32? (As text it stops fitting at about 370 million rows.)
 **Say:** ROOT compresses each column on its own: 1 273 130 bytes of numbers and 16 411 that describe the table. A compressed size is not found by multiplying; it is measured.
 (~3 min)
 -->
@@ -1464,7 +1467,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** a path is the way from the top folder down to the file, one folder at a time.
+**Say:** first what the operating system does with files: it finds each one by its path. A path is the way from the top folder down to the file, one folder at a time.
 (~1 min)
 -->
 
@@ -1512,8 +1515,10 @@ class: live
 
 <!--
 **Prepared:** Activity Monitor; a terminal in the folder of `D0_KPi.csv`.
-**Live:** open Activity Monitor (Task Manager, Details tab, on Windows). On the CPU tab read "Processes" at the bottom; on the Memory tab sort by Memory and read the five largest. In a terminal in the data folder start `python` and type `masses = [float(r.split(",")[0]) for r in open("D0_KPi.csv").readlines()[1:]]`; find `python` in the list.
-**Say:** a terminal is the window where commands are typed; the line typed there keeps the first number of every row in a list. A program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
+**Live:** open Activity Monitor (Task Manager, Details tab, on Windows). On the CPU tab read "Processes" at the bottom; on the Memory tab sort by Memory and read the five largest. In a terminal in the data folder start `python`, find it in the list and write its memory on the board; then type `masses = [float(r.split(",")[0]) for r in open("D0_KPi.csv").readlines()[1:]]` and read its memory again.
+**Say:** then what it does with programs. A terminal is the window where commands are typed; the line typed there keeps the first number of every row in a list. A program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
+**Ask:** before the line is run: by how much will the memory of `python` grow? (At least by the list, 3.0 MB.)
+**If asked:** measured on Linux, Python 3.14: from 9 to 15 MB. The list is 3.0 MB of the growth; most of the rest is left from reading the text. Another system prints other numbers.
 **Ask:** which process on your laptop holds the most memory now?
 (~2.5 min)
 -->
@@ -1586,10 +1591,13 @@ hideInToc: true
 
 </div>
 
+<div v-click="2" class="note-text mt-md">As float32, 91 582 of the 91 583 masses begin with the same byte, <code>44</code>.</div>
+
 <!--
 **Say:** back to the hands and the two guesses on the board.
-**Ask:** before the first click: 3 926 142 bytes for 366 332 values, how many each? (10.7; as numbers 4.)
-**Say:** where two thirds of the CSV go: as text a value is 9.7 characters on average and one comma or line end; as a number it is four bytes. Second click: why ROOT is under four: it compresses each column on its own. Third click: in memory the list takes 8 times the masses' 366 332 bytes as float32.
+**Say:** first click: where two thirds of the CSV go: as text a value is 9.7 characters on average and one comma or line end, 10.7 bytes; as a number it is four.
+**Ask:** before the second click: what repeats from one mass to the next, if all lie near 1865? (The sign and the power.)
+**Say:** second click: why ROOT is under four: the first byte of a float32 is the sign and seven bits of the power, and every mass but one lies between 512 and 2048, so it is `44`. ROOT keeps each column together and compresses it, and a byte that repeats costs almost nothing: the masses take 3.16 bytes each. Third click: in memory the list takes 8 times the masses' 366 332 bytes as float32.
 **Say:** the table is a file under a path, and a program reads it as a process. Next week the same two things, files and processes, are worked from the keyboard.
 (~2.5 min)
 -->
@@ -1611,7 +1619,9 @@ hideInToc: true
 </div>
 
 <!--
-(~1.5 min)
+**Ask:** another table: 3 million rows of six measured numbers. How large is it as float32, as CSV, and as Python lists? A minute in pairs. (18 million values: × 4 = 72 MB; × 10.7 = about 190 MB; × 32 = about 580 MB.)
+**Say:** the three numbers of today's table, 4, 11 and 32 bytes a value, give the size of any table of measured numbers before it is opened.
+(~2.5 min)
 -->
 
 ---

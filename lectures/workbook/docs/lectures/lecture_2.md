@@ -126,7 +126,10 @@ to 255, 16 bits 0 to 65 535, 32 bits 0 to 4 294 967 295. Counting the
 91 583 rows needs 17 bits (2¹⁶ = 65 536 is too few). Past the top the
 pattern wraps round without an error: `01111111` + 1 = `10000000`, which is
 128 read as unsigned and 128 − 256 = −128 read as signed, where the
-patterns from `10000000` on stand for their value minus 256.
+patterns from `10000000` on stand for their value minus 256. The reason:
+`11111111` + 1 gives `00000000` in eight columns, so `11111111` must be the
+number that gives 0 when 1 is added, −1 = 255 − 256. The same adder then
+serves both readings.
 
 Counters in real machines overflow in the same way. In 2015 the American
 aviation authority ordered that every Boeing 787 be switched off and on
@@ -137,6 +140,7 @@ aircraft would lose its alternating current
 The directive does not say how the counter is built. A signed 32-bit counter
 that adds 1 every hundredth of a second fits: its largest value is
 2³¹ − 1, and 2³¹ × 0.01 s = 21 474 836 s = 248.6 days.
+A directive of 2018, 2018-20-15, replaced the order with new software.
 
 Going down the powers of ten, each value is the one before divided by ten
 and each power is one less: 10³ = 1000, 10² = 100, 10¹ = 10. The rule does
@@ -452,6 +456,24 @@ dates and the owner are kept by the operating system, beside the bytes.
 Bytes per value, for the 366 332 values: 10.7 as text, of which 9.7 are
 characters of the number and one is a comma or a line end, 4.8 as gzipped text,
 4.0 as float32, 3.5 as ROOT; in a Python list, 32.7 a mass.
+
+Why ROOT needs less than 4 bytes a value: it keeps each column together and
+compresses it, and a byte that repeats from row to row costs almost nothing.
+The first byte of a float32 holds the sign and seven of the eight bits of the
+power. All masses but one lie between 512 and 2048, so 91 582 of the 91 583
+begin with the byte `44`. The other columns spread over more powers of two,
+and the more different first bytes a column has, the less it shrinks:
+
+| Column | Different first bytes | Bytes a value in the ROOT file |
+|--|--|--|
+| `M` | 2 | 3.16 |
+| `PT` | 4 | 3.43 |
+| `TAU` | 10 | 3.57 |
+| `IPCHI2` | 19 | 3.74 |
+
+With 4, 11 and 32 bytes a value the size of any table of measured numbers
+can be estimated. Three million rows of six numbers are 18 million values:
+72 MB as float32, about 190 MB as CSV, about 580 MB in Python lists.
 
 ??? info "For the lecturer"
 
