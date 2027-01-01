@@ -22,7 +22,7 @@ hideInToc: true
 Richard Feynman, on his blackboard at Caltech, 1988
 
 <!--
-**Say:** today an adder is built from switches.
+**Say:** today an adder, the circuit that adds two numbers, is built from switches.
 (~0.5 min)
 -->
 
@@ -36,7 +36,7 @@ hideInToc: true
 
 <!--
 **Say:** last week ended on the size of the Vilnius weather file, 6 119 696 bytes, one byte a character; today's number is 1880.649, the first mass of this table. A line of a text file is bytes, and a rule kept elsewhere says what they mean; today a table of numbers from LHCb is followed down to its bytes, and then the machine that holds it.
-**Say:** LHCb is a detector at CERN's Large Hadron Collider (LHC); kaons and pions are particles it records, and MeV/c² is a unit of mass. Each row is one candidate: a kaon and a pion found together, four numbers kept for it, 91 583 rows.
+**Say:** LHCb is a detector at CERN's Large Hadron Collider (LHC). Each row is one candidate: a kaon and a pion found together, 91 583 rows. Four numbers are kept for it: `M` the mass, `PT` the momentum across the beam, `TAU` the decay time, `IPCHI2` how far its path passes from the collision point, in uncertainties, squared.
 **If asked:** the mass peaks at 1865 MeV/c², the D⁰; `-100.0` marks a decay time that could not be computed. The record counts 53 948 events: one collision can give more than one pair.
 (~2.5 min)
 -->
@@ -388,7 +388,7 @@ hideInToc: true
 <div class="note-text mt-md">91 583 rows need 17 bits: 2¹⁷ = 131 072.</div>
 
 <!--
-**Say:** counting from 0, n bits hold 0 to 2ⁿ − 1. 2¹⁶ = 65 536 is too few for 91 583 rows, 2¹⁷ = 131 072 is enough; a program counts them in a 32-bit integer. 2⁶⁴ = 18 446 744 073 709 551 616. A binary file or an array fixes the width of each number in advance; that is what makes every row the same size.
+**Say:** counting from 0, n bits hold 0 to 2ⁿ − 1. 2¹⁶ = 65 536 is too few for 91 583 rows, 2¹⁷ = 131 072 is enough; a program counts them in a 32-bit integer. 2⁶⁴ = 18 446 744 073 709 551 616. A binary file or an array (values side by side in memory) fixes the width of each number in advance; that is what makes every row the same size.
 **If asked:** a clock that counts seconds since 1970 in 32 signed bits runs out on 19 January 2038.
 (~1.5 min)
 -->
@@ -650,6 +650,7 @@ No: 0.30000000000000004.
 
 <!--
 **Say:** Python is a programming language. Its 64-bit float keeps 53 binary digits; Python prints this sum as 0.30000000000000004. After the answer: two measured numbers are compared within a tolerance, never for equality.
+**If asked:** 0.1 and 0.2 are both stored a little too large. The sum of the two stored numbers lies exactly halfway between two floats 5.6 × 10⁻¹⁷ apart; the tie rule takes the upper one. 0.3 typed by hand is stored as the lower one.
 (~1 min)
 -->
 
@@ -748,7 +749,8 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_transistor_switch.svg">
 
 <!--
-**Say:** a switch with no moving parts, worked by a voltage: 1 V on the gate lets current flow from source to drain, a 1; 0 V stops it, a 0. Because a voltage works it, one switch can work another.
+**Say:** a switch with no moving parts, worked by a voltage: 1 V on the gate lets current flow from source to drain, its two ends, a 1; 0 V stops it, a 0. Because a voltage works it, one switch can work another.
+**If asked:** how a voltage closes it: the gate is insulated from the silicon, and its electric field draws electrons into a thin layer under it that joins source and drain. At 0 V a little current still leaks. Chips also use the opposite kind, closed at 0 V.
 (~1.5 min)
 -->
 
@@ -856,8 +858,8 @@ class: demo
 **Do:** "16 bits": 297; "run": 340 after 24 ticks.
 **Do:** the 3-billion clock button: 8 ns.
 **Ask:** before the first execute: what will the register show (43)? At 254: what would an 8-bit register show next (297 − 256 = 41)? Before the 3-billion button: how long (24 ticks, 8 ns)?
-**Say:** 340 bytes is the size of rows 1 to 8 of the file. A processor repeats this cycle, at about three billion ticks a second.
-**If asked:** at fetch the program counter, a register holding the address of the next instruction, shows 8, and cell 8 holds the byte `0001 0000`, decoded as "add the number in cell 0". The other clock buttons: 1 tick a second, 24 s; 1000, 24 ms; 1 million, 24 µs.
+**Say:** the program counter is a register holding the address of the next instruction. 340 bytes is the size of rows 1 to 8 of the file. A processor repeats this cycle, at about three billion ticks a second.
+**If asked:** at fetch the program counter shows 8, and cell 8 holds the byte `0001 0000`, decoded as "add the number in cell 0". The other clock buttons: 1 tick a second, 24 s; 1000, 24 ms; 1 million, 24 µs.
 (~4 min)
 -->
 
@@ -880,6 +882,7 @@ hideInToc: true
 <!--
 **Say:** the clock sets the pace: one step of the cycle per tick; in one tick light travels 10 cm. Each core has its own registers and runs its own program. A program written as one list of steps uses one core; the other eleven run other programs.
 **If asked:** Apple publishes no clock rate for the M2 Pro; about 3.5 GHz is quoted elsewhere. 3 GHz is a round number for the arithmetic.
+**If asked:** one step a tick is the toy CPU. A real core overlaps the steps and can finish several instructions in a tick, but waits about 300 ticks for a number that has to come from RAM (100 ns).
 (~2 min)
 -->
 
@@ -1044,6 +1047,7 @@ hideInToc: true
 <!--
 **Say:** back from memory to transistors: the adder of eight columns took 464; these are whole chips. A package holds one piece of silicon (a die) or more; the B200 holds two, about 104 billion each. Four more chips lie between these: the 8086, 80386, Pentium 4 and Core 2 Duo; all nine are in For the Curious.
 **Ask:** how would you draw nine such numbers? (On a logarithmic axis.)
+**If asked:** sources: the 4004, Computer History Museum; the Pentium, Wikipedia, “Transistor count”; the H100, the B200 and the M2 Pro, their makers' pages.
 **If asked:** the counts are of the processor's dies; memory chips in the same package are not counted.
 (~1.5 min)
 -->
@@ -1115,6 +1119,7 @@ class: demo
 
 <!--
 **Do:** opens linear, the picture of the nine counts. Switch the vertical axis to logarithmic: the points glide onto a straight line. Click the 8086 and the Pentium 4: × 1448, 3.2 tenfold steps, 10.5 doublings. Click the 80386 and the Core 2 Duo: × 1058, 3.0 steps, 10.0 doublings, a bracket of nearly the same length; the first one stays in grey beside it. Click the 4004 and the B200: × 90 million, 8.0 steps, 26.4 doublings. Switch on "doubling every 2 years": the dashed line runs through the points.
+**If asked:** through is by eye. Seven of the other eight counts are within a factor 1.6 of the line; the M2 Pro, a laptop chip, is 3.9 times below it.
 **Ask:** before the switch to logarithmic: what shape? Before the doubling line: through the points?
 **Say:** the two short brackets are 22 and 21 years wide and about as high: the same factor in the same time. That is what a straight line on this axis means.
 (~3 min)
@@ -1159,6 +1164,7 @@ hideInToc: true
 <!--
 **Say:** the factors from the 4004 are 17, 35 and 45 million. The rows go the same way: 17 lies between 2⁴ and 2⁵, 35 and 45 between 2⁵ and 2⁶. The B200 is two dies in one package. Ending the line at another of the last three chips changes the answer little: 2.0 to 2.2 years.
 **If asked:** with a calculator the doublings are 26.4, and 24.1, 25.1 and 25.4 for the three rows. 2²⁶ = 67 108 864, 2²⁷ = 134 217 728.
+**If asked:** a straight line fitted to log₂ of all nine counts, each weighted the same, gives 2.07 ± 0.04 years per doubling; the counts scatter around it by a factor of about 1.5.
 (~1 min)
 -->
 
@@ -1236,7 +1242,7 @@ hideInToc: true
 
 <!--
 **Skip if late.**
-**Say:** the same family of chips is used for X-ray imaging in medicine.
+**Say:** 65 nm CMOS is the process that makes the chip, named by a feature size. The same family of chips is used for X-ray imaging in medicine.
 (~0.5 min)
 -->
 
@@ -1277,6 +1283,7 @@ class: demo
 **Ask:** before "in human time": RAM, how long? Before the hard disk and the other computer, and before the tape: how long?
 **Say:** a register read takes about one tick of the clock. In the time and size views each long mark is ten times the one before. No linear axis shows 0.3 ns and two minutes together. Another computer is a link, not a level.
 **If asked:** the 42 ms: `ping cern.ch` from Vilnius, 22 December 2026, four answers 41.9–42.1 ms; the demo prints beside it the least it can be: 1645 km there and as much back, 3290 km ÷ 200 000 km/s in glass = 16 ms, "in human time" 1.7 years. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
+**If asked:** the times are orders of magnitude, not measured on this laptop; RAM, SSD and disk follow the list “Latency Numbers Every Programmer Should Know”.
 (~3 min)
 -->
 
@@ -1486,7 +1493,7 @@ class: live
 <!--
 **Prepared:** Activity Monitor; a terminal in the folder of `D0_KPi.csv`.
 **Live:** open Activity Monitor (Task Manager, Details tab, on Windows). On the CPU tab read "Processes" at the bottom; on the Memory tab sort by Memory and read the five largest. In a terminal in the data folder start `python` and type `masses = [float(r.split(",")[0]) for r in open("D0_KPi.csv").readlines()[1:]]`; find `python` in the list.
-**Say:** a program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
+**Say:** a terminal is the window where commands are typed; the line typed there keeps the first number of every row in a list. A program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
 **Ask:** which process on your laptop holds the most memory now?
 (~2.5 min)
 -->
@@ -1642,7 +1649,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The step is about one ten-millionth of the number, everywhere.</div>
+<div class="note-text mt-md">The step is 0.6 to 1.2 ten-millionths of the number, for powers from −126 to 127.</div>
 
 ---
 hideInToc: true
