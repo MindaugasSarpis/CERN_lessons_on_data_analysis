@@ -307,7 +307,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <AtClipEnd :lead="8"><div class="big low"><b>126.0 and 125.3 GeV</b><span>the Higgs boson's mass from ATLAS and CMS, 2012</span></div></AtClipEnd>
 
-<div v-click class="note-text head">Difference ÷ uncertainty. Higgs boson: 0.7 ÷ 0.85 ≈ 0.8. Proton: 0.035 ÷ 0.007 = 5.</div>
+<div v-click class="note-text head">Difference ÷ uncertainty. Higgs: 0.7 ÷ 0.85 ≈ 0.8. Proton: 0.035 ÷ 0.007 = 5.</div>
 
 <div class="by">CERN / ATLAS</div>
 
