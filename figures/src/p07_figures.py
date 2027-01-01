@@ -192,7 +192,7 @@ MONTHS = _load("p07_month_hist.json")
 def _hist_seasons():
     """The histogram of slide 4 split by month: November to March, May to
     September, and April with October, each from zero, under the outline of
-    all days. The colour carries the month (slides 37 and 63)."""
+    all days. The colour carries the month (slide 37)."""
     left = np.arange(-30, -30 + len(MONTHS["counts"][0]))
     by = np.array(MONTHS["counts"])
     keep = (left >= EDGES[0]) & (left < EDGES[-1])
@@ -214,6 +214,50 @@ def _hist_seasons():
     _t_axis(ax)
     ax.set(ylabel=PER_1, ylim=(0, 2400))
     style.save(fig, "viz_p07_hist_seasons")
+
+
+def _cycle():
+    """Why the dip lies at the mean (slide 63, after its click). Left: the
+    cosine of one year through the values, with the days it spends in the
+    degree at its middle and in the degree at its top. Right: the counts of
+    slide 4 and, as a step line, what the cosine with the scatter of the days
+    about it predicts."""
+    start = dt.date.fromisoformat(SERIES["start"])
+    days = [(start + dt.timedelta(k), t / 10) for k, t in enumerate(SERIES["tenths"]) if t is not None]
+    v = np.array([t for _, t in days])
+    w = np.array([2 * math.pi * (d.timetuple().tm_yday - 1) / 365.25 for d, _ in days])
+    assert len(v) == N
+    a, b = 2 * np.mean((v - MEAN) * np.cos(w)), 2 * np.mean((v - MEAN) * np.sin(w))
+    swing = math.hypot(a, b)
+    miss = float(np.std(v - MEAN - a * np.cos(w) - b * np.sin(w)))
+    assert f"{swing:.2f}" == "13.35" and n(miss, 1) == "4.6"
+    day = np.arange(365.25)
+    curve = MEAN + a * np.cos(2 * math.pi * day / 365.25) + b * np.sin(2 * math.pi * day / 365.25)
+    phi = np.vectorize(lambda z: 0.5 * (1 + math.erf(z / math.sqrt(2))))
+    model = N * np.array([np.mean(phi((r - curve) / miss) - phi((l - curve) / miss))
+                          for l, r in zip(EDGES[:-1], EDGES[1:])])
+    at = {left: model[bin_of(left)] for left in (1, 10, 19)}
+    assert [round(at[k], -1) for k in (1, 10, 19)] == [1350, 1100, 1350], at
+    middle = 365.25 / (math.pi * swing)
+    top = 365.25 * math.acos(1 - 1 / swing) / math.pi
+    assert n(middle, 0) == "9" and n(top, 0) == "45"
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.4, 3.3), width_ratios=(1, 1.55))
+    left.plot(day, curve, color=PICK, lw=1.8, zorder=3)
+    peak = MEAN + swing
+    for lo, colour, text, x, y, va in ((MEAN - 0.5, MARK, f"{n(middle, 0)} days a year\nin this degree", 196, MEAN - 1.2, "top"),
+                                       (peak - 1, PAIRS, f"{n(top, 0)} days a year in this degree", 196, peak + 0.9, "bottom")):
+        left.axhspan(lo, lo + 1, color=colour, alpha=0.4, lw=0, zorder=2)
+        left.text(x, y, text, color=colour, fontsize=ex.TEXT_PT, ha="center", va=va, linespacing=1.15)
+    left.set(xlim=(0, 365), ylim=(-6, 29), xlabel="day of the year", ylabel=T_LABEL)
+    left.set_xticks([0, 100, 200, 300])
+    _hist(right, EDGES, RECORD)
+    right.stairs(model, EDGES, color=PICK, lw=1.8, baseline=None, zorder=5)
+    right.text(-27, 2230, f"{n(N)} days", color=FG, fontsize=ex.TEXT_PT, ha="left", va="top")
+    right.text(-27, 2040, "cosine with the\ndays’ scatter", color=PICK, fontsize=ex.TEXT_PT, ha="left", va="top",
+               linespacing=1.15)
+    _t_axis(right)
+    right.set(ylabel=PER_1, ylim=(0, 2400))
+    style.save(fig, "viz_p07_cycle")
 
 
 # ---- slide 5 -------------------------------------------------------------------------
@@ -906,6 +950,7 @@ FIGURES = {
     "viz_p07_hist_1c": _hist_1c,
     "viz_p07_hist_1c_mean": _hist_1c_mean,
     "viz_p07_hist_seasons": _hist_seasons,
+    "viz_p07_cycle": _cycle,
     "viz_p07_hist_1c_side": lambda: _hist_1c(side=True),
     "viz_p07_series": _series,
     "viz_p07_bin": _bin,

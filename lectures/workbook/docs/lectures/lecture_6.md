@@ -9,7 +9,7 @@ two groups of days: one peak at 1–2 °C (2016 days), one at
 The lecture builds the histogram from its bins; then the parts of a
 figure (an expected count, an error bar on a count, a pull, axes, labels,
 a legend, a logarithmic axis); then which visual channel and which chart
-suit which comparison; then six figures whose marks do not follow their
+suit which comparison; then five figures whose marks do not follow their
 numbers, each beside its honest version.
 
 The slides are schematic: figures, demos, a formula with its numbers. The
@@ -811,10 +811,10 @@ hold the air there.
     is near 10 °C" and two or three guesses of the number of days in the
     bin of the mean (997, 1 in 43). Then click.
 
-    **Time:** the main path is 132.5 minutes by the notes.
+    **Time:** the main path is 134.5 minutes by the notes.
 
     **Skip list, in this order:** slide 44 (Maunga Whau, 3 min), slide 30
-    (label size, 1), slide 61 (the line through the gap, 1.5): 127 min
+    (label size, 1), slide 61 (the line through the gap, 1.5): 129 min
     without them. Slide 25 stays: it shows that the dip is not chance. Anscombe's tables
     (slide 52) stay: they are the check of r. Slide 48 stays: it defines
     the median and the quartiles.

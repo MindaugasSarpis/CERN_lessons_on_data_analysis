@@ -5,9 +5,9 @@ aims: [tool-agnosticism, data-and-files, reproducibility]
 ---
 
 <!--
-**Say:** this lecture draws one column of one file, the daily maximum temperature, and checks each figure against the numbers.
+**Say:** this lecture draws mostly one column of one file, the daily maximum temperature, and checks each figure against the numbers.
 **Before the lecture:** press ▶ once on slide 9, so that the browser's Python is loaded; if there is time, run the student's prompt of slide 34 on the room's own chat tool.
-**If late, skip in this order:** slide 44 (Maunga Whau), 30 (label size), 61 (the line through the gap): 127 min without them.
+**If late, skip in this order:** slide 44 (Maunga Whau), 30 (label size), 61 (the line through the gap): 129 min without them.
 (~1 min)
 -->
 
@@ -58,7 +58,7 @@ clicks: 1
 **Say:** the mean: the 42 439 values added up ÷ 42 439, 10.4 °C. The axes are ready for the days, a bar per degree, as tall as its days.
 **Ask:** sketch the bars on paper, half a minute. Where is the tallest, and how many of the 42 439 days lie in the degree that holds the mean? Hands up for the tallest bar near 10 °C; take two or three guesses of the number.
 **Do:** click: the bars. 997 days, 1 in 43, lie at 10–11 °C, half as many as at 1–2 °C.
-**Ask:** why are there so few days at the mean, and what does the mean leave out? Left open; the closing slide answers it: two kinds of day.
+**Ask:** why are there so few days at the mean? Left open: the lecture asks first whether the dip is real, then which days make the peaks; the closing slide gives the reason.
 **If asked:** 94% of the 2016 days at 1–2 °C are from November to March, 92% of the 1490 at 20–21 °C from May to September.
 (~3 min)
 -->
@@ -75,8 +75,9 @@ class: fill
 <div class="note-text mt-sm">The lowest is −27.0 °C on 31 January 1956, the highest 35.4 °C on 13 July 1959.</div>
 
 <!--
-**Say:** the yearly cycle, more than a hundred times; the white stripe of 1916–1917, with no values; from 2010 the line is broken more and more often: 191 to 304 measured days a year.
-**Ask:** what does this figure show that the histogram does not, and the other way round? The dates, the yearly cycle and the gaps; the histogram shows how many days lie at each value.
+**Say:** up and down, more than a hundred times; the white stripe of 1916–1917, with no values; from 2010 the line is broken more and more often: 191 to 304 measured days a year.
+**Ask:** what does this figure show that the histogram does not, and the other way round? The dates and the gaps; the histogram shows how many days lie at each value.
+**Say:** the dip at the mean could still come from the bins, or from chance. The bin width is changed first, then 1500 days are drawn again and again.
 (~1.5 min)
 -->
 
@@ -279,7 +280,7 @@ class: fill
 <div v-click class="note-text mt-sm">The bin 0–2 °C holds 1857 + 2016 = 3873 days, two bars of the left panel.</div>
 
 <!--
-**Ask:** before the click: the right peak is almost twice as tall. Did the record gain cold days? No: each bar now holds two old bars, 1857 + 2016.
+**Ask:** before the click: the cold peak of the right panel is almost twice as tall as that of the left. Did the record gain cold days? No: each bar now holds two old bars, 1857 + 2016.
 **Say:** the heights of two histograms with different bins cannot be compared.
 (~1.5 min)
 -->
@@ -369,8 +370,8 @@ class: fill
 " />
 
 <!--
-**Say:** step 1: the share of the record in the bin 1–2 °C; step 2: that share of 1500 days. The step line does it for every bin: the count expected in 1500 days that follow the whole record. A prediction can also come from a formula; it is then drawn as a smooth curve.
-**Ask:** 69 counted, 71.3 expected. Would another 1500 days give 69 again? No: the first three repeats give 69, 74 and 69.
+**Say:** step 1: the share of the record in the bin 1–2 °C; step 2: that share of 1500 days. The step line gives this number for every bin. A prediction can also come from a formula; it is then drawn as a smooth curve.
+**Ask:** 69 counted, 71.3 expected. Will every draw of 1500 days hold 69? No: the next slide draws again.
 (~2 min)
 -->
 
@@ -420,8 +421,8 @@ class: fill
 **If asked:** why 136? 136 of 200 is 68%, about two in three: the share an error bar is meant to cover.
 **Ask:** before the second step: the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its scatter 18 times as wide? The second step adds the column: 2.0 and 8.5.
 **Say:** the bin with 18 times as many days has a scatter only 4.25 times as wide. 4.25 is √18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
-**Ask:** would "10% of the count" or "8.4 days for every bin" do as well? No.
-**If asked:** of the 200 draws, within 10% of the expected count: 39, 94, 106, 115 (from 31–32 to 1–2 °C); within 8.4 days: 200, 170, 157, 136; within the root: 142, 136, 142, 136.
+**Ask:** would "10% of the count" do as well as the root? No: it should hold about 136 of the 200 draws in every bin. The root holds 136 to 142; 10% holds 39 at 31–32 °C and 115 at 1–2 °C.
+**If asked:** a fixed bar of 8.4 days holds 200, 170, 157 and 136 draws, from 31–32 to 1–2 °C.
 **If asked:** why the root? One drawn day falls in the bin (1) with share p = 0.0475, or not (0). Its squared distance from p is on average p(1 − p)² + (1 − p)p² = p(1 − p) = 0.0452. Over 1500 separate days the squares add, because the products of two different days average to zero: 1500 × 0.0452 = 67.9, and √67.9 = 8.2. For a small share 1 − p is near 1, and the root of the expected count, 8.4, is left. No day is drawn twice, which takes it to 8.1.
 (~2.5 min)
 -->
@@ -515,7 +516,7 @@ class: demo
 **Do:** "draw again": draw 2, 36 of its 38 bins do; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars, by chance alone.
 **Ask:** in how many of the 200 draws is some bin beyond two bars?
 **Do:** "200 draws": in 157. Of the 7701 bins 309 lie beyond two bars, 1 in 25.
-**Say:** one bin stays within two bars with a chance of 0.96. A draw has 38.5 such bins on average, and 0.96 to the power 38.5 is 0.21: about 158 of 200 draws have one beyond.
+**Say:** 7392 of the 7701 bins stay within two bars, a chance of 0.96 for one bin. A draw has 38.5 such bins on average, and 0.96 to the power 38.5 is 0.21: about 158 of 200 draws have one beyond.
 **Do:** "1900–1915 only": the expected counts from those 16 years (mean 9.0 °C against 10.4 °C). Now 1454 bins lie beyond two bars, in every one of the 200 draws.
 **Say:** with a wrong prediction neighbouring bins miss to the same side: draw 1 is low in every bin from −1 to 3 °C and high around 20 °C.
 **If asked:** "1 °C warmer", the record moved up by 1 °C: 966 bins, in 197 draws.
@@ -630,7 +631,7 @@ class: demo
 
 # Counts from 1 to 2016 on a Logarithmic **Axis**
 
-<div class="note-text">Each mark is ten times the one below: 1, 10, 100, 1000 days.</div>
+<div class="note-text">On the logarithmic axis each mark is ten times the one below: 1, 10, 100, 1000 days.</div>
 
 <LogAxes src="p07_log" x="middle" y="days" labels="names" x-label="daily maximum (°C)" y-label="days" log-axes="y" mode="line" ruler bins="25–26 °C,28–29 °C,31–32 °C,34–35 °C" class="fig-fill mt-sm" />
 
@@ -715,8 +716,8 @@ clicks: 1
 **Say:** back to the Vilnius file: the histogram of its daily maxima, now asked of a machine.
 **Prepared:** the three runs of 21 December 2026 are on the slide; a fresh run on the room's tool, if made before the lecture, replaces the machine row.
 **Say:** the sentence as a student types it, the file given, three new sessions. All three divided by 10, found two peaks and drew the mean or the median, the middle of the sorted values, in the dip. A distribution is how many values lie where.
+**Ask:** before the click: the machine gives three counts of days from one file. What in the file decides which is right? The flags: run 2 left out the 280 flagged values and agrees with the hand count.
 **Do:** click: the first run's figure, as its code drew it: bins of 2 °C, 42 717 values.
-**Ask:** three counts of days from one file. Which is right, and how would you know? Run 2, which left out the 280 flagged values.
 (~4 min)
 -->
 
@@ -778,6 +779,7 @@ clicks: 1
 **Say:** a visual channel is a property of a mark that shows a value: position, length, angle, area, colour, shape, line width.
 **Ask:** which channel could add the month to the histogram, and where would April lie? Colour; take a guess for April.
 **Do:** click: the same days, coloured by month. November to March make the cold peak, May to September the warm one. April and October lie under the dip, where they give 576 of the 997 days at 10–11 °C. The thin outline is all days.
+**Say:** so there are two kinds of day, and the mean lies between them. Why the days thin out there is still open.
 (~2.5 min)
 -->
 
@@ -801,7 +803,7 @@ hideInToc: true
 <div class="note-text mt-sm">W. S. Cleveland, R. McGill, J. Am. Stat. Assoc. 79 (1984) 531</div>
 
 <!--
-**Say:** Cleveland and McGill had people judge values from position, length and angle; the rest of the order is their hypothesis, from reasoning and earlier experiments, and shading comes last in it. A scatter plot draws each row as a dot at its two values; a heatmap shows a value as the colour of a grid cell. The most important column goes on the best channel still free.
+**Say:** Cleveland and McGill had people judge values from position, length and angle; the rest of the order is their hypothesis, from reasoning and earlier experiments, and shading comes last in it. A scatter plot draws each row as a dot at its two values; a heatmap shows a value as the colour of a grid cell. The most important column goes on the best channel still free. A bar is read in two ways: its end as a position against the axis, and its length against the other bars. On an axis that starts above zero the position stays right and the length is wrong.
 **If asked:** their full order after angle: 4 area, 5 volume and curvature, 6 shading and colour saturation. Colour as hue (red, green, blue) is not in their list: it names groups and has no order. In their experiments position was judged 1.4 to 2.5 times as accurately as length, and 1.96 times as accurately as angle.
 (~2 min)
 -->
@@ -907,7 +909,7 @@ class: demo
 **Ask:** in which palette did the readings miss by more? Compare the two rows on the board. Expected: the rainbow.
 **Say:** from about 1 to 16 °C the rainbow keeps one lightness and changes only its hue: nothing in a green says which is the warmer, and its sharp edges are in the palette, not in the weeks. In viridis and greys the lighter colour is the warmer at every value; the diverging palette marks 0 °C.
 **If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap picks any week; "show the value" reads it. The hatched weeks are empty: 12 in 1941, 30 in 1944, the last 4 of 2002.
-(~3 min)
+(~4 min)
 -->
 
 ---
@@ -968,7 +970,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** what is compared decides the chart; the last column is the record's own case of each. A box plot draws the median and the middle half of the values. A heatmap, not in the table, shows a value on a grid of two columns.
+**Say:** what is compared decides the chart. The two peaks came from the second row, a histogram; would a box plot have shown them? Three slides on, all three are side by side. The last column is the record's own case of each. A box plot draws the median and the middle half of the values. A heatmap, not in the table, shows a value on a grid of two columns.
 (~1.5 min)
 -->
 
@@ -1135,7 +1137,7 @@ clicks: 1
 
 <!--
 **Say:** a scatter plot gives two columns a position each; the dashed lines mark the two means. Today's maximum against yesterday's: 1356 of 1449 days lie on the same side of both means, warm after warm or cold after cold; 93 do not. Snow depth against the maximum, in winter: 1483 of 2399 days lie on opposite sides.
-**Do:** click: r. It is one number for how near the points lie to a straight line: 0.96, 0.92, 0.09, −0.26. Mostly same side, near +1; even, near 0; mostly opposite, below 0.
+**Do:** click: r. It is one number for how near the points lie to a straight line: 0.96, 0.92, 0.09, −0.26. Where most points lie on the same side, r is near +1; where the two counts are about even, near 0; where most lie on opposite sides, below 0.
 **Ask:** which panel would let you predict tomorrow? The first: yesterday's maximum against today's, r = 0.96.
 **If asked:** r is more than this count: it also weighs how far each point lies from the two means. Panels 1–3: the days of the 1500 drawn that have both values; panel 4: 2399 days of December to February with a snow depth.
 **If asked:** most of the 0.96 is the season. With the usual temperature of each calendar day taken off, r is 0.78 (41 246 pairs). A straight line from yesterday's maximum misses today's by about 3.0 °C; without it the scatter is 10.5 °C.
@@ -1367,10 +1369,10 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">2015 shows 8 ice days, but only 239 of its 365 days were measured.</div>
+<div v-click="1" class="note-text mt-sm">2015 shows 8 ice days, but only 239 of its 365 days were measured.</div>
 
 <!--
-**Ask:** did the ice days fall from 53 to 8 in six years? No: from 2010 many winter days are missing; only the filled bars compare.
+**Ask:** before the click: did the ice days fall from 53 to 8 in six years? No: from 2010 many winter days are missing; only the filled bars compare.
 **Say:** of its January, February and December, 41 of 90 days were measured. From 2010 the file has an empty field on many winter days, and a day without a value cannot be an ice day. The honest figure shows which bars can be compared: the filled ones. The last bar is 2025, to 24 August.
 (~1.5 min)
 -->
@@ -1380,13 +1382,13 @@ hideInToc: true
 class: fill
 ---
 
-# A Line Drawn Through 36 Days Without a **Value**
+# June to October 2022 as a **Line**
 
 <div class="grid-2 gap-md mt-sm fig-fill">
 
 <div>
 
-## Misleading: joined across the gap
+## Every value joined to the next
 
 <img class="fig fig-fill" src="/figures/viz_p07_gap_bad.svg">
 
@@ -1394,7 +1396,7 @@ class: fill
 
 <div v-click="1">
 
-## Honest: the gap left open
+## The gap left open
 
 <img class="fig fig-fill" src="/figures/viz_p07_gap_good.svg">
 
@@ -1402,7 +1404,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">29 August 2022 had 28.1 °C and 5 October 14.2 °C. Nothing was measured in between.</div>
+<div v-click="1" class="note-text mt-sm">29 August 2022 had 28.1 °C and 5 October 14.2 °C. Nothing was measured in between.</div>
 
 <!--
 **Skip if late.**
@@ -1444,19 +1446,19 @@ clicks: 1
 # The Mean of 10.4 °C on the Two-Peaked **Histogram**
 
 <img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c.svg">
-<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_seasons.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_cycle.svg">
 
 <div v-if="$clicks === 0" class="note-text mt-sm">997 days at the mean, 2016 and 1490 at the peaks.</div>
-<div v-if="$clicks === 1" class="note-text mt-sm">November to March: 94% at 1–2 °C. May to September: 92% at 20–21 °C.</div>
+<div v-if="$clicks === 1" class="note-text mt-sm">The cosine with its scatter: 1100 days at the mean, 1350 at each peak.</div>
 
 <!--
-**Say:** the opening asked why so few days lie at the mean. The mean leaves out that there are two kinds of day, with about half as many days per degree between them.
-**Do:** click: the months. The cold peak is November to March, the warm one May to September.
-**Say:** why the dip lies at the mean: the temperature swings once a year about its mean, like a pendulum, and passes the middle fastest. A cosine with a swing of 13.35 °C each way, and the days scattered by 4.6 °C about it, gives about 1100 days at 10–11 °C and 1350 at each peak. Counted: 997, 2016 and 1490.
-**Say:** the figure shows it because each choice was made on a number: the 42 439 values with the flagged left out, bins of 1 °C, ten steps of the file, and the axis from zero.
-**If asked:** the cosine alone spends 1 ÷ (π × 13.35) = 2.4% of the year in the degree at its middle, 1012 days of 42 439, and 12% in the degree at each turning point; the scatter spreads those into two broad peaks. The record has more days at 1–2 °C than the model, probably because melting snow and ice hold the air near 0 °C.
+**Say:** the opening left open why so few days lie at the mean. The dip is not made by the bins and not by chance; cold months and warm months make the peaks.
+**Ask:** before the click: where in its swing does a pendulum spend the least time? In the middle, where it is fastest; the most at its turning points.
+**Do:** click. Left: the temperature swings once a year about its mean, drawn as a cosine, 13.35 °C each way. It passes the degree at the middle twice, 9 days a year in all, and stays 45 days in the degree at the top. Right: each day scattered by 4.6 °C about the cosine gives two broad peaks with a dip at the mean: about 1100 days there and 1350 at each peak. Counted: 997, 2016 and 1490.
+**Say:** that is what the mean leaves out: it names the degree the year passes fastest. The figure shows it because each choice was made on a number: the 42 439 values with the flagged left out, bins of 1 °C, ten steps of the file, the axis from zero.
+**If asked:** the cosine alone spends 1 ÷ (π × 13.35) = 2.4% of the year in the degree at its middle, 1012 days of 42 439, and 12% in the degree at each turning point; the scatter spreads those into two broad peaks. The cosine is the best one of period a year through all values. The record has more days at 1–2 °C than the model, probably because melting snow and ice hold the air near 0 °C.
 **Say:** the next lecture describes such a histogram, two peaks with a mean between them, by numbers.
-(~3 min)
+(~4 min)
 -->
 
 ---

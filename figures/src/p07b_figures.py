@@ -738,7 +738,7 @@ def _ice_all_good():
     _ice_all(True, "viz_p07_ice_all_good")
 
 
-# ---- "A Line Drawn Through 36 Days Without a Value" --------------------------------------
+# ---- "June to October 2022 as a Line" --------------------------------------
 
 def _gap(honest, name):
     first = date.fromisoformat(SER["gap2022"]["start"])
