@@ -1,0 +1,8 @@
+{
+  "about": "Darker-blue candidate C for the 2027 course, asked by the owner on 1 January 2027: 5.5 : 1 on the slide ground. The fourth series colour takes the former accent, because every darker blue is too close to the violet for protan readers.",
+  "extends": "course-2027",
+  "colours": {
+    "accent": "#3786f6",
+    "c4": "#7dd3fc"
+  }
+}

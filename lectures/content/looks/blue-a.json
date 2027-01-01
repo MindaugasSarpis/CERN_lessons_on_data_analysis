@@ -1,0 +1,8 @@
+{
+  "about": "Darker-blue candidate A for the 2027 course, asked by the owner on 1 January 2027: mid blue, 7.9 : 1 on the slide ground. Too close to the fifth series colour and to the code colour of functions; both would have to move. The fourth series colour takes the former accent, because every darker blue is too close to the violet for protan readers.",
+  "extends": "course-2027",
+  "colours": {
+    "accent": "#59aaf8",
+    "c4": "#7dd3fc"
+  }
+}
