@@ -41,13 +41,13 @@ families=$("$PY" -c "import sys; sys.path.insert(0, 'figures/src'); import build
 "$PY" figures/src/build.py --only "$families,hardware" > /tmp/roll-accent-figures.txt 2>&1 || { tail -20 /tmp/roll-accent-figures.txt >&2; echo "roll-accent: the figure build failed; see /tmp/roll-accent-figures.txt. The tree holds the new tokens and part of the figures: git checkout -- . puts it back." >&2; exit 1; }
 tail -1 /tmp/roll-accent-figures.txt
 # of the 2026 family only the figure a 2027 deck shows is kept
-git status --porcelain -- "$FIG" | awk '{print $2}' | grep '/viz_hardware_' | grep -v '/viz_hardware_fpga\.svg$' | xargs -r git checkout -q --
+{ git status --porcelain -- "$FIG" | awk '{print $2}' | grep '/viz_hardware_' | grep -v '/viz_hardware_fpga\.svg$' || true; } | xargs -r git checkout -q --
 
 changed=$(git status --porcelain -- "$FIG" | wc -l)
 echo "figures changed: $changed"
 echo "2027 figures that hold $old (expected only if a series colour now has that value):"
-grep -li -- "$old" "$FIG"/viz_p[0-9]*_*.svg 2>/dev/null | wc -l
+{ grep -li -- "$old" "$FIG"/viz_p[0-9]*_*.svg 2>/dev/null || true; } | wc -l
 echo "bitmaps inside the changed figures (must be 0):"
-git status --porcelain -- "$FIG" | awk '{print $2}' | xargs -r grep -l '<image' 2>/dev/null | wc -l
+{ git status --porcelain -- "$FIG" | awk '{print $2}' | xargs -r grep -l '<image' 2>/dev/null || true; } | wc -l
 echo
 echo "Next: look at the figures (git diff --stat), then the gates of docs/superpowers/specs/2027-darker-blue/rollout.md."
