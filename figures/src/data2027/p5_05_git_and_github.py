@@ -24,7 +24,7 @@ What it does, in order:
    commit in the story.
 4. Makes commit f89c96f again in a scratch repository with June, the author
    and the message varied (3 x 2 x 2 ids, each Git's and each checked against
-   SHA-1 of the commit's text), for CommitId.
+   SHA-1 of the commit's text), and the commit after it, 2e63716, on each, for CommitId.
 5. Writes lectures/content/data2027/p5.json (name -> value, unit, how,
    source, quote, brief), the demos' files beside it (p5_practice_repo,
    p5_root_pr_graph, p5_diff_table, p5_agent_diff, p5_commit_id,
@@ -1123,7 +1123,7 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     return {"ids": ids, "full": full_ids, "out": out, "places": places, "commits": commits, "push_order": order, "merges": merges}
 
 
-def commit_ids(table: str, git_bin: str, parent_full: str) -> dict:
+def commit_ids(table: str, git_bin: str, parent_full: str, child_full: str) -> dict:
     """What the id of commit f89c96f is a checksum of: the commit made again, in a scratch repository, with
     June as three values, two authors and minutes, two messages (3 x 2 x 2). Every id is made by Git
     (git commit-tree) and compared with SHA-1 of the commit's text computed here; the unchanged combination
@@ -1193,6 +1193,22 @@ def commit_ids(table: str, git_bin: str, parent_full: str) -> dict:
                     if cid != hashlib.sha1(b"commit %d\0" % len(body) + body).hexdigest():
                         raise RuntimeError(f"commit {j}-{w}-{m}: Git's id is not SHA-1 of the commit's text")
                     ids[f"{j}-{w}-{m}"] = cid
+        # the commit after it, 2e63716, made again on each variant: its snapshot holds the same table,
+        # and its text names the variant's id as the parent
+        (P / "README.md").write_text(README + "\n## Result\n\nMean of 2024: 424.60 ppm (12 months).\n", encoding="utf-8")
+        g("add", "README.md")
+        nxt = {"message": "Give the mean of 2024 in the README", "name": who_when[0][0], "time": "10:20", "ids": {}}
+        for j, r in enumerate(rows):
+            raw.write_text(table.replace(row, r["row"]), encoding="utf-8")
+            g("add", "data/raw/co2_2024.csv")
+            tree = g("write-tree")
+            for key, cid in ids.items():
+                if key.startswith(f"{j}-"):
+                    nxt["ids"][key] = g("commit-tree", tree, "-p", cid, "-m", nxt["message"],
+                                        person=(*who_when[0][:2], nxt["time"]))
+        nxt["commit"], nxt["id"] = child_full[:7], nxt["ids"]["0-0-0"]
+        if nxt["id"] != child_full:
+            raise RuntimeError(f"the unchanged next commit is {nxt['id']}, not {child_full}")
         if ids["0-0-0"] != expect:
             raise RuntimeError(f"the unchanged commit is {ids['0-0-0']}, not {expect}")
     finally:
@@ -1202,7 +1218,7 @@ def commit_ids(table: str, git_bin: str, parent_full: str) -> dict:
                          "line": table.splitlines().index(row) + 1},
             "june": rows,
             "who_when": [dict(zip(("name", "mail", "time"), p)) for p in who_when],
-            "why": why, "ids": ids}
+            "why": why, "ids": ids, "next": nxt}
 
 
 def practice_numbers(table: str):
@@ -1650,7 +1666,7 @@ def main():
     y2038()
     table, alt_table = noaa_numbers(paths["co2_mm_mlo"])
     r1 = practice_numbers(table)
-    cids = commit_ids(table, GIT, r1["full"]["aad8806"])
+    cids = commit_ids(table, GIT, r1["full"]["aad8806"], r1["full"]["2e63716"])
     if cids["id"] != r1["full"]["f89c96f"] or cids["june"][0]["blob"] != r1["out"]["hash_object"].strip():
         PROBLEMS.append("the scratch commit of p5_commit_id.json is not the replay's f89c96f")
     put("commit_id.ids", cids["ids"], "SHA-1", "git commit-tree in a scratch repository after aad8806: June "

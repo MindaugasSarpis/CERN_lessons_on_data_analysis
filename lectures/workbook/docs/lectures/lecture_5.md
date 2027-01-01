@@ -167,7 +167,8 @@ commit's id follows: `f89c96fc…` becomes `d5e09d09…` with `426,90`, 36 of
 40 × 15 ÷ 16 = 37.5 digits change whatever the edit: the count does not
 show how large the edit was. A commit's content names its parent's id, so
 an alteration of an old commit changes its id, that of the commit after
-it, and so on up to the newest. The same commit has the same id on every
+it, and so on up to the newest: made again on the variant with `426,90`,
+the next commit is `e4026101…` in place of `2e63716c…`. The same commit has the same id on every
 copy of the repository.
 
 Each commit names its parent, so the commits form a line: `aad8806`, the
@@ -195,7 +196,7 @@ pushes and pulls.
 ### Undoing (slides 27–34)
 
 An edit that was never committed is taken back with `git restore FILE`;
-Git has no copy of it, so it is gone for good: read `git diff` first.
+when it was never staged either, Git has no copy of it and it is gone for good: read `git diff` first.
 `git restore --staged FILE` unstages a file and keeps the edit. A commit is
 taken back with `git revert ID`, which adds a new commit with the opposite
 change; nothing leaves the history, so it is safe for a commit already

@@ -8,8 +8,10 @@
   Props
     src     the data file: { commit, id, parent, snapshot: { files, lines,
             file, line }, june: [{ value, row, blob, bytes, prints }],
-            who_when: [{ name, time }], why: [text], ids: { "j-w-m": id } },
-            every id made by Git for that combination of the three rows
+            who_when: [{ name, time }], why: [text], ids: { "j-w-m": id },
+            next: { commit, id, name, time, message, ids: { "j-w-m": id } } },
+            every id made by Git for that combination of the three rows;
+            `next` is the commit after it, made again on each (left out: not drawn)
     syncId  a suffix for a second copy on one slide
 
   Controls: the value of June in the table (the first is the committed one),
@@ -26,6 +28,8 @@
     June 429,61: file 28bc8988…, commit 6c27d4f3af…, 38 of 40, "12 424.83", 194 bytes
     who, when (Tomas, 10:11): 64fb60e3…, 38 of 40; with why ("update"): 3c2b5f11…, 37
     why alone: 5bc6eec2…, 36 of 40; June 429,61 with both: a66149b1…, 38 of 40
+    the next commit, 2e63716 as committed: June 426,90: e4026101…, 36 of 40; who, when:
+      4e9b11bf…, 34; why: 8e02ccf0…, 36 (the data script makes 2e63716 itself on f89c96f)
 -->
 <script setup>
 import { computed } from 'vue'
@@ -51,8 +55,13 @@ const june = computed(() => data.value.june[state.june] ?? data.value.june[0])
 const who = computed(() => data.value.who_when[state.who] ?? data.value.who_when[0])
 const why = computed(() => data.value.why[state.why] ?? data.value.why[0])
 const id = computed(() => data.value.ids[`${state.june}-${state.who}-${state.why}`] ?? '')
-const digits = computed(() => [...id.value].map((ch, i) => ({ ch, differs: ch !== data.value.id[i] })))
-const differing = computed(() => digits.value.filter((d) => d.differs).length)
+const against = (hex, was) => [...hex].map((ch, i) => ({ ch, differs: ch !== was[i] }))
+const count = (ds) => ds.filter((d) => d.differs).length
+const digits = computed(() => against(id.value, data.value.id))
+const differing = computed(() => count(digits.value))
+// the commit after it: its text names this commit's id as the parent
+const next = computed(() => data.value.next ?? null)
+const nextDigits = computed(() => (next.value ? against(next.value.ids[`${state.june}-${state.who}-${state.why}`] ?? '', next.value.id) : []))
 const short = (hex) => `${hex.slice(0, 8)}…`
 
 const juneButtons = computed(() => data.value.june.map((j) => ({ id: j.value, label: j.value })))
@@ -63,6 +72,7 @@ function toggle(t) { state[t] = state[t] ? 0 : 1 }
 
 const rows = computed(() => [
   { label: 'digits that differ', value: `${fmt(differing.value)} of ${fmt(id.value.length)}`, tone: differing.value ? 'gd-c1' : '' },
+  ...(next.value ? [{ label: 'in the next commit’s id', value: `${fmt(count(nextDigits.value))} of ${fmt(nextDigits.value.length)}`, tone: count(nextDigits.value) ? 'gd-c1' : '' }] : []),
   { label: 'the script prints', value: june.value.prints, mono: true },
   { label: 'the table', value: plural(june.value.bytes, 'byte') },
 ])
@@ -97,6 +107,12 @@ const rows = computed(() => [
             <div class="gd-mono ci-id ci-id-was">{{ data.id }}</div>
             <div class="ci-label">commit id of these four rows</div>
             <div class="gd-mono ci-id"><span v-for="(d, i) in digits" :key="i" :class="d.differs ? 'ci-differs' : 'ci-same'">{{ d.ch }}</span></div>
+            <template v-if="next">
+              <div class="ci-label">parent in the next commit</div>
+              <div class="gd-mono ci-id"><span v-for="(d, i) in digits.slice(0, 7)" :key="i" :class="d.differs ? 'ci-differs' : 'ci-same'">{{ d.ch }}</span></div>
+              <div class="ci-label">id of the next commit, {{ next.time }}</div>
+              <div class="gd-mono ci-id"><span v-for="(d, i) in nextDigits" :key="i" :class="d.differs ? 'ci-differs' : 'ci-same'">{{ d.ch }}</span></div>
+            </template>
           </div>
         </div>
       </div>

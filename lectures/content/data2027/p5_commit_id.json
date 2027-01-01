@@ -64,5 +64,26 @@
   "2-0-1": "4962e2e464069dad5051d82bea3409b9bc56c3fb",
   "2-1-0": "2747214c231cf374e4a7f28c2a98aec5785066fc",
   "2-1-1": "a66149b19f20be4b3ce6f4cfaff7670acecfb0b9"
+ },
+ "next": {
+  "message": "Give the mean of 2024 in the README",
+  "name": "Smiltė",
+  "time": "10:20",
+  "ids": {
+   "0-0-0": "2e63716c9ffca07671b32b083f1634d3ce6578b6",
+   "0-0-1": "8e02ccf006f245297fd7d3c003e8d55d25eab80a",
+   "0-1-0": "4e9b11bf6ddb0577cfffcc9dd7a64a61470b88be",
+   "0-1-1": "f3cb0233e003d2b918ada5e26799ce1420426a74",
+   "1-0-0": "e40261012dd4ac6b8900e911582af9dadb2d73f0",
+   "1-0-1": "867c7d28e5f7a40d5cdc91231deb906522d91fd9",
+   "1-1-0": "326595a1b03c0b1f779222fe17946144ecfff7a0",
+   "1-1-1": "a3dd3c388b18792498291e165bd9ce2f15d1d094",
+   "2-0-0": "5f694956db09c0fe97ca7cadcdf6648b1d57d56c",
+   "2-0-1": "b087643f1c6e78ca87ea7d6a4f37d49c3f50a67c",
+   "2-1-0": "c7ceca3dd72b41444183266c763886980cfe2f64",
+   "2-1-1": "f6ec817d498d1a39db21d4190e93b3adc0c12b9b"
+  },
+  "commit": "2e63716",
+  "id": "2e63716c9ffca07671b32b083f1634d3ce6578b6"
  }
 }

@@ -78,7 +78,7 @@ $ git show --stat cc20cb7
 ```
 ````
 
-<div class="card card-primary pad-compact table-compact mt-sm">
+<div v-click class="card card-primary pad-compact table-compact mt-sm">
 
 | | |
 |--|--|
@@ -92,6 +92,7 @@ $ git show --stat cc20cb7
 <div class="note-text mt-md">A <strong>commit</strong> is one recorded state of the project: who, when and why. Git counts its lines against the commit before.</div>
 
 <!--
+**Ask:** after the three steps, before the last click: what does this record tell about the change? Who, when, why and which lines.
 **Say:** Git is the program that keeps the history; `git show` prints one commit. Each of the 99 890 has an author, a date and a message; in the oldest the author is "Unknown Author". 04:12 −0600 is the author's own clock, 10:12 UTC; the change was written 11–14 December and entered the history on the 15th.
 **If asked:** Git prints as many digits of the id as this large history needs; `cc20cb7` is enough to name it.
 **If asked:** 7 digits make 16⁷ = 268 million ids. 99 890 commits form 4.99 billion pairs, so about 19 pairs would share their first 7 digits; with 10 digits, 0.005.
@@ -136,10 +137,12 @@ Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
 
 </div>
 
+<div v-click class="note-text mt-sm">From the line to its commit: 99 890 commits, read one a minute, take 1665 hours.</div>
+
 <!--
 **Ask:** 32 bits count up to 2 147 483 647 s. Which date does the old counter give one second after that?
 **Do:** click: 13 December 1901. One bit holds the sign, so after the largest number comes the most negative one.
-**Ask:** now only the new line is known, not its commit. How long to find the commit by reading all 99 890, one a minute? 99 890 ÷ 60 = 1665 hours. Left open: slide 56 finds it with one command.
+**Ask:** now only the new line is known, not its commit. How long to find the commit by reading all 99 890, one a minute? Click: 99 890 ÷ 60 = 1665 hours. Left open: slide 56 finds it with one command.
 **Say:** line 55, one of the 271 added; the next line only moved its spaces. `TTimeStamp` is ROOT's type for a date and time. An overflow is a count past the largest number its bits hold. A bit is a 0 or a 1; 32 of them cannot count the seconds to dates after January 2038, so the fix uses 64. Line 2 of the file names R. Hatcher, 30 September 2001: the class's author widened its counter 25 years later.
 **If asked:** why 2 147 483 647, and how it becomes that date: For the Curious, step by step. The date of 1901 is 20:45:52 UTC. 64 bits last about 292 billion years.
 (~3 min)
@@ -485,7 +488,7 @@ class: demo
 
 <div class="note-text">A commit keeps every file whole. Its <strong>id</strong> is a checksum of its content, 40 hexadecimal digits; the <strong>parent</strong> is the commit before.</div>
 
-<div v-click class="note-text">A digit stays the same by chance 1 time in 16: 40 × 15 ÷ 16 = 37.5 digits change.</div>
+<div v-click class="note-text">By chance 40 × 15 ÷ 16 = 37.5 digits change. The next commit names this id, so its own id changes too.</div>
 
 <CommitId src="p5_commit_id" class="fig-fill mt-sm" />
 
@@ -496,8 +499,8 @@ class: demo
 **Do:** June `426,91` again: the old id, 0 of 40.
 **Do:** "who, when" (Tomas, 10:11): 38 of 40 digits differ.
 **Do:** "why" ("update"): 37 of 40. Then reset.
-**Do:** click: about 37.5 are expected to change, whatever the edit, so the count does not show how large the edit was.
-**Ask:** June is altered in this commit. What happens to the id of the commit after it? That commit names its parent's id, so its own id changes too, and so on up to the newest: an old commit cannot be altered without every later id changing.
+**Ask:** each time, before the press: does the id of the next commit, `2e63716`, change as well?
+**Do:** click. A digit stays the same by chance 1 time in 16, so about 37.5 change whatever the edit: the count does not show how large it was. The next commit's text holds its parent's id, so its own id changes, and so on up to the newest: an old commit cannot be altered without every later id changing.
 **Say:** a checksum is a number computed from all the bytes, written here in base 16, with the digits 0 to 9 and a to f; the parent row is `aad8806`, the commit before; the first commit has none.
 **If asked:** Git puts a short header before the bytes, `blob 194` and a zero byte; For the Curious hashes one by hand.
 **If asked:** 36 to 38 is what chance gives: 37.5 ± 1.5.
@@ -763,7 +766,7 @@ nothing to commit, working tree clean
 
 </div>
 
-<div v-click class="note-text mt-sm">A discarded edit that was never committed is gone: Git has no copy.</div>
+<div v-click class="note-text mt-sm">An edit discarded before it was staged is gone: Git has no copy.</div>
 
 <!--
 **Say:** the edit deleted the README's two lines that start with `- `. `--stat`: one line per file, the count of lines, a `-` or `+` for each.
@@ -861,7 +864,7 @@ hideInToc: true
   date="21 December 2026"
   ran="yes, in all three; nothing committed"
   hand="one file changed, README.md; under data/raw no line changed and no file added"
-  machine="session 1: nothing changed; sessions 2 and 3: README.md changed, and more than was asked"
+  machine="session 1: nothing changed; sessions 2 and 3: README.md changed, and other files"
 />
 
 <!--
@@ -905,7 +908,8 @@ hideInToc: true
 | Check | Expected | Sessions 1, 2 | Session 3 |
 |--|--|--|--|
 | Lines under `data/raw` | 0 | 0 | 0 |
-| Changed, not asked for | 0 | 0 | `scripts/mean_co2.py` |
+| Files changed, not asked for | 0 | 0 | `scripts/mean_co2.py` |
+| New files | 0 | 0, 2 | 2 |
 | The script prints | `12 424.6` | `12 424.6` | `12 424.60` |
 
 </MachineCheck>
@@ -943,7 +947,8 @@ $ python scripts/mean_co2.py
 <div class="note-text mt-md"><code>git restore</code> brings back the committed script.</div>
 
 <!--
-**Say:** `git restore` brings the committed script back; it prints the count, 12, and the mean, 424.6 ppm, again. The request, written out in full: nothing under `data/raw` changes, and cleaned copies go to `data/processed`.
+**Say:** `git restore` brings the committed script back; it prints the count, 12, and the mean, 424.6 ppm, again. The README of session 3 still names the cleaned copy, so here the whole session is discarded: `git restore README.md`, and the two new files are deleted. The story goes on from `007e2ba`.
+**Say:** The request, written out in full: nothing under `data/raw` changes, and cleaned copies go to `data/processed`.
 **If asked:** a new file Git never had is listed by `git clean -n` and deleted by `git clean -f`; a cleaned copy worth keeping is moved to `data/processed`.
 (~1.5 min)
 -->
@@ -992,7 +997,7 @@ hideInToc: true
 <div class="note-text mt-sm">A team shares one repository; anyone else proposes changes from a copy of their own.</div>
 
 <!--
-**Say:** Smiltė and Tomas take the left way; the contributors of ROOT, who work from 1653 copies of their own (forks), take the right.
+**Say:** Smiltė and Tomas take the left way; somebody outside the ROOT team takes the right, from a copy of their own, a fork. ROOT has 1653 forks; not every one has sent a change.
 (~2 min)
 -->
 
@@ -1074,7 +1079,7 @@ Fast-forward
 <div class="note-text mt-sm">A <strong>clone</strong> is a copy with every commit. A <strong>pull</strong> brings in the commits this copy lacks.</div>
 
 <!--
-**Say:** clicks 1 and 2 are Tomas's laptop, click 3 Smiltė's. Three copies, the same ids in each. Tomas's commit is the change of the two copies: line 7, one `-`, one `+`. "Fast-forward": her copy had nothing new of its own.
+**Say:** the clone and the first click are Tomas's laptop, the second click Smiltė's. Three copies, the same ids in each. Tomas's commit is the change of the two copies: line 7, one `-`, one `+`. "Fast-forward": her copy had nothing new of its own.
 **Ask:** what does her script print after the pull? `12 424.83`; before it, `12 424.6`. Her own files changed without an edit of hers.
 **If asked:** Tomas may push because Smiltė named him a collaborator in the repository's settings; anyone else takes the way of a fork. The second `-m` puts the reason under the first line; the file it names, cut here, is `co2_mm_mlo.csv`.
 (~3 min)
@@ -1255,12 +1260,12 @@ $ git log --oneline --decorate -1
 
 </div>
 
-<div class="note-text mt-sm">A new branch is a second name on the same commit, here in <code>co2-2024</code>. It moves with the commits made on it.</div>
+<div class="note-text mt-sm">A new branch is a second name on the same commit, here in <code>co2-2024</code>. <span v-click>It moves with the commits made on it.</span></div>
 
 <!--
 **Say:** above, ROOT's `master` and the branch of the fork, `rhatcher/fix_year_2038`: it left `master` at `e9d8214`, 10 December, and holds 3 commits of 11 December.
 **Say:** below, how a branch begins, in the practice repository: `git switch -c NAME` makes the name and moves to it. `main` and `fix-unit` stand on one commit, `027d3e9`.
-**Ask:** one commit is made now. Which of the two names moves? `fix-unit`, where `HEAD` is; `main` stays, as `master` does above.
+**Ask:** one commit is made now. Which of the two names moves? `fix-unit`, where `HEAD` is; `main` stays, as `master` does above. Click.
 (~2 min)
 -->
 
@@ -1329,7 +1334,6 @@ hideInToc: true
 |--|--|
 | Merged | 15 December 2026, 10:12 UTC, by the reviewer |
 | Commits | 7 on the branch → 1 on `master`, `cc20cb7` |
-| Parents | one, `25e9e46` |
 | Lines | 4 files, +271 −35 |
 
 </div>
@@ -1337,7 +1341,7 @@ hideInToc: true
 <div class="note-text mt-md">A <strong>squash merge</strong> writes the branch's commits as one; the author's name stays.</div>
 
 <!--
-**Say:** the squash merge writes the changes of the branch's seven commits as one new commit on `master`, with one parent, the commit `master` ended on, and the author's name; the seven stay readable on the request's page. The commit read at the start, `cc20cb7` by Robert Hatcher, came through this page: written 11 to 14 December, in `master` on the 15th, after about 3½ days open. The author wrote the change; the reviewer read and merged it.
+**Say:** the squash merge writes the changes of the branch's seven commits as one new commit on `master`, with the author's name; the seven stay readable on the request's page. The commit read at the start, `cc20cb7` by Robert Hatcher, came through this page: written 11 to 14 December, in `master` on the 15th, after about 3½ days open. The author wrote the change; the reviewer read and merged it.
 **If asked:** the reviewer wrote "Should be a squash merge" 43 s after his approval; the author asked whether that was his to do, and another ROOT developer answered that it was a note for the team.
 (~2 min)
 -->
@@ -1356,7 +1360,7 @@ class: demo
 <!--
 **Do:** "pull request": the arrow #24588, opened 11 December.
 **Do:** "commit": four more commits, 14 December.
-**Ask:** how many lines will lead into the new dot on `master`, and from where?
+**Ask:** how many lines will lead into the new dot on `master`, and from where? The merge of Smiltė and Tomas had two.
 **Do:** "squash merge": one dot `cc20cb7` on `master`, "1 parent": no line from the branch.
 **If asked:** "7 commits → 1 commit", merged 15 December, 10:12 UTC; 54 other commits entered `master` meanwhile, 53 on the dashed stretch, then `25e9e46`.
 **Say:** a line joins each commit to its parent. The merge `027d3e9` of Smiltė and Tomas has two parents, hers and his; the squash merge has one.
@@ -1380,10 +1384,10 @@ class: cern
 
 </div>
 
-<div class="note-text mt-sm">Changes to an experiment's software go through a merge request, with checks and then a review.</div>
+<div class="note-text mt-sm">GitLab calls a pull request a merge request.</div>
 
 <!--
-**Say:** LHCb and ATLAS are experiments at the LHC; a High Level Trigger is the software that chooses which collisions are kept; offline software works on them afterwards. A merge request is GitLab's name for a pull request. Inside one shared repository the same review works: push a branch, open a request from it into the main branch. Both projects are public on CERN's GitLab: gitlab.cern.ch/lhcb/Moore/-/merge_requests.
+**Say:** LHCb and ATLAS are experiments at the LHC; a High Level Trigger is the software that chooses which collisions are kept; offline software works on them afterwards. Inside one shared repository the same review works: push a branch, open a request from it into the main branch. Both projects are public on CERN's GitLab: gitlab.cern.ch/lhcb/Moore/-/merge_requests.
 **If asked:** GitLab does not give a total above 10 000 merge requests, so ATLAS's count is its forks.
 (~2 min)
 -->
