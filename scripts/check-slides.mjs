@@ -196,6 +196,23 @@ function qaWords(el, TAIL, SPACES) {
 }
 const QA_WORDS = `window.__qaWords = (el) => (${qaWords.toString()})(el, ${TAIL}, ${SPACES});`;
 
+// Waits, at most `ms`, for the faces of the text under `root`. document.fonts.ready alone is
+// not enough: on a fresh page it resolves at once (no face asked for yet), and with the 3D
+// stage of Lecture 1 the faces then take 13-23 s, so a slide was measured in one face and
+// painted in another. document.fonts.load asks for each face and resolves when it is in.
+async function qaFonts(root, ms) {
+  const faces = new Map();
+  for (const e of root.querySelectorAll('*')) {
+    const text = [...e.childNodes].filter((c) => c.nodeType === 3).map((c) => c.nodeValue).join('').trim();
+    if (!text) continue;
+    const cs = getComputedStyle(e), f = `${cs.fontStyle} ${cs.fontWeight} 16px ${cs.fontFamily}`;
+    faces.set(f, ((faces.get(f) || '') + text).slice(0, 400));
+  }
+  const asked = [...faces].map(([f, text]) => document.fonts.load(f, text).catch(() => {}));
+  await Promise.race([Promise.all(asked).then(() => document.fonts.ready), new Promise((r) => setTimeout(r, ms))]);
+}
+const QA_FONTS = `window.__qaFonts = ${qaFonts.toString()};`;
+
 // The word spaces of a slide as they are painted. In the screenshot, for each space: the
 // columns without ink between its two letters, less the usual gap between two letters of
 // the words around it, as a share of the width the face gives a space (1 when the text is
@@ -265,6 +282,7 @@ const browser = await chromium.launch();
 async function newQAPage() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await page.addInitScript(QA_WORDS);
+  await page.addInitScript(QA_FONTS);
   await page.route('**/*', (route) =>
     route.request().resourceType() === 'media' || /\.(mp4|webm|mov)(\?|$)/i.test(route.request().url())
       ? route.abort()
@@ -348,21 +366,9 @@ async function runShard(shard, { shots = SHOTS, collect = { offenders, skipped }
       // until then; check-demos.mjs fails one that never becomes ready.
       const demos = () => [...pg.querySelectorAll('.demo-frame')].every((d) => d.dataset.ready === 'yes');
       for (let t = 0; t < 80 && !demos(); t++) await new Promise((r) => setTimeout(r, 100));
-      // The first formula of a page is laid out in the fallback serif, which is
-      // wider, until KaTeX's font has arrived. On a fresh page document.fonts.ready
-      // resolves at once (no face asked for yet), and with the 3D stage the faces then
-      // take 13-23 s, so the spaces were measured in one face and painted in another:
-      // ask for the faces of the slide's text and wait for them (30 s on a page's first slide).
+      // A formula is laid out in the fallback serif, which is wider, until KaTeX's font is in.
       const fresh = !window.__qaFontsWaited; window.__qaFontsWaited = true;
-      const faces = new Map();
-      for (const e of pg.querySelectorAll('*')) {
-        const text = [...e.childNodes].filter((c) => c.nodeType === 3).map((c) => c.nodeValue).join('').trim();
-        if (!text) continue;
-        const cs = getComputedStyle(e), f = `${cs.fontStyle} ${cs.fontWeight} 16px ${cs.fontFamily}`;
-        faces.set(f, ((faces.get(f) || '') + text).slice(0, 400));
-      }
-      const asked = [...faces].map(([f, text]) => document.fonts.load(f, text).catch(() => {}));
-      await Promise.race([Promise.all(asked).then(() => document.fonts.ready), new Promise((r) => setTimeout(r, fresh ? 30000 : 4000))]);
+      await window.__qaFonts(pg, fresh ? 30000 : 4000);
     }, n).catch(() => {});
     const m = await page.evaluate((n) => {
       const pg = document.querySelector(`.slidev-page[data-slidev-no="${n}"]`);
@@ -534,7 +540,7 @@ async function runSteps(n) {
   try {
     await page.goto(`${base}/#/${n}`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector(`.slidev-page[data-slidev-no="${n}"] .slidev-layout`, { timeout: 30000 });
-    await page.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 30000))]));
+    await page.evaluate((n) => window.__qaFonts(document.querySelector(`.slidev-page[data-slidev-no="${n}"]`), 30000), n); // a fresh page each time
     await page.waitForTimeout(1500);
     for (let k = 1; k <= 40; k++) {
       await page.keyboard.press('ArrowRight');
