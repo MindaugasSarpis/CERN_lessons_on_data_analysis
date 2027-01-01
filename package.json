@@ -4,8 +4,6 @@
   "description": "Best Research and Data Analysis Practices from CERN — lecture decks",
   "scripts": {
     "dev": "course slides dev",
-    "dev:combined": "slidev lectures/content/best_research_and_data_analysis_practices_from_CERN.md",
-    "dev:staging": "slidev lectures/content/staging.md",
     "build": "course slides build",
     "preview": "course slides preview",
     "build:landing": "course landing build",
@@ -15,8 +13,6 @@
     "build:landing:assets": "vite build --config landing/vite.config.mjs",
     "figures": "presentation-style figures build",
     "figures:lhcb": "python3 scripts/gen-lhcb-figures.py",
-    "build:combined": "slidev build lectures/content/best_research_and_data_analysis_practices_from_CERN.md",
-    "export": "slidev export lectures/content/best_research_and_data_analysis_practices_from_CERN.md",
     "qa": "course slides qa",
     "qa:shots": "course slides qa --shots",
     "qa:runners": "course slides runners",
@@ -39,10 +35,10 @@
   },
   "dependencies": {
     "@slidev/cli": "^53.0.0",
-    "presentation-course": "github:MindaugasSarpis/presentation_tools#a61b02411b4c4b28d83f1f047d597fb4d616af90&path:/packages/course",
-    "presentation-style": "github:MindaugasSarpis/presentation_tools#a61b02411b4c4b28d83f1f047d597fb4d616af90&path:/packages/style",
-    "slidev-addon-course": "github:MindaugasSarpis/presentation_tools#a61b02411b4c4b28d83f1f047d597fb4d616af90&path:/packages/course-slides",
-    "slidev-addon-explain3d": "github:MindaugasSarpis/presentation_tools#a61b02411b4c4b28d83f1f047d597fb4d616af90&path:/packages/explain3d",
+    "presentation-course": "github:MindaugasSarpis/presentation_tools#6295cdc6a56e9ea0eea880bf51decb8ba3e6e859&path:/packages/course",
+    "presentation-style": "github:MindaugasSarpis/presentation_tools#6295cdc6a56e9ea0eea880bf51decb8ba3e6e859&path:/packages/style",
+    "slidev-addon-course": "github:MindaugasSarpis/presentation_tools#6295cdc6a56e9ea0eea880bf51decb8ba3e6e859&path:/packages/course-slides",
+    "slidev-addon-explain3d": "github:MindaugasSarpis/presentation_tools#6295cdc6a56e9ea0eea880bf51decb8ba3e6e859&path:/packages/explain3d",
     "slidev-addon-python-runner": "^0.1.3"
   },
   "devDependencies": {

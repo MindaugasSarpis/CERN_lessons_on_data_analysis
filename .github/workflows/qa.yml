@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   site:
-    uses: MindaugasSarpis/presentation_tools/.github/workflows/course-site.yml@a61b02411b4c4b28d83f1f047d597fb4d616af90
+    uses: MindaugasSarpis/presentation_tools/.github/workflows/course-site.yml@6295cdc6a56e9ea0eea880bf51decb8ba3e6e859
     permissions:
       contents: read
       actions: read
