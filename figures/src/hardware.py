@@ -5,6 +5,8 @@ Space Mono as outlines, the deck's cyan for the path that is used, amber for
 the decision). Every rate and time is the one on the slides; the sources are
 in docs/research/2026-12-week9-hardware-facts.md.
 """
+from matplotlib.colors import to_rgb
+
 import git as g
 import style
 
@@ -19,6 +21,10 @@ def fpga():
     slide's figure box is, 1600 x 670, so it is shown at 0.7 and its labels of
     36 to 44 px read at 25 to 31 px of the slide; three rows of blocks, since
     the fourth held no wired block."""
+    # A 2027 deck shows this figure (Lecture 13), so its blue is the accent
+    # token; the other figures of this module keep the 2026 constant of git.py.
+    acc = style.ACCENT
+    acc_fill = (*to_rgb(acc), 0.10)
     W, H = 1600, 670
     fig, ax = g.canvas(W, H)
     x0, y0, dx, dy, s = 190, 30, 175, 175, 120
@@ -28,28 +34,28 @@ def fpga():
         for r in range(rows):
             x, y = x0 + c * dx, y0 + r * dy
             on = (c, r) in used
-            g.box(ax, x, y, s, s, edge=g.ACC if on else g.HAIR, fill=g.ACC_FILL if on else g.PANEL,
+            g.box(ax, x, y, s, s, edge=acc if on else g.HAIR, fill=acc_fill if on else g.PANEL,
                   r=10, lw=2.6 if on else 1.5)
             if on:
                 mark = used[(c, r)]
                 g.text(ax, x + s / 2, y + s / 2 + (20 if len(mark) == 1 else 12), mark, size=62 if len(mark) == 1 else 36,
-                       color=WARN if mark != "+" else ACC, font=g.BOLD, ha="center")
+                       color=WARN if mark != "+" else acc, font=g.BOLD, ha="center")
     mid = lambda c, r: (x0 + c * dx + s / 2, y0 + r * dy + s / 2)
     # the four inputs, two per adder
     for k, r in enumerate([0, 0, 2, 2]):
         y = y0 + r * dy + (32 if k % 2 == 0 else s - 32)
         g.text(ax, 24, y + 15, f"E{k + 1}", size=44, font=g.MONOB, color=FG2)
-        g.arrow(ax, (96, y), (x0 - 4, y), lw=3, head=16)
-    g.arrow(ax, (mid(0, 0)[0] + s / 2, mid(0, 0)[1]), (x0 + dx - 4, mid(1, 1)[1] - 22), lw=3, head=16)
-    g.arrow(ax, (mid(0, 2)[0] + s / 2, mid(0, 2)[1]), (x0 + dx - 4, mid(1, 1)[1] + 22), lw=3, head=16)
-    g.arrow(ax, (mid(1, 1)[0] + s / 2, mid(1, 1)[1]), (x0 + 2 * dx - 4, mid(2, 1)[1]), lw=3, head=16)
+        g.arrow(ax, (96, y), (x0 - 4, y), color=acc, lw=3, head=16)
+    g.arrow(ax, (mid(0, 0)[0] + s / 2, mid(0, 0)[1]), (x0 + dx - 4, mid(1, 1)[1] - 22), color=acc, lw=3, head=16)
+    g.arrow(ax, (mid(0, 2)[0] + s / 2, mid(0, 2)[1]), (x0 + dx - 4, mid(1, 1)[1] + 22), color=acc, lw=3, head=16)
+    g.arrow(ax, (mid(1, 1)[0] + s / 2, mid(1, 1)[1]), (x0 + 2 * dx - 4, mid(2, 1)[1]), color=acc, lw=3, head=16)
     g.text(ax, mid(2, 1)[0], y0 + 1 * dy - 14, "threshold", size=36, color=FG2, ha="center")
     g.arrow(ax, (mid(2, 1)[0] + s / 2, mid(2, 1)[1]), (x0 + 3 * dx - 4, mid(3, 1)[1]), color=WARN, lw=3, head=16)
     g.arrow(ax, (mid(3, 1)[0] + s / 2, mid(3, 1)[1]), (x0 + cols * dx - 5, mid(3, 1)[1]), color=WARN, lw=3.2, head=18)
     g.text(ax, x0 + cols * dx + 8, mid(3, 1)[1] + 15, "keep or drop", size=44, color=WARN, font=g.BOLD)
     # the legend under the grid
     yl = y0 + (rows - 1) * dy + s + 68
-    g.box(ax, x0, yl - 32, 36, 36, edge=g.ACC, fill=g.ACC_FILL, r=7, lw=2.4)
+    g.box(ax, x0, yl - 32, 36, 36, edge=acc, fill=acc_fill, r=7, lw=2.4)
     g.text(ax, x0 + 54, yl, "logic blocks wired by the loaded file: one computation", size=40, color=FG)
     g.box(ax, x0, yl + 28, 36, 36, edge=g.HAIR, fill=g.PANEL, r=7, lw=1.5)
     g.text(ax, x0 + 54, yl + 60, "unused here; a new file wires them for another computation", size=40, color=FG2)
