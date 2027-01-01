@@ -3,7 +3,6 @@
 
 /* No axis along the foot of the slide and no corner tags ("Demo", "With the room", "Quick check", …) in this
    deck (the lecturer, 31 Dec 2026); the classes keep their layout. */
-html[data-stage] .lecture-axis { display: none !important; }
 html[data-stage] .slidev-layout.demo::after,
 html[data-stage] .slidev-layout.room::after,
 html[data-stage] .slidev-layout.live::after,
@@ -60,7 +59,6 @@ html[data-stage] .slidev-layout .big.title span { max-width: none; }
 html[data-stage] .slidev-layout.s01:has(.video-player),
 html[data-stage] .slidev-layout:not(.s01) { background: #000206 !important; }
 /* The section slides' own tick axis goes with the axis at the foot (the lecturer, 31 Dec 2026). */
-html[data-stage] .slidev-layout.section .s27-axis { display: none !important; }
 /* Words in the place of a number are set smaller and may break. */
 html[data-stage] .slidev-layout .big.words b { font-size: 3.6rem; white-space: normal; max-width: 18ch; line-height: 1.08; }
 /* The title stands on its photograph, which steps further back. */

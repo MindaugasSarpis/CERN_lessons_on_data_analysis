@@ -17,7 +17,7 @@
      7  slide kinds  corner tags, quick check, machine check, data card, quiz
      8  the menu and Slidev's own controls
    The controls of the demos are in components/demo/demo.css; cover, section
-   and quote in theme/layouts/*.vue; the lecture's axis in global-top.vue.
+   and quote in theme/layouts/*.vue.
 
    Sizes. The slide is 980 × 552 px. The title is always 34 px. The text
    under it is 18 px times the slide's fit factor `--fit`, which
@@ -402,8 +402,8 @@ html.course-2027 #page-root { background: #050608; font-family: var(--font-sans)
 .course-2027 .slidev-layout.demo > .note-text:last-child { margin-bottom: 0; }
 
 /* ---------- 7. slide kinds ---------- */
-/* The corner tag: what kind of slide this is, in words, above the lecture's
-   axis at the right. A short accent bar stands before it. */
+/* The corner tag: what kind of slide this is, in words, at the foot
+   on the right. A short accent bar stands before it. */
 .course-2027 .slidev-layout.demo::after,
 .course-2027 .slidev-layout.room::after,
 .course-2027 .slidev-layout.live::after,
