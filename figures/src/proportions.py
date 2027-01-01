@@ -21,7 +21,7 @@ from matplotlib.patches import Patch, Rectangle
 
 import style
 
-BG = "#050507"     # course dark canvas — used as the stroke between fills
+BG = style.BG       # course dark canvas — used as the stroke between fills
 INK = "#12161c"    # near-black — legible text set ON TOP of light CYCLE fills
 FILL = 0.5         # a wedge or segment: its colour at half strength, as a paper
 

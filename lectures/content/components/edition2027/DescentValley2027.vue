@@ -91,16 +91,16 @@
 -->
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue'
-import DemoFrame from '../demo/DemoFrame.vue'
-import DemoScene3D from '../demo/DemoScene3D.vue'
-import DemoSlider from '../demo/DemoSlider.vue'
-import DemoButtons from '../demo/DemoButtons.vue'
-import DemoReadout from '../demo/DemoReadout.vue'
+import DemoFrame from 'slidev-addon-course/components/demo/DemoFrame.vue'
+import DemoScene3D from 'slidev-addon-course/components/demo/DemoScene3D.vue'
+import DemoSlider from 'slidev-addon-course/components/demo/DemoSlider.vue'
+import DemoButtons from 'slidev-addon-course/components/demo/DemoButtons.vue'
+import DemoReadout from 'slidev-addon-course/components/demo/DemoReadout.vue'
 import DescentLinePlot from './DescentLinePlot.vue'
-import { useData } from '../demo/useData.js'
-import { useDemoSync } from '../demo/useDemoSync.js'
-import { fmt } from '../demo/fmt.js'
-import { lineFit, lineGrad, lineS, steepness } from '../demo/fits.js'
+import { useData } from 'slidev-addon-course/demo/useData.js'
+import { useDemoSync } from 'slidev-addon-course/demo/useDemoSync.js'
+import { fmt } from 'slidev-addon-course/demo/fmt.js'
+import { lineFit, lineGrad, lineS, steepness } from 'slidev-addon-course/demo/fits.js'
 
 const props = defineProps({
   src: { type: String, required: true },

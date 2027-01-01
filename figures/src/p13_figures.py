@@ -2,7 +2,7 @@
 
 Family p13: public/figures/viz_p13_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p13
+    pnpm figures --only p13
 
 The histograms are counted here from the 91 583 rows of
 lectures/workbook/docs/data/D0_KPi.csv (LHCb, CERN Open Data record 401) and

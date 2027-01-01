@@ -1,0 +1,32 @@
+# The course, for the tools of presentation_tools (packages/course, README "A course of decks").
+slides:
+  editions: ['2027']                   # built and checked here; the 2026 edition is served from its archive (site.frozen)
+  content: lectures/content
+  workbook: lectures/workbook
+  landing: landing
+  config: config
+  theme: ../../node_modules/presentation-style/slidev
+  look: blue-a                         # the colours and rules of decks, list page and workbook: presentation-style looks/, or lectures/content/looks/
+  addons: [slidev-addon-course, slidev-addon-python-runner, slidev-addon-explain3d]
+  headmatter: { courseData: data2027 }
+  titleTemplate: '%s · Best Research and Data Analysis Practices from CERN'
+  favicon: /favicon.svg
+  reportDir: ataskaita
+  landingText:
+    description: 'Lecture slides: nine lectures in three blocks.'
+    descriptionEdition: 'Lecture slides, autumn {edition}: {n} lectures.'
+    corner: 'Autumn 2026'
+    term: 'Autumn {edition}'
+    editionLine: 'The autumn {edition} edition: every lecture is open now and is still being improved.'
+    previousLine: 'The autumn {previous} edition, its lectures and workbook:'
+site:
+  repo: MindaugasSarpis/CERN_lessons_on_data_analysis
+  base: /CERN_lessons_on_data_analysis
+  edition: '2027'
+  maxGB: 0.9
+  frozen:
+    - { edition: '2026', release: edition-2026, asset: edition-2026.tar.gz, sha256: config/archive-2026.sha256, addresses: config/addresses-2026.json }
+    - { name: ff2026, at: ff2026, release: ff2026, asset: ff2026.tar.gz, sha256: config/ff2026.sha256, hideWithPrevious: true }
+  switch:
+    landingLine: '<p class="sub">The autumn {old} edition. The present course: <a href="{base}/" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--hair)">autumn {front} &#8594;</a></p>'
+    workbookLine: '<div class="admonition info"><p class="admonition-title">The autumn {old} edition</p><p>The present course: <a href="{base}/">autumn {front}</a>, {shown}</p></div>'

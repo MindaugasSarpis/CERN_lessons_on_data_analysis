@@ -46,7 +46,6 @@ function minus(s) {
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useSlideContext } from '@slidev/client'
-import './figure-look/figure-look.css'
 
 const props = defineProps({
   // The number of years shown first: 5 to 50.

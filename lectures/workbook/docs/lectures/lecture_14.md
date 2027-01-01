@@ -1,6 +1,6 @@
 # 14: Machine Learning: from a Threshold to a Language Model
 
-What did a classifier learn, and how can one tell? The lecture answers on
+The lecture shows what a classifier learned and how to check it, on
 two files. The first is the ATLAS Higgs machine-learning challenge of
 2014, CERN Open Data record 328: 818 238 simulated collisions, each
 labelled signal or background. A single cut on one column, then one
@@ -48,16 +48,16 @@ graphics card as many small multiply-adds).
    N<sub>sig</sub> ÷ √N<sub>bkg</sub> at each cut (demo); the scores with
    and without `Weight` (demo).
 4. **A language model** (slides 35–50): the Faraday text; ids of words and
-   of their pieces; which word follows which; the words that follow a
-   chosen word (demo); the room continues an answer, one word each (with the room); one
-   word of context is not enough; softmax as the sigmoid for many classes,
+   of their pieces; counts and shares of the next word; the words that follow a
+   chosen word (demo); the room continues an answer, one word each (with the room); the
+   next word after one and after two words of context; softmax as the sigmoid for many classes,
    and the loss of a word; one downhill step on four scores; two numbers for
-   every word (demo); what each earlier word says; attention by hand, and in
-   two contexts (demo); the parts of GPT-2, counted.
+   every word (demo); the next word counted from each of three earlier words; attention by hand, and in
+   two contexts (demo); the layers and trained numbers of GPT-2.
 5. **A chat assistant** (slides 51–59): the temperature T, by hand, then
    the shares at five temperatures (demo); a question continued by its
    answer; a sentence built from pairs of the text; the parts of one reply;
-   five things a language model does, with checks; the answer (58) and the
+   checks for the reply of a language model; the answer (58) and the
    Recap (59).
 
 Then **For the Curious** (60–77), **Check Yourself** (78–86), Glossary and
@@ -170,7 +170,7 @@ A feature is a column given to the rule; the label is the column it has
 to produce; the classifier is the rule. The baseline is the accuracy of a
 rule that ignores the features: "always background" is right on 164 333
 of 250 000 training rows (0.657) and on 65 975 of 100 000 test rows
-(0.660). An accuracy means something only beside its baseline.
+(0.660). An accuracy is read beside its baseline.
 
 The four counts of a cut sit in the course's 2 × 2 layout: the truth in
 the rows (signal, background, all), the decision in the columns (kept,
@@ -394,7 +394,7 @@ rejected 61 712). The gap in `Weight` is 0.024 of the column's spread, so
 the slow update needs many passes to use it; a cut finds it at once.
 
 The kept rows as recorded collisions (slide 32, the lecture's CERN slide):
-`Weight` is how a result is counted, and never what a rule may read. The
+`Weight` is used to count a result; a rule may not read it. The
 rows of the file are not in the proportion of recorded collisions, so a
 share counted in rows says nothing about how many Higgs bosons a selection
 of real data would hold. The test rows a rule keeps, added by weight:
@@ -412,7 +412,7 @@ that these 100 000 rows alone stand for all 692 and 411 000 collisions. By
 28 889 scatters by √28 889 = 170, so the 342 signal collisions stand 2.0
 times that scatter above the background. The cut on ŷ that makes this ratio
 largest is 0.41 (2.05), with 74 688 test rows right against 75 058 at 0.5:
-the most rows right and the best search are two different aims.
+the cut with the most rows right is not the cut with the largest ratio.
 
 The expression holds because N<sub>bkg</sub> comes from the simulation and
 is taken as known. A background measured in sidebands has a ± of its own,
@@ -573,7 +573,7 @@ the, air: the text's word at 2 of the 7 places. The product of the seven
 shares is 1.3 × 10⁻⁹, once in 780 million draws; the mean of the seven
 losses is 2.93.
 
-One word of context is not enough (slide 42). The context is the words a
+The next word after one and after two words of context (slide 42). The context is the words a
 model reads before the next one. After "of" the text holds "the" 330 times
 of 1156; after "piece of" (51 times) wood 7, potassium 6, paper 5, cane 4,
 charcoal 3, and never "the". A table for two words of context needs 2450² =
@@ -665,7 +665,7 @@ value (For the Curious, slide 75).
 
 ### Attention and the parts of a large model (slides 47–50)
 
-What each earlier word says about the next (slide 47): for "a piece of
+The next word counted from each of three earlier words (slide 47): for "a piece of
 ___" and five words, the, wood, potassium, paper, acid, the counts at each
 distance in the text: "of" one back 330, 9, 7, 6, 0 (shares among the five
 0.938, 0.026, 0.020, 0.017, 0); "piece" two back 1, 7, 6, 5, 0 (0.053,
@@ -821,7 +821,7 @@ model's, and may come from the model. Three picked a cut on the test rows and re
 challenge's score (AMS) from it. The table is in For the Curious (slide 76)
 and above.
 
-Five things a language model does, with checks (slide 57). It gives shares to words and
+Checks for the reply of a language model (slide 57). A language model does five things. It gives shares to words and
 no number for "true": open the source of a statement. It draws every token:
 ask more than once. It reads only its context: count the rows yourself. It
 writes digits as tokens, unless a tool computes: find the printed line. It
@@ -836,8 +836,8 @@ The course's recorded checks, by kind (slide 77, in For the Curious): the rows o
 lecture by lecture, are on the page
 [Course map of the checks](../checks.md).
 
-The 46 recorded runs of the course's fourteen prompts put the cost of a
-line of code near zero, and they show where the work went. Where the
+The 46 recorded runs of the course's fourteen prompts show where checks
+were needed. Where the
 machine's rows were done again by hand, the number came back every time.
 Where the hand's number and the machine's differed, the prompt had left a
 choice open: which rows (Lectures 6 and 14), what a decade or an hour is
@@ -853,8 +853,7 @@ every week.
    rows by hand, a second method, a known answer. In five runs a check
    found a wrong step or sentence that the reported number did not show
    (one of three in Lecture 1, two of five in Lecture 3, one of three in
-   Lecture 5, one of five in Lecture 14). A check counts only if it can
-   fail.
+   Lecture 5, one of five in Lecture 14).
 3. **Validate:** set the result against something outside the file: a
    reference on the same scale, a second team, a baseline, the words of
    the question. No run compared Michelson's speeds with light in air, and
@@ -976,8 +975,8 @@ signal by both rules that read it.
     closed until slide 42.
 
     **Skip list, in this order** (also in the cover slide's note): slide 50,
-    the parts of GPT-2 (2 min; say its sentence on the context on slide 56);
-    slide 39, which word follows which (1.5 min; the demo of slide 40 shows
+    the layers and trained numbers of GPT-2 (2 min; say its sentence on the context on slide 56);
+    slide 39, counts and shares of the next word (1.5 min; the demo of slide 40 shows
     the same counts); slide 53, the shares at five temperatures (3 min; slide
     52 says that a reply is drawn); slide 33, rows right at each cut (1.5 min;
     slide 32 gives N<sub>sig</sub> ÷ √N<sub>bkg</sub>); the press on the cost of a miss on

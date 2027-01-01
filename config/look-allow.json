@@ -1,0 +1,12 @@
+{
+  "typed": {
+    "scripts/build-ff2026.py": "the student projects page of 2026, frozen in its own colours"
+  },
+  "pictures": {
+    "figures/viz_p07_hexbin.svg": "a colour map (viridis): the colours are the scale the slide explains",
+    "figures/viz_p07_palette_sequential.svg": "the slide shows sequential colour maps",
+    "figures/viz_p07_palette_diverging.svg": "the slide shows diverging colour maps",
+    "figures/viz_p07_nightingale.svg": "the colours of Nightingale's chart of 1858",
+    "data/l07_volcano.json": "a colour map (viridis) of heights"
+  }
+}

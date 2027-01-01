@@ -2,7 +2,7 @@
 
 Family p12: public/figures/viz_p12_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p12
+    pnpm figures --only p12
 
 Every number comes from lectures/content/data2027/: the week's numbers
 (p12.json), the chain of files and scripts (p12_chain.json), the two yearly

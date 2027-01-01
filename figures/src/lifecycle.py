@@ -12,7 +12,7 @@ The canvas is laid out in pixels (100 per inch, y downwards). The slide shows
 it about 422 pixels wide, so the 21-pixel names read at about 15 pixels, as
 the text of the Lecture 06 diagrams does.
 
-Run:  python figures/src/build.py --only lifecycle
+Run:  pnpm figures --only lifecycle
 """
 from pathlib import Path
 
@@ -28,7 +28,7 @@ FONTS = Path(__file__).resolve().parents[1] / "fonts" / "git"
 SANS = FontProperties(fname=FONTS / "SpaceGrotesk-Medium.ttf")
 
 # the deck's tokens (lectures/content/theme/styles/tokens.css)
-FG, ACC = "#f2f5f9", "#7dd3fc"
+FG, ACC = style.FG, style.ACCENT
 HAIR = (139 / 255, 151 / 255, 166 / 255, 0.34)   # --hair-strong
 PANEL = (1, 1, 1, 0.018)                          # --panel
 PT = 0.72  # points per canvas pixel

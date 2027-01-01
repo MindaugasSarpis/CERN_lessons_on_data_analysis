@@ -11,7 +11,6 @@
 // the value axis, bars as a light fill edged in their colour
 // (./figure-look/figure-look.css).
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   values: { type: Array, default: () => [58.2, 54.7, 51.9, 50.3, 49.1] },

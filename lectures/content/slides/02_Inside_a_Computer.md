@@ -22,7 +22,7 @@ hideInToc: true
 Richard Feynman, on his blackboard at Caltech, 1988
 
 <!--
-**Say:** today an adder is built from switches.
+**Say:** today an adder, the circuit that adds two numbers, is built from switches.
 (~0.5 min)
 -->
 
@@ -35,8 +35,8 @@ hideInToc: true
 <DataCard id="lhcb-d0-401" deck="p2" />
 
 <!--
-**Say:** last week ended on the size of the Vilnius file, 6 119 696 bytes, one byte a character; today's number is 1880.649, the first mass of this table. A line of a text file is bytes, and a rule kept elsewhere says what they mean; today a table of numbers from LHCb is followed down to its bytes, and then the machine that holds it.
-**Say:** each row is one candidate: a kaon and a pion found together, four numbers kept for it. Today only this matters: 91 583 rows, four numbers each.
+**Say:** last week ended on the size of the Vilnius weather file, 6 119 696 bytes, one byte a character; today's number is 1880.649, the first mass of this table. A line of a text file is bytes, and a rule kept elsewhere says what they mean; today a table of numbers from LHCb is followed down to its bytes, and then the machine that holds it.
+**Say:** LHCb is a detector at CERN's Large Hadron Collider (LHC). Each row is one candidate: a kaon and a pion found together, 91 583 rows. Four numbers are kept for it: `M` the mass, `PT` the momentum across the beam, `TAU` the decay time, `IPCHI2` how far its path passes from the collision point, in uncertainties, squared.
 **If asked:** the mass peaks at 1865 MeV/c², the D⁰; `-100.0` marks a decay time that could not be computed. The record counts 53 948 events: one collision can give more than one pair.
 (~2.5 min)
 -->
@@ -54,7 +54,7 @@ class: fill
 
 <!--
 **Ask:** where do the bytes go? Collect two guesses, answer none.
-**Say:** the same 366 332 numbers in three files; CSV is 3.0 times ROOT. ROOT is the binary file format of CERN's experiments. The hatched bar is a prediction: four numbers of 4 bytes a row. CSV is the text table, a row a line, commas between the fields; compressed is the same file gzipped.
+**Say:** a bit is a 0 or a 1; a byte is eight bits. The same 366 332 numbers in three files; CSV is 3.0 times ROOT. ROOT is the binary file format of CERN's experiments. The hatched bar is a prediction: four numbers of 4 bytes a row. CSV is the text table, a row a line, commas between the fields; compressed is the same file made smaller by the program gzip.
 (~2.5 min)
 -->
 
@@ -79,10 +79,10 @@ hideInToc: true
 
 <BitBulbs static :start="49" readouts="binary,decimal" class="mt-md" />
 
-<div class="note-text mt-md">32 + 16 + 1 = 49. Eight switches: 2⁸ = 256 patterns.</div>
+<div class="note-text mt-md">32 + 16 + 1 = 49. Eight switches, one byte: 2⁸ = 256 patterns.</div>
 
 <!--
-**Say:** one switch, two states; eight switches, 2 × 2 × … × 2 = 256 patterns. 49 is the code of the character 1, the first byte of the first row. What a pattern means is a rule kept elsewhere: here the text table says 49 is "1".
+**Say:** one switch, two states; eight switches, 2 × 2 × … × 2 = 256 patterns. 49 is the code of the character 1, the first byte of the first row. What a pattern means is set by a rule: the text table ASCII says 49 is "1".
 (~1.5 min)
 -->
 
@@ -184,7 +184,7 @@ class: room
 
 <!--
 **Props:** 8 bit cards (A = 0 1 1 1, B = 0 0 0 1), 4 answer cards (0 on one side, 1 on the other), 4 carry cards; about 2 min to set up.
-**Do:** four volunteers in a row, one column each; each holds one bit card of A and one of B. The rightmost person goes first; each waits for a carry card from the right. Run 7 + 1 (the row shows `1000` = 8; three carry cards passed), then 7 + 7 (`1110` = 14; the second and third person hold three ones), then 15 + 1: the row shows `0000` and the leftmost person holds a carry card with nobody to give it to. Put that card on the desk; it comes back on the overflow slide.
+**Do:** four volunteers in a row, one column each; each holds one bit card of A and one of B. The rightmost person goes first; each waits for a carry card from the right. Run 7 + 1 (the row shows `1000` = 8; three carry cards passed), then 7 + 7 (`1110` = 14; the second and third person hold three ones), then 15 + 1: the row shows `0000` and the leftmost person holds a carry card with nobody to give it to. Put that card on the desk; it comes back at 255 + 1 in the adder demo.
 **Ask:** before each sum: what will the row show?
 **Say:** each of you did the same small job and knew nothing about the others' numbers.
 (~7 min)
@@ -223,7 +223,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_gates.svg">
 
 <!--
-**Say:** a gate takes bits in and gives one bit out.
+**Say:** the volunteers followed a rule card; a chip follows the same rule with logic gates. A gate takes bits in and gives one bit out.
 (~0.5 min)
 -->
 
@@ -364,7 +364,7 @@ class: demo
 <!--
 **Do:** full adder: click A, B and the carry in: sum 1, carry 1 (three ones, `11`), the last row of the table lit. Press "chain". "7 + 1": `00000111` + `00000001` = `00001000`, 8. Press "step" three times: the carry moves one column a press and the sum row reads `00000100`, `00000000`, `00001000`. "127 + 1": `01111111` + `00000001` = `10000000`, the readout says 128, after 7 carry moves. "255 + 1": `00000000`, the carry out of the last block in the warning colour. "run" plays the carry moves again.
 **Ask:** before each of the four presses (1 + 1 + 1, 7 + 1, 127 + 1, 255 + 1): what will the readout show?
-**Say:** the table is the rule card of the four volunteers: count the ones, show the last bit, pass the carry. The chain has eight columns and no ninth: the volunteer with the card nobody took.
+**Say:** the table is the rule card of the four volunteers: count the ones, show the last bit, pass the carry. The chain has eight columns and no ninth, so the last carry has no place, like the card on the desk.
 (~4 min)
 -->
 
@@ -388,7 +388,7 @@ hideInToc: true
 <div class="note-text mt-md">91 583 rows need 17 bits: 2¹⁷ = 131 072.</div>
 
 <!--
-**Say:** counting from 0, n bits hold 0 to 2ⁿ − 1. 2¹⁶ = 65 536 is too few for 91 583 rows, 2¹⁷ = 131 072 is enough; a program counts them in a 32-bit integer. 2⁶⁴ = 18 446 744 073 709 551 616. A binary file or an array fixes the width of each number in advance; that is what makes every row the same size.
+**Say:** counting from 0, n bits hold 0 to 2ⁿ − 1. 2¹⁶ = 65 536 is too few for 91 583 rows, 2¹⁷ = 131 072 is enough; a program counts them in a 32-bit integer. 2⁶⁴ = 18 446 744 073 709 551 616. A binary file or an array (values side by side in memory) fixes the width of each number in advance; that is what makes every row the same size.
 **If asked:** a clock that counts seconds since 1970 in 32 signed bits runs out on 19 January 2038.
 (~1.5 min)
 -->
@@ -403,7 +403,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_dial.svg">
 
 <!--
-**Say:** half of the patterns are given to the negative numbers, the ones that start with 1: a pattern from `10000000` on stands for its value − 256.
+**Say:** unsigned runs from 0 to 255, signed from −128 to 127. Half of the patterns are given to the negative numbers, the ones that start with 1: a pattern from `10000000` on stands for its value − 256.
 (~1 min)
 -->
 
@@ -426,8 +426,8 @@ hideInToc: true
 <div class="note-text mt-md">No error is raised.</div>
 
 <!--
-**Say:** the adder did nothing wrong: it has eight columns. How the bits are read, unsigned or signed, is a rule kept outside them.
-**Ask:** a 16-bit unsigned counter shows 65 535; one more event? 0.
+**Say:** the adder has eight columns, and both readings are of the same eight bits. The program sets which one applies, unsigned or signed.
+**Ask:** a 16-bit unsigned counter shows 65 535; add 1, what does it show? (0.)
 (~1 min)
 -->
 
@@ -449,6 +449,7 @@ clicks: 5
 <div v-click="5" class="note-text mt-sm">10⁻⁴: four divisions by ten from 1, so 0.0001 = 1 ÷ 10 000.</div>
 
 <!--
+**Say:** the numbers so far were whole; the decay time in the first row is 0.00041271152. Powers of ten write such a number.
 **Do:** opens on 10³, 10² and 10¹; five clicks, one power each; say both arrows aloud: the value 1000 ÷ 10 = 100, the power 3 − 1 = 2.
 **Ask:** after 10¹: what must 10⁰ be? 10 ÷ 10 = 1.
 **Say:** one step to the right divides by ten and takes one off the power. The rule does not stop at 1: the minus counts the steps below it.
@@ -489,7 +490,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** seven or eight digits and a power cover a mass of 1880 and a time of 0.0004 with the same care.
+**Say:** seven or eight digits and a power are enough for a mass of 1880 and for a time of 0.0004.
 (~0.5 min)
 -->
 
@@ -560,7 +561,7 @@ class: fill
 clicks: 6
 ---
 
-# 0.1 Has No End in **Binary**
+# The Repeating Binary Digits of **0.1**
 
 <div class="note-text">Double it: the digit that arrives before the point is the next digit.</div>
 
@@ -648,7 +649,8 @@ No: 0.30000000000000004.
 </QuickCheck>
 
 <!--
-**Say:** a 64-bit float keeps 53 binary digits; Python prints this sum as 0.30000000000000004. After the answer: two measured numbers are compared within a tolerance, never for equality.
+**Say:** Python is a programming language. Its 64-bit float keeps 53 binary digits; Python prints this sum as 0.30000000000000004. After the answer: two measured numbers are compared within a tolerance, never for equality.
+**If asked:** 0.1 and 0.2 are both stored a little too large. The sum of the two stored numbers lies exactly halfway between two floats 5.6 × 10⁻¹⁷ apart; the tie rule takes the upper one. 0.3 typed by hand is stored as the lower one.
 (~1 min)
 -->
 
@@ -693,7 +695,7 @@ hideInToc: true
 
 # The **Machine**
 
-Switches, a processor that steps through instructions, and memory from registers to tape.
+Switches, a processor that steps through instructions, and memory from the chip to tape.
 
 <!--
 (~0.5 min)
@@ -720,7 +722,7 @@ hideInToc: true
 
 <!--
 **Ask:** the smallest and the largest memory in the room, on the board.
-**Say:** the GPU's sums are mostly for images. Memory holds what is being worked on and loses it without power; storage keeps files. This laptop is an Apple M2 Pro; it reaches other computers over Wi-Fi.
+**Say:** a core is one processor on the chip. The GPU's sums are mostly for images. Memory holds what is being worked on and loses it without power; storage keeps files. This laptop is an Apple M2 Pro; it reaches other computers over Wi-Fi.
 (~2 min)
 -->
 
@@ -731,7 +733,7 @@ hideInToc: true
 <VideoPlayer src="Laptop_CPU_Teardown.mp4" credit="Branch Education, ‘The Engineering that Runs the Digital World: How do CPUs Work?’ (15 November 2025), excerpt" autoplay />
 
 <!--
-**Say:** before the clip: a laptop opened down to its processor. It shows performance and efficiency cores, graphics cores and cache, and at the end six transistors wired into one AND gate.
+**Say:** before the clip: a laptop opened down to its processor. It shows performance and efficiency cores, graphics cores and cache (a small, fast memory on the chip), and at the end six transistors wired into one AND gate.
 (~2.5 min)
 -->
 
@@ -747,7 +749,8 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_transistor_switch.svg">
 
 <!--
-**Say:** a switch with no moving parts, worked by a voltage: 1 V on the gate lets current flow from source to drain, a 1; 0 V stops it, a 0. Because a voltage works it, one switch can work another.
+**Say:** a switch with no moving parts, worked by a voltage: 1 V on the gate lets current flow from source to drain, its two ends, a 1; 0 V stops it, a 0. Because a voltage works it, one switch can work another.
+**If asked:** how a voltage closes it: the gate is insulated from the silicon, and its electric field draws electrons into a thin layer under it that joins source and drain. At 0 V a little current still leaks. Chips also use the opposite kind, closed at 0 V.
 (~1.5 min)
 -->
 
@@ -796,7 +799,7 @@ class: demo
 <!--
 **Do:** opens with XOR 6 + 6 + 2 + 6 = 20 and the half adder 20 + 6 = 26 built. Press "build" twice: full adder 2 × 26 + 6 = 58; eight columns 8 × 58 = 464. Then "4004": 2300 / 464, about 5 adders. Then "M2 Pro": 40 billion / 464, about 86 million.
 **Ask:** before "M2 Pro": how many of these adders would this laptop's 40 billion transistors make?
-**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates. The first processor on one chip had about as many transistors as five such adders (4.96).
+**Say:** the adder is taken apart as it was built: XOR = (A OR B) AND NOT (A AND B), four gates. The Intel 4004 of 1971, the first processor on one chip, had about as many transistors as five such adders (4.96).
 **If asked:** designers draw a full adder directly, with 24 transistors: 192 for eight columns.
 (~2.5 min)
 -->
@@ -811,7 +814,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_cycle.svg">
 
 <!--
-**Say:** fetch reads the next instruction from memory; decode finds which operation, on which cell; execute runs it through the gates.
+**Say:** fetch reads the next instruction from memory; decode finds which operation, on which cell (a numbered place in memory); execute runs it through the gates.
 (~1 min)
 -->
 
@@ -855,8 +858,8 @@ class: demo
 **Do:** "16 bits": 297; "run": 340 after 24 ticks.
 **Do:** the 3-billion clock button: 8 ns.
 **Ask:** before the first execute: what will the register show (43)? At 254: what would an 8-bit register show next (297 − 256 = 41)? Before the 3-billion button: how long (24 ticks, 8 ns)?
-**Say:** 340 bytes is the size of rows 1 to 8 of the file. A processor does only this, three billion times a second.
-**If asked:** at fetch the program counter, a register holding the address of the next instruction, shows 8, and cell 8 holds the byte `0001 0000`, decoded as "add the number in cell 0". The other clock buttons: 1 tick a second, 24 s; 1000, 24 ms; 1 million, 24 µs.
+**Say:** the program counter is a register holding the address of the next instruction. 340 bytes is the size of rows 1 to 8 of the file. A processor repeats this cycle, at about three billion ticks a second.
+**If asked:** at fetch the program counter shows 8, and cell 8 holds the byte `0001 0000`, decoded as "add the number in cell 0". The other clock buttons: 1 tick a second, 24 s; 1000, 24 ms; 1 million, 24 µs.
 (~4 min)
 -->
 
@@ -879,6 +882,7 @@ hideInToc: true
 <!--
 **Say:** the clock sets the pace: one step of the cycle per tick; in one tick light travels 10 cm. Each core has its own registers and runs its own program. A program written as one list of steps uses one core; the other eleven run other programs.
 **If asked:** Apple publishes no clock rate for the M2 Pro; about 3.5 GHz is quoted elsewhere. 3 GHz is a round number for the arithmetic.
+**If asked:** one step a tick is the toy CPU. A real core overlaps the steps and can finish several instructions in a tick, but waits about 300 ticks for a number that has to come from RAM (100 ns).
 (~2 min)
 -->
 
@@ -953,7 +957,7 @@ hideInToc: true
 class: demo
 ---
 
-# A List Holds Addresses, an Array Holds the **Values**
+# The Memory Cells of a List and of an **Array**
 
 <ListArrayMemory src="p02_listarray" class="fig-fill mt-md" />
 
@@ -1041,8 +1045,9 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** a package holds one piece of silicon (a die) or more; the B200 holds two, about 104 billion each. Four more chips lie between these: the 8086, 80386, Pentium 4 and Core 2 Duo; all nine are in For the Curious.
-**Ask:** how would you draw nine such numbers? (On a logarithmic axis, two slides on.)
+**Say:** back from memory to transistors: the adder of eight columns took 464; these are whole chips. A package holds one piece of silicon (a die) or more; the B200 holds two, about 104 billion each. Four more chips lie between these: the 8086, 80386, Pentium 4 and Core 2 Duo; all nine are in For the Curious.
+**Ask:** how would you draw nine such numbers? (On a logarithmic axis.)
+**If asked:** sources: the 4004, Computer History Museum; the Pentium, Wikipedia, “Transistor count”; the H100, the B200 and the M2 Pro, their makers' pages.
 **If asked:** the counts are of the processor's dies; memory chips in the same package are not counted.
 (~1.5 min)
 -->
@@ -1114,6 +1119,7 @@ class: demo
 
 <!--
 **Do:** opens linear, the picture of the nine counts. Switch the vertical axis to logarithmic: the points glide onto a straight line. Click the 8086 and the Pentium 4: × 1448, 3.2 tenfold steps, 10.5 doublings. Click the 80386 and the Core 2 Duo: × 1058, 3.0 steps, 10.0 doublings, a bracket of nearly the same length; the first one stays in grey beside it. Click the 4004 and the B200: × 90 million, 8.0 steps, 26.4 doublings. Switch on "doubling every 2 years": the dashed line runs through the points.
+**If asked:** through is by eye. Seven of the other eight counts are within a factor 1.6 of the line; the M2 Pro, a laptop chip, is 3.9 times below it.
 **Ask:** before the switch to logarithmic: what shape? Before the doubling line: through the points?
 **Say:** the two short brackets are 22 and 21 years wide and about as high: the same factor in the same time. That is what a straight line on this axis means.
 (~3 min)
@@ -1158,6 +1164,7 @@ hideInToc: true
 <!--
 **Say:** the factors from the 4004 are 17, 35 and 45 million. The rows go the same way: 17 lies between 2⁴ and 2⁵, 35 and 45 between 2⁵ and 2⁶. The B200 is two dies in one package. Ending the line at another of the last three chips changes the answer little: 2.0 to 2.2 years.
 **If asked:** with a calculator the doublings are 26.4, and 24.1, 25.1 and 25.4 for the three rows. 2²⁶ = 67 108 864, 2²⁷ = 134 217 728.
+**If asked:** a straight line fitted to log₂ of all nine counts, each weighted the same, gives 2.07 ± 0.04 years per doubling; the counts scatter around it by a factor of about 1.5.
 (~1 min)
 -->
 
@@ -1235,7 +1242,7 @@ hideInToc: true
 
 <!--
 **Skip if late.**
-**Say:** the same family of chips is used for X-ray imaging in medicine.
+**Say:** 65 nm CMOS is the process that makes the chip, named by a feature size. The same family of chips is used for X-ray imaging in medicine.
 (~0.5 min)
 -->
 
@@ -1255,7 +1262,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** near the processor a little fast memory, far from it a lot of slow storage. Registers sit inside the CPU and hold a few hundred bytes; cache is on the chip, megabytes; RAM beside the chip; the SSD on the board; a hard disk, about 10 TB; a tape is a cartridge on a shelf.
+**Say:** back to memory: near the processor a little fast memory, far from it a lot of slow storage. Registers sit inside the CPU and hold a few hundred bytes; cache is on the chip, megabytes; RAM beside the chip; the SSD on the board; a hard disk, about 10 TB; a tape is a cartridge on a shelf.
 **If asked:** the two tape sizes are the native capacities of the cartridges CERN's archive uses most: IBM's LTO-9 page and the TS1170 drive's paper.
 (~1.5 min)
 -->
@@ -1275,7 +1282,8 @@ class: demo
 **Do:** opens on "time" with four levels: registers 0.3 ns, cache 3 ns, RAM 100 ns, SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days. "+ hard disk, another computer": hard disk 1.1 years; the grey bar below, another computer (Vilnius–CERN and back), about 4.4 years. "+ tape": about 13 000 years (in "time": about 2 minutes to the first byte). "Size": 500 B to 1 EB, the slow levels are the large ones.
 **Ask:** before "in human time": RAM, how long? Before the hard disk and the other computer, and before the tape: how long?
 **Say:** a register read takes about one tick of the clock. In the time and size views each long mark is ten times the one before. No linear axis shows 0.3 ns and two minutes together. Another computer is a link, not a level.
-**If asked:** the 42 ms: `ping cern.ch` from Vilnius, 22 December 2026, four answers 41.9–42.1 ms, as printed in Lecture 13; the demo prints beside it the least it can be: 1645 km there and as much back, 3290 km ÷ 200 000 km/s in glass = 16 ms, "in human time" 1.7 years. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
+**If asked:** the 42 ms: `ping cern.ch` from Vilnius, 22 December 2026, four answers 41.9–42.1 ms; the demo prints beside it the least it can be: 1645 km there and as much back, 3290 km ÷ 200 000 km/s in glass = 16 ms, "in human time" 1.7 years. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
+**If asked:** the times are orders of magnitude, not measured on this laptop; RAM, SSD and disk follow the list “Latency Numbers Every Programmer Should Know”.
 (~3 min)
 -->
 
@@ -1299,7 +1307,7 @@ class: cern
 <div class="note-text mt-md">home.cern, “CERN hits one exabyte of stored experimental data from the LHC”, 17 December 2025 · cta.web.cern.ch</div>
 
 <!--
-**Say:** most of it is on tape: 10¹⁸ ÷ 60 000 = 17 TB a tape on average. A robot fetches the cartridge and a drive winds to the file: a few minutes before the first byte. Data read rarely is kept where a byte costs least. At an exabyte the size of a format is a number of tapes: a format three times smaller needs a third of the tapes.
+**Say:** most of it is on tape: 10¹⁸ ÷ 60 000 = 17 TB a tape on average. A robot fetches the cartridge and a drive winds to the file: a few minutes before the first byte. Data read rarely is kept where a byte costs least. At an exabyte, a format three times smaller needs a third of the tapes.
 **If asked:** the archive as a whole holds over 1.4 EB, the LHC's exabyte and the data of other experiments.
 (~2 min)
 -->
@@ -1383,7 +1391,7 @@ hideInToc: true
 
 <!--
 **Say:** the first row predicts 0.3% too much, the first eight, 340 ÷ 8 = 42.5 bytes a row, 0.9% too little. No row is shorter than 32 bytes or longer than 48, so the file must lie between 2.9 and 4.4 MB.
-**Say:** the mean row is 42.87 bytes and the header adds 16. A prediction within a percent, made before the file was opened: when the measured size is far from it, something about the file is not understood.
+**Say:** the mean row is 42.87 bytes and the header adds 16. When a measured size is far from the prediction, something about the file is not understood.
 (~1.5 min)
 -->
 
@@ -1485,7 +1493,7 @@ class: live
 <!--
 **Prepared:** Activity Monitor; a terminal in the folder of `D0_KPi.csv`.
 **Live:** open Activity Monitor (Task Manager, Details tab, on Windows). On the CPU tab read "Processes" at the bottom; on the Memory tab sort by Memory and read the five largest. In a terminal in the data folder start `python` and type `masses = [float(r.split(",")[0]) for r in open("D0_KPi.csv").readlines()[1:]]`; find `python` in the list.
-**Say:** a program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
+**Say:** a terminal is the window where commands are typed; the line typed there keeps the first number of every row in a list. A program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
 **Ask:** which process on your laptop holds the most memory now?
 (~2.5 min)
 -->
@@ -1536,7 +1544,7 @@ class: live
 <!--
 **Prepared:** `D0_KPi.csv` ready to open in an editor and a spreadsheet; `python` with the masses from slide 72.
 **Live:** open the table in an editor and a spreadsheet, load the masses in `python` as two slides back; in Activity Monitor read each process's memory aloud. Each total is larger than its copy of the table: the program itself is in memory too.
-**Say:** the text is 3 926 142 bytes, the list 2 998 976. Every row in Activity Monitor is a program someone started: a process, with its own memory. A program can also be started by typing its name.
+**Say:** the text is 3 926 142 bytes, the list 2 998 976. Every row in Activity Monitor is a process, with its own memory. A program can also be started by typing its name.
 (~1.5 min)
 -->
 
@@ -1544,7 +1552,7 @@ class: live
 hideInToc: true
 ---
 
-# Where the Bytes of the Table **Go**
+# Bytes per Value in Five Forms of the **Table**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1613,7 +1621,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# 1880.649, Bit by **Bit**
+# The Binary Digits of **1880.649**
 
 <FormulaSteps steps="
   1024 \; \text{fits under} \; 1880.649, \; 2048 \; \text{does not} : \; \text{power} \; 10
@@ -1641,7 +1649,7 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The step is about one ten-millionth of the number, everywhere.</div>
+<div class="note-text mt-md">The step is 0.6 to 1.2 ten-millionths of the number, for powers from −126 to 127.</div>
 
 ---
 hideInToc: true
@@ -1674,11 +1682,11 @@ hideInToc: true
 | `D0_PT` | 314 364 | 86% |
 | `D0_TAU` | 327 369 | 89% |
 | `D0_MINIPCHI2` | 342 080 | 93% |
-| The description of the tree | 16 411 | |
+| The description of the table | 16 411 | |
 
 </div>
 
-<div class="note-text mt-md">The tree declares 152 columns; 148 of them hold no data.</div>
+<div class="note-text mt-md">The tree, ROOT's table, declares 152 columns; 148 of them hold no data.</div>
 
 ---
 hideInToc: true

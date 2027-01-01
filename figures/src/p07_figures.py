@@ -4,7 +4,7 @@ the logarithmic axis, the LHCb figure and the machine's figure.
 
 Family p07: public/figures/viz_p07_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p07
+    pnpm figures --only p07
 
 (The week's other figures, from "Channels and Charts" on, are family p07b.)
 

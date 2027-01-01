@@ -3,7 +3,7 @@ Checks It" (course 2027).
 
 Family p11: public/figures/viz_p11_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p11
+    pnpm figures --only p11
 
 Every number is counted or fitted here from the 91 583 masses of
 lectures/workbook/docs/data/D0_KPi.csv (LHCb, CERN Open Data record 401; its

@@ -29,7 +29,6 @@ function loadJson(url) {
 // the histogram as a light fill under a thin outline (handson.py's
 // _paper_hist) (./figure-look/figure-look.css).
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // The bin width shown first, °C: 0.05, 0.1, 0.5, 1, 2, 5 or 10.

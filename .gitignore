@@ -83,3 +83,8 @@ misc/description/mokslines_iniciatyvos_paraiska/
 # scripts/build-site.mjs: the deploy build and the unpacked 2026 archive
 .site-dist/
 .site-cache/
+
+# written by the packages before each build (course slides …)
+lectures/workbook/docs/stylesheets/course.css
+lectures/workbook/docs/javascripts/steps.js
+.qa-look/

@@ -474,7 +474,7 @@ onBeforeUnmount(() => {
 .ism-tsum { cursor: default; min-height: 1.9rem; color: var(--dim); font-size: 0.95rem; }
 .ism-num { text-align: right; white-space: nowrap; }
 .ism-w { font-size: 1.15rem; color: var(--fg); }
-.ism-sel { background: rgba(125, 211, 252, 0.05); }
+.ism-sel { background: rgba(var(--accent-rgb), 0.05); }
 .ism-sel .ism-w { color: var(--accent); font-weight: 600; }
 .ism-mid { color: var(--fg-2); font-size: 1rem; }
 .ism-p { font-size: 1.15rem; font-weight: 500; }

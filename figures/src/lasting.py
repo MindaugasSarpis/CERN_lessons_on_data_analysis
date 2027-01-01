@@ -272,8 +272,8 @@ BOLD = FontProperties(family=style.SANS, weight="bold")
 MONO = FontProperties(fname=FONTS / "SpaceMono-Regular.ttf")
 MONOB = FontProperties(fname=FONTS / "SpaceMono-Bold.ttf")
 
-FG, FG2, DIM = "#f2f5f9", "#c3ccd8", "#8b97a6"
-ACC, WARN = "#7dd3fc", "#fbbf24"
+FG, FG2, DIM = style.FG, style.FG2, style.DIM
+ACC, WARN = style.ACCENT, style.WARN
 HAIR = (139 / 255, 151 / 255, 166 / 255, 0.26)
 HAIR_SOFT = (139 / 255, 151 / 255, 166 / 255, 0.16)
 PANEL = (1, 1, 1, 0.02)

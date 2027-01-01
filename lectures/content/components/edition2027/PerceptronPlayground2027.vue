@@ -141,17 +141,17 @@ function unpack(d) {
 
 <script setup>
 import { computed, watchEffect } from 'vue'
-import DemoFrame from '../demo/DemoFrame.vue'
-import DemoPlot from '../demo/DemoPlot.vue'
-import DemoAxes from '../demo/DemoAxes.vue'
-import DemoSlider from '../demo/DemoSlider.vue'
-import DemoButtons from '../demo/DemoButtons.vue'
-import DemoReadout from '../demo/DemoReadout.vue'
-import { useData } from '../demo/useData.js'
-import { useDemoSync } from '../demo/useDemoSync.js'
-import { TICK, useAxis, usePlotBox } from '../demo/useAxis.js'
-import { usePlay } from '../demo/usePlay.js'
-import { fmt, pow10 } from '../demo/fmt.js'
+import DemoFrame from 'slidev-addon-course/components/demo/DemoFrame.vue'
+import DemoPlot from 'slidev-addon-course/components/demo/DemoPlot.vue'
+import DemoAxes from 'slidev-addon-course/components/demo/DemoAxes.vue'
+import DemoSlider from 'slidev-addon-course/components/demo/DemoSlider.vue'
+import DemoButtons from 'slidev-addon-course/components/demo/DemoButtons.vue'
+import DemoReadout from 'slidev-addon-course/components/demo/DemoReadout.vue'
+import { useData } from 'slidev-addon-course/demo/useData.js'
+import { useDemoSync } from 'slidev-addon-course/demo/useDemoSync.js'
+import { TICK, useAxis, usePlotBox } from 'slidev-addon-course/demo/useAxis.js'
+import { usePlay } from 'slidev-addon-course/demo/usePlay.js'
+import { fmt, pow10 } from 'slidev-addon-course/demo/fmt.js'
 
 const props = defineProps({
   src: { type: String, required: true },

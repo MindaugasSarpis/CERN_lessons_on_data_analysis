@@ -96,12 +96,12 @@
 -->
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import DemoFrame from './demo/DemoFrame.vue'
-import DemoButtons from './demo/DemoButtons.vue'
-import CodeLines from './edition2027/CodeLines.vue'
-import { useData } from './demo/useData.js'
-import { useDemoSync } from './demo/useDemoSync.js'
-import { fmt, round } from './demo/fmt.js'
+import DemoFrame from 'slidev-addon-course/components/demo/DemoFrame.vue'
+import DemoButtons from 'slidev-addon-course/components/demo/DemoButtons.vue'
+import CodeLines from 'slidev-addon-course/components/CodeLines.vue'
+import { useData } from 'slidev-addon-course/demo/useData.js'
+import { useDemoSync } from 'slidev-addon-course/demo/useDemoSync.js'
+import { fmt, round } from 'slidev-addon-course/demo/fmt.js'
 
 const props = defineProps({
   src: { type: String, required: true },

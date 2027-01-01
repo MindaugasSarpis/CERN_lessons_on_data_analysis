@@ -2,7 +2,7 @@
 
 Family p06: public/figures/viz_p06_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p06
+    pnpm figures --only p06
 
 Every number comes from lectures/content/data2027/: the week's numbers
 (p6.json), the 22 stations with the code LH (p6_lh22.json), the halving

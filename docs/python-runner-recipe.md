@@ -27,8 +27,9 @@ print(0.1 + 0.2 == 0.3)   # False
 
 - Always `{autorun:false}`. The block waits for ▶, and nothing runs while
   the slides load.
-- Use the language `py` (or `python`). Both are registered in
-  `setup/shiki.ts`, and a new alias has to be added there first.
+- Use the language `py` (or `python`). Both are registered by
+  slidev-addon-course (`setup/shiki.ts` there); a new alias has to be added
+  there first.
 
 ## The code
 
@@ -100,19 +101,18 @@ want to see large figure"). The cell then takes the height under the title,
 the code the left half (about 52 characters a line), the output the right
 half at full height, and the figure is made near-square,
 `plt.subplots(figsize=(5, 4.6), layout="constrained")` (the layout keeps the axis labels inside the figure), up to 22rem high. The layout is in
-`theme/styles/monaco.css` (RUNNER-SIDE).
+the theme (presentation-style, `slidev/styles/monaco.css`, RUNNER-SIDE).
 
 ## What lives where
 
+The look and the behaviour come from the packages, in `node_modules/`:
+
 | Piece | File |
 |---|---|
-| Frame, header label, ▶ position, output box (11rem cap, scroll), error colour | `lectures/content/theme/styles/monaco.css` |
-| Editor behaviour: no hover or suggestion pop-ups, current line only while typing, thin scrollbars | `lectures/content/setup/monaco.ts` |
-| Editor type: 13 px on 20 px lines, the same on every system | `lectures/content/theme/setup/monaco.ts` |
-| Code colours, cursor, selection and scrollbar colours | `lectures/content/setup/shiki.ts` |
-| matplotlib figures in the output; tracebacks trimmed to the student's frames | `lectures/content/setup/code-runners.ts` |
-| One output row per printed line (upstream added a blank row after each `print`) | `patches/slidev-addon-python-runner@0.1.3.patch` |
-| Run every block, check errors and fit | `scripts/check-runners.mjs` (`pnpm qa:runners`) |
+| Frame, header label, ▶ position, output box (11rem cap, scroll), error colour | `presentation-style/slidev/styles/monaco.css` |
+| Editor type: 13 px on 20 px lines, the same on every system | `presentation-style/slidev/setup/monaco.ts` |
+| Editor behaviour, code colours, figures and tracebacks in the output, one row per printed line | `slidev-addon-course` (README, "Setup and Vite" and "Two build-time fixes") |
+| Run every block, check errors and fit | `course slides runners` (`pnpm qa:runners`) |
 
 ## Checks
 

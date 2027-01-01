@@ -27,7 +27,6 @@ function loadJson(url) {
 // type, a closed frame, ticks pointing in on all four sides, minor ticks every
 // 2 °C and at the first of every month (../figure-look/figure-look.css).
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // The window shown first, in days: an odd number from 1 to 61.

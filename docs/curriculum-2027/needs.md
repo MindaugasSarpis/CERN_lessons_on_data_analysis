@@ -10,7 +10,7 @@ A lecture needs an earlier one when its slides use a term that the earlier lectu
 | 2 Inside a Computer | L1: 11 (bit, byte, binary, hexadecimal, file, format, …) |
 | 3 The Command Line | L1: 3 (hexadecimal, result, prompt); L2: 1 (clock) |
 | 4 Python and Environments | L1: 9 (byte, hexadecimal, file, format, CSV, column, …); L2: 2 (floating-point number, path); L3: 4 (shell, terminal, command, script) |
-| 5 Git and GitHub | L1: 11 (bit, hexadecimal, file, format, CSV, unit, …); L2: 3 (overflow, core, list); L3: 2 (command, script); L4: 2 (name, package) |
+| 5 Git and GitHub | L1: 11 (bit, hexadecimal, file, format, CSV, unit, …); L2: 3 (overflow, core, list); L3: 2 (command, script); L4: 3 (value, name, package) |
 | 6 Data Visualisation | L1: 5 (file, column, unit, share, variable); L2: 1 (list); L4: 2 (value, name); L5: 1 (pull (Git)) |
 | 7 Describing Data and Probability | L1: 5 (file, column, unit, share, result); L2: 1 (list); L4: 4 (value, running total, condition, rate); L5: 1 (review); L6: 1 (scatter) |
 | 8 Uncertainty of a Measurement | L1: 4 (file, mean, share, result); L2: 1 (carry); L3: 1 (standard error (stream)); L4: 2 (value, rate); L5: 2 (push, pull (Git)); L6: 2 (error bar, pull); L7: 2 (deviation, spread) |

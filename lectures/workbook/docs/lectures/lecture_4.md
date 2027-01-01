@@ -61,8 +61,8 @@ No new symbol: each expression is written in words and numbers.
 | Notion | Slides | The number |
 |--|--|--|
 | the accumulating loop and the mean, total ÷ count | 19–22 | 1.70 ÷ 5 = 0.34 ppm; 3791.78 ÷ 12 = 315.98 ppm |
-| a rate, difference ÷ time | 32–35 | 8.64 ÷ 10 = 0.86 and 26.34 ÷ 10 = 2.63 ppm per year |
-| the remainder (recalled) | 29 | 825 = 68 × 12 + 9 |
+| a rate, difference ÷ time | 34–36 | 8.64 ÷ 10 = 0.86 and 26.34 ÷ 10 = 2.63 ppm per year |
+| the remainder (recalled) | 30 | 825 = 68 × 12 + 9 |
 
 ## Lecture notes
 
@@ -75,7 +75,7 @@ molecules of air), at
 from March 1958 to April 1974 are C. D. Keeling's, of the Scripps
 Institution of Oceanography; NOAA has measured since May 1974. The file of
 16 December 2026, fetched on 21 December 2026 (SHA-256
-`6b9fb4b2…7e2c`, 38 894 bytes), has 867 lines: 41 lines of notes that
+`6b9fb4b2…52a6`, 38 894 bytes), has 867 lines: 41 lines of notes that
 start with `#`, one header, `year,month,decimal date,average,deseasonalized,ndays,sdev,unc`,
 and 825 months to November 2026. NOAA adds a row a month and revises recent
 months; the file fetched on 17 December 2026 had 40 notes and 824 months.

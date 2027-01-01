@@ -16,7 +16,7 @@ Every number on the slides, the seminar page and the lecture page comes from
 The figures public/figures/viz_cleaning_*.svg need NumPy and Matplotlib only;
 build them with
 
-    python figures/src/build.py --only cleaning
+    pnpm figures --only cleaning
 """
 import hashlib
 import io

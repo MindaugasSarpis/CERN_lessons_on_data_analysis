@@ -32,17 +32,16 @@ interactively"; "deploy on githubpages with ff2026 slug").
 ## Build, check, run
 
 ```bash
-# any Python environment; on the course machine they are in the micromamba one named `workbook`,
-# which `pnpm qa` finds by itself
+# any Python environment; on the course machine they are in the micromamba one named `workbook`
 export FF2026_PYTHON=~/micromamba/envs/workbook/bin/python
 $FF2026_PYTHON -m pip install -r ff2026/build-requirements.txt
 $FF2026_PYTHON scripts/build-ff2026.py --out .ff2026-dist/ff2026        # --only A,B for a quick build
-node scripts/check-ff2026.mjs .ff2026-dist/ff2026 --shots .ff2026-dist/shots   # the gate pnpm qa runs
-flock /tmp/slidev-stage-shots.lock node scripts/run-ff2026-notebooks.mjs       # every notebook, cold, headless
+node scripts/check-ff2026.mjs .ff2026-dist/ff2026 --shots .ff2026-dist/shots   # its gate
+node scripts/run-ff2026-notebooks.mjs       # every notebook, cold, headless
 ```
 
-`pnpm qa` builds and checks the pages (with JupyterLite when `$FF2026_PYTHON` has it);
-the deploy build passes `build-all.mjs --ff2026`. Running the notebooks needs the
+The deploy does not build these pages: it copies the release asset `ff2026.tar.gz` and checks its SHA-256
+(`docs/site-editions.md` says how to correct one). Running the notebooks needs the
 Pyodide CDN and the data hosts, so it is a local check, like `pnpm qa:runners`.
 
 ## Final state (22 December 2026)

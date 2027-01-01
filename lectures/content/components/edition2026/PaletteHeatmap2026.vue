@@ -33,7 +33,6 @@ function loadJson(url) {
 // with its ticks pointing in, minor ticks every 2 °C
 // (./figure-look/figure-look.css).
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
-import '../figure-look/figure-look.css'
 
 const props = defineProps({
   // The palette shown first: 'viridis', 'jet', 'diverging' or 'greys'.

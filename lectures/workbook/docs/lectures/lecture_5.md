@@ -48,7 +48,7 @@ agent's diff.
    gives a conflict (demo); a merge conflict, then settling it; the merge and its two parents
    (demo); a fork; a second branch on the fork; pull request #24588 of ROOT opened, reviewed, merged and
    drawn as a graph (demo); merge requests of LHCb and ATLAS.
-5. **Questions a history answers** (slides 52–57): who changed line 7 of
+5. **Reading a history for answers** (slides 52–57): who changed line 7 of
    the raw table; a key that is still in the history; `.gitignore`; the
    answer; the recap.
 6. **For the Curious** (58–75), **Check Yourself** (76–82), Glossary.
@@ -436,15 +436,15 @@ main offline software repository", has 3009 forks (GitLab gives no total
 of merge requests above 10 000). Counts of 21 December 2026, through
 GitLab's public API.
 
-### Questions a history answers (slides 52–57)
+### Reading a history for answers (slides 52–57)
 
 `git log --oneline -- data/raw` keeps the commits that changed a file
 under `data/raw`: four, where a raw table should have one. `git blame -L
 7,7 data/raw/co2_2024.csv` names the commit that last changed line 7,
 `2bf681e` by Tomas, and `git show 2bf681e` gives his reason. NOAA's file
 reads 426.91 ppm for June 2024: `git revert 2bf681e` puts it back, and the
-mean is 424.60 ppm again. The history says who, when and why; which value
-is right, only the source says. A raw file changes only when its source
+mean is 424.60 ppm again. The history gives who, when and why; the right
+value has to be looked up in NOAA's file. A raw file changes only when its source
 changes.
 
 The property that answers this question also keeps what should never have

@@ -2,7 +2,7 @@
 
 Family p04: public/figures/viz_p04_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p04
+    pnpm figures --only p04
 
 Every number comes from lectures/content/data2027/: the 825 monthly means of
 CO2 at Mauna Loa (p4_co2.json, NOAA GML co2_mm_mlo.csv) and the week's

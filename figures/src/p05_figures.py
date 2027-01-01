@@ -2,7 +2,7 @@
 
 Family p05: public/figures/viz_p05_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p05
+    pnpm figures --only p05
 
 All diagrams (style.diagram, slide pixels, Space Grotesk and Space Mono).
 Every id, message and count comes from lectures/content/data2027/: the

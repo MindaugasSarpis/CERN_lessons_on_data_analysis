@@ -48,15 +48,15 @@
 -->
 <script setup>
 import { computed } from 'vue'
-import DemoFrame from './demo/DemoFrame.vue'
-import DemoPlot from './demo/DemoPlot.vue'
-import DemoAxes from './demo/DemoAxes.vue'
-import DemoButtons from './demo/DemoButtons.vue'
-import DemoReadout from './demo/DemoReadout.vue'
-import { useData } from './demo/useData.js'
-import { useDemoSync } from './demo/useDemoSync.js'
-import { useAxis, usePlotBox } from './demo/useAxis.js'
-import { fmt } from './demo/fmt.js'
+import DemoFrame from 'slidev-addon-course/components/demo/DemoFrame.vue'
+import DemoPlot from 'slidev-addon-course/components/demo/DemoPlot.vue'
+import DemoAxes from 'slidev-addon-course/components/demo/DemoAxes.vue'
+import DemoButtons from 'slidev-addon-course/components/demo/DemoButtons.vue'
+import DemoReadout from 'slidev-addon-course/components/demo/DemoReadout.vue'
+import { useData } from 'slidev-addon-course/demo/useData.js'
+import { useDemoSync } from 'slidev-addon-course/demo/useDemoSync.js'
+import { useAxis, usePlotBox } from 'slidev-addon-course/demo/useAxis.js'
+import { fmt } from 'slidev-addon-course/demo/fmt.js'
 
 const props = defineProps({
   src: { type: String, required: true },
@@ -235,7 +235,7 @@ const label = computed(() => (ready.value ? `${fmt(rowsRead.value)} rows read${b
 </script>
 
 <template>
-  <DemoFrame class="tk" :ready="ready" side="13rem" :instruction="bins ? 'Press next row: the value walks to its bin.' : 'Press next row: the row walks to its key.'">
+  <DemoFrame class="tk" :ready="ready" side="13rem" :instruction="bins ? 'Press next row: the value moves to its bin.' : 'Press next row: the row walks to its key.'">
     <template #plot>
       <DemoPlot v-slot="{ id }" :box="box" plain :label="label">
         <g v-if="box.w > 0">

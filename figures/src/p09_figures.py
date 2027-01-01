@@ -2,7 +2,7 @@
 
 Family p09: public/figures/viz_p09_*.svg, built with
 
-    ~/micromamba/envs/figures/bin/python figures/src/build.py --only p09
+    pnpm figures --only p09
 
 Every number comes from lectures/content/data2027/: Michelson's 100 runs of
 1879 in km/s − 299 000 (p9_michelson.json), the table of Rutherford and

@@ -8,8 +8,8 @@ hpc_time_sum.py and hpc_sum_parallel.py); each time is the smallest of five
 runs. To refresh the figures on another machine, rerun the scripts, change
 the constants in the block MEASURED and run this file.
 
-Run:  python figures/src/build.py --only computing
-      (needs "computing" in FAMILIES of build.py), or directly:
+Run:  pnpm figures --only computing
+      (needs "computing" in families.json), or directly:
       python figures/src/computing.py
 """
 import matplotlib.pyplot as plt

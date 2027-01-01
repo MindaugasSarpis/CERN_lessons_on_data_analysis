@@ -372,7 +372,7 @@ onUnmounted(() => {
   padding: 0.35rem 0.7rem;
   border-radius: 4px;
   border: 1px solid var(--hair-strong);
-  background: rgba(5, 5, 7, 0.78);
+  background: rgba(5, 5, 7, 0.78);  /* palette-ignore: the shade over a video picture */
   color: var(--fg);
   font-family: var(--font-sans);
   pointer-events: none;
@@ -386,7 +386,7 @@ onUnmounted(() => {
   max-width: 75%;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  background: rgba(5, 5, 7, 0.62);
+  background: rgba(5, 5, 7, 0.62);  /* palette-ignore: the shade over a video picture */
   color: var(--fg-2);
   font-family: var(--font-sans);
   font-size: 0.72rem;
