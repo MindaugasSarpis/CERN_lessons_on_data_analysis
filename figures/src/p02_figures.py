@@ -248,9 +248,11 @@ XOR = [a ^ b for a, b in BITS]
 
 # ---- the table's files -----------------------------------------------------------------
 
-def _table_sizes():
+def _table_sizes(shown=(True, True, True, True), name="viz_p02_table_sizes"):
     """Four bars on a linear axis in bytes: the CSV file, the CSV compressed,
-    the prediction of four 4-byte numbers a row (hatched) and the ROOT file."""
+    the prediction of four 4-byte numbers a row (hatched) and the ROOT file.
+    shown: which bars are drawn; the names, the places and the axis stay, so
+    that the full figure can follow the first one on a click."""
     rows = _same(SIZES["rows"], "rows")
     csv = _same(SIZES["csv_measured"], "csv_bytes")
     gz = _same(SIZES["csv_gzip_measured"], "csv_gzip6_bytes")
@@ -262,7 +264,9 @@ def _table_sizes():
     texts = [n(csv), n(gz), f"{n(rows)} × 16 = {n(f32)}", n(root)]
     fig, ax = plt.subplots(figsize=ex.WIDE)
     ys = np.arange(4)[::-1]
-    for y, v, text, predicted in zip(ys, values, texts, (False, False, True, False)):
+    for y, v, text, predicted, on in zip(ys, values, texts, (False, False, True, False), shown):
+        if not on:
+            continue
         ax.barh(y, v, height=0.56, color="none" if predicted else OUT, edgecolor=OUT,
                 hatch="////" if predicted else None, lw=1.2, zorder=3)
         ax.text(v + 50_000, y, text, color=FG, fontsize=ex.TEXT_PT, ha="left", va="center")
@@ -270,7 +274,7 @@ def _table_sizes():
     ax.xaxis.set_major_formatter(style.ThousandsFormatter())
     ax.set(xlabel="size (bytes)", xlim=(0, 4_700_000), ylim=(-0.6, 3.6))
     ax.tick_params(axis="y", which="both", left=False, right=False)
-    style.save(fig, "viz_p02_table_sizes")
+    style.save(fig, name)
 
 
 # ---- bits and gates --------------------------------------------------------------------
@@ -752,6 +756,7 @@ def _os():
 
 FIGURES = {
     "viz_p02_table_sizes": _table_sizes,
+    "viz_p02_table_sizes_1": lambda: _table_sizes((True, False, True, False), "viz_p02_table_sizes_1"),
     "viz_p02_bit_sums": _bit_sums,
     "viz_p02_gates": _gates,
     "viz_p02_gate_xor": _gate_xor,

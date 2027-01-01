@@ -471,16 +471,17 @@ and the more different first bytes a column has, the less it shrinks:
 | `TAU` | 10 | 3.57 |
 | `IPCHI2` | 19 | 3.74 |
 
-With 4, 11 and 32 bytes a value the size of any table of measured numbers
-can be estimated. Three million rows of six numbers are 18 million values:
+A float32 takes 4 bytes and a float in a Python list 32, whatever the number;
+11 bytes in CSV hold for numbers written with about nine characters, as here. Three million rows of six numbers are 18 million values:
 72 MB as float32, about 190 MB as CSV, about 580 MB in Python lists.
 
 ??? info "For the lecturer"
 
-    **Props for slide 10:** 8 bit cards (A = 0 1 1 1, B = 0 0 0 1), 4
-    two-sided answer cards (0 on one side, 1 on the other) and 4 carry
-    cards, made of paper. About 2 min to place four volunteers and explain
-    the rule card, then three sums: 7 + 1 → `1000`, three carries;
+    **Props for slide 10:** 8 bit cards and 4 answer cards, each with 0 on
+    one side and 1 on the other, and 4 carry cards, made of paper. The bit
+    cards start as A = 0 1 1 1 and B = 0 0 0 1 and are turned for each sum.
+    About 2 min to place four volunteers and explain the rule card, then
+    three sums: 7 + 1 → `1000`, three carries;
     7 + 7 → `1110`; 15 + 1 → `0000` and one carry card left over. Optional,
     if bought: an LED or a lamp per volunteer instead of the answer cards.
 
