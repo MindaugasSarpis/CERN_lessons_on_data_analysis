@@ -70,7 +70,7 @@ clicks: 1
 <img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
 
 <div v-if="$clicks < 1" class="note-text mt-sm">342 of the 344 birds were measured.</div>
-<div v-else class="note-text mt-sm">Each bar counts the birds in a bin 5 mm wide. 19 birds lie in the bin of the mean.</div>
+<div v-else class="note-text mt-sm">Each bar counts the birds in a bin of 5 mm; the mean’s bin holds 19.</div>
 
 <!--
 **Ask:** where will most of the 342 birds lie? Everyone draws the bars they expect on paper, around the mean. One peak at about 200 mm is the likely drawing.
