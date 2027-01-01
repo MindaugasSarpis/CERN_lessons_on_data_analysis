@@ -43,7 +43,8 @@ hideInToc: true
 
 <!--
 **Say:** a list holds values in order and a loop reads them one by one; today we count the steps a loop takes.
-**Say:** GHCN is the Global Historical Climatology Network, daily weather records collected by NOAA in the US. 133 041 lines of 85 characters and a line end, one per weather station: id, latitude, longitude, elevation in metres, name. `-999.9` stands on 4737 lines: an elevation nobody wrote down.
+**Say:** GHCN is the Global Historical Climatology Network, daily weather records collected by NOAA in the US. 133 041 lines of 85 characters and a line end, one per weather station: id, latitude, longitude, elevation in metres, name. `-999.9` stands on 4737 lines: the elevation is unknown.
+**Say:** in the row on the card, GSN marks a station of the GCOS Surface Network, and 26730 is its World Meteorological Organization (WMO) number.
 **If asked:** the first two letters are a FIPS country code, LH for Lithuania. The code is the file's own label: SOVETSK, `LH000026614`, is in Kaliningrad Oblast, Russia, and the file lists it under LH.
 (~3 min)
 -->
@@ -123,7 +124,7 @@ class: demo
 <!--
 **Ask:** before each "step": is the next value larger than `largest`?
 **Do:** "step" four times: 64 (VEJAYCHAY) is larger, 6 is not, 153 and 166 are; `steps` reads 4. "run": 168 m at cell 8, DUKSTAS, and no change after; printed `168 21`.
-**Say:** keep the largest so far, compare each next value with it. `[1:]`: from the second value on. `steps` is a counter: one more each time round the loop. 22 values, 21 comparisons. A comparison and a jump back to the next value: a processor does little more than this.
+**Say:** keep the largest so far, compare each next value with it. `[1:]`: from the second value on. `steps` is a counter: one more each time round the loop. 22 values, 21 comparisons.
 **If asked:** 21 of the 22 are in Lithuania; SOVETSK lies across the Nemunas, in Russia.
 (~3 min)
 -->
@@ -948,6 +949,7 @@ hideInToc: true
 **Say:** halve until every piece is one value. 133 041 splits into 66 520 and 66 521; the larger half sets the number of levels: 133 041, 66 521, 33 261, 16 631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17, 9, 5, 3, 2, 1: 18. A search drops the id it reads, so its halves round down.
 **Say:** 2.1 million comparisons against selection sort's 8.85 × 10⁹: about 4200 times fewer. Books write this growth N log₂ N: 17.02 × 133 041 = 2.26 million. It gives the size, not the exact count.
 **If asked:** counted on the ids in a shuffled order; 0.16 s in plain Python. Levels are a whole number, so the bound is 18 × N, not 17.02 × N.
+**If asked:** could another sort do much better? Not by comparing. k comparisons have at most 2^k outcomes, and N values stand in N! orders, so a shuffled list needs log₂ N! = 2 072 631 on average. Merge sort's 2 096 728 is 1.2% above.
 (~3 min)
 -->
 
@@ -1002,6 +1004,7 @@ hideInToc: true
 **Ask:** one id to find in a list that is not sorted: sort it first? No: one scan reads 66 521 ids on average, the sort alone makes 2 096 728 comparisons.
 **Say:** for the 2000 ids of the machine check the scan made 169 004 756 comparisons, more than the 133 042 000 of the table: 597 of the 2000 are not in the list, and each of those reads all 133 041. The sort and the halving together make 2 096 728 + 32 667 = 2 129 395: 79 times fewer.
 **If asked:** the sort is counted on the ids shuffled. The file as it comes has only 8 breaks and sorts for less.
+**If asked:** this counts every comparison as equal. In seconds on that laptop: one scan with `in` 0.65 ÷ 2000 = 0.00033 s, `sorted` on the shuffled ids 0.02 s, so sorting pays from about the 60th lookup.
 (~2 min)
 -->
 
@@ -1160,6 +1163,7 @@ hideInToc: true
 **Ask:** before the second line: twice the ids, how many seconds? Four times as many.
 **Say:** the seconds follow the comparisons, and the comparisons grow as N²: 33.26 times the ids, 1106 times the comparisons.
 **Say:** the check on 8000 ids: predicted 0.56 s, measured 0.63 s, 12% more. That is close enough to know that the full run takes minutes.
+**If asked:** from the 8000 run instead: (133 041 ÷ 8000)² × 0.63 s = 174 s, 2.9 min. Each time is the fastest of a few repeats; the scaling takes the seconds per comparison as constant.
 (~2 min)
 -->
 
@@ -1199,7 +1203,8 @@ class: cern fill
 
 <!--
 **Say:** LHCb is a detector at CERN's Large Hadron Collider. A crossing: two bunches of protons meet inside it.
-**Say:** in the run of 2022–2026, 30 million of the 40 million crossings a second held collisions at LHCb. Allen was the first level of LHCb's trigger, on about 500 graphics cards. Joining every hit with every hit grows as N². Allen sorted the hits of each plane by angle, formed seeds of three hits from consecutive planes, "triplets", and extended them; it compared only hits in narrow windows, and did it in parallel. Source: doi.org/10.1007/s41781-020-00039-7.
+**Say:** in the run of 2022–2026, 30 million of the 40 million crossings a second held collisions at LHCb. Allen was the first level of LHCb's trigger, on about 500 graphics cards. In the figure 5 hits a plane give 5 × 5 = 25 pairs between two planes and 5 × 5 × 5 = 125 triplets, and at most 5 of these are particles: pairs grow as N², triplets as N³. Allen sorted the hits of each plane by angle, formed seeds of three hits from consecutive planes, "triplets", and extended them; it compared only hits in narrow windows, and did it in parallel. Source: doi.org/10.1007/s41781-020-00039-7.
+**If asked:** 30 million crossings a second ÷ 500 cards = 60 000 a second for each card, 17 µs a crossing on average; a card works on many crossings at once.
 (~2 min)
 -->
 
@@ -1318,6 +1323,7 @@ hideInToc: true
 <!--
 **Do:** in the demo "Lookups in 16 Buckets", set 32 buckets: the average stays 1.8. The sums of the 22 LH ids lie between 594 and 605, fewer than 16 different values, so no bucket splits.
 **Say:** Python's hash for text is SipHash (since Python 3.11 the variant siphash13): it mixes every character into every bit.
+**If asked:** is 104 750 what an even hash gives? With 133 041 ÷ 262 144 = 0.51 ids a bucket, a bucket stays empty with chance e^−0.51 = 0.60, which leaves 104 335 in use.
 -->
 
 ---
