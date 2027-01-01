@@ -407,7 +407,7 @@
   },
   "decks": {
    "p8": {
-    "what": "body measurements of 344 adult penguins of three species, nesting on three islands of the Palmer Archipelago, Antarctica, 2007–2009",
+    "what": "body measurements of 344 adult penguins nesting on three islands of the Palmer Archipelago, Antarctica, 2007–2009",
     "columns_used": "`species`, `island`, `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, `body_mass_g`, `sex`, `year`",
     "row_verbatim": "Adelie,Torgersen,39.1,18.7,181,3750,male,2007",
     "row_verbatim_2": "Adelie,Torgersen,NA,NA,NA,NA,NA,2007",
