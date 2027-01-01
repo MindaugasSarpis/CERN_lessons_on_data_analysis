@@ -21,7 +21,7 @@ hideInToc: true
 M. D. McIlroy, a memo at Bell Labs, 11 October 1964
 
 <!--
-**Say:** pipes appeared in Unix in 1972, at McIlroy's urging; the sign `|` for them came soon after. Today a dozen programs are joined that way.
+**Say:** a pipe hands one program's output to the next. Pipes appeared in Unix, Bell Labs' operating system, in 1972, at McIlroy's urging; the sign `|` for them came soon after. Today a dozen programs are joined that way.
 (~1 min)
 -->
 
@@ -84,8 +84,9 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** spaces separate the fields, but the request holds spaces too; the quotes keep it together for a reader, not for every program.
-**If asked:** 304 means not changed since the browser's copy, 404 no such page.
+**Say:** spaces separate the fields, but the request holds spaces too; the quotes keep it together for a reader, not for every program. `GET` asks for a page; `HTTP/1.0` is the version of the rules a browser and a server follow.
+**Say:** other statuses: 404 is no such page.
+**If asked:** 304 means not changed since the browser's copy.
 (~2 min)
 -->
 
@@ -159,7 +160,7 @@ A file the computer runs: `head`, `wc`.
 </div>
 
 <!--
-**Say:** the terminal is only the window; the shell inside it does the work: it reads a line, runs what it names and waits for the next. macOS: zsh, in the app Terminal or in VS Code. Windows: Git Bash, bash and the Unix programs, installed with Git. Almost every line of today is the same in both.
+**Say:** the terminal is only the window; the shell inside it does the work: it reads a line, runs what it names and waits for the next. macOS: zsh, in the app Terminal or in VS Code. Windows: Git Bash, bash and the Unix programs, installed with Git, a program that keeps the history of files. Almost every line of today is the same in both.
 **If asked:** Windows PowerShell is another family of shell, with other commands.
 (~2 min)
 -->
@@ -225,7 +226,7 @@ class: demo
 **Do:** line `wc -l nasa log.txt`, "all steps": 4 words, `$?` 1.
 **Do:** line `hed -n 1 …`, "all steps": no program, `$?` 127.
 **Ask:** on line 1, before each step: how many words, and what reaches the program? (3 words; `wc` gets `-l` and `data/raw/jul95.log`.)
-**Say:** every typed line takes these six steps. `*` stands for any name in the folder; `$?` is the number a program ends with, 0 for success. `echo` and `cd` are done by the shell itself, with no program file. Quotes keep a space inside one word; the shell takes them off.
+**Say:** `wc -l` counts the lines of a file, `echo` prints the words it is given. Every typed line takes these six steps. `*` stands for any name in the folder; `$?` is the number a program ends with, 0 for success. `echo` and `cd` are done by the shell itself, with no program file. Quotes keep a space inside one word; the shell takes them off.
 **If asked:** the folders searched in step 4 are the list `PATH`, `echo $PATH`. macOS's `wc` words its messages differently and pads the count.
 (~5 min)
 -->
@@ -322,7 +323,7 @@ class: demo
 **Do:** press `cd data/raw`: `/Users/you/nasa-log/data/raw`.
 **Do:** type `../../results`, Enter: `/Users/you/nasa-log/results`, the empty folder.
 **Ask:** before each Enter or press, what will `pwd` print? (The same folder after the typo, then `…/data/raw`, then `…/results`.)
-**Say:** `pwd` prints the working directory; `~` is the home folder. A relative path is the same on every laptop; an absolute one names one user on one computer. `jul95.log.gz` is the file as the archive sends it, packed.
+**Say:** `pwd` prints the working directory, `cd` changes it; `~` is the home folder. A relative path is the same on every laptop; an absolute one names one user on one computer. `jul95.log.gz` is the file as the archive sends it, packed (made smaller by the program gzip).
 **If asked:** Git Bash writes the disk C: as `/c/`: the home folder is `/c/Users/you`.
 (~3 min)
 -->
@@ -718,6 +719,7 @@ $ shasum -a 256 data/raw/jul95.log
 <!--
 **Say:** SHA-256 is a standard checksum of 256 bits: the same 64 digits on every computer that holds these bytes.
 **If asked:** the plain sum of all the bytes mod 256 is 7.
+**If asked:** two different files get the same 256 bits by chance once in 2²⁵⁶, about 10⁷⁷.
 (~1.5 min)
 -->
 
@@ -738,6 +740,7 @@ class: demo
 **Do:** reset, then "6245 → 6254": 210 again; 63 of 64 digits changed.
 **Ask:** before the third press: the sum will stay 210; how many of the 64 digits change? (63.) Then: which other changes would the sum miss? (Any that keeps the sum: a swap, +1 here and −1 there.)
 **Say:** one byte has 256 values, so one changed file in 256 gets the old sum by chance. SHA-256 mixes in the order: a digit keeps its value by chance, one time in 16, and about half of the 256 bits change (128 and 139 here).
+**If asked:** if each digit and bit is a separate draw, 60 ± 2 of the 64 digits and 128 ± 8 of the 256 bits should change: 61, 63, 128 and 139 are what chance gives.
 (~3.5 min)
 -->
 
@@ -773,6 +776,7 @@ data/raw/jul95.log.gz: OK
 <!--
 **Say:** a `.gz` carries a checksum written by the program that packed it, in 1995; `gzip -t` computes it again. It agrees, and so do the sizes: the copy is whole, and the file ends in the middle of a line at the archive too. The archive publishes sizes and a count, no SHA-256, so `jul95.sha256` keeps ours from the day of the download. Step 4 of the eight.
 **If asked:** a checksum sent together with a forged file proves nothing; it must come another way. August's count is `wc -l` on the August file, run beforehand.
+**If asked:** the checksum in the `.gz` has 32 bits: a random error would pass it about once in 2³² = 4.3 billion.
 (~2 min)
 -->
 
@@ -1312,7 +1316,7 @@ hideInToc: true
 </MachineCheck>
 
 <!--
-**Say:** the five sessions of the machine-check slide. All five gave 13 July 09:00 first and also named the hour of the day; two said every line has a time, and `tail -n 1` shows one that has none. The question did not say which hour, on which clock, or what to do with the broken last line. At CERN every selection is written in the analysis note.
+**Say:** the five sessions of the machine-check slide. All five gave 13 July 09:00 first and also named the hour of the day; two said every line has a time, and `tail -n 1` shows one that has none. The question did not say which hour, on which clock, or what to do with the broken last line. At CERN every selection, the rule for which data are kept, is written in the analysis note, the document that describes an analysis.
 **Ask:** which question did the line answer, the hour of the day or one hour of the month? (One hour of the month, 13 July 09:00.)
 (~3 min)
 -->
@@ -1380,6 +1384,7 @@ hideInToc: true
 
 <!--
 **Say:** share = part ÷ whole, written with the bar; 2 of 11: the twelve lines of the demo hold 11 requests, 2 of them with no size. On the whole file, 19 726 of 1 891 714.
+**If asked:** 0.18 is no estimate of 0.0104: the twelve lines were picked by hand to show the patterns, not drawn at random.
 (~1 min)
 -->
 
@@ -1461,7 +1466,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** the unknown sizes are not spread evenly: leaving them out leaves out nearly every 404 and a fifth of the 302s, and only 83 of the 1.7 million pages sent.
+**Say:** 400 is a bad request, 403 forbidden, 501 a method the server does not know. The unknown sizes are not spread evenly: leaving them out leaves out nearly every 404 and a fifth of the 302s, and only 83 of the 1.7 million pages sent.
 **If asked:** two means from one column: with `-` as 0, a request averages 20 456 bytes; a reply with a size, 20 671. The sum is 38 695 973 491 bytes; the `awk` line that adds it is in For the Curious. The 132 627 replies 304 are written with size 0, not `-`; over the replies 200 with a size the mean is 22 741.
 (~1 min)
 -->
@@ -1569,7 +1574,7 @@ data/raw/jul95.log.gz: OK
 <!--
 **Do:** run the two lines in the terminal, still open from the script.
 **Ask:** after `rm -r`, what will the last line print? (`14926 13/Jul/1995:09`.)
-**Say:** from the address to the number, with nothing left from before.
+**Say:** `rm -r` deletes the two folders and all files in them. From the address to the number, with nothing left from before.
 (~1 min)
 -->
 
@@ -1658,7 +1663,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
-**Say:** `grep` ends with 0 when a line matched, 1 when none did, 2 on an error such as a missing file. Under `set -e` a count of 0 stops the script.
+**Say:** `grep` ends with 0 when a line matched, 1 when none did, 2 on an error such as a missing file. Under `set -e`, which stops a script at the first program that fails, a count of 0 stops it.
 (~1 min)
 -->
 
@@ -1752,6 +1757,7 @@ class: demo
 **Ask:** before the third press: which bar will be the tallest? (The hour 14, 122 479.)
 **Say:** back to the log: the tally that `rebuild.sh` writes, drawn as bars. Space Shuttle Discovery lifted off from Kennedy Space Center that morning. The same 1 891 715 lines, the requests and the broken last line, counted by three keys; the counts add up to it each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
 **If asked:** 14 926 is 5.2 times the mean hour of 2858; 663 rows, counts added 1 891 715; the shaded bars are the weekends. 1 and 2 July, also a Saturday and a Sunday, have 64 714 and 60 265, more than some weekdays; the log does not say why. 28 July is low because the file ends at 13:32.
+**Say:** the fair comparison is the same hour: on the other 19 weekdays 09:00–10:00 has 2275 to 5406 requests, 3860 on average. 14 926 is 3.9 times that. The log shows when people came, not why.
 (~3 min)
 -->
 
