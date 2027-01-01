@@ -7,8 +7,8 @@ aims: [reproducibility, data-and-files]
 <!--
 **Before the lecture:** a coin for each student (slide 49); run the slide 33 prompt on the room's chat tools with `penguins.csv`.
 **If late, skip in this order:** the slider presses of slide 45, slide 27, slide 9, the last two presses of slide 53.
-**Say:** a table of 344 penguins; the mean length of their flippers is 200.9 mm.
-**Ask:** how long is the flipper of most of these birds? Take two answers, write them on the board.
+**Say:** a table of 344 penguins; 342 have a measured flipper, and the mean is 200.9 mm.
+**Ask:** how long is the flipper of a typical bird? Take two answers, write them on the board.
 (~1 min)
 -->
 
@@ -37,7 +37,7 @@ hideInToc: true
 <div class="note-text mt-sm">The 344 birds are a sample of those that nest on three islands.</div>
 
 <!--
-**Say:** three species, three islands, three summers, 2007 to 2009; each row is one adult bird at its nest. Row 4 is a bird with no measurement: the file writes `NA`.
+**Say:** three islands, three summers, 2007 to 2009; each row is one adult bird at its nest. Row 4 is a bird with no measurement: the file writes `NA`.
 **If asked:** the species are Adelie 152, Chinstrap 68, Gentoo 124.
 (~3 min)
 -->
@@ -428,7 +428,7 @@ The variance is the sum of the squares divided by N − 1. Its unit is mm².
 </div>
 
 <!--
-**Say:** the divisor is N − 1, since $\bar{x}$ came from these same values. The four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so dividing by 4 gives too little; dividing by 3 makes up for it.
+**Say:** the divisor is N − 1, since $\bar{x}$ came from these same values. The four values lie closer to their own mean than to any other number (the demo: 7.20 was the smallest sum), so their squares are too small for the whole column. Whether ÷ 3 corrects this is tested by drawing.
 **If asked:** the reason, with the numbers of a draw, is in For the Curious.
 (~2.5 min)
 -->
@@ -447,7 +447,7 @@ class: demo
 <!--
 **Say:** four bills should tell the spread of the column they come from: ÷ 4 or ÷ 3? Here the 342 bills are the whole pool, so the target is the plain mean of their squares, 29.72 mm².
 **Do:** the opening state: target 29.72 mm², no draw.
-**Ask:** if we divide by 4 instead, how far below 29.72 mm² do we land on average: a tenth, a quarter, a half?
+**Ask:** ÷ 4 always gives three quarters of ÷ 3. Which of them lands on 29.72 mm² on average, or neither?
 **Do:** press "draw four": ÷ 4 = 43.4, ÷ 3 = 57.9 mm².
 **Do:** press "100 000 draws": ÷ 4 = 22.3, ÷ 3 = 29.7 mm².
 **If asked:** the first four bills are 34.5, 45.7, 37.8 and 51.3 mm; one draw lands far from the target on either side. "1000 draws" gives 22.1 and 29.5 mm².
@@ -585,7 +585,7 @@ class: demo
 
 <!--
 **Skip if late.**
-**Ask:** what share of the 342 bills lies within one s of the mean? Take two or three guesses. About two thirds: 0.60.
+**Ask:** what share of the 342 bills lies within one s of the mean? Take two or three guesses. Six in ten: 0.60.
 **Do:** the opening state: k = 1, the band 38.46–49.38 mm, the count hidden; take the guesses.
 **Do:** press "count": 204 of 342, 0.60.
 **Do:** press "2 s": 336 of 342, 0.98.
@@ -881,6 +881,7 @@ class: demo
 
 <!--
 **Do:** click the column "Dream": 56 ÷ 124 = 0.45 Adelie.
+**Ask:** and of the Adelie, what share lives on Dream: the same 0.45, more or less?
 **Do:** click the row "Adelie": 56 ÷ 152 = 0.37 on Dream.
 **If asked:** on Dream, 68 ÷ 124 = 0.55 Chinstrap and 0 Gentoo; of the Adelie, 44 ÷ 152 = 0.29 on Biscoe and 52 ÷ 152 = 0.34 on Torgersen.
 **Say:** a condition changes what is counted below the line.
@@ -1044,15 +1045,17 @@ hideInToc: true
 <FormulaSteps steps="
   P(\text{Adelie and Biscoe}) = \frac{44}{344} = \frac{44}{168} \times \frac{168}{344} = 0.262 \times 0.488 = 0.128
   P(A \; \text{and} \; B) = P(A | B) \times P(B) = P(B | A) \times P(A)
+  P(A | B) = \frac{P(B | A) \times P(A)}{P(B)}
+  P(\text{infected} | \text{positive}) = \frac{0.53 \times 0.005}{0.00663} = 0.40
 " />
 
-<div class="note-text mt-md">This is the product rule. The 168 cancels, so it holds for any two statements.</div>
+<div class="note-text mt-sm">The product rule, then Bayes’ rule: both sides divided by P(B).</div>
 
 <!--
 **Say:** back to the penguins, "and" and "given" in one line: 44 Adelie of 344 birds, 168 birds on Biscoe. The share of Adelie on the island, 44 of 168, times the share of the island among all birds, 168 of 344: the 168 is divided out and multiplied back in. The first fraction is P(Adelie | Biscoe), the second P(Biscoe). Nothing about penguins was used, only that both fractions count rows.
-**Say:** the same cell along the Adelie row: 44 ÷ 152 × 152 ÷ 344 = 0.289 × 0.442 = 0.128. Two products for one cell; divide both by P(B) and one conditional gives the other: P(A | B) = P(B | A) × P(A) ÷ P(B), Bayes' rule. For the test: 0.53 × 0.005 ÷ 0.00663 = 0.40, the purity counted from the table.
+**Say:** the same cell along the Adelie row: 44 ÷ 152 × 152 ÷ 344 = 0.289 × 0.442 = 0.128. Two products for one cell; divide both by P(B) and one conditional gives the other: P(A | B) = P(B | A) × P(A) ÷ P(B), Bayes' rule. For the test: 0.53 × 0.005 ÷ 0.00663 = 0.40, the purity counted from the table; 0.00663 = 0.53 × 0.005 + 0.004 × 0.995 is the share of all people who test positive.
 **Ask:** the same for the Gentoo on Biscoe? 124 ÷ 168 × 168 ÷ 344 = 0.738 × 0.488 = 0.360 = 124 ÷ 344. And P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo lives on Biscoe, not every bird on Biscoe is a Gentoo.
-(~2.5 min)
+(~3.5 min)
 -->
 
 ---
@@ -1353,7 +1356,7 @@ class: demo
 **Do:** click: the definition of a confounder. Then press "merge".
 **If asked:** the counts are 167, 124 and 51 birds; the Chinstrap on Dream weigh 3733 g (68), the Gentoo on Biscoe 5076 g (123).
 **If asked:** is 22 g nothing? The 151 Adelie masses have s = 459 g, and the mean of about 50 birds scatters by s ÷ √50 = 65 g, so 22 g is well inside chance.
-**Say:** an Adelie weighs the same on every island, within 22 g. Within a species the 1000 g between the islands is gone. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared.
+**Say:** the Adelie means of the three islands agree within 22 g. Within a species the 1000 g between the islands is gone. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared.
 (~3 min)
 -->
 
@@ -1450,7 +1453,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">2 of the 344 birds were not measured.</div>
+<div class="note-text mt-sm">Three means describe the column; 2 of the 344 birds were not measured.</div>
 
 <div v-click class="card card-primary pad-compact table-compact mt-sm">
 
@@ -1493,7 +1496,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** go back to the board: how long is the flipper of most of these birds? About 190 mm for an Adelie, 196 mm for a Chinstrap, 217 mm for a Gentoo.
+**Say:** go back to the board: how long is the flipper of a typical bird? No single length fits the table: about 190 mm for an Adelie, 196 mm for a Chinstrap, 217 mm for a Gentoo.
 (~2 min)
 -->
 

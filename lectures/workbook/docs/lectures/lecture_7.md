@@ -727,7 +727,7 @@ common there; within each age group the vaccinated rate is the lower one.
     in place of slide 58, show slides 68, 69 and 70 (the Berkeley card 2
     min, the split 3 min, the weighted mean of six rates 2.5 min): 7.5
     min in place of 3, paid by the first three items of the skip list:
-    130.5 min. *The vaccine table in place of the islands*: in place of
+    131.5 min. *The vaccine table in place of the islands*: in place of
     slide 58, show slide 71 (3 min, the same as slide 58). On slide 61
     the confounder then reads the department, or age; slide 60 follows
     either.
