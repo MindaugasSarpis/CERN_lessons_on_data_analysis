@@ -22,7 +22,7 @@ hideInToc: true
 Carveth Read, *Logic: Deductive and Inductive* (1898), chapter XXII
 
 <!--
-**Say:** a number with an honest ± is vaguely right; a number with many digits and no ± can be exactly wrong.
+**Say:** the ± tells how far off a number may be; many digits without a ± do not.
 (~0.5 min)
 -->
 
@@ -36,7 +36,7 @@ hideInToc: true
 
 <!--
 **Say:** a mean says where values lie and a standard deviation how far one value typically lies from it; today the mean itself gets a ±.
-**Say:** a rotating mirror sent a flash to a fixed mirror 605 m away and back, 1211 m in all; the turn of the mirror in that time gives the speed. 100 values in four weeks, kept in order; each value is a set of ten readings.
+**Say:** a rotating mirror sent a flash to a fixed mirror 605 m away and back, 1211 m in all; the turn of the mirror in that time gives the speed. 100 values in four weeks, kept in order; each value, called a run, is a set of ten readings.
 **If asked:** the speeds are in air, not corrected to vacuum. `Expt` numbers five blocks of 20 runs in a row; the blocks were drawn later (by Stigler in 1977, according to R's HistData package); R's help page calls them five experiments, but Michelson's table has no such division.
 (~2.5 min)
 -->
@@ -50,7 +50,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p09_opening.svg">
 
-<div class="note-text mt-sm">The mean is 299 852.4 ± 7.9 km/s. Light in air goes at 299 700.5 to 299 734.5 km/s.</div>
+<div class="note-text mt-sm">The mean is 299 852.4 ± 7.9 km/s. Light in air, by three routes: 299 700.5 to 299 734.5 km/s.</div>
 
 <!--
 **Ask:** what does the ± 7.9 say, and what can it not say? Leave it open.
@@ -87,7 +87,7 @@ class: fill
 </div>
 
 <!--
-**Say:** the first four runs, in km/s minus 299 000. x̄ is read "x bar". Below the line of s² stands N − 1, here 3. The deviations from 890.0 are −40, −150, +10, +180; the squares keep the signs from cancelling, and the root brings back km/s.
+**Say:** the first four runs, in km/s minus 299 000. x̄ is read "x bar". Below the line of s² stands N − 1, one less than the number of values, here 3. The deviations from 890.0 are −40, −150, +10, +180; the squares keep the signs from cancelling, and the root brings back km/s.
 (~2.5 min)
 -->
 
@@ -118,6 +118,7 @@ hideInToc: true
 A counted number scatters by about its square root.
 
 <!--
+**Say:** the ± of Michelson's mean is built up in steps. The first is the ± of a simpler measurement, a count.
 (~0.5 min)
 -->
 
@@ -130,7 +131,7 @@ hideInToc: true
 <DataCard id="rutherford-geiger-1910" deck="p9" />
 
 <!--
-**Say:** polonium on a small disk in an emptied tube, closed by a zinc-sulphide screen. Each α particle makes one flash on the screen, seen through a microscope on about 1 mm² of it; at each flash a hand key marked a moving paper tape. Five days, read off later in intervals of 7.5 s: 2608 intervals, 326 min.
+**Say:** polonium on a small disk in an emptied tube, closed by a zinc-sulphide screen. An α particle is the nucleus of a helium atom, thrown out when a polonium atom decays. Each makes one flash on the screen, seen through a microscope on about 1 mm² of it; at each flash a hand key marked a moving paper tape. Five days, read off later in intervals of 7.5 s: 2608 intervals, 326 min.
 **If asked:** the paper does not say which of the two counted. Bateman's note at its end gives the expected number of intervals for each count.
 (~2.5 min)
 -->
@@ -200,7 +201,7 @@ The doubles.
 
 <!--
 **Props:** a dice roller on every phone, or two dice per student laid on the desks before the lecture (then 8 min); chalk.
-**Do:** everyone rolls two dice ten times and counts the doubles: 10 ÷ 6 = 1.67 expected each.
+**Do:** everyone rolls two dice ten times and counts the doubles, two equal faces: 10 ÷ 6 = 1.67 expected each.
 **Do:** hands up for 0, 1, 2, 3, 4 or more; write the five tallies on the board.
 **Do:** click: the expected tallies of 30 students, 4.8, 9.7, 8.7, 4.7, 2.1.
 **Say:** everyone did the same experiment; the counts differ by about one.
@@ -214,7 +215,7 @@ hideInToc: true
 
 # The Spread of the 2608 Counts: **s**
 
-<div class="note-text">s squares each count's distance from the mean, 3.8715, over all 2608 intervals.</div>
+<div class="note-text">Each count's distance from the mean, 3.8715, is squared and added over all 2608 intervals.</div>
 
 <div class="mt-md">
 
@@ -265,7 +266,7 @@ class: demo
 
 # Counts Simulated for a Chosen **Mean**
 
-<div class="note-text">Each interval is split into 100 000 moments, each with a particle by chance mean ÷ 100 000.</div>
+<div class="note-text">Each interval is split into 100 000 moments; each holds a particle with chance mean ÷ 100 000.</div>
 
 <PoissonCounts src="p9_rutherford" :mean="3.8715" :intervals="2608" :moments="100000" :seed="2027" instruction="Choose a mean, then simulate 2608 intervals." class="fig-fill mt-sm" />
 
@@ -466,6 +467,7 @@ hideInToc: true
 One curve, set by a centre and a width.
 
 <!--
+**Say:** back to Michelson's 100 speeds. s is how far a value typically lies from the mean; the curve gives the share of values that lie closer or farther.
 (~0.5 min)
 -->
 
@@ -474,7 +476,7 @@ class: fill
 hideInToc: true
 ---
 
-# The Distance from the Centre in Widths: **z**
+# The Distance of the Run at 1070 from the **Mean**
 
 <div class="grid-side gap-md mt-sm fig-fill">
 
@@ -484,7 +486,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact">
 
-z: how many widths a value lies from the centre.
+z: how many widths (s) a value lies from the centre (x̄).
 
 </div>
 
@@ -612,7 +614,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** counted, not assumed, from 773.4 to 931.4, 694.4 to 1010.4 and 615.4 to 1089.4 km/s. The error bars of the counts did the same: 8 of 12 inside one root.
+**Say:** the values of the file are counted from 773.4 to 931.4, 694.4 to 1010.4 and 615.4 to 1089.4 km/s. The error bars of the counts did the same: 8 of 12 inside one root.
 **If asked:** not every file is Gaussian; a count with a small mean is lopsided, as the 2608 counts are.
 (~2 min)
 -->
@@ -648,7 +650,7 @@ hideInToc: true
 
 # The ± of a **Mean**
 
-How far the mean of N measurements lies from the long-run mean.
+How far the mean of N measurements typically lies from the mean of many more.
 
 <!--
 (~0.5 min)
@@ -692,7 +694,7 @@ Deviation here: one run minus the long-run mean, the average many more runs woul
 </div>
 
 <!--
-**Say:** two deviations, each high or low by the toss of a coin. In two of the four cases they partly cancel. The typical size of the sum is 5, not 7.
+**Say:** a mean is a sum divided by N, so the ± of a sum comes first. Take two deviations, each high or low by the toss of a coin. In two of the four cases they partly cancel. The typical size of the sum is 5, not 7.
 **Ask:** when would it be 7? When both always go the same way.
 (~2 min)
 -->
@@ -707,7 +709,7 @@ class: demo
 <AddInSquares src="p9_normal_draws" :sigma1="3" :sigma2="4" :presets="[[1, 1], [79, 79], [10, 1]]" :draws="2000" :seed="2027" instruction="Set two uncertainties; compare the long side with the sums." class="fig-fill mt-sm" />
 
 <!--
-**Do:** the opening state: sides 3 and 4, long side 5.00; the 2000 simulated sums spread by 5.03, not by 7.
+**Do:** the opening state: sides 3 and 4, long side 5.00; the 2000 simulated sums spread by 5.03.
 **Do:** "10 and 1": long side 10.05.
 **Say:** squares that add are the sides of a right-angled triangle; the drawing is a way to remember the rule, the simulated sums are its check. With 10 and 1 the smaller one adds half a percent.
 **If asked:** the sums for 10 and 1 spread by 10.16; "1 and 1": 1.41, sums 1.42; "79 and 79": 111.7, sums 112.5.
@@ -741,7 +743,7 @@ hideInToc: true
 <div class="note-text mt-md">Independent: one deviation says nothing about the other.</div>
 
 <!--
-**Say:** read "sigma one", "sigma two". The squares add, not the uncertainties themselves. The same holds for a difference: a deviation has no preferred sign.
+**Say:** read "sigma one", "sigma two". σ is an uncertainty here, as for the rate; on the curve it was the width. Both measure scatter. The squares add, not the uncertainties themselves. The same holds for a difference: a deviation has no preferred sign.
 **If asked:** the middle term, 2 × first × second, averages to zero (For the Curious).
 (~2.5 min)
 -->
@@ -885,7 +887,7 @@ class: demo
 
 # What ± One Standard Error **Means**
 
-<div class="note-text">Each mean of 20 draws has ± 17.7 km/s. How many of the intervals hold 852.4?</div>
+<div class="note-text">Each mean of 20 draws has ± 17.7 km/s. An interval holds 852.4 or misses it.</div>
 
 <IntervalCoverage src="p9_michelson" draws="p9_michelson_draws" :n="20" :per-set="50" :levels="[1, 2]" unit="km/s" y-label="mean of 20 draws − 299 000 (km/s)" instruction="Draw 50 more; then widen to ± 2 standard errors." class="fig-fill mt-sm" />
 
@@ -895,7 +897,7 @@ class: demo
 **Do:** "next 50": 35; so far 75 of 100.
 **Do:** "all 2000": 1368, 68.4%.
 **Do:** "± 2": 1923 of 2000, 96.2%.
-**Say:** the 20 draws come from the 100 values, so their long-run mean is 852.4 exactly. ± one standard error: an interval that holds the long-run mean in about two repetitions of three; ± two, in 19 of 20. A bare ± is one standard error. It speaks of scatter only.
+**Say:** the 20 draws come from the 100 values, so their long-run mean is 852.4 exactly. ± one standard error: an interval that holds the long-run mean in about two repetitions of three; ± two, in 19 of 20. A bare ± is one standard error. It covers scatter only.
 **If asked:** the 40 sets of 50 hold it 27 to 42 times. 96.2% against the Gaussian's 95.4%: the 2000 means scatter by 17.2 km/s, a little less than the 17.7 used for the ±.
 (~3 min)
 -->
@@ -932,7 +934,7 @@ class: demo
 
 # The 100 Runs in Blocks of Twenty and by **Day**
 
-<div class="note-text">First five blocks of 20 runs in the order measured, then the 18 days.</div>
+<div class="note-text">Five blocks of 20 runs in the order measured; the runs span 18 days.</div>
 
 <BlockMeans src="p9_michelson" field="speed" draws="p9_michelson_draws" :block="20" days="date_1879" :reference="734.5" unit="km/s" y-label="speed − 299 000 (km/s)" :y-min="590" :y-max="1160" instruction="Shuffle the runs and compare the scatter; then by day." class="fig-fill mt-sm" />
 
@@ -943,7 +945,7 @@ class: demo
 **Do:** "shuffle": 18.1.
 **Do:** "shuffle" again: 13.2.
 **Do:** "by day": 4 of the 18 days lie beyond ± 3.
-**Say:** the values are the same in every order: the order measured carries the extra scatter; of 1000 shuffled orders one reaches 34.4. A Gaussian puts 3 days in 1000 beyond 3, not 4 in 18: runs of one day share something, the setting of the mirrors, the air, the eye.
+**Say:** the values are the same in every order: the order measured carries the extra scatter; of 1000 shuffled orders one reaches 34.4. A Gaussian puts 3 days in 1000 beyond 3, not 4 in 18: runs of one day share something, such as the setting of the mirrors, the air or the observer's eye.
 **If asked:** block means 909.0, 856.0, 845.0, 820.5, 831.5. The four days: 9 June +3.8, 12 June −3.1, 13 June +4.4, 21 June −3.1; a day's z = (its mean − 852.4) ÷ (62.5 ÷ √runs), where 62.5 km/s is the scatter within a day. The blocks are the file's column `Expt`: 20 runs in a row each, drawn by Stigler in 1977 according to R's HistData package, not Michelson's own experiments. Two block boundaries fall inside a day of measuring; a day has 1 to 10 runs.
 (~3.5 min)
 -->
@@ -1028,7 +1030,7 @@ hideInToc: true
 <div class="note-text mt-md">Give the ± two significant digits and the value the same last place.</div>
 
 <!--
-**Say:** also give the unit and how the ± was found. Digits beyond the ± claim a precision nobody has. With the blocks' ±: 299 852 ± 15 km/s. The steps of a calculation keep one digit more than the result.
+**Say:** also give the unit and how the ± was found. The digits after the last place of the ± are not known. With the blocks' ±: 299 852 ± 15 km/s. The steps of a calculation keep one digit more than the result.
 (~2 min)
 -->
 
@@ -1064,7 +1066,7 @@ hideInToc: true
 <div class="note-text mt-md">The offset of 118 to 152 km/s, found later against light in air, is a systematic error.</div>
 
 <!--
-**Say:** the statistical part is found from the data (s ÷ √N, block means); the systematic part is estimated from the instrument and the method (Michelson's, in vacuum). An uncertainty is stated before the true value is known; the offset is what turns out afterwards. Michelson's scatter could not show the offset; only later, different measurements did.
+**Say:** the statistical part is found from the data (s ÷ √N, block means); the systematic part is estimated from the instrument and the method (Michelson's, in vacuum). An uncertainty is stated before the true value is known; the offset is found afterwards. Michelson's scatter could not show the offset; only later, different measurements did.
 **If asked:** Michelson's ± 51 km/s is his limit for errors all in the same direction, 45 km/s, plus the probable error of his mean, 6 km/s (the 19th-century ±: 0.674 standard errors, holding half the cases); he rounded his final value to 299 940 km/s; his value in vacuum, 299 944 ± 51 km/s, lies 151.5 km/s above c, 3.0 of his ±.
 (~2.5 min)
 -->
@@ -1096,9 +1098,10 @@ hideInToc: true
 
 # Comparing Two **Measurements**
 
-Two measurements are compared by z and combined by weights.
+z gives their difference in uncertainties; weights give their average.
 
 <!--
+**Say:** Michelson's mean was compared with a reference taken as exact. Here both numbers carry a ±.
 (~0.5 min)
 -->
 
@@ -1127,7 +1130,7 @@ $$
 " />
 
 <!--
-**Say:** read "x bar one", "x bar two". Rutherford and Geiger measured up their tape in four parts and printed each: separate stretches, so separate counts, independent as the squares rule asks. The table has the first two together, particles over intervals, and the last two together, each with the root rule's ±. A difference of two uncertain numbers has the squares rule's ±. With an exact reference, σ₂ = 0 and this is the z against the reference.
+**Say:** back to the α-particle counts of 1910: do two halves of the tape give the same mean? Read "x bar one", "x bar two". Rutherford and Geiger measured up their tape in four parts and printed each: separate stretches, so separate counts, independent as the squares rule asks. The table has the first two together, particles over intervals, and the last two together, each with the root rule's ±. A difference of two uncertain numbers has the squares rule's ±. With an exact reference, σ₂ = 0 and this is the z against the reference.
 **If asked:** σ = √n ÷ N is s ÷ √N with s = √mean, the root rule of slide 12. The four parts read 4.01, 3.92, 3.75 and 3.76 per interval. The paper: "in order to correct for the decay, the polonium was moved daily closer to the screen", so the average was kept nearly constant by hand. It does not say that the parts follow each other in time.
 (~2 min)
 -->
@@ -1190,7 +1193,7 @@ class: cern
 <div class="note-text mt-md">Both in Physics Letters B 716 (2012): arxiv.org/abs/1207.7214 and arxiv.org/abs/1207.7235.</div>
 
 <!--
-**Say:** the two papers of the discovery. GeV is the unit of mass used for particles. Each paper keeps the two parts apart, because only the statistical one narrows with data; for a comparison they add in squares, since scatter and offset are independent. The two masses differ by 0.8 of their combined uncertainty: they agree.
+**Say:** ATLAS and CMS, two separate detectors at CERN, each measured the mass of the Higgs boson; these are the two papers of its discovery. GeV is the unit of mass used for particles. Each paper keeps the two parts apart, because only the statistical one narrows with data; for a comparison they add in squares, since scatter and offset are independent. The two masses differ by 0.8 of their combined uncertainty: they agree.
 (~2 min)
 -->
 
@@ -1199,7 +1202,7 @@ hideInToc: true
 class: demo
 ---
 
-# Two Measurements of One Quantity, **Combined**
+# The Two Higgs Masses Combined by **Weights**
 
 <div class="note-text">Each value is weighted by 1 ÷ σ². The combined σ is 1 ÷ √(sum of the weights).</div>
 
@@ -1251,7 +1254,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Higgs mass: 125.09 ± 0.21 (stat.) ± 0.11 (syst.) GeV. Quadruple the data?
+Higgs mass, 2015: 125.09 ± 0.21 (stat.) ± 0.11 (syst.) GeV. The total ± with four times the data?
 
 </template>
 <template #answer>
@@ -1281,10 +1284,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">± 15, not 7.9, because neighbouring runs share their scatter. No ± shows an offset that every run shares.</div>
+<div class="note-text mt-md">± 15, not 7.9, because neighbouring runs are not independent. It leaves out any offset shared by every run.</div>
 
 <!--
-**Say:** ± 7.9 km/s if the 100 runs were independent; ± 15 from the five block means; 118 to 152 km/s above light in air, an offset shared by all runs. A ± says how far the number would move if the same experiment were repeated. It cannot say what all repetitions share.
+**Say:** ± 7.9 km/s if the 100 runs were independent; ± 15 from the five block means; 118 to 152 km/s above light in air, an offset shared by all runs. This ± is how far the mean would typically move if the same experiment were repeated. An offset shared by all repetitions is not in it.
 **Say:** a value with its ± is what a fit takes in: each point of a line can carry one, and then the slope gets its own.
 (~2 min)
 -->

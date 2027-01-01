@@ -171,7 +171,7 @@ doubles on average. The shares of 0, 1, 2, 3 and 4 or more doubles are 16.2,
 32.3, 29.1, 15.5 and 7.0%. One student's count scatters by √(10 × 1/6 × 5/6)
 = 1.18, a little under √1.67 = 1.29 (derived in For the Curious, slide 62). On slide 12 the s
 of the room's own counts is worked out on the board by the steps of slide
-12: with 30 students, and "4 or more" taken as 4, it comes out at 1.15 give
+11: with 30 students, and "4 or more" taken as 4, it comes out at 1.15 give
 or take 0.15. With a much smaller chance per try the factor √(1 − chance)
 goes to 1 and the scatter is the root of the count: polonium atoms are many,
 and each decays in a 7.5 s interval with a tiny chance.
@@ -542,7 +542,7 @@ mass; Phys. Rev. Lett. 114, 191803; arXiv:1503.07589); together √(0.21² +
 0.11²) = 0.24 GeV. The listing's average of all measurements is 125.13 ±
 0.11 GeV.
 
-A combination is only as good as the ± that go into it (slide 50).
+The weights of a combination rest on the ± that go into it (slide 50).
 Michelson's first 20 runs give 909.0 ± 23.5 km/s and the other 80 give
 838.25 ± 7.21, each ± s ÷ √N of its own runs; z = 70.7 ÷ 24.6 = 2.9, so
 with these ± they do not agree, and the weighted mean, 844.4 ± 6.9 km/s,
