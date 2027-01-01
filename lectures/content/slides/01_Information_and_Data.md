@@ -69,7 +69,7 @@ hideInToc: true
 class: s01 stage-kit
 clicks: 2
 space: { at: open, dim: 0.15 }
-radii: ['0.88 fm', '0.88 fm', '0.84 fm']
+radii: ['0.877 ± 0.007 fm', '0.877 ± 0.007 fm', '0.842 ± 0.001 fm']
 ways: ['', ', measured before 2010', ', by another method in 2010']
 steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
@@ -87,9 +87,9 @@ $clicks]"></span></span>
 
 <!--
 **Ask:** an atom is enlarged to the length of a football pitch. How large is the proton in it? Take three guesses. 2 mm across.
-**Do:** click: 0.88 fm, measured before 2010.
-**Say:** about 60 000 times smaller than an atom. A femtometre is 10⁻¹⁵ m. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured.
-**Do:** click: 0.84 fm, by another method in 2010, 4% less.
+**Do:** click: 0.877 ± 0.007 fm, measured before 2010.
+**Say:** ± is read "plus or minus": how far off the number could typically be. The radius is about 60 000 times smaller than an atom. A femtometre is 10⁻¹⁵ m. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured.
+**Do:** click: 0.842 ± 0.001 fm, by another method in 2010, 4% less.
 **Ask:** which would you rely on, and what would you ask for before you decide? Leave it open; slide 13 comes back to it.
 **Say:** to study what is this small, people build accelerators and detectors. The laboratory with the largest accelerator is CERN.
 **If asked:** an atom's radius is about 0.05 nm: 0.05 nm ÷ 0.84 fm ≈ 60 000. A pitch is 105 m long: 105 m ÷ 60 000 ≈ 1.8 mm.
@@ -305,7 +305,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageVideoPlayer src="ATLAS-VIDEO-2021-001-001-1080p.mp4" />
 
-<AtClipEnd :lead="8"><div class="big low"><b>126.0 and 125.3 GeV</b><span>the Higgs boson's mass from ATLAS and CMS, 2012</span></div></AtClipEnd>
+<AtClipEnd :lead="8"><div class="big low"><b>126.0 and 125.3 GeV</b><span>the Higgs boson's mass, ATLAS and CMS, each ± 0.6</span></div></AtClipEnd>
 
 <div v-click class="note-text head">Difference ÷ uncertainty. Higgs: 0.7 ÷ 0.85 ≈ 0.8. Proton: 0.035 ÷ 0.007 = 5.</div>
 
@@ -314,10 +314,10 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <!--
 **Say:** another of the four, ATLAS: 46 m long, 25 m high. CMS, on the other side of the ring, is built to another design and studies the same kind of collisions.
 **Do:** let the film run to its end, 49 s; the two numbers come in its last seconds.
-**Say:** in July 2012 each of them gave the mass of a new particle, the Higgs boson: 126.0 GeV from ATLAS, 125.3 GeV from CMS. A GeV is a billion of the eV of slide 6. Two detectors, two teams, two sets of programs, and each number could be off by about 0.6 GeV. Two such numbers typically lie about 0.85 GeV apart by chance alone, both uncertainties taken together. These are 0.7 apart: nothing unusual, so they do not disagree. Everything was exchanged, from the detector to the program, and the answer stayed.
+**Say:** in July 2012 each of them gave the mass of a new particle, the Higgs boson: 126.0 GeV from ATLAS, 125.3 GeV from CMS. A GeV is a billion of the eV of slide 6. Two detectors, two teams, two sets of programs, and each number could be off by about 0.6 GeV. Both uncertainties are combined, each squared, added, and the root taken: about 0.85. So two such numbers typically lie 0.85 GeV apart by chance alone. These are 0.7 apart: nothing unusual, so they do not disagree. The detector, the team and the analysis were exchanged, and the answer stayed.
 **Do:** click, the two ratios.
-**Say:** the two radii of slide 4, 0.88 and 0.84 fm, lay 0.035 apart, five times the 0.007 that is typical for their uncertainties. By chance alone that almost never happens, so one of them had to be off. The proton was measured again, by several methods, and most gave about 0.84.
-**If asked:** ATLAS 126.0 ± 0.4 ± 0.4 GeV, CMS 125.3 ± 0.4 ± 0.5 GeV, both in Phys. Lett. B 716 (2012). The two parts of each, combined as √(0.4² + 0.4²) and √(0.4² + 0.5²), give 0.57 and 0.64; for the difference √(0.57² + 0.64²) ≈ 0.85, and 0.7 ÷ 0.85 ≈ 0.8. For the proton: 0.8768 − 0.8418 = 0.035, √(0.0069² + 0.0007²) ≈ 0.007, and 0.035 ÷ 0.007 = 5. Slide 91 draws the two masses side by side. The film is of ATLAS: home.cern, the ATLAS experiment's page.
+**Say:** the two radii of slide 4, 0.88 and 0.84 fm, lay 0.035 apart, five times the 0.007 that is typical for their uncertainties. By chance alone that almost never happens, so something was not understood. The proton was measured again, by several methods, and most gave about 0.84.
+**If asked:** ATLAS 126.0 ± 0.4 ± 0.4 GeV, CMS 125.3 ± 0.4 ± 0.5 GeV, both in Phys. Lett. B 716 (2012). The two parts of each, combined as √(0.4² + 0.4²) and √(0.4² + 0.5²), give 0.57 and 0.64; for the difference √(0.32 + 0.41) ≈ 0.85, where 0.32 and 0.41 are their squares, and 0.7 ÷ 0.85 ≈ 0.8. For the proton: 0.8768 − 0.8418 = 0.035, √(0.0069² + 0.0007²) ≈ 0.007, and 0.035 ÷ 0.007 = 5. Slide 91 draws the two masses side by side. The film is of ATLAS: home.cern, the ATLAS experiment's page.
 (~2.5 min)
 -->
 
@@ -378,13 +378,12 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b v-click>10 GB/s</b><span>kept for analysis: one part in 500 of 5 TB/s</span></div>
+<div class="big"><b>10 GB/s</b><span>kept for analysis: one part in 500 of 5 TB/s</span></div>
 
 <!--
 **Say:** after both choices one part in 500 of what was read out was written for analysis.
-**Ask:** 5 TB ÷ 500: how much a second? 5000 GB ÷ 500 = 10 GB.
-**Do:** click: 10 GB/s.
-**Say:** a 1 TB disk now lasts 100 seconds.
+**Say:** 5000 GB ÷ 500 = 10 GB a second.
+**Ask:** how long does a 1 TB disk last now? 1000 GB ÷ 10 GB = 100 seconds.
 (~1 min)
 -->
 
@@ -504,7 +503,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <AtClipEnd :lead="5"><div class="big low"><b>7.3 σ</b><span>the first peak; a discovery needs 5 σ</span></div></AtClipEnd>
 
 <!--
-**Say:** what such data are for. The film is the lecturer's drawing, made from the counts LHCb published beside its paper, bin by bin: anyone can draw the peaks again. This is reproducibility: another person, with the same files and the same method, gets the same number.
+**Say:** what such data are for. The film is the lecturer's drawing, made from the counts LHCb published beside its paper, bin by bin: anyone can draw the peaks again. This is reproducibility: another person, with the same files and the same method, gets the same counts and the same peaks.
 **Say:** decay candidates land one by one in a histogram, each placed by the mass of two of its products together, a J/ψ and a proton. Three narrow peaks stand above the smooth part. σ measures how hard it is for the random up-and-down of the counts to make such a peak by itself: 7.3 for the first peak, and physicists ask for 5 before they speak of a discovery. The 7.3 comes from LHCb's own analysis of the whole peak, not from this drawing.
 **If asked:** the first peak is at 4312 MeV. The picture holds 27 292 candidates between 4250 and 4600 MeV, the part of LHCb's 246 000 decays of the Λb with a K⁻p mass above 1.9 GeV. LHCb, Phys. Rev. Lett. 122 (2019) 222001; bins from HEPData ins1728691, table 2. The 800 TB of slide 21 are of 2011 and 2012; this paper also used data of 2015 to 2018.
 (~2.5 min)
@@ -886,7 +885,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Ask:** what must be known so that two people get the same number from one file? Write the answers on the board under three words: which file, what is missing, which rule. Slides 42, 54 and 57 come back to them and slide 58 closes them.
 **Say:** five days of July 2025 have an empty `TMAX` field: an empty field is this file's mark for "not measured".
-**Say:** CERN's data centre keeps every file with its size in bytes and a checksum, a number computed from its bytes that shows whether a copy is the same file. Of a data file we ask one more thing: what is missing from it. This one: 6 119 696 bytes, as text; 5 days of July 2025 missing; no checksum given.
+**Say:** CERN's data centre keeps every file with its size in bytes and a checksum, a number computed from its bytes that shows whether a copy is the same file. Of a data file we ask one more thing: what is missing from it. This one: about 6 million bytes, as text; 5 days of July 2025 missing; no checksum given.
 **Say:** what follows takes the missing days first and makes the mean without them; then come the bytes a file is made of.
 (~2 min)
 -->
@@ -937,7 +936,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Ask:** why by 26 and not by 31? Dividing by 31 would count the five blank days as 0.
-**Say:** three steps: add the 26 values, divide by how many there are, divide by 10 for °C. Two of them are choices the file does not make for us: the 26 and the 10.
+**Say:** three steps: add the 26 values, divide by how many there are, divide by 10 for °C. The file states neither the 26 nor the 10: the 26 comes from its mark for a day not measured, the 10 from the unit in NOAA's rule.
 **If asked:** four days of the same month, added by hand, are on slide 71. 6428 ÷ 26 = 247.23….
 (~2 min)
 -->
@@ -973,7 +972,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 What a file is made of: switches, patterns, numbers, characters.
 
 <!--
-**Say:** LHCb's 5 TB a second and the Vilnius file are counted in the same unit, the byte. This section builds it from a switch.
+**Say:** LHCb's 5 TB a second and the Vilnius file are counted in the same unit, the byte. This section builds it from a switch. Two words on the board need it: which file, which rule. Both are answered in the file's bytes, on slides 54 and 57.
 (~0.5 min)
 -->
 
@@ -1013,8 +1012,9 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 </div>
 
 <!--
-**Do:** three clicks: one bulb, 2 patterns; two bulbs, 4; three bulbs, 8.
-**Ask:** before the third click: how many patterns with three bulbs? 8.
+**Do:** two clicks: one bulb, 2 patterns; two bulbs, 4.
+**Ask:** how many patterns with three bulbs? 8.
+**Do:** the third click.
 **Say:** the third bulb is off for the four old patterns and on for the same four again.
 (~2 min)
 -->
@@ -1113,9 +1113,9 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Props:** eight A4 cards: 128, 64, 32, 16, 8, 4, 2, 1, in large digits.
 **Do:** eight volunteers stand in a row, cards 128 to 1 from the room's left. Call the numbers 0 to 5, one every few seconds.
-**Do:** ask for 26 and let the row work it out: `00011010`, as on slide 50.
+**Do:** ask for 31, the days of July, and let the row work it out: 16 + 8 + 4 + 2 + 1, `00011111`.
 **Do:** the row shows 65, as in the table; write `01000001 = 65` on the board and leave it there.
-**Ask:** the row shows 26. Every arm changes, up to down and down to up: which number now? 229, that is 255 − 26.
+**Ask:** the row shows 65. Every arm changes, up to down and down to up: which number now? 190, that is 255 − 65.
 **If asked:** with fewer than eight volunteers: four, cards 8 … 1, count 0 to 5, then 9.
 (~4 min)
 -->
@@ -1234,8 +1234,8 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** press "1965 key", six crayons after the key of 1965; the bright edge of Mars and dark space.
 **Do:** press "wrong key": the crayons reversed, a negative.
 **Do:** drag the band width to 1: only 63 to 58 coloured.
+**Say:** so far only the key was changed. It is not in the numbers: in 1965 it was a sheet of paper beside them.
 **Do:** press "50 × 50": 2500 numbers of the same picture, the same key, a finer picture. Reset.
-**Say:** only the key was changed. It is not in the numbers: in 1965 it was a sheet of paper beside them.
 **If asked:** the 1965 key: six crayons of 9 numbers each, 0 to 9 left uncoloured. The camera's own numbers are archived at NASA, not handed out; these are read from NASA's digital copy, its greys written as 0 to 63. The 1965 key listed its bands in the camera's own numbers, 50–45 down to 25–20.
 (~3 min)
 -->

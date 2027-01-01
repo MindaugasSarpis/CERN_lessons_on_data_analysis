@@ -142,7 +142,8 @@ length, so nobody can check the number by eye: people rely on it because of
 how it was measured. Before 2010 the measurements gave 0.88 fm (0.8768 ±
 0.0069 fm, from the light of hydrogen). In 2010 another method, muonic
 hydrogen at the Paul Scherrer Institute, gave 0.8418 ± 0.0007 fm, 4% less
-(R. Pohl et al., Nature 466 (2010) 213). The two lie 0.035 fm apart, five
+(R. Pohl et al., Nature 466 (2010) 213). ±, read "plus or minus", says how far off a number could
+typically be. The two lie 0.035 fm apart, five
 times the 0.007 fm typical for their two uncertainties, so the proton was
 measured again, by several methods; most of those measurements gave about 0.84 fm, and
 the value recommended today is 0.84075 ± 0.00064 fm (CODATA 2022,
@@ -239,10 +240,11 @@ particle, the Higgs boson: 126.0 GeV from ATLAS and 125.3 GeV from CMS (a
 GeV is a billion eV). Two detectors, two teams, two sets of programs, and
 each number could be off by about 0.6 GeV: 0.57 for ATLAS, √(0.4² + 0.4²),
 and 0.64 for CMS, √(0.4² + 0.5²). Two such numbers typically
-lie √(0.57² + 0.64²) ≈ 0.85 GeV apart by chance alone. These are 0.7 GeV
+lie √(0.32 + 0.41) ≈ 0.85 GeV apart by chance alone, 0.32 and 0.41 being the two
+uncertainties squared. These are 0.7 GeV
 apart, 0.7 ÷ 0.85 ≈ 0.8 of that, so they do not disagree, unlike the two proton radii of slide 4, 0.035 ÷ 0.007 = 5 (Phys. Lett. B 716 (2012) 1 and 30; slide 91 draws them side by side, with
-their uncertainties). Everything was exchanged, from the detector to the
-program, and the answer stayed.
+their uncertainties). The detector, the team and the analysis were
+exchanged, and the answer stayed.
 
 ### The data (slides 14–21)
 
@@ -325,7 +327,8 @@ analysis of the whole peak, not from the drawing; physicists ask for 5 before th
 lecturer's drawing, made from the counts LHCb published beside its paper,
 bin by bin (<https://www.hepdata.net/record/ins1728691>, table 2), so
 anyone can draw the peaks again. This is reproducibility: another person,
-with the same files and the same method, gets the same number. The 800 TB of
+with the same files and the same method, gets the same counts and the same
+peaks. The 800 TB of
 slide 21 are of 2011 and 2012; the 2019 paper also used data of 2015 to
 2018.
 
@@ -507,8 +510,9 @@ or `-999`. Every file has a mark, and it is the first thing to look for.
 **The mean, step by step** (slide 43). Add the 26 values, divide by how
 many there are, then by 10 for °C: 6428 ÷ 26 ≈ 247.2; ÷ 10 ≈ 24.7 °C. ≈ is
 read "is about", and a number over another with a bar between them is the
-first divided by the second. The 26 and the 10 are two choices the file
-does not make. Taken or not, they give four numbers (the demo of slide 44,
+first divided by the second. The file states neither
+the 26 nor the 10: the 26 comes from its mark for a day not measured, the 10
+from the unit in NOAA's rule. Used or not, they give four numbers (the demo of slide 44,
 and the table of slide 72):
 
 | Divided by 10 | Blank days | Mean |
@@ -562,10 +566,10 @@ and with every place written 0 × 128 + 0 × 64 + 0 × 32 + 1 × 16 + 1 × 8 +
 16 bits that number the file's 51 041 rows are two bytes.
 
 On slide 51 eight volunteers stand in a row, each with a card, 128 to 1 from
-the room's left; an arm up is 1. They show 0 to 5, then work out 26,
-`00011010`, as on slide 50; then they show 65, `01000001`, as in the slide's
+the room's left; an arm up is 1. They show 0 to 5, then work out 31,
+the days of July, `00011111`; then they show 65, `01000001`, as in the slide's
 table, and it goes on the board; with every arm up the row shows 255. When every
-arm of the 26 changes, the row shows 255 − 26 = 229.
+arm of the 65 changes, the row shows 255 − 65 = 190.
 **Characters** (slide 52). ASCII (1963) is a table of 128 characters, the
 numbers 0 to 127 in 7 bits: space 32, `"` 34, `,` 44, `0` 48, `2` 50, `4` 52,
 `A` 65, `H` 72, `L` 76: nine of the characters of one row of the Vilnius file.
@@ -1198,7 +1202,7 @@ named above; the music, Scott Buckley, "Age of Wonder"
 
     **Props for slide 51:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1
     in large digits. Fewer than eight volunteers: four, cards 8 … 1, count
-    0 to 5, then 9. Nothing has to be bought. The row works out 26, then
+    0 to 5, then 9. Nothing has to be bought. The row works out 31, then
     shows 65 from the slide's table: write `01000001 = 65` on the board and
     leave it there: slide 52 asks which character it is.
 
@@ -1214,7 +1218,7 @@ named above; the music, Scott Buckley, "Age of Wonder"
     until slides 58 and 59.
 
     **Numbers that wait for a click**, after the room has guessed or worked
-    them out: slides 4, 9, 14, 16, 57 and 58.
+    them out: slides 4, 9, 14, 57 and 58.
 
     **The demos** (slides 6, 12, 15, 44, 48, 54, 56; among For the Curious
     62, 66, 74, 85, 90): each note's **Do:** line gives the presses and the
