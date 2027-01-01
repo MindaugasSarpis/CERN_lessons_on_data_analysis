@@ -125,6 +125,8 @@ are at 190–195 mm (62 birds: 47 Adelie and 15 Chinstrap) and 215–220 mm
 and 1 Gentoo. Slide 5 shows the mean alone first, and the room draws the
 bars it expects around it, mostly one peak; the birds follow on a click.
 The mean is correct, and few birds are near it. The median is 197 mm.
+The room's reasons for the two peaks, and its guess of the species that
+fills the bin of the mean, stay open until slide 62.
 
 The bill is measured along its upper ridge (the culmen), its depth as its
 height at the base; flipper length in millimetres, body mass in grams.
@@ -600,7 +602,8 @@ measured). In an experiment the treatment is assigned at random, by
 drawing lots, so a third column goes with it only by chance. Nobody assigned a bird to
 an island or a bill to a bird: the table is an observation.
 
-The answer: flipper length 200.9 mm, s = 14.1 mm, from 342 of 344 birds.
+The answer (slide 62 shows the opening histogram in one colour, then by
+species): flipper length 200.9 mm, s = 14.1 mm, from 342 of 344 birds.
 By species: Adelie 190.0 mm (s 6.5 mm, 151 birds), Chinstrap 195.8 mm
 (s 7.1 mm, 68), Gentoo 217.2 mm (s 6.5 mm, 123). The band from mean − s to
 mean + s, 186.9–215.0 mm, holds 215 of the 342 birds, 63%. Within a

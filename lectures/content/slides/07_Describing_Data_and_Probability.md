@@ -7,8 +7,8 @@ aims: [reproducibility, data-and-files]
 <!--
 **Before the lecture:** a coin for each student (slide 49); run the slide 33 prompt on the room's chat tools with `penguins.csv`.
 **If late, skip in this order:** the slider presses of slide 45, slide 27, slide 9, the last two presses of slide 53.
-**Say:** a table of 344 penguins; 342 have a measured flipper, and the mean is 200.9 mm.
-**Ask:** how long is the flipper of a typical bird? Take two answers, write them on the board.
+**Say:** a table of 344 penguins, one row per bird.
+**Ask:** of a column of 342 lengths you are told only the mean. What do you know about one bird? Take two answers, write them on the board.
 (~1 min)
 -->
 
@@ -75,7 +75,8 @@ clicks: 1
 <!--
 **Ask:** where will most of the 342 birds lie? Everyone draws the bars they expect on paper, around the mean. One peak at about 200 mm is the likely drawing.
 **Do:** click: the birds. The peaks are at 190–195 mm (62 birds) and 215–220 mm (36); the mean lies between them, in a bin of 19, 6% of the birds. Compare with the answers on the board.
-**Ask:** why two peaks? Write the reasons on the board and leave them open until slide 62.
+**Ask:** why two peaks? Write the reasons on the board.
+**Ask:** when someone says "species": Adelie, Chinstrap or Gentoo, which fills the bin of the mean? Count the hands, write the three numbers down, leave both questions open until slide 62.
 **Say:** a correct mean, and few birds near it. Which numbers do describe this column, and which rows do they leave out?
 **If asked:** the median is 197 mm; 6 birds measure 201 mm, the nearest whole millimetre to the mean.
 (~3.5 min)
@@ -403,7 +404,7 @@ class: demo
 **Do:** press "38": 10.44.
 **Do:** press "the mean": 7.20, the smallest.
 **If asked:** the four squares at the mean are 0.04, 0.36, 1.96 and 4.84 mm².
-**If asked:** for a line at m the sum is 7.20 + 4 × (m − 38.9)²: 8.64 at 39.5, 10.44 at 38. The second part is never negative, so the mean gives the smallest sum (the same identity as in Why the Divisor Is N − 1).
+**Say:** for a line at m the sum is 7.20 + 4 × (m − 38.9)²: 8.64 at 39.5, 10.44 at 38. The second part is never negative, so the mean gives the smallest sum (the same identity as in Why the Divisor Is N − 1).
 **Say:** the bird 2.2 mm below the mean gives two thirds of the total area: a far value counts most.
 (~3 min)
 -->
@@ -567,7 +568,7 @@ hideInToc: true
 
 <!--
 **Say:** for the 342: Σ x = 15 021.3 mm, the squares add to 10 164.2 mm²; divided by N 29.72 mm², by N − 1 29.81 mm². For four values the divisor changes the first digit (1.80 or 2.40 mm²), for 342 the third.
-**Ask:** why is s larger for 342 birds than for four? The four are Adelie of one island; the 342 are three species.
+**Ask:** why is s larger for 342 birds than for four? The four are Adelie of one island; the 342 are three species. A large s can come from several groups in one column: back to the reasons on the board.
 **If asked:** 29.81 uses N − 1 because the 342 are a sample of the birds on the islands; in the draws of four they were the whole pool, so the target there was 29.72.
 (~1.5 min)
 -->
@@ -679,6 +680,7 @@ class: demo
 <!--
 **Do:** the opening state: the box 3550–4750 g, whiskers 2700 and 6300 g.
 **Do:** press "add a −999": the box does not move; an arrow at the left edge.
+**Ask:** 6300 g becomes 63 000 g: does the box move, does the upper whisker?
 **Do:** press "63 000 for 6300": the upper whisker stops at 6050 g.
 **Do:** press "mean and s": s 3277 g; the dimmed box has not moved.
 **If asked:** the box is 1200 g wide and holds the middle half of the birds; the median is 4050 g; the limits 1.5 box lengths out are 1750 and 6550 g, and no mass lies beyond them. With 63 000 g the mean is 4368 g and the band 1090–7645 g.
@@ -1290,7 +1292,7 @@ hideInToc: true
 Means, and how two columns go together, within groups and over the whole table.
 
 <!--
-**Say:** chance can make one find in twenty looks. The two peaks of the first picture hold too many birds for that. What does a mean say when a table holds several groups?
+**Say:** chance can make one find in twenty looks. The bin of the mean holds 19 birds, and a count of 19 scatters by about √19 = 4, far from the 62 and the 36 of the two peaks. What does a mean say when a table holds several groups?
 (~0.5 min)
 -->
 
@@ -1346,17 +1348,17 @@ class: demo
 
 <div class="note-text">Bar width is the number of birds.<span v-click> A confounder is a third column that goes with both columns compared.</span></div>
 
-<SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Guess why Biscoe is higher, then split and press a bar." class="fig-fill mt-sm" />
+<SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split" color-by="stratum" instruction="Guess why Biscoe is higher, then split and press a bar." class="fig-fill mt-sm" />
 
 <!--
 **Ask:** does living on Biscoe make a penguin 1000 g heavier? Take two reasons before any press. No: an Adelie weighs the same on every island; Biscoe has the Gentoo.
 **Do:** the opening state: Biscoe 4716 g, Dream 3713 g, Torgersen 3706 g.
-**Do:** press "split by species": the Adelie 3710, 3688 and 3706 g.
+**Do:** press "split", by species: the Adelie 3710, 3688 and 3706 g.
 **Do:** press the Biscoe bar: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g.
 **Do:** click: the definition of a confounder. Then press "merge".
 **If asked:** the counts are 167, 124 and 51 birds; the Chinstrap on Dream weigh 3733 g (68), the Gentoo on Biscoe 5076 g (123).
 **If asked:** is 22 g nothing? The 151 Adelie masses have s = 459 g, and the mean of about 50 birds scatters by s ÷ √50 = 65 g, so 22 g is well inside chance.
-**Say:** the Adelie means of the three islands agree within 22 g. Within a species the 1000 g between the islands is gone. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared.
+**Say:** the Adelie means of the three islands agree within 22 g. For the Adelie the 1000 g between the islands is gone. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared.
 (~3 min)
 -->
 
@@ -1432,17 +1434,19 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
+clicks: 2
 ---
 
 # Mean and s of the Flipper Lengths by **Species**
 
 <div class="grid-side fig-fill gap-md mt-sm">
 
-<img class="fig fig-fill" src="/figures/viz_p08_flipper_species.svg">
+<img v-if="$clicks < 1" class="fig fig-fill" src="/figures/viz_p08_flipper_plain.svg">
+<img v-else class="fig fig-fill" src="/figures/viz_p08_flipper_species.svg">
 
 <div>
 
-<div class="card card-primary pad-compact table-compact">
+<div v-click="1" class="card card-primary pad-compact table-compact">
 
 | | birds | mean (mm) | s (mm) |
 |--|--|--|--|
@@ -1453,9 +1457,9 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">Three means describe the column; 2 of the 344 birds were not measured.</div>
+<div v-click="1" class="note-text mt-sm">Three means describe the column; 2 of the 344 birds were not measured.</div>
 
-<div v-click class="card card-primary pad-compact table-compact mt-sm">
+<div v-click="2" class="card card-primary pad-compact table-compact mt-sm">
 
 | Chinstrap | share |
 |--|--|
@@ -1469,9 +1473,11 @@ class: fill
 </div>
 
 <!--
-**Say:** the answer to the first question. 200.9 mm is the weighted mean of three species, (151 × 190.0 + 68 × 195.8 + 123 × 217.2) ÷ 342, so it falls between their peaks: the 62 are 47 Adelie and 15 Chinstrap, the 36 are all Gentoo. Compare with the reasons on the board. Report three means, each with its s and its count, and the 2 of 344 birds that were not measured.
+**Say:** the first picture again, with s: 14.1 mm. Read out the reasons and the hands from the board.
+**Ask:** which of the three species is the rarest in the table? And does it stay the rarest among the 19 birds in the bin of the mean? Hands up before the click.
+**Do:** click: the species and their means.
+**Say:** the answer to the first question. 200.9 mm is the weighted mean of three species, (151 × 190.0 + 68 × 195.8 + 123 × 217.2) ÷ 342, so it falls between their peaks: the 62 are 47 Adelie and 15 Chinstrap, the 36 are all Gentoo. Report three means, each with its s and its count, and the 2 of 344 birds that were not measured.
 **Say:** within a species s is 6.5 to 7.1 mm; over all, 14.1 mm. The band, mean − s to mean + s, 186.9–215.0 mm, holds 215 of 342 birds, 63%.
-**Ask:** a measured bird is drawn at random: which species is the least likely? Now its flipper is known to lie in the bin of the mean, 200 to 205 mm: which species is the most likely?
 **Do:** click: P(Chinstrap) is 68 of 342, 0.20. P(Chinstrap | 200–205 mm): of the 19 birds in that bin 12 are Chinstrap, 6 Adelie and 1 Gentoo: 0.63.
 **If asked:** how much of the spread is species? The squares from the overall mean add to 67 427 mm²; inside the species, each from its own mean, to 14 953 mm². The rest, 52 473 mm², 78%, is the distance of the species' means from 200.9 mm.
 **Say:** the values have a spread, s. How sure the mean itself is, from s and the count, is the next step.
@@ -1496,7 +1502,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** go back to the board: how long is the flipper of a typical bird? No single length fits the table: about 190 mm for an Adelie, 196 mm for a Chinstrap, 217 mm for a Gentoo.
+**Say:** go back to the board: what does the mean say about one bird? Little, while the species are mixed. Within a species, more: about 190 mm for an Adelie, 196 mm for a Chinstrap, 217 mm for a Gentoo.
 (~2 min)
 -->
 

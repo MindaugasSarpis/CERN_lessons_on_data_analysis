@@ -32,7 +32,7 @@ Shares of 344 Birds"; one_bird_1 to _3 "One Bird Drawn at Random, 1000
 Times"; coin_outcomes "Five Heads for One Person: 1 in 32"; r_two "r Read on Two
 Scatter Plots"; depth_length_all, depth_length_species,
 depth_length_means "Bill Depth Against Bill Length, by Species";
-flipper_species "Flipper Length: 200.9 mm, s = 14.1 mm, 342 of 344 Birds".
+flipper_plain, flipper_species "Mean and s of the Flipper Lengths by Species".
 """
 import json
 import math
@@ -885,17 +885,21 @@ def _depth_length_fig(state):
 
 # ---- slide 60: the answer --------------------------------------------------------------
 
-def _flipper_species():
-    """The stacked histogram of slide 4 with the band from mean − s to
-    mean + s, 186.9 to 215.0 mm: 215 of 342 birds."""
+def _flipper_species(by_species):
+    """The histogram of slide 5 with the band from mean − s to mean + s, 186.9
+    to 215.0 mm: 215 of 342 birds; before the click in one colour, after it
+    stacked by species."""
     fig, ax = plt.subplots(figsize=SIDE_IN)
-    _stacked(ax, numbers=False, fontsize=11, borderaxespad=0.4)
-    for text in ax.get_legend().get_texts():      # the table beside the figure has the counts
-        text.set_text(text.get_text().split(",")[0])
+    if by_species:
+        _stacked(ax, numbers=False, fontsize=11, borderaxespad=0.4)
+        for text in ax.get_legend().get_texts():      # the table beside the figure has the counts
+            text.set_text(text.get_text().split(",")[0])
+    else:
+        _bars(ax, F_START, F_WIDTH, F_COUNTS)
     _band(ax, *F_BAND, 71, "mean − $s$ to mean + $s$", f"{F_IN} of {N_BIRDS} birds")
     _mean_line(ax, F_MEAN, 63)
     _hist_axes(ax, F_START, F_WIDTH, 13, (0, 82), "flipper length (mm)", "5 mm", 10)
-    style.save(fig, "viz_p08_flipper_species")
+    style.save(fig, "viz_p08_flipper_species" if by_species else "viz_p08_flipper_plain")
 
 
 FIGURES = {
@@ -917,5 +921,6 @@ FIGURES = {
     "viz_p08_depth_length_all": lambda: _depth_length_fig("all"),
     "viz_p08_depth_length_species": lambda: _depth_length_fig("species"),
     "viz_p08_depth_length_means": lambda: _depth_length_fig("means"),
-    "viz_p08_flipper_species": _flipper_species,
+    "viz_p08_flipper_plain": lambda: _flipper_species(False),
+    "viz_p08_flipper_species": lambda: _flipper_species(True),
 }
