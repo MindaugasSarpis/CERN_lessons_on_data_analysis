@@ -5,7 +5,7 @@ aims: [tool-agnosticism, data-and-files, reproducibility]
 ---
 
 <!--
-**Say:** one column of one file, drawn until its shape and its faults can be read.
+**Say:** this lecture draws one column of one file, the daily maximum temperature, and checks each figure against the numbers.
 **Before the lecture:** press ▶ once on slide 9, so that the browser's Python is loaded; if there is time, run the student's prompt of slide 34 on the room's own chat tool.
 **If late, skip in this order:** slide 44 (Maunga Whau), 30 (label size), 61 (the line through the gap), 25 (three bin widths): 120 min without them.
 (~1 min)
@@ -34,7 +34,7 @@ hideInToc: true
 <DataCard id="ghcn-vilnius" deck="p7" />
 
 <!--
-**Say:** the history of a program kept by Git is too long to read commit by commit; so is this table. Its values are counted, and the counts are drawn.
+**Say:** this table is too long to read row by row. Its values are counted, and the counts are drawn.
 **Say:** one row per day, each column with a unit; today one column, `TMAX`, the highest temperature of the day.
 **Say:** `  354` is tenths of a degree: 35.4 °C. An empty field is the file's mark for "not measured". 51 041 rows; `TMAX` on 42 719; 280 carry a letter in the flag field; 42 439 are used.
 **If asked:** `I` failed a consistency check (for example a maximum below the day's minimum), `D` a duplicate check (62 days, all of 1914), `N` a check for a zero where none is plausible, `X` a bounds check.
@@ -171,7 +171,7 @@ class: fill
 <div class="note-text mt-sm">63 bins run from −27 to 36 °C, and one of them is empty.</div>
 
 <!--
-**Say:** the same loop over 42 439 values; a bar's height is the count of its bin. The y label names the bin width, because a count means nothing without it.
+**Say:** the same loop over 42 439 values; a bar's height is the count of its bin. The y label names the bin width, because the count depends on it.
 **If asked:** the empty bin is −26 to −25 °C.
 (~2 min)
 -->
@@ -412,9 +412,10 @@ class: fill
 **Say:** the 200 counts of each of the four bins, as in the demo. The scatter leaves out the 32 lowest and the 32 highest counts.
 **If asked:** why 136? 136 of 200 is 68%, about two in three: the share an error bar is meant to cover.
 **Ask:** before the second step: the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its scatter 18 times as wide?
-**Say:** the bin with 18 times as many days has a scatter only 4.25 times as wide. The square root of a number is the number that, times itself, gives it: 4.25 × 4.25 ≈ 18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
+**Say:** the bin with 18 times as many days has a scatter only 4.25 times as wide. 4.25 is √18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
 **Ask:** would "10% of the count" or "8.4 days for every bin" do as well? No.
 **If asked:** of the 200 draws, within 10% of the expected count: 39, 94, 106, 115 (from 31–32 to 1–2 °C); within 8.4 days: 200, 170, 157, 136; within the root: 142, 136, 142, 136.
+**If asked:** the root is seen here, not derived. It is a little wide: for 1500 of 42 439 days the exact scatter is √(71.3 × (1 − 0.0475) × (1 − 1500 ÷ 42 439)) = 8.1, not 8.4. The difference is small while a bin holds a small share.
 (~2.5 min)
 -->
 
@@ -439,6 +440,7 @@ class: fill
 **Say:** a measurement has one draw and no expected count to take the root of. The root of the count itself stands in for it: 8.3 for 8.4. The bar runs from count − bar to count + bar. It says how far away the expected count may well be: about two bars in three reach it, one in three does not.
 **Do:** optional: back to the demo, "bars" on: draws 1 to 6, 5 of 6 bars reach 71.3; "200 draws": 133 of 200.
 **If asked:** in the four bins: 132 to 149 of 200. Draw 7 just misses: 63 + 7.9 = 70.9, under 71.3. Over the 39 bins with an expected count of 10 or more, 60% to 79% of the bars reach it, 70% on average.
+**If asked:** the root needs separate draws. Days in a row are alike: over the 86 complete years, the days of 20 °C or more are 84 on average and scatter by 16, where the root gives 9.
 (~2.5 min)
 -->
 
@@ -463,6 +465,7 @@ A bin holds 36 days. Where does its error bar run?
 
 <!--
 **Say:** 6 × 6 = 36. Four times the days, twice the bar: 144 ± 12.
+**If asked:** for small counts the root fails. At 31–32 °C 4.0 days are expected, and 3 of the 200 draws hold none: the root of 0 is no bar at all. Pulls are therefore read in bins of 10 days or more.
 (~1 min)
 -->
 
@@ -501,11 +504,13 @@ class: demo
 **Ask:** will every bin of the next draw stay within two bars?
 **Do:** "draw again": draw 2, 36 of its 38 bins within two bars; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars.
 **Say:** draw 2 is 2.7 bars low at 7–8 °C by chance alone: with the right prediction, 157 of 200 draws have some bin beyond two bars.
+**Say:** the count behind it: a bin stays within two bars with chance 0.96, all 38.5 bins of a draw with 0.96 to the power 38.5 = 0.21, so about 158 of 200 draws have one beyond.
 **Do:** "200 draws": 309 of the 7701 bins lie beyond two bars, 1 in 25; 157 of the 200 draws have at least one.
 **Do:** "1900–1915 only": a different prediction, the expected counts from those 16 years (mean 9.0 °C against 10.4 °C). Now 1454 bins lie beyond two bars, in every one of the 200 draws. Optional, "1 °C warmer" (the record moved up by 1 °C): 966 bins, in 197 draws.
 **Say:** with a wrong prediction the pulls leave the bands in bin after bin, on one side.
 **If asked:** why bars and not days? 14 days is much for a bin of 36 and little for a bin of 2016; counted in bars the bins can be compared.
 **If asked:** ten bars away: the prediction, the bar or the value is wrong. 26 of 37 is 70%, as for the bars that reach the expected count. Three bins of draw 1 just miss one bar: 16–17, 24–25 and 18–19 °C, at 1.001, 1.02 and 1.03 bars. 1900–1915: 5304 days. A triangle at the edge of the lower panel: a pull beyond five bars.
+**If asked:** the count's own root tilts the pulls: a low count gets a short bar. Of the 309 bins, 234 are low and 75 high. With the root of the expected count, 7–8 °C in draw 2 is −2.1, not −2.7.
 (~4 min)
 -->
 
@@ -696,7 +701,7 @@ clicks: 1
 <!--
 **Say:** back to the Vilnius file: the histogram of its daily maxima, now asked of a machine.
 **Prepared:** the three runs of 21 December 2026 are on the slide; a fresh run on the room's tool, if made before the lecture, replaces the machine row.
-**Say:** the sentence as a student types it, the file given, three new sessions. All three divided by 10, found two peaks and drew the mean or the median in the dip.
+**Say:** the sentence as a student types it, the file given, three new sessions. All three divided by 10, found two peaks and drew the mean or the median, the middle of the sorted values, in the dip. A distribution is how many values lie where.
 **Do:** click: the first run's figure, as its code drew it: bins of 2 °C, 42 717 values.
 **Ask:** three counts of days from one file. Which is right, and how would you know? Run 2, which left out the 280 flagged values.
 (~4 min)
@@ -777,7 +782,7 @@ hideInToc: true
 <div class="note-text mt-sm">W. S. Cleveland, R. McGill, J. Am. Stat. Assoc. 79 (1984) 531</div>
 
 <!--
-**Say:** Cleveland and McGill had people judge values from position, length and angle; the rest of the order is their hypothesis, from reasoning and earlier experiments, and shading comes last in it. The most important column goes on the best channel still free.
+**Say:** Cleveland and McGill had people judge values from position, length and angle; the rest of the order is their hypothesis, from reasoning and earlier experiments, and shading comes last in it. A scatter plot draws each row as a dot at its two values; a heatmap shows a value as the colour of a grid cell. The most important column goes on the best channel still free.
 **If asked:** their full order after angle: 4 area, 5 volume and curvature, 6 shading and colour saturation. Colour as hue (red, green, blue) is not in their list: it names groups and has no order. In their experiments position was judged 1.4 to 2.5 times as accurately as length, and 1.96 times as accurately as angle.
 (~2 min)
 -->
@@ -799,7 +804,7 @@ class: fill
 " />
 
 <!--
-**Say:** the eye reads a circle by its area. 1.41 is the square root of 2: times itself it gives 2. A value twice as large gets a circle 1.41 times as wide, not twice.
+**Say:** the eye reads a circle by its area. 1.41 is √2. A value twice as large gets a circle 1.41 times as wide, not twice.
 **If asked:** 1.41 × 1.41 = 1.99.
 (~2 min)
 -->
@@ -942,7 +947,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** what is compared decides the chart. A heatmap, not in the table, shows a value on a grid of two columns.
+**Say:** what is compared decides the chart. A box plot draws the median and the middle half of the values. A heatmap, not in the table, shows a value on a grid of two columns.
 (~1.5 min)
 -->
 
@@ -976,7 +981,7 @@ class: fill
 <div class="note-text mt-sm">As a ratio 27.1 ÷ 21.6 = 1.25, but in kelvin (°C + 273.15) it is 300.2 ÷ 294.8 = 1.02.</div>
 
 <!--
-**Say:** the first row of the table: an amount as bars from zero, or as dots. 0 °C is where water freezes, not "no temperature", so a bar from 0 °C has a length without a meaning, and "1.25 times warmer" says nothing about the air; on the kelvin scale, whose zero is the lowest temperature there is, the ratio is 1.02. A dot shows the value by its position only.
+**Say:** the first row of the table: an amount as bars from zero, or as dots. 0 °C is where water freezes, not "no temperature", so a bar from 0 °C has a length without a meaning, and "1.25 times warmer" says nothing about the air; on the kelvin scale the ratio is 1.02. A dot shows the value by its position only.
 **Ask:** the bars of the histogram stand on zero. Why is that right there? A count has a zero that means none.
 (~1.5 min)
 -->
@@ -1111,6 +1116,7 @@ clicks: 1
 **Do:** click: r. It is one number for how near the points lie to a straight line: 0.96, 0.92, 0.09, −0.26. Mostly same side, near +1; even, near 0; mostly opposite, below 0.
 **Ask:** which panel would let you predict tomorrow? The first: yesterday's maximum against today's, r = 0.96.
 **If asked:** r is more than this count: it also weighs how far each point lies from the two means. Panels 1–3: the days of the 1500 drawn that have both values; panel 4: 2399 days of December to February with a snow depth.
+**If asked:** most of the 0.96 is the season. With the usual temperature of each calendar day taken off, r is 0.78 (41 246 pairs). A straight line from yesterday's maximum misses today's by about 3.0 °C; without it the scatter is 10.5 °C.
 (~3 min)
 -->
 
@@ -1133,6 +1139,7 @@ class: demo
 **Do:** back on "III", drag the point (13, 12.74) straight down to (13, 8.5), onto the line of the other ten: r goes from 0.82 to 1.00.
 **Say:** r did not tell the four tables apart; the plot does. One point of the eleven moved r from 0.82 to 1.00: r also weighs how far each point lies from the two means.
 **If asked:** table IV, (19, 12.5) down to (19, 7.0): r = 0.00. Table I, (14, 9.96) down to (14, 2.5): r = 0.23. F. J. Anscombe, The American Statistician 27 (1973) 17.
+**If asked:** r = (sum of the products of the two distances from the means) ÷ √(sum of squares in x × sum of squares in y). Table I: 55.01 ÷ √(110 × 41.27) = 0.82.
 (~3 min)
 -->
 
@@ -1214,7 +1221,8 @@ clicks: 2
 **Do:** step 1: "How many times more warm days had 2006 than 2008? Hands up for about the same, for twice, for four times or more." Count the hands aloud.
 **Do:** step 2: the numbers, 97 and 90: 1.08 times.
 **Do:** step 3: drag the axis from 88 to 0: the ratio of the two bars falls from 4.5 to 1.08.
-**Say:** the bars were 9 and 2 units long; nobody misread, the figure was drawn to be read that way. A bar is read by its length, so its axis starts at zero. Expected: most hands on "four times or more".
+**Say:** the bars were 9 and 2 units long, so one looks 4.5 times as tall as the other. A bar is read by its length, so its axis starts at zero. Expected: most hands on "four times or more".
+**If asked:** 7 days more is no news by itself: over the 86 complete years the number of warm days is 84 on average and scatters by 16.
 (~5 min)
 -->
 
@@ -1505,7 +1513,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_density_smooth.svg">
 
-<div class="note-text mt-sm">The curve over the density histogram; mirrored, it is the violin plot.</div>
+<div class="note-text mt-sm">Each bump spreads 0.7 °C to each side, a choice like the bin width. Mirrored: the violin plot.</div>
 
 ---
 hideInToc: true
