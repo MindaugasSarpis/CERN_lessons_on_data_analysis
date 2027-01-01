@@ -756,6 +756,7 @@ def _os():
 
 FIGURES = {
     "viz_p02_table_sizes": _table_sizes,
+    "viz_p02_table_sizes_0": lambda: _table_sizes((True, False, False, False), "viz_p02_table_sizes_0"),
     "viz_p02_table_sizes_1": lambda: _table_sizes((True, False, True, False), "viz_p02_table_sizes_1"),
     "viz_p02_bit_sums": _bit_sums,
     "viz_p02_gates": _gates,

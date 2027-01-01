@@ -34,7 +34,7 @@ hideInToc: true
 <DataCard id="lhcb-d0-401" deck="p2" />
 
 <!--
-**Say:** last week ended on the size of a text file, one byte a character. Today's file is a table of numbers; it is followed down to its bits, and the adder is built from the same bits.
+**Say:** last week ended on the size of a text file. Today's file is a table of numbers; it is followed down to its bits, and the adder is built from the same bits.
 **Say:** LHCb is a detector at CERN's Large Hadron Collider (LHC). Each row is one candidate: a kaon and a pion found together, 91 583 rows. Four numbers are kept for it: `M` the mass, `PT` the momentum across the beam, `TAU` the decay time, `IPCHI2` how far its path passes from the collision point, in uncertainties, squared.
 **If asked:** the mass peaks at 1865 MeV/c², the D⁰; `-100.0` marks a decay time that could not be computed. The record counts 53 948 events: one collision can give more than one pair.
 (~2.5 min)
@@ -43,24 +43,27 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
-clicks: 1
+clicks: 2
 ---
 
 # The Sizes of the Table as CSV, Compressed and **ROOT**
 
 <div class="note-text">91 583 rows × 4 numbers = 366 332 values, the same in every file.</div>
 
-<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes_1.svg">
-<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes_0.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes_1.svg">
+<img v-if="$clicks === 2" class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes.svg">
 
 <!--
-**Say:** a bit is a 0 or a 1; a byte is eight bits. CSV is the text table, a row a line, commas between the fields: about 11 bytes a value. A computer calculates with such a number in 4 bytes, so the hatched bar is a prediction: four numbers of 4 bytes a row.
-**Say:** ROOT is the binary file format of CERN's experiments; its file holds the same values and a description of the table. CERN keeps an exabyte of such data, a million disks of 1 TB, so the bytes of one value matter there.
-**Ask:** is the ROOT file larger than the prediction, equal to it, or smaller? A show of hands for each; write the counts on the board, they are read again at the end.
-**Do:** click: all four bars.
+**Say:** a bit is a 0 or a 1; a byte is eight bits. CSV is the text table, a row a line, commas between the fields: 3.9 million bytes, about 11 for each value.
+**Ask:** a computer calculates with a number such as 1880.649 in 4 bytes. How large would a file of these 366 332 numbers be? A minute, on paper. (366 332 × 4, about 1.5 million bytes.)
+**Do:** first click: the prediction, hatched: 16 bytes a row.
+**Say:** ROOT is the binary file format of CERN's experiments; its file holds the same values, each kept in 4 bytes, and a description of the table. CERN keeps an exabyte of such data, a million disks of 1 TB, so the bytes of one value matter there.
+**Ask:** is the ROOT file larger than your prediction, equal to it, or smaller? A show of hands for each; write the counts on the board, they are read again at the end.
+**Do:** second click: all four bars.
 **Say:** smaller, and no value was lost or rounded. CSV is 3.0 times ROOT. Compressed is the same text made smaller by the program gzip.
 **Ask:** two things to explain: why does text take 11 bytes a value, and how can a file hold 4-byte numbers in less than 4 bytes each? Collect two guesses, answer none.
-(~2.5 min)
+(~4 min)
 -->
 
 ---
@@ -432,12 +435,12 @@ hideInToc: true
 
 <div class="note-text mt-md">No error is raised.</div>
 
-<div v-click class="note-text mt-md">Boeing 787, 2015: a generator counter overflows after 248 days. 2³¹ × 0.01 s = 248.6 days.</div>
+<div v-click class="note-text mt-md">Boeing 787, 2015: a generator counter overflows after 248 days. In hundredths of a second, 2³¹ is 248.6 days.</div>
 
 <!--
 **Say:** the adder has eight columns, and both readings are of the same eight bits. The program sets which one applies, unsigned or signed.
 **Ask:** a 16-bit unsigned counter shows 65 535; add 1, what does it show? (0.) Before the click: a signed 32-bit counter adds 1 every hundredth of a second; after how long does it overflow: hours, days, months, years?
-**Say:** the American aviation authority (FAA) ordered in 2015 that every 787 be switched off and on before its generator control units had run for 248 days. With all four units started together, all four would stop together, and with them the aircraft's alternating current. A signed 32-bit counter that adds 1 every hundredth of a second passes its largest value, 2³¹ − 1, after 21 474 836 s, 248.6 days.
+**Say:** the American aviation authority (FAA) ordered in 2015 that the electrical power of every 787 be switched off at least every 120 days, because a counter in its generator control units overflows after 248 days of continuous power. With all four units started together, all four would stop together, and with them the aircraft's alternating current. A signed 32-bit counter that adds 1 every hundredth of a second passes its largest value, 2³¹ − 1, after 21 474 836 s, 248.6 days.
 **If asked:** the directive, 2015-09-07, gives the 248 days and "software counter"; the 32 bits and the hundredth of a second are worked back from the 248 days. A directive of 2018, 2018-20-15, replaced it with new software.
 (~1.5 min)
 -->
@@ -1038,6 +1041,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
+**Say:** 366 332 is also the number of values in the whole table: one column at 4 bytes a number, or four columns counted once.
 **If asked:** measured as `array('f')`: 366 412 bytes, 0.37 MB.
 (~1 min)
 -->
@@ -1305,7 +1309,7 @@ class: demo
 <!--
 **Do:** opens on "time" with four levels: registers 0.3 ns, cache 3 ns, RAM 100 ns, SSD 100 µs. "In human time": a register read is 1 second, cache 10 seconds, RAM 5.6 minutes, SSD 3.9 days. "+ hard disk, another computer": hard disk 1.1 years; the grey bar below, another computer (Vilnius–CERN and back), about 4.4 years. "+ tape": about 13 000 years (in "time": about 2 minutes to the first byte). "Size": 500 B to 1 EB, the slow levels are the large ones.
 **Ask:** before "in human time": RAM, how long? Before the hard disk and the other computer, and before the tape: how long?
-**Say:** back to the 91 583 masses: the additions took 0.09 ms. If each mass of the list had to be fetched from RAM on its own, 91 583 × 100 ns = 9 ms, a hundred times longer: the processor mostly waits. An array brings neighbouring masses into the cache together.
+**Say:** back to the 91 583 masses: the additions took 0.09 ms. If each mass of the list had to be fetched from RAM on its own, 91 583 × 100 ns = 9 ms, a hundred times longer, and the processor would mostly wait. An array brings neighbouring masses into the cache together.
 **Say:** a register read takes about one tick of the clock. In the time and size views each long mark is ten times the one before. No linear axis shows 0.3 ns and two minutes together. Another computer is a link, not a level.
 **If asked:** the 42 ms: `ping cern.ch` from Vilnius, 22 December 2026, four answers 41.9–42.1 ms; the demo prints beside it the least it can be: 1645 km there and as much back, 3290 km ÷ 200 000 km/s in glass = 16 ms, "in human time" 1.7 years. "In human time" the marks are 1 s, 1 min, 1 hour, 1 day, 1 year, 100 years, 10 000 years, not ten times apart.
 **If asked:** the times are orders of magnitude, not measured on this laptop; RAM, SSD and disk follow the list “Latency Numbers Every Programmer Should Know”.
@@ -1325,7 +1329,7 @@ class: cern
 |--|--|
 | LHC data stored, December 2025 | 1 exabyte = 10¹⁸ bytes |
 | Tapes | <span v-click>about 60 000</span> |
-| The ROOT file of this lecture, 1.3 MB | fits 7.8 × 10¹¹ times |
+| The ROOT file of this lecture, 1.29 MB | fits 7.8 × 10¹¹ times |
 
 </div>
 
@@ -1394,6 +1398,7 @@ hideInToc: true
 " />
 
 <!--
+**Say:** the size of this file is known since the start; it is worked out here as for a file that has not been written yet, and then checked.
 **Do:** the first two steps in the head with the room: 9 × 10⁴ rows, 4 × 10¹ bytes a row; multiply the 9 and the 4, add the tenfold steps: 36 × 10⁵ bytes is about 4 MB. Then the exact steps.
 (~1.5 min)
 -->
@@ -1452,7 +1457,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_os.svg">
 
 <!--
-**Say:** the size on disk is settled; who keeps the file there, and who gives a program its memory, is the operating system. Programs (an editor, a browser, Python) sit on the operating system (macOS, Windows, Linux), which sits on the hardware. A program's additions run on the processor directly; for a file, more memory or the screen it has to ask the operating system. The computers at CERN run Linux.
+**Say:** the size on disk is settled; who keeps the file there, and who gives a program its memory, is the operating system. Programs (an editor, a browser, Python) sit on the operating system (macOS, Windows, Linux), which sits on the hardware. A program's additions run on the processor directly; for a file, more memory or the screen it has to ask the operating system. The computers of CERN's data centre run Linux.
 (~2 min)
 -->
 
@@ -1604,11 +1609,13 @@ hideInToc: true
 **Say:** back to the hands and the two guesses on the board.
 **Say:** first click: where two thirds of the CSV go: as text a value is 9.7 characters on average and one comma or line end, 10.7 bytes; as a number it is four.
 **Ask:** before the second click: what repeats from one mass to the next, if all lie near 1865? (The sign and the power.)
-**Say:** second click: why ROOT is under four: the first byte of a float32 is the sign and seven bits of the power, and every mass but one lies between 512 and 2048, so it is `44`. ROOT keeps each column together and compresses it, and a byte that repeats costs almost nothing.
+**Say:** second click: why ROOT is under four: the first byte of a float32 is the sign and seven bits of the power, and every mass but one lies between 512 and 2048, so it is `44`. ROOT keeps each column together and compresses it: a frequent byte gets a short code, a rare byte a longer one.
 **Ask:** before the third click, a test of this: the first byte takes 2 different values in `M`, 4 in `PT`, 10 in `TAU` and 19 in `IPCHI2`. Which column shrinks most, which least?
-**Say:** third click: the order is the same, from 3.16 to 3.74 bytes a value. Fourth click: in memory the list takes 8 times the masses' 366 332 bytes as float32.
+**Say:** third click: the order is the same, from 3.16 to 3.74 bytes a value. For the masses the size follows too: `44` is one byte in four, 1/4 = 2⁻², so its code has 2 bits; the second byte needs about 5.5 bits and each of the last two 8.8. Together 25.1 bits, 3.13 bytes; the file has 3.16.
+**If asked:** a byte that is a share p of the column gets a code of about log₂(1/p) bits. This gives 3.13, 3.36, 3.51 and 3.69 bytes for the four columns, 1 to 2% under the file: a real code has a whole number of bits, and the codes are stored too.
+**Say:** fourth click: in memory the list takes 8 times the masses' 366 332 bytes as float32.
 **Say:** the table is a file under a path, and a program reads it as a process. Next week the same two things, files and processes, are worked from the keyboard.
-(~2.5 min)
+(~4 min)
 -->
 
 ---
@@ -1628,9 +1635,10 @@ hideInToc: true
 </div>
 
 <!--
-**Ask:** another table: 3 million rows of six measured numbers. How large is it as float32, as CSV, and as Python lists? A minute in pairs. (18 million values: × 4 = 72 MB; × 10.7 = about 190 MB; × 32 = about 580 MB.)
+**Ask:** another table: 3 million rows of six measured numbers. How large is it as float32, as CSV, and as Python lists? Will its ROOT file be above or below the float32 size, and which kind of column would shrink most? Two minutes in pairs. (18 million values: × 4 = 72 MB; × 10.7 = about 190 MB; × 32 = about 580 MB. ROOT: below 72 MB; most for a column whose values lie within one power of two, or repeat.)
 **Say:** 4 bytes as float32 and 32 in a Python list hold for any number; 11 in CSV holds for numbers written with about nine characters, as here.
-(~2.5 min)
+**Say:** the adder of the first slides is the same one the processor used on the row lengths: 464 transistors, eight columns, and a ninth bit that is lost.
+(~3 min)
 -->
 
 ---
