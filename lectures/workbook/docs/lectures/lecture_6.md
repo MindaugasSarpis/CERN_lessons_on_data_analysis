@@ -3,8 +3,8 @@
 What does the mean of a column leave out that a figure shows? The lecture
 answers on one column of one file: the daily maximum temperature of the
 Vilnius station, NOAA's GHCN-Daily record, 42 439 values from 1900 to
-2025. Their mean is 10.4 °C, and a histogram in bins of 1 °C shows that
-almost no day is like that: one peak at 1–2 °C (2016 days), one at
+2025. Their mean is 10.4 °C, and a histogram in bins of 1 °C shows
+two groups of days: one peak at 1–2 °C (2016 days), one at
 20–21 °C (1490 days), and the mean in the dip between them (997 days).
 The lecture builds the histogram from its bins; then the parts of a
 figure (an expected count, an error bar on a count, a pull, axes, labels,
@@ -46,7 +46,7 @@ Structures (a dict of counts; the median and a percentile).
    exactly each is read; circle area and radius; a bubble chart of 142
    countries (demo); palettes; weekly means in four palettes (demo);
    red–green colour-vision deficiency; Maunga Whau as a surface and a map
-   (demo); which chart for which comparison; bars or dots; sorted dots;
+   (demo); a chart for each kind of comparison; bars or dots; sorted dots;
    median and quartiles of 26 sorted values; the box plot; the box beside a
    mirrored histogram and a strip;
    r, counted and then read from scatter plots; Anscombe's four tables, a

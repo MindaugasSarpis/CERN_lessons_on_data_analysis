@@ -584,7 +584,7 @@ both columns compared: species goes with the island and with body mass,
 and with bill length and with bill depth), and selection (which rows are
 in the table: adults at study nests, in the egg stage; 2 of 344 not
 measured). In an experiment the treatment is assigned at random, by
-drawing lots, so no third column goes with it. Nobody assigned a bird to
+drawing lots, so a third column goes with it only by chance. Nobody assigned a bird to
 an island or a bill to a bird: the table is an observation.
 
 The answer: flipper length 200.9 mm, s = 14.1 mm, from 342 of 344 birds.

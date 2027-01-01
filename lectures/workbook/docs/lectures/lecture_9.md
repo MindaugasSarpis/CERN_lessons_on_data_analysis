@@ -42,8 +42,8 @@ logarithmic axes), Machine Learning (the downhill step).
    error; error bars; the pull; χ²; χ² around the mean; one standard error
    raises χ² by 1 (demo); the spread about the line; S as the slope
    moves; the ± of the slope from the rise of χ²; χ² around the best slope (demo); the slope's ±;
-   every start year (demo); the fall of χ² when a term is added; what the
-   ± does not cover; overfitting (demo).
+   every start year (demo); the fall of χ² when a term is added; effects not
+   included in the ±; overfitting (demo).
 5. **A known answer** (slides 52–56): eight planets on linear and
    logarithmic axes (demo); a power law.
 6. **The answer** (slide 57), **Recap** (58), **For the Curious** (59–72),
@@ -148,8 +148,8 @@ differs from the partial derivative by 285 h for a (285 = Σ x²) and by 10 h
 for b.
 
 The map (slides 28, 29) is the surface S(a, b) seen from above. The valley is
-narrow: S rises 584 times faster per unit across it than along it,
-because x runs from 0 to 9. The largest step size that settles is 2 ÷
+narrow: S curves about 100 times more sharply across it than along it
+(584.35 against 5.65), because x runs from 0 to 9. The largest step size that settles is 2 ÷
 584.35 = 0.0034; with η = 0.003 it takes 291 steps to reach the bottom,
 since the flat direction is slow. With x counted from the middle year the
 two numbers would be 2 × 82.5 = 165 and 2 × 10 = 20, and the walk much
@@ -238,7 +238,7 @@ errors away: 8.00 + 1.32² = 9.74. With b held at its best value χ² rises
 faster (11.45 one standard error away), because the line then pivots about
 2015 instead of the middle year.
 
-What ± 0.80 promises (slide 47). When σ<sub>i</sub> is known, 68% of
+What ± 0.80 means (slide 47). When σ<sub>i</sub> is known, 68% of
 repetitions lie within one standard error and 95% within 1.96. Here
 σ<sub>i</sub> is itself an estimate from ten points, and with 8 degrees of
 freedom the shares come from Student's t: 65% within one standard error,
@@ -302,7 +302,8 @@ the whole fit. The 1994 test: `TAVG` minus (`TMAX` + `TMIN`) ÷ 2 averages
 −0.21 °C in 1984–1993 and +0.03 °C in 1994–1997, a step of 0.25 °C on the
 day the source changes. `TMAX` and `TMIN` change their source on the same
 day, so the step may lie on either side of the difference: 0.25 °C is the
-size of the effect, not a correction. Filling 2024's eleven missing days
+size of the effect, not a correction. In 2000–2009 the difference is −0.54 to
+−0.25 °C, so the step is not constant. Filling 2024's eleven missing days
 with their 1991–2020 means lowers 2024 from 9.32 to 9.16 °C, because the
 missing days are mostly cold-season days.
 

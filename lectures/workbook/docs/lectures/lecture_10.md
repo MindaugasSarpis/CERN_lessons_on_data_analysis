@@ -153,8 +153,8 @@ simulation; here it would give 2.5. For the Curious sets both beside the
 chances computed from the counts themselves.
 
 As the rows arrive, z does not climb at once. After 20 rows it is 0.5,
-after 50 it is 3.1, after 100 it is back at 1.7. From 200 rows on it only
-climbs: 3.7, 6.3 after 500, 10.0 after 1500, 80 with all rows, about as
+after 50 it is 3.1, after 100 it is back at 1.7. From 200 rows on every
+stop is higher: 3.7, 6.3 after 500, 10.0 after 1500, 80 with all rows, about as
 the root of the number of rows (10.0 × √(91 583 ÷ 1500) = 78). Of the 915
 blocks of 100 rows, two in three give a z between 1.4 and 4.1; the median
 is 2.7, and 353 of them reach 3. A window with no D⁰, read after every 10
@@ -176,7 +176,9 @@ The tail area is the Gaussian's share beyond z on one side, half of what lies ou
 z ≥ 3 evidence and z ≥ 5 observation: conventions, set high because many
 places are looked at and not every effect is in the ±. Other fields use
 p < 0.05, about z = 1.6 on one side; the first 100 rows, with z = 1.7 and
-a tail area of 0.044 (1 in 23), would pass that and are far from evidence.
+a tail area of 0.044 (1 in 23), would pass that and are far from evidence. The Gaussian is an approximation
+for such small counts: the counts themselves give 0.074, 1 in 14, which
+would not pass.
 
 The tail area is not the chance that a result is background. For the
 Curious turns the condition round on this file's own numbers: of 100 000
@@ -489,18 +491,20 @@ measurement. The procedure without a background returns 97 772 in the
 first sample and 98 125 on average, none within its ±. The real file
 cannot show either mistake by itself, because its true yield is not known.
 
-The independent analysis. A reader of the fit's code can find a mistake
-in that code; what the method leaves out shows only when a second method
-is run. The count of the first part gives 21 735 ± 308 on the same rows,
-742 above the fit's 20 993: the count takes the peak's wide foot as
-signal (it keeps 99.4% of a peak with the two widths), the single Gaussian
-does not. The closure test puts that at about 600 of the 742; some 140 are
-left. The quoted ± 900 (method) stays, because the shape given to the
-background moves the yield as well: 19 898 with a parabola. ATLAS and CMS go further: two detectors, two teams, two sets
-of collisions. On 4 July 2012 each announced a new boson near 125 GeV with
-its own analyses and its own review: ATLAS at 5.9 (a tail area of
-1.7 × 10⁻⁹) and 126.0 ± 0.4 ± 0.4 GeV, CMS at 5.0 and 125.3 ± 0.4 ± 0.5 GeV
-(Phys. Lett. B 716 (2012), pages 1 and 30).
+The independent analysis. A reader of the fit's code can find a mistake in
+that code; what the method leaves out shows only when a second method is
+run. The count of the first part gives 21 735 ± 308 on the same rows, 742
+above the fit's 20 993: the count takes the peak's wide foot as signal, the
+single Gaussian does not. Of a peak with the two widths the count keeps
+99.4% and the fit 97.2%; the 2.2% between them is about 470 of the 742, and
+some 270 are left. Both use the same rows, and in simulated files their
+difference scatters by about 180, so the rest is 1.5 of those. The quoted ±
+900 (method) stays, because the shape given to the background moves the
+yield as well: 19 898 with a parabola. ATLAS and CMS go further: two
+detectors, two teams, two sets of collisions. On 4 July 2012 each announced
+a new boson near 125 GeV with its own analyses and its own review: ATLAS at
+5.9 (a tail area of 1.7 × 10⁻⁹) and 126.0 ± 0.4 ± 0.4 GeV, CMS at 5.0 and
+125.3 ± 0.4 ± 0.5 GeV (Phys. Lett. B 716 (2012), pages 1 and 30).
 
 The answer (slide 61): 57 against 40.8 ± 7.0 in the first 100 rows is
 z = 1.7, a tail area of 0.044; one window was looked at; all rows give
@@ -508,8 +512,8 @@ z = 80; N<sub>sig</sub> = 21 000 ± 280 (stat) ± 900 (method); m =
 1864.472 ± 0.096 MeV/c² (stat), 0.37 below the world average; the closure
 test returns the planted yield for a peak of one width and 2.8% too few
 for a peak of two; the second analysis lies within the method's ±. A test
-with a known answer and a second analysis are what a project needs built
-in, and one command can rebuild a result and run its tests.
+with a known answer and a second analysis can be kept with a project, and
+one command can rebuild a result and run its tests.
 
 ??? info "For the lecturer"
 

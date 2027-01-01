@@ -43,8 +43,9 @@ hideInToc: true
 
 <!--
 **Say:** a list holds values in order and a loop reads them one by one; today we count the steps a loop takes.
-**Say:** 133 041 lines of 85 characters, one per weather station: id, latitude, longitude, elevation in metres, name. `-999.9` stands on 4737 lines: an elevation nobody wrote down.
-**If asked:** the first two letters are a FIPS country code, LH for Lithuania. The code is the file's label, not a border: SOVETSK, `LH000026614`, is in Kaliningrad Oblast, Russia, and the file files it under LH.
+**Say:** GHCN is the Global Historical Climatology Network, daily weather records collected by NOAA in the US. 133 041 lines of 85 characters and a line end, one per weather station: id, latitude, longitude, elevation in metres, name. `-999.9` stands on 4737 lines: the elevation is unknown.
+**Say:** in the row on the card, GSN marks a station of the GCOS Surface Network, and 26730 is its World Meteorological Organization (WMO) number.
+**If asked:** the first two letters are a FIPS country code, LH for Lithuania. The code is the file's own label: SOVETSK, `LH000026614`, is in Kaliningrad Oblast, Russia, and the file lists it under LH.
 (~3 min)
 -->
 
@@ -98,7 +99,7 @@ hideInToc: true
 class: fill
 ---
 
-# A List in Memory: Numbered **Cells**
+# A List in Memory as Numbered **Cells**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p06_cells.svg">
 
@@ -123,7 +124,7 @@ class: demo
 <!--
 **Ask:** before each "step": is the next value larger than `largest`?
 **Do:** "step" four times: 64 (VEJAYCHAY) is larger, 6 is not, 153 and 166 are; `steps` reads 4. "run": 168 m at cell 8, DUKSTAS, and no change after; printed `168 21`.
-**Say:** keep the largest so far, compare each next value with it. `[1:]`: from the second value on. `steps` is a counter: one more each time round the loop. 22 values, 21 comparisons. A comparison and a jump back to the next value: a processor does little more than this.
+**Say:** keep the largest so far, compare each next value with it. `[1:]`: from the second value on. `steps` is a counter: one more each time round the loop. 22 values, 21 comparisons.
 **If asked:** 21 of the 22 are in Lithuania; SOVETSK lies across the Nemunas, in Russia.
 (~3 min)
 -->
@@ -218,10 +219,10 @@ hideInToc: true
 "LH000026728" < "LH000026730"      # True: 50 < 51
 ```
 
-<div class="note-text mt-sm">Text compares code by code, from the left. The first difference decides.</div>
+<div class="note-text mt-sm">A code is a character's number in memory (ASCII). The first difference from the left decides.</div>
 
 <!--
-**Say:** "smaller" for an id means this: the first place where two ids differ decides. Capital letters come before small ones: "K" is 75, "k" is 107, so `USS0010k05s` sorts after every `USS0010K…`.
+**Say:** halving needs to know which of two ids is smaller: the first place where they differ decides. Capital letters come before small ones: "K" is 75, "k" is 107, so `USS0010k05s` sorts after every `USS0010K…`.
 (~1.5 min)
 -->
 
@@ -396,7 +397,7 @@ class: demo
 
 <div class="note-text">The file has 8 places out of order. A small k (107) sorts after K (75).</div>
 
-<HalvingSearch src="p6_halving_file" instruction="Press all steps, then sorted first. Compare the verdicts." class="fig-fill mt-sm" />
+<HalvingSearch src="p6_halving_file" instruction="Press all steps, then sorted first. Compare the answers." class="fig-fill mt-sm" />
 
 <!--
 **Ask:** `USS0010K06S` is line 129 753 of the file: will halving find it? No.
@@ -443,6 +444,7 @@ hideInToc: true
 A value found by its key in about one step.
 
 <!--
+**Say:** halving needs the list sorted first. A dict does not need the order.
 (~0.5 min)
 -->
 
@@ -492,7 +494,7 @@ print(station["LH000026731"])
 hideInToc: true
 ---
 
-# A Hash: an Id Turned into a **Number**
+# An Id Turned into a Number by a **Hash**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -511,8 +513,8 @@ hideInToc: true
 <div class="note-text mt-sm">A <strong>hash</strong> turns the key's ASCII codes into its <strong>bucket</strong>, a place numbered 0 to 15.</div>
 
 <!--
-**Say:** a bucket is the cell of a table where the key is kept; the next slide shows the table. The same key always gives the same bucket. In Python the remainder is `598 % 16`, which gives 6.
-**Say:** a checksum of a file is arithmetic on its bytes too: there the number is compared with a kept one, here its remainder names a bucket.
+**Say:** a bucket is the cell of a table where the key is kept. The same key always gives the same bucket. In Python the remainder is `598 % 16`, which gives 6.
+**If asked:** a file's checksum is also a number computed from its bytes; it is compared with a kept one to see whether the file changed.
 (~3 min)
 -->
 
@@ -551,7 +553,7 @@ class: demo
 **Do:** look up VILNIUS: 1 comparison. VARENA: 3.
 **Do:** "not a station": 4 comparisons, then "not there".
 **Do:** buckets to 8: average 2.4; to 4: 3.4.
-**Say:** fewer buckets, fuller buckets. The scan's 11.5 is (1 + 22) ÷ 2.
+**Say:** with fewer buckets, each holds more ids. The scan's 11.5 is (1 + 22) ÷ 2.
 (~3.5 min)
 -->
 
@@ -559,7 +561,7 @@ class: demo
 hideInToc: true
 ---
 
-# Comparisons in a Bucket: a Short **Scan**
+# The Comparisons of a Lookup in a **Bucket**
 
 <div class="note-text">One comparison, plus half the others in the bucket. The hash must divide the ids evenly.</div>
 
@@ -631,7 +633,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# A Tally: a Dict of **Counts**
+# A Tally Kept in a **Dict**
 
 ```py {monaco-run} {autorun:false}
 six = ["LH000026730", "EN000026027", "LG000026218",
@@ -648,7 +650,7 @@ print(counts)        # {'LH': 2, 'EN': 2, 'LG': 2}
 <div class="note-text mt-sm">The key is the first two characters, the value how many so far.</div>
 
 <!--
-**Say:** the loop that counted days per bin, with the country code as the key; `if code not in counts` does what `counts.get(code, 0)` did. One pass over the rows; each row costs one lookup. EN is Estonia, LG Latvia.
+**Say:** the loop counts stations, with the country code as the key; `if code not in counts` starts a new key at 0. One pass over the rows; each row costs one lookup. EN is Estonia, LG Latvia.
 (~2 min)
 -->
 
@@ -696,6 +698,7 @@ found = [x for x in ids if x in S]
 <div class="note-text mt-sm">Keep each id that is in <code>S</code>. <code>in</code> on a set costs about one comparison.</div>
 
 <!--
+**Say:** the 2000 ids were made for this check: 1000 drawn from the station list, and 1000 more with their last character changed; 403 of these are other stations' ids.
 **Say:** the prompt as a student types it, both files given, in three new sessions. All three ran code and built a set of the 133 041 ids before testing a single id: no scan. In the code shown, run 1's, `ids` holds the 2000 wanted ids and `sid` the 133 041 station ids.
 **Ask:** the same line with `sid`, a list, in place of `S`: how many comparisons for 2000 ids? At most 2000 × 133 041 = 266 million.
 **Say:** `in` is written as one word whatever it costs: on a set one bucket, on a list a scan.
@@ -707,10 +710,10 @@ hideInToc: true
 class: live
 ---
 
-# The Check: Count the Steps, Run a Second **Method**
+# The Check of 1403 by Scan, Set and **Halving**
 
 <MachineCheck part="check"
-  verify="three methods, one count: 1403; the comparisons of the scan and of the halving loop counted"
+  verify="three methods give 1403; the comparisons of the scan and of the halving loop counted"
   validate="what is counted: 1403 lines, or 1397 different ids">
 
 | Method | Comparisons | Seconds | In the list |
@@ -842,7 +845,7 @@ clicks: 1
 <img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p06_triangle_1.svg">
 <img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p06_triangle_2.svg">
 
-<div class="note-text mt-sm">Two triangles make 8 × 7 = 56. One is 28.</div>
+<div class="note-text mt-sm">Two triangles make 8 × 7 = 56 dots, so one is 28.</div>
 
 <!--
 **Say:** the room's 28, drawn. One comparison for each pair of places, a start and a later place: 7 + 6 + … + 1 = 28, the number of pairs among eight.
@@ -946,6 +949,7 @@ hideInToc: true
 **Say:** halve until every piece is one value. 133 041 splits into 66 520 and 66 521; the larger half sets the number of levels: 133 041, 66 521, 33 261, 16 631, 8316, 4158, 2079, 1040, 520, 260, 130, 65, 33, 17, 9, 5, 3, 2, 1: 18. A search drops the id it reads, so its halves round down.
 **Say:** 2.1 million comparisons against selection sort's 8.85 × 10⁹: about 4200 times fewer. Books write this growth N log₂ N: 17.02 × 133 041 = 2.26 million. It gives the size, not the exact count.
 **If asked:** counted on the ids in a shuffled order; 0.16 s in plain Python. Levels are a whole number, so the bound is 18 × N, not 17.02 × N.
+**If asked:** could another sort do much better? Not by comparing. k comparisons have at most 2^k outcomes, and N values stand in N! orders, so a shuffled list needs log₂ N! = 2 072 631 on average. Merge sort's 2 096 728 is 1.2% above.
 (~3 min)
 -->
 
@@ -1000,6 +1004,7 @@ hideInToc: true
 **Ask:** one id to find in a list that is not sorted: sort it first? No: one scan reads 66 521 ids on average, the sort alone makes 2 096 728 comparisons.
 **Say:** for the 2000 ids of the machine check the scan made 169 004 756 comparisons, more than the 133 042 000 of the table: 597 of the 2000 are not in the list, and each of those reads all 133 041. The sort and the halving together make 2 096 728 + 32 667 = 2 129 395: 79 times fewer.
 **If asked:** the sort is counted on the ids shuffled. The file as it comes has only 8 breaks and sorts for less.
+**If asked:** this counts every comparison as equal. In seconds on that laptop: one scan with `in` 0.65 ÷ 2000 = 0.00033 s, `sorted` on the shuffled ids 0.02 s, so sorting pays from about the 60th lookup.
 (~2 min)
 -->
 
@@ -1007,7 +1012,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Two Ends of the Sorted **List**
+# The Two Ends of the List Sorted by **Elevation**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1023,6 +1028,7 @@ hideInToc: true
 <div class="note-text mt-sm">−999.9 marks an unknown elevation, on 3.6% of the lines. Sorted, the marks come first.</div>
 
 <!--
+**Say:** the same list, now sorted by elevation.
 **Ask:** which station is the lowest?
 **Say:** not the first 4737: those are marks. Ghor Safi lies by the Dead Sea. At the other end the file gives KAZBEK MOUNTAIN 5033.0 m at 42.70 N, 44.52 E: 0.14 km from the summit of Mount Kazbek, and one of the summit's published heights (5033, 5047, 5054 m). The weather station on Kazbek stands by the Gergeti Glacier at about 3650 m. Look at both ends of a sorted column before using it.
 (~2 min)
@@ -1057,7 +1063,7 @@ clicks: 3
 
 <!--
 **Do:** three clicks: the median (the 4th and 5th cells light), the 25th percentile (the 2nd and 3rd), the mean.
-**Say:** an even count: the median is halfway between the two middle values. The median and the percentile are known; new is their cost: both need the list sorted, then a count along of share × N places. The mean needs one pass and no sorting.
+**Say:** an even count: the median is halfway between the two middle values. Both the median and the percentile need the list sorted, then a count along of share × N places. The mean needs one pass and no sorting.
 **If asked:** halfway between 6 and 15 is 10.5 m; libraries place it by other rules (Python's `statistics.quantiles` gives 8.25 m for these eight). With many values the rules agree.
 (~2.5 min)
 -->
@@ -1094,6 +1100,7 @@ hideInToc: true
 The steps an algorithm takes, as the list grows.
 
 <!--
+**Say:** the counts so far: 18, 133 041, 2.1 million and 8.85 × 10⁹, all for one length of list. Now the length changes.
 (~0.5 min)
 -->
 
@@ -1112,7 +1119,7 @@ clicks: 1
 
 <!--
 **Do:** first the linear axis: halving 18, a scan 133 041 and merge sort 2 096 728 all sit at zero beside selection sort's 8 849 887 320. Click: the same four counts on marks 1, 10, 100 … 10¹⁰.
-**Say:** the logarithmic axis again, now for counts of steps: equal distances are equal factors, so 18 and 8 849 887 320 fit on one axis.
+**Say:** on a logarithmic axis equal distances are equal factors, so 18 and 8 849 887 320 fit on one axis.
 (~1 min)
 -->
 
@@ -1131,8 +1138,8 @@ class: demo
 **Ask:** before the press on 2000: how many times do the pairs grow? 4 times.
 **Do:** 1000, then 2000: × 2, 2.2, 4.0.
 **Do:** 1000, then 10 000: × 10, 13.3, 100.
-**If asked:** at 133 041 the pairs are 8 849 887 320, half of N². On "linear axes" two curves lie on the floor.
-**Say:** twice the list, four times the pairs: that is "grows as N²". On logarithmic axes a power is a straight line and its slope is the power: 1 for the scan, 2 for the pairs. One tenfold step in N, from 1000 to 10 000: N moves up one mark, the pairs two marks, N log₂ N a little more than one. The open dots are the comparisons counted on the slides before: selection sort's 28, 120, 496 lie on the pairs curve; merge sort's lie under N log₂ N, which is the size of its count, not the count: 2.26 million lies between the 2 096 728 counted and the bound 2 394 738.
+**If asked:** at 133 041 the pairs are 8 849 887 320, half of N². On "linear axes" two curves lie close to zero.
+**Say:** twice the list, four times the pairs: that is "grows as N²". On logarithmic axes a power is a straight line and its slope is the power: 1 for the scan, 2 for the pairs. One tenfold step in N, from 1000 to 10 000: N moves up one mark, the pairs two marks, N log₂ N a little more than one. The open dots are the comparisons counted on the slides before: selection sort's 28, 120, 496 lie on the pairs curve; merge sort's lie under N log₂ N, which gives only the size of its count: 2.26 million lies between the 2 096 728 counted and the bound 2 394 738.
 (~3 min)
 -->
 
@@ -1155,7 +1162,8 @@ hideInToc: true
 <!--
 **Ask:** before the second line: twice the ids, how many seconds? Four times as many.
 **Say:** the seconds follow the comparisons, and the comparisons grow as N²: 33.26 times the ids, 1106 times the comparisons.
-**Say:** the check on 8000 ids: predicted 0.56 s, measured 0.63 s, 12% more. The prediction gives the size: minutes, not seconds and not hours.
+**Say:** the check on 8000 ids: predicted 0.56 s, measured 0.63 s, 12% more. That is close enough to know that the full run takes minutes.
+**If asked:** from the 8000 run instead: (133 041 ÷ 8000)² × 0.63 s = 174 s, 2.9 min. Each time is the fastest of a few repeats; the scaling takes the seconds per comparison as constant.
 (~2 min)
 -->
 
@@ -1194,7 +1202,9 @@ class: cern fill
 <div class="note-text mt-sm">A <strong>track</strong> is one particle's hits. The <strong>trigger</strong> kept or dropped 30 million crossings a second.</div>
 
 <!--
-**Say:** in the run of 2022–2026, 30 million of the 40 million crossings a second held collisions at LHCb. Allen was the first level of LHCb's trigger, on about 500 graphics cards. Joining every hit with every hit grows as N². Allen sorted the hits of each plane by angle, formed seeds of three hits from consecutive planes, "triplets", and extended them; it compared only hits in narrow windows, and did it in parallel. Source: doi.org/10.1007/s41781-020-00039-7.
+**Say:** LHCb is a detector at CERN's Large Hadron Collider. A crossing: two bunches of protons meet inside it.
+**Say:** in the run of 2022–2026, 30 million of the 40 million crossings a second held collisions at LHCb. Allen was the first level of LHCb's trigger, on about 500 graphics cards. In the figure 5 hits a plane give 5 × 5 = 25 pairs between two planes and 5 × 5 × 5 = 125 triplets, and at most 5 of these are particles: pairs grow as N², triplets as N³. Allen sorted the hits of each plane by angle, formed seeds of three hits from consecutive planes, "triplets", and extended them; it compared only hits in narrow windows, and did it in parallel. Source: doi.org/10.1007/s41781-020-00039-7.
+**If asked:** 30 million crossings a second ÷ 500 cards = 60 000 a second for each card, 17 µs a crossing on average; a card works on many crossings at once.
 (~2 min)
 -->
 
@@ -1313,6 +1323,7 @@ hideInToc: true
 <!--
 **Do:** in the demo "Lookups in 16 Buckets", set 32 buckets: the average stays 1.8. The sums of the 22 LH ids lie between 594 and 605, fewer than 16 different values, so no bucket splits.
 **Say:** Python's hash for text is SipHash (since Python 3.11 the variant siphash13): it mixes every character into every bit.
+**If asked:** is 104 750 what an even hash gives? With 133 041 ÷ 262 144 = 0.51 ids a bucket, a bucket stays empty with chance e^−0.51 = 0.60, which leaves 104 335 in use.
 -->
 
 ---
@@ -1382,7 +1393,7 @@ hideInToc: true
 
 # Halving ROOT's History of 99 890 **Commits**
 
-<div class="note-text">ROOT: CERN's software for data analysis. Suppose one commit broke a result: test the middle one, keep the half where the result changed.</div>
+<div class="note-text">ROOT: CERN's data-analysis software. Suppose one commit, a saved change, broke a result: test the middle one, keep the half where it changed.</div>
 
 <FormulaSteps class="mt-md" steps="
   99\,890 \; \text{commits:} \; 49\,945 , \; 24\,973 , \; \ldots , \; 2 , \; 1 \; \text{left} : \; 17 \; \text{tests}
@@ -1390,7 +1401,7 @@ hideInToc: true
   131\,072 \; \text{ids:} \; 65\,536 , \; 32\,768 , \; \ldots , \; 2 , \; 1 , \; 0 \; \text{left} : \; 18 \; \text{steps}
 " />
 
-<div class="note-text mt-md">The one commit left broke the result: no test needed. The one id left is read: the wanted id may be absent.</div>
+<div class="note-text mt-md">The last commit left needs no test. The last id left is read: the wanted one may be absent.</div>
 
 <!--
 **Say:** the commits left after each test, the larger half each time: 49 945, 24 973, 12 487, 6244, 3122, 1561, 781, 391, 196, 98, 49, 25, 13, 7, 4, 2, 1. The tested commit may be the one that broke the result, so it stays in its half; a search drops the id it has read.
@@ -1483,7 +1494,7 @@ hideInToc: true
   question="Halving on a list that is not in order:"
   :options="['may answer not there for an id that is there', 'stops with an error', 'takes N steps', 'sorts the list first']"
   :correct="0"
-  explanation="It trusts the order and throws a half away: on the station list as it comes it misses 1192 of the 133 041 ids, with no error."
+  explanation="Halving assumes the order and drops a half each step: on the station list as it comes it misses 1192 of the 133 041 ids, with no error."
 />
 
 ---

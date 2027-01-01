@@ -7,7 +7,7 @@ aims: [automation, reproducibility]
 <!--
 **If late, skip in this order:** slide 9, slide 30, the demo on slide 44 (saves 7.5 min).
 **Before the lecture:** five cards and two sheets, `total` and `count`, with a marker (slide 20); a terminal in Miniforge's `base` with the `analysis` environment made (slide 48).
-**Say:** no Python is assumed. One file, one program grown line by line, then what the program needs around it.
+**Say:** no Python is assumed. One program is written line by line on one data file; then its functions go into a file of their own, a module, and Python with its packages into a folder of its own, an environment.
 (~1 min)
 -->
 
@@ -35,7 +35,7 @@ hideInToc: true
 
 <!--
 **Say:** a typed command starts a program that someone else wrote. Today the program is ours, and it reads this file line by line.
-**Say:** 867 lines: 41 lines of notes that start with `#`, one header, 825 months from March 1958 to November 2026. Fetched on 21 December 2026; NOAA adds a row a month.
+**Say:** NOAA is the United States' ocean and atmosphere agency, Scripps an oceanography institute in California. 867 lines: 41 lines of notes that start with `#`, one header, 825 months from March 1958 to November 2026. Fetched on 21 December 2026; NOAA adds a row a month.
 **Do:** point at `-9.99` in the row: the mark for "no information".
 **If asked:** two months that NOAA interpolated (December 1975, April 1984) have `unc` 0.00 and `sdev` −9.99. After the 2022 eruption seven months, December 2022 to June 2023, come from Maunakea (the file's header).
 (~3 min)
@@ -54,7 +54,7 @@ class: fill
 
 <!--
 **Ask:** why a script and not a spreadsheet? Left open; the answer comes on slide 53: a script writes each step down.
-**Say:** the zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means, 315.98 ppm (1959) and 427.35 ppm (2025).
+**Say:** a script is a text file of steps the computer runs. The zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means, 315.98 ppm (1959) and 427.35 ppm (2025).
 (~3 min)
 -->
 
@@ -65,7 +65,7 @@ hideInToc: true
 
 # A Spreadsheet and a **Script**
 
-One column, averaged by a formula and by a script.
+One column, averaged by a spreadsheet's formula.
 
 <!--
 (~0.5 min)
@@ -83,10 +83,12 @@ class: demo
 <AverageWithMark src="p4_co2" :script="false" class="fig-fill mt-sm" />
 
 <!--
+**Say:** the opening's column, `average`, has no marks. `sdev` has 196 in the whole file, so it shows what a formula does with them.
 **Do:** AVERAGE: −3.11.
-**Do:** AVERAGEIF: 0.33.
+**Do:** AVERAGEIF, which averages only the cells above 0: 0.33.
 **Do:** the switch "whole column": −1.99 and 0.51.
-**Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. Below 0 means no information (Scripps, to April 1974) or a month NOAA interpolated.
+**Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. Below 0 means no information (Scripps, to April 1974) or a month NOAA interpolated, filled in from other months.
+**Say:** by hand for 1974: 4 × (−9.99) = −39.96, the eight measured cells add 2.64, and −37.32 ÷ 12 = −3.11; 2.64 ÷ 8 = 0.33. The whole column: −1638.20 ÷ 825 = −1.99.
 **If asked:** rows 233 to 244 are the months of 1974. Some spreadsheets write `,` between arguments; a Lithuanian system may not read `315.71` as a number.
 (~4 min)
 -->
@@ -107,7 +109,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** 16 bits give 2¹⁶ = 65 536 patterns, so a row number of 16 bits stops at row 65 536. A row past it is not stored.
+**Say:** a second way a sheet loses data: its rows are numbered in bits, each a 0 or a 1. 16 bits give 2¹⁶ = 65 536 patterns, so a row number of 16 bits stops at row 65 536. A row past it is not stored.
 (~1 min)
 -->
 
@@ -147,7 +149,7 @@ hideInToc: true
 
 <!--
 **Skip if late.**
-**Say:** each error was found years later, by people who had the file. Reinhart and Rogoff's growth above 90% debt was −0.1%; corrected, 2.2%.
+**Say:** each error was found years later, by people who had the file. The third is by the economists Reinhart and Rogoff: mean growth of countries with public debt above 90% of a year's output, −0.1%; corrected, 2.2%.
 **If asked:** Ziemann, Eren and El-Osta, Genome Biology 17 (2016) 177; genes renamed April to October 2019, rule published August 2020 (Bruford and others, Nature Genetics 52, 754–758); Herndon, Ash and Pollin, PERI working paper 322 (2013).
 (~2.5 min)
 -->
@@ -172,7 +174,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
-**Say:** 15.4 days is a possible answer, so this mean does not look wrong; −1.99 ppm did.
+**Say:** `ndays` is the number of days measured in a month. 15.4 days is a possible answer, so this mean does not look wrong; −1.99 ppm did.
 (~1 min)
 -->
 
@@ -199,7 +201,7 @@ hideInToc: true
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_command_starts.svg">
 
 <!--
-**Say:** the shell starts the program `python`; `python` reads `rise.py` from the top, one line at a time; what it prints comes back to the terminal. A script is a text file of steps.
+**Say:** the shell, the program that reads what is typed in the terminal (its window), starts the program `python`; `python` reads `rise.py` from the top, one line at a time; what it prints comes back to the terminal. A script is a text file of steps.
 (~1.5 min)
 -->
 
@@ -270,6 +272,7 @@ print(len(year_1959))     # 12
 <div class="note-text mt-sm">Positions count from 0. <code>len(…)</code> gives the number of items.</div>
 
 <!--
+**Say:** the twelve monthly means of 1959 in ppm, January first.
 **Ask:** which month is position 4? May, the highest of the year.
 **Say:** `len(year_1959)` stands for the number it gives back, 12; `print` then shows it. The inner brackets are worked out first.
 (~2.5 min)
@@ -313,7 +316,7 @@ print(parts[3] + "1")     # 315.711
 <div class="note-text mt-sm"><code>line.split(",")</code> is a method, a function of the text written after a dot.</div>
 
 <!--
-**Say:** a file holds bytes; each character is stored as one byte, and `3` is the byte 33. Read as text they are six characters, not yet a number. `split` cuts the line at each comma into a list of 8 texts.
+**Say:** a file holds bytes, groups of eight bits; each character here is one byte, and `3` is the byte 33 in hexadecimal, base 16. Read as text they are six characters, not yet a number. `split` cuts the line at each comma into a list of 8 texts.
 (~2.5 min)
 -->
 
@@ -333,7 +336,7 @@ class: demo
 **Do:** left "float(…)", "+": TypeError.
 **Do:** right "float(…)", "+": 633.16.
 **Do:** "1", "+": 316.71.
-**Say:** Python does not guess. Where the sheet made `SEPT2` a date, `float` stops and names the text.
+**Say:** a TypeError means the operation does not fit these kinds of value. A spreadsheet reads the gene name `SEPT2` as a date; `float` stops with an error that quotes the text.
 **If asked:** left "as read" with "1" gives TypeError again; "average" gives ValueError from `float()`. `'…'` and `"…"` write the same text.
 (~3 min)
 -->
@@ -578,7 +581,7 @@ co2_mm_mlo.csv, lines 33–35:
 <div class="note-text mt-sm"><code>==</code> asks whether two values are equal. <code>continue</code> skips the rest of the block and takes the next item.</div>
 
 <!--
-**Say:** the rule for the mark comes from the file's own header, not from a guess. SIO is Scripps. Negative `sdev`: no information (Scripps, to April 1974) or an interpolated month (NOAA).
+**Say:** the rule for the mark comes from the file's own header. SIO is Scripps. Negative `sdev`: no information (Scripps, to April 1974) or an interpolated month (NOAA).
 (~2.5 min)
 -->
 
@@ -680,7 +683,7 @@ print(count)    # 825
 
 <!--
 **Ask:** before the second step: which line is left that is not data? The header.
-**Say:** `startswith` is a method of the text, like `split`.
+**Say:** the last line: `int` cannot make a whole number of the text `year`; base 10 is decimal. `startswith` is a method of the text, like `split`.
 (~3 min)
 -->
 
@@ -772,7 +775,7 @@ print(825 // 12, 825 % 12)   # 68 9
 <!--
 **Skip if late.**
 **Do:** second click: the same months coloured by calendar year.
-**Say:** `//` counts the whole rows, `%` gives the 9 left over. The record starts in March, so a row of twelve holds months of two years.
+**Say:** `//` counts the whole rows, `%` gives the 9 left over. The record starts in March, so a row of twelve holds months of two years: a yearly mean has to pick its rows by the year.
 (~2 min)
 -->
 
@@ -780,7 +783,7 @@ print(825 // 12, 825 % 12)   # 68 9
 hideInToc: true
 ---
 
-# Functions So Far: **Input** and Result
+# The Input and the Result of a **Function**
 
 <div class="card card-primary pad-compact mt-md">
 
@@ -805,7 +808,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Write a Step **Once**: `def`
+# The Yearly Mean as a **Function**: `def`
 
 ````md magic-move {lines: true}
 ```py
@@ -885,7 +888,7 @@ hideInToc: true
   = 0.9 \,\text{ppm per year}
 " />
 
-<div class="note-text mt-md">ppm gained per year.</div>
+<div class="note-text mt-md">The yearly means of 1959 and 1969, in whole ppm.</div>
 
 <!--
 **Say:** round numbers first: 1959 and 1969 to the whole ppm. The unit is the rise's unit per the time's unit.
@@ -921,6 +924,7 @@ hideInToc: true
 
 <!--
 **Say:** 26.34 ÷ 8.64 = 3.05: three times as fast. Per decade: 8.6 and 26.3 ppm, the numbers of the opening.
+**If asked:** NOAA gives ± 0.12 ppm on a yearly mean (its file `co2_annmean_mlo.csv`). With the two errors independent, a rise has ± 0.17 ppm, a rate ± 0.02 ppm per year, and 3.05 is ± 0.06.
 (~2.5 min)
 -->
 
@@ -1026,9 +1030,10 @@ class: fill
 <div class="note-text mt-sm">Runs 1 and 2 report 4.64 and 4.6 ppm. By hand, 1959 to 1969 gives 8.64 ppm.</div>
 
 <!--
-**Say:** `1958 // 10` is 195; times 10, 1950, the group's name. The clicks: 10 + 12 = 22 months, and 6 × 12 + 11 = 83.
+**Say:** `//` divides and keeps the whole number: `1958 // 10` is 195; times 10, 1950, the group's name. The clicks: 10 + 12 = 22 months, and 6 × 12 + 11 = 83.
 **Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months, 11 + 60 = 71 months apart.
 **If asked:** 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months, near the 8.64 by hand. The machine's line: `d["decade"] = (d["year"] // 10) * 10`.
+**If asked:** the 7.8 takes the rise as a straight line; the climb is getting steeper, and the 22 months are not whole years.
 (~2 min)
 -->
 
@@ -1114,7 +1119,7 @@ $ python rise.py
 </div>
 
 <!--
-**Say:** the script holds its own question; how a line is read is in the module, written once. The dot again: `co2.read_rows` is the function `read_rows` of the module `co2`.
+**Say:** the script has only the lines for this question; the reading of the file is in the module, written once. The dot again: `co2.read_rows` is the function `read_rows` of the module `co2`.
 (~2.5 min)
 -->
 
@@ -1173,6 +1178,7 @@ Without the `if`, the script prints `825 -1.99`, the sheet's `AVERAGE`.
 
 <!--
 **Say:** the sheet's −1.99 and the 0.51, now from the whole file. The rule for the mark is one line of this script; the module reads the file for both scripts.
+**If asked:** 0.51 is the mean of 629 monthly spreads. To join spreads into one, their squares are averaged: the root of that mean is 0.55 ppm.
 (~1.5 min)
 -->
 
@@ -1189,7 +1195,7 @@ class: demo
 **Skip if late.**
 **Do:** it opens on the last line: `ValueError` in `co2.py`, line 9.
 **Do:** click the frame above: called from `rise.py`, line 3.
-**Say:** the header test was taken out of `co2.py`; the script that called it is one frame up.
+**Say:** a frame is one entry of the traceback: a file and a line. The header test was taken out of `co2.py`; the script that called it is one frame up.
 (~3 min)
 -->
 
@@ -1198,7 +1204,7 @@ hideInToc: true
 class: demo
 ---
 
-# Where `import` Looks: Three **Places**
+# Where `import` Looks for a **Module**
 
 <div class="note-text">Place 3 holds installed packages, code added to Python. A new environment holds only pip there.</div>
 
@@ -1209,7 +1215,7 @@ class: demo
 **Do:** `import math`: place 2.
 **Do:** `import numpy`: all three passed, `ModuleNotFoundError`.
 **Do:** "after the install": place 3, `numpy`.
-**Say:** the script's folder, the standard library, the installed packages, in that order. pip is Python's own installer.
+**Say:** the script's folder, the standard library (the modules that come with Python), the installed packages, in that order. pip is Python's own installer; an environment is one Python with the packages installed for it.
 (~2.5 min)
 -->
 
@@ -1217,7 +1223,7 @@ class: demo
 hideInToc: true
 ---
 
-# A Package: Files, a Version and What It **Needs**
+# The Package `uproot` and What It **Needs**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1239,10 +1245,10 @@ $ conda install uproot
 
 </div>
 
-<div class="note-text mt-sm"><code>conda</code> is a package manager. It installs packages from a channel, here conda-forge.</div>
+<div class="note-text mt-sm"><code>conda</code>, a package manager, installs from a channel, an online collection: here conda-forge.</div>
 
 <!--
-**Say:** uproot is a Python package that reads the files of ROOT, the analysis program of CERN. One package asked for, 21 installed: conda reads what each needs.
+**Say:** a package is files with a name, a version and a list of what it needs. uproot reads the files of ROOT, the analysis program of CERN. One package asked for, 21 installed: conda reads what each needs.
 **If asked:** conda comes with Miniforge, an installer set to conda-forge. The count differs on macOS and Windows.
 (~2 min)
 -->
@@ -1263,7 +1269,7 @@ class: demo
 **Do:** `import numpy`: `ModuleNotFoundError`.
 **Do:** "analysis": folder 1 is `…/envs/analysis/bin`, the same error.
 **Do:** "analysis + install": place 3, `numpy`.
-**Say:** a project gets its own Python and packages, so an upgrade for one cannot break another.
+**Say:** Miniforge is the installer of Python and conda; `PATH` is the list of folders the shell searches for a program. A project gets its own Python and packages, so an upgrade for one cannot break another.
 (~2.5 min)
 -->
 
@@ -1315,7 +1321,8 @@ python is …/envs/analysis/bin/python
 <!--
 **Prepared:** a terminal in `base`, with `analysis` made.
 **Live:** `echo $PATH | tr ':' '\n'` and `type python`; then `conda activate analysis` and the same two lines. The cards on the clicks are the fallback.
-**Ask:** which line of the list changed? The first; so another `python` answers.
+**Say:** `tr ':' '\n'` puts each folder on its own line; `type python` prints which file the shell would run.
+**Ask:** which line of the list changed? The first; so another `python` is found.
 **If asked:** the cards were recorded on Linux with zsh. On a Mac `…` is `/Users/<you>/miniforge3`; in Git Bash `/c/Users/<you>/miniforge3/envs/analysis/python`, without `bin`.
 (~3.5 min)
 -->
@@ -1331,10 +1338,10 @@ class: demo
 
 <!--
 **Do:** it opens on what and where: `ModuleNotFoundError`, `machine_rise.py` line 2.
-**Ask:** what has to change, the script or the environment? Either; both are shown next.
+**Ask:** what has to change, the script or the environment? Either.
 **Do:** "edit the script": `rise.py` prints `825 8.64 26.34`.
 **Do:** "install into analysis": 115 packages; the script prints its fitted lines, 8.1 and 26.2.
-**Say:** the script is the same, the environment is not. A changed environment has to be written down: the next slide.
+**Say:** the script needs NumPy (arrays), pandas (tables) and Matplotlib (figures). The Python it was written in had NumPy; `analysis` does not. A changed environment has to be written down.
 (~3.5 min)
 -->
 
@@ -1433,7 +1440,7 @@ class: cern
 <div class="note-text mt-sm">The records: opendata.cern.ch/record/6004 and opendata.cern.ch/record/30522.</div>
 
 <!--
-**Say:** CMSSW is the software of the CMS experiment; a release is one numbered version of all of it. The record of 2012 names the release that reads it, as `environment.yml` names our Python. The record of 2016 needs no CMSSW: CMS's getting-started page for these files names uproot.
+**Say:** CMS is an experiment at the LHC, CERN's collider, and these are two of its public data sets. An event is what it records of one crossing of the beams; a container image is a file that holds a system with its software. CMSSW is the software of CMS; a release is one numbered version of all of it. The record of 2012 names the release that reads it, as `environment.yml` names our Python. The record of 2016 needs no CMSSW: CMS's getting-started page for these files names uproot.
 (~2 min)
 -->
 
@@ -1471,7 +1478,7 @@ $ python sdev_mean.py
 
 <!--
 **Say:** the answer to the opening question. A sheet can work out the rise too. What the folder adds is written down: `co2.py` says which lines are read (the `#` lines and the header are skipped), `sdev_mean.py` has the rule for the mark, `environment.yml` the Python they ran on; one command rebuilds each number.
-**Say:** a folder of text files gives both numbers. Each of these files can also keep a history of its changes.
+**Say:** a folder of text files gives both numbers. The changes to each of these files can also be recorded, as a history.
 (~2 min)
 -->
 
@@ -1521,6 +1528,7 @@ class: demo
 **Do:** slide to 12: falls in 0 of 130.
 **Do:** "whole record": falls in 8 of 813.
 **Say:** the yearly cycle is 4.96 ppm in 1959 and 6.14 ppm in 2025; the 12-month mean removes it and keeps the rise.
+**Say:** twelve months hold each calendar month once. One step on, the new month comes in and the same month of last year goes out, so the mean moves by their difference ÷ 12. It falls only when a month is below the one a year before: 8 times.
 -->
 
 ---

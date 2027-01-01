@@ -235,7 +235,7 @@ const label = computed(() => (ready.value ? `${fmt(rowsRead.value)} rows read${b
 </script>
 
 <template>
-  <DemoFrame class="tk" :ready="ready" side="13rem" :instruction="bins ? 'Press next row: the value walks to its bin.' : 'Press next row: the row walks to its key.'">
+  <DemoFrame class="tk" :ready="ready" side="13rem" :instruction="bins ? 'Press next row: the value moves to its bin.' : 'Press next row: the row walks to its key.'">
     <template #plot>
       <DemoPlot v-slot="{ id }" :box="box" plain :label="label">
         <g v-if="box.w > 0">

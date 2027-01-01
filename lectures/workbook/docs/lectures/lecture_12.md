@@ -105,7 +105,7 @@ Network - Daily (GHCN-Daily), Version 3, doi:10.7289/V5D21VHZ, with the
 access date; "In most cases, electronic downloads of the data are free."
 No licence is named; it is not CC0.
 
-The code is the file's label, not a border. 22 ids begin with `LH` (lines
+The code is the file's own label. 22 ids begin with `LH` (lines
 41 636–41 657, in order). One of them, line 41 647, `LH000026614  55.0800
 21.9300   37.0    SOVETSK`, is Sovetsk, the former Tilsit, in Kaliningrad
 Oblast, Russia, on the south bank of the Nemunas, 2.8 km from the town's
@@ -693,7 +693,7 @@ lecture's id, not its week):
 
 1. 20 steps: 1 000 000 < 2²⁰ = 1 048 576.
 2. 4 times: all pairs, 499 500 to 1 999 000.
-3. It may answer "not there" for an id that is there: it trusts the order.
+3. It may answer "not there" for an id that is there: halving assumes the order.
 4. 59: halfway between the 4th and 5th values, (58 + 60) ÷ 2.
 5. Bucket 3: 65 + 66 = 131 = 8 × 16 + 3.
 6. 133 041 comparisons: `in` on a list is a scan.

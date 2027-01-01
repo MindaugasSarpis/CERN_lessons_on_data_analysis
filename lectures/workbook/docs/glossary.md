@@ -358,7 +358,7 @@ The words of the lectures, A–Z. The last column names the lecture and the slid
 | token | A piece of text a language model reads and writes: a word or part of one. | [Lecture 14, slide 38](lectures/lecture_14.md) |
 | tolerance | How far two numbers may differ and still count as equal. | [Lecture 11, slide 28](lectures/lecture_11.md) |
 | tool call | Text written by the model that the tool around it carries out, here a program that it runs; the result is appended to the text. | [Lecture 14, slide 56](lectures/lecture_14.md) |
-| toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Lecture 9, slide 34](lectures/lecture_9.md) |
+| toy (simulated sample) | A sample simulated from a known model, to try a fit where the answer is known. | [Lecture 9, slide 47](lectures/lecture_9.md) |
 | traceback | Python's report of an error: the lines it was running, the last one first to read at the bottom. | [Lecture 4, slide 27](lectures/lecture_4.md) |
 | training set | The rows a classifier learns from. | [Lecture 14, slide 7](lectures/lecture_14.md) |
 | transistor | A switch with no moving parts, turned on and off by a voltage. | [Lecture 2, slide 36](lectures/lecture_2.md) |
