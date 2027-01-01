@@ -8,10 +8,10 @@ A new figure is scripted, not hand-built: the module `style` of
 presentation-style (`node_modules/presentation-style/mpl/style.py`; README,
 "Figures") is the one source of its look, and a family is a module of
 `figures/src/` listed in `figures/src/families.json`. To write its SVGs, in
-the canonical environment:
+the micromamba environment `figures`, which the command takes by itself:
 
 ```bash
-pnpm figures --only <family> --python ~/micromamba/envs/figures/bin/python
+pnpm figures --only <family>
 ```
 
 Colours are taken from `style`, never typed: the build recolours the

@@ -11,7 +11,7 @@
     "review": "course slides review",
     "glossary": "course glossary",
     "build:landing:assets": "vite build --config landing/vite.config.mjs",
-    "figures": "presentation-style figures build",
+    "figures": "node scripts/figures.mjs",
     "figures:lhcb": "python3 scripts/gen-lhcb-figures.py",
     "qa": "course slides qa",
     "qa:shots": "course slides qa --shots",

@@ -12,7 +12,7 @@ The repository holds the course's content. The tools are packages of [presentati
 - `node_modules/presentation-style/README.md`: theme, layouts, fonts, looks, figure style.
 - `node_modules/slidev-addon-course/README.md`: slide components, the demo kit, runner and Mermaid set-up.
 
-A change of a tool is made in presentation_tools and comes here with a new pin. `scripts/` keeps only what is this course's own (videos, the LHCb figures, `/ff2026/`).
+A change of a tool is made in presentation_tools and comes here with a new pin. `scripts/` keeps only what is this course's own (videos, the Python that `pnpm figures` takes, the LHCb figures, `/ff2026/`).
 
 ## Commands
 
@@ -20,7 +20,7 @@ From the repository root:
 
 ```bash
 pnpm install                  # pnpm pinned in package.json (`packageManager`); settings in pnpm-workspace.yaml
-pnpm dev 05-git               # dev-serve ONE deck (slug or a part of it); `pnpm dev` lists the decks
+pnpm dev 05-git               # dev-serve ONE deck (slug, a part of it, or the number); `pnpm dev` lists the decks
 pnpm check --changed          # the gates on the slides your edit touches (seconds); --changed <ref>; --plan only lists them
 pnpm check --slides 07:20-25  # the same gates on these slides
 pnpm review 07-describing     # one deck: build, overflow gate, screenshots, contact sheets, timing line
@@ -34,13 +34,13 @@ pnpm style                    # the slide-convention gate alone (docs/style-guid
 pnpm look preview --look a,b  # a few slides in two looks, side by side, in .qa-look/; `pnpm look check`: no colour typed by hand
 pnpm preview 2027             # the 2027 edition on this machine, no deploy: http://localhost:4827/ (--build = build again)
 pnpm site:build               # the site as deployed (both editions, /ff2026/) and its checks; pnpm site:check <dir|url>
-pnpm figures --only <family> --python ~/micromamba/envs/figures/bin/python   # regenerate scripted figures; figures:lhcb = the LHCb D0 PNGs
+pnpm figures --only <family>  # regenerate scripted figures, in the micromamba env `figures`; figures:lhcb = the LHCb D0 PNGs
 pnpm videos:fetch <url> --name <Name> --used-in LNN    # then videos:encode, videos:publish; videos:encode-hq
 pnpm exec course slides workbook-check        # the workbook with mkdocs --strict; writes its course.css and steps.js
 cd lectures/workbook && mkdocs serve          # the workbook (mkdocs-material, e.g. the micromamba env `workbook`)
 ```
 
-A bare number (`pnpm dev 5`) finds the 2026 deck of that number, which stands first in `decks.json`: name a 2027 deck by its slug.
+A bare number (`pnpm dev 5`) finds the 2027 deck of that number; a 2026 deck is named by its slug.
 
 The gates are the test: **`pnpm qa`** (overflow, fidelity, style, look, fonts, list page) and **`pnpm timing:check`**: a deck estimates 105–145 min, a seminar page declares `<!-- ~120 min -->` under its header; slightly over beats under, and a 2027 deck over its band fails too. A hands-on week moves time to its seminar with `"split": {"lecture": 105, "seminar": 135}` on its deck (the band scales, 92–127 for 105; the seminar declares at least its minutes). Model: `docs/superpowers/specs/2026-07-06-course-timing-rebalance-design.md`. A schematic deck (rule 17) is timed by its notes: `"timing": "notes"` on its `decks.json` entry makes each slide cost its note's `(~N min)` (since 1 Dec 2026, Lecture 9; the word count misses talk the slides no longer carry). Full comments: `docs/authoring.md#commands`.
 
@@ -51,7 +51,7 @@ The gates are the test: **`pnpm qa`** (overflow, fidelity, style, look, fonts, l
 - Glossary: `lectures/content/glossary/2027/NN.md`, one hand-edited table `| Term | Meaning | First on |` (8–25 rows; First on = the `# ` title of the slide that explains the term; meanings come from `terms.json`). Every build appends the deck's Glossary and Symbols slides after the quizzes (0 min) and writes the workbook's `glossary.md` and `symbols.md`; alone: `pnpm glossary`. A First-on matching no slide is a warning, so re-run it after renaming a title.
 - **Colours**: one look file. `course.yml` `slides.look` names it (`blue-a`, which extends `course-2027` of presentation-style); the course's own go into `lectures/content/looks/<name>.json`. Slides, demos, figures, list page and workbook follow it: never type a colour. Exceptions, with the reason: `config/look-allow.json` (README of presentation-course, "Looks").
 - `config/`: what the gates read, `fidelity-allow.json`, `look-allow.json`, and the lists and checksums of the frozen parts of the site.
-- `figures/src/`: one module per family (the list: `families.json`), deterministic, SVGs committed to `lectures/content/public/figures/viz_*.svg`, no Python at build time. **Regenerate only with the canonical env**, `pnpm figures --only <family> --python ~/micromamba/envs/figures/bin/python` (made 9 Nov 2026). A family's first regeneration rewrites all its pre-9-Nov SVGs: commit them, or `git checkout` the ones you did not mean to change.
+- `figures/src/`: one module per family (the list: `families.json`), deterministic, SVGs committed to `lectures/content/public/figures/viz_*.svg`, no Python at build time. **Regenerate only with the canonical env**: `pnpm figures --only <family>` takes `~/micromamba/envs/figures/bin/python` (made 9 Nov 2026) and stops when it is missing; `--python <path>` or `$PYTHON` names another. A family's first regeneration rewrites all its pre-9-Nov SVGs: commit them, or `git checkout` the ones you did not mean to change.
 - `lectures/workbook/docs/stylesheets/course.css` and `docs/javascripts/steps.js` are written by the build and ignored by git.
 - The student projects of autumn 2026, `/ff2026/`, are a frozen release asset since the tools moved out; the source and how it was built: `ff2026/README.md`.
 - Landing, families, measurements: `docs/authoring.md#build-pipeline`.

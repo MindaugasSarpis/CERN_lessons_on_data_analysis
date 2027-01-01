@@ -15,7 +15,7 @@ Prerequisites: Node.js 22.12+, pnpm (any recent one: it switches itself to the v
 pnpm install                    # Slidev, the packages, Playwright's Chromium
 ```
 
-Python environments (micromamba): **`figures`** is the canonical one for the figure pipeline (`pnpm figures --only <family> --python ~/micromamba/envs/figures/bin/python`; another env rewrites the SVGs); **`workbook`** builds the MkDocs workbook (found by the build by itself; the check alone: `pnpm exec course slides workbook-check`). `env.yaml` is an older all-in-one env, kept for reference.
+Python environments (micromamba): **`figures`** is the canonical one for the figure pipeline (`pnpm figures` takes it by itself from `~/micromamba/envs/figures` and stops when it is missing; another env rewrites the SVGs); **`workbook`** builds the MkDocs workbook (found by the build by itself; the check alone: `pnpm exec course slides workbook-check`). `env.yaml` is an older all-in-one env, kept for reference.
 
 ## Everyday workflows
 
@@ -51,7 +51,7 @@ One file sets the colours of decks, figures, list page and workbook: the look na
 ### Figures, videos, workbook
 
 ```bash
-pnpm figures --only <family> --python ~/micromamba/envs/figures/bin/python   # figures/src/ → lectures/content/public/figures/viz_*.svg
+pnpm figures --only <family>   # figures/src/ → lectures/content/public/figures/viz_*.svg
 pnpm figures:lhcb       # regenerate the synthetic LHCb D⁰→K⁻π⁺ spectrum/fit figures
 pnpm videos:fetch <url> --name <Name> --used-in LNN    # then videos:encode + videos:publish
 pnpm exec course slides workbook-check   # build the workbook strictly; writes its course.css and steps.js
@@ -65,8 +65,8 @@ Scripted figure outputs are committed; decks never run Python at build time.
 ```bash
 pnpm site:build         # the site as deployed → dist/: the 2026 archive, 2027 under /2027/, /ff2026/, then the checks
 pnpm site:check <site-url>   # the same checks on the live site
-pnpm build --edition 2027    # only the 2027 decks, their list page and the workbook → dist/
-pnpm build:landing --edition 2027   # only the list page (WebGL + static fallback)
+pnpm build                   # only the 2027 decks, their list page and the workbook → dist/
+pnpm build:landing           # only the list page (WebGL + static fallback)
 ```
 
 `dist/404.html` of the archive sends old deck addresses on to the decks of 2026.
@@ -98,7 +98,7 @@ lectures/content/looks/          # looks of the course's own
 lectures/content/public/figures/ # committed figure assets (viz_*.svg are scripted)
 figures/src/                     # the figure families behind `pnpm figures`
 landing/                         # the list page's WebGL scene (Three.js + Vite)
-scripts/                         # the course's own scripts: videos, the LHCb figures, the student projects page
+scripts/                         # the course's own scripts: videos, `pnpm figures`, the LHCb figures, the student projects page
 lectures/workbook/               # MkDocs workbook (seminar pages, lecture pages, overview)
 ff2026/                          # source of the student projects page of autumn 2026 (published as a frozen asset)
 videos/manifest.toml             # video pipeline manifest (raw/web files are gitignored)
