@@ -431,7 +431,7 @@ class: demo
 
 # The Variance of Four Bills, Drawn 100 000 **Times**
 
-<div class="note-text">The target, 29.72 mm², is the mean squared deviation of all 342 bills.</div>
+<div class="note-text">29.72 mm² is the mean squared deviation of all 342 bills.</div>
 
 <FourDraws src="p8_penguins" field="bill_length_mm" hist="bill_hist" unit="mm" x-label="bill length (mm)" count-label="bills" :size="4" :seed="8" :batches="[1000, 100000]" instruction="Draw four bills, then many: compare ÷ 4 with ÷ 3." class="fig-fill mt-sm" />
 
