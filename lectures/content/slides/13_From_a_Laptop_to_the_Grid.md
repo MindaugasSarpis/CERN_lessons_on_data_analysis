@@ -102,7 +102,8 @@ hideInToc: true
 
 <!--
 **Say:** a bunch crossing: two bunches of protons meet; a rate: how many times a second.
-**Say:** each crossing is one picture taken by the detector; a nanosecond is a billionth of a second, so 25 ns is 0.000 000 025 s.
+**Say:** 25 ns is 0.000 000 025 s.
+**If asked:** why 30 and not 40 million? The ring of 26 659 m has 3564 places for a bunch, 25 ns apart, and a bunch goes round 11 245 times a second: 3564 × 11 245 = 40.1 million. Not every place is filled; 30 million ÷ 11 245 is about 2670 places with a crossing at LHCb.
 (~2 min)
 -->
 
@@ -312,6 +313,7 @@ hideInToc: true
 <!--
 **Say:** back to the file: a cut on its column PT is the same kind of choice as a trigger's.
 **Say:** the beams carry no momentum across their own line, so all of it comes from the collision; the decay of a heavy particle gives its products more.
+**If asked:** p<sub>T</sub> = √(p<sub>x</sub>² + p<sub>y</sub>²) = p × sin θ, with the beam along z and θ the angle to it. LHCb looks close to the beam: at θ = 0.1 rad, p<sub>T</sub> = 3000 MeV/c belongs to p = 3000 ÷ 0.0998 = 30 050 MeV/c.
 (~0.75 min)
 -->
 
@@ -359,7 +361,8 @@ class: fill
 </div>
 
 <!--
-**Say:** no row says "D⁰"; the yield is a count minus an expected count. The window is 1841–1889 MeV/c², 48 wide; the sidebands, 1816–1836 and 1894–1914, hold only random pairs, 40 MeV/c² together. With the same number of them per MeV/c² under the peak, the window holds 48 ÷ 40 of their count.
+**Say:** no row says "D⁰"; the yield is a count minus an expected count. The window is 1841–1889 MeV/c², 48 wide; the sidebands, 1816–1836 and 1894–1914, are taken to hold only random pairs, 40 MeV/c² together. With the same number of them per MeV/c² under the peak, the window holds 48 ÷ 40 of their count.
+**If asked:** the left sideband has 725 per MeV/c², the right one 666. They lie equally far from the middle of the window, so a background that falls along a straight line gives the same 33 377; a curved one does not.
 **Say:** a candidate is a pair that may come from the decay; signal the candidates from the D⁰, background the rest; the yield N<sub>sig</sub>, the number of signal candidates. The bars of √n: a count n, repeated, scatters by about √n.
 (~3 min)
 -->
@@ -407,7 +410,7 @@ hideInToc: true
 <!--
 **Do:** the rows are the truth, the columns the cut's decision. Read the column "all" first, the counts of the peak slide; click: the sidebands after the cut give 574 random pairs among the 2997 seen, so 2423 D⁰; then "removed" is all minus kept.
 **Say:** four counts describe any cut: the signal kept and removed, the background kept and removed.
-**Ask:** which of the four would the experiment like to be zero? Answer: the D⁰ removed (19 312) and the random pairs kept (574).
+**Ask:** which of the four are zero for a perfect cut? Answer: the D⁰ removed (19 312) and the random pairs kept (574).
 (~2 min)
 -->
 
@@ -448,6 +451,7 @@ hideInToc: true
 
 <!--
 **Say:** efficiency and false-alarm rate are read along a row, purity down a column.
+**If asked:** their ±: the false-alarm rate comes from 478 of 27 814 sideband candidates, 1.72 ± 0.08%. The purity is 1 − 574 ÷ 2997; with ± 26.2 on the 574 and ± 54.7 on the 2997 it is 80.8 ± 0.9%.
 (~2 min)
 -->
 
@@ -504,8 +508,9 @@ hideInToc: true
 <!--
 **Say:** the yield is a count minus an expected count, and both were counted. The expected 574 comes from 478 candidates, so it carries their ±, scaled by the same 48 ÷ 40.
 **Say:** the cut removes background, and still makes the yield less precise: 2.5% against 1.4%, because it leaves 2423 of the 21 735.
-**If asked:** the efficiency, 2423 ÷ 21 735 = 11.15%, gets ± 0.28% from the 60.7 alone; 21 735 has a ± of its own and contains the 2423, so the full ± of the efficiency takes more work.
+**If asked:** the efficiency, 2423 ÷ 21 735 = 11.15%, gets ± 0.28% from the 60.7 alone, but 21 735 contains the 2423. Split it into kept, 2423 ± 61, and removed, 19 312 ± 302, which share no candidate: ± = √((0.889 × 60.7)² + (0.111 × 302)²) ÷ 21 735 = √(54.0² + 33.5²) ÷ 21 735 = 0.29%.
 **Say:** a factor scales the ±; independent ± add in squares.
+**If asked:** ± 308 is the counting alone. The outer halves of the sidebands give 33 024 random pairs in the window, the inner halves 33 730, 706 ± 400 more; a fit of one Gaussian on a straight line to the same file gives 20 993 D⁰. The choice of method moves the yield by about 700, more than the 308.
 (~2 min)
 -->
 
@@ -552,6 +557,8 @@ class: demo
 **Do:** press "smallest ±": 3000, ± 1.38%.
 **Do:** drag to 6000: z = 68.2, the cut of the opening slide.
 **Say:** each of the three has its best value at another cut. The kept share is what the disk must take, the efficiency what is lost; the cut depends on what the file is for.
+**Say:** the best values are flat: purity 80.8 ± 0.9% at 6000 and 81.6 ± 1.2% at 7000, z 95.4 at 4000 and 95.7 at 3750. Another sample of the same size could put each best cut a few steps away.
+**If asked:** a cut picked for the largest z on the rows that also give the yield reports a z slightly too large; an analysis picks it on simulation or on other rows.
 **Ask:** which cut for a disk that holds 20% of the candidates? Answer: 4000, 18.3% kept, z within 0.3 of the largest.
 **If asked:** at 4000 the ± is 1.50%; at 7000 z = 53.1 and ± 3.27%; at 3000 z = 88.0; at 6000 ± 2.51%.
 (~3 min)
@@ -705,6 +712,7 @@ hideInToc: true
 
 <!--
 **Say:** each round halves how many numbers are left. 2¹⁶ = 65 536 < 91 583 ≤ 2¹⁷ = 131 072. Read aloud: "65 536 is less than 91 583, which is at most 131 072"; log₂ 91 583 = 16.48, so 17 rounds.
+**If asked:** 17 rounds need a core for every pair, 45 791 in the first round. With 12 cores each adds its own 7632 numbers, 7631 additions, then 4 rounds join the 12 sums: 7635 in a row in place of 91 582, 12.0 times fewer.
 (~2 min)
 -->
 
@@ -769,7 +777,7 @@ print(total)
 <div class="note-text mt-md">A process is a running program with its own memory. Four can run on four cores.</div>
 
 <!--
-**Say:** the sum gives the mean PT: 315 863 189.7 ÷ 91 583 = 3449 MeV/c. This loop is one process on one core, one addition after another. The time is the smallest of five runs on the machine named in the table.
+**Say:** the sum gives the mean PT: 315 863 189.7 ÷ 91 583 = 3449 MeV/c. This loop is one process on one core, one addition after another. The time is the smallest of five runs on the machine named in the table: other programs can only lengthen a run.
 **If asked:** the loop starts from 0.0, so it makes one addition more than the 91 582 of the table of rounds.
 **If asked:** 6.9 ns a row; the machine has 16 logical cores.
 (~2 min)
@@ -917,6 +925,7 @@ hideInToc: true
 
 <!--
 **Say:** line by line: f, the share that splits, and 1 − f, the share that does not; the run on several cores as a share of the one-core time; the speed-up is one over it; the round run's numbers through it; and with ever more cores the second term vanishes.
+**If asked:** the law keeps the work fixed. If the work grows with the cores so that the run stays 100 s long, 12 cores do 5 + 12 × 95 = 1145 s of one-core work in 100 s: 11.45 times (Gustafson, 1988).
 (~3 min)
 -->
 
@@ -938,7 +947,7 @@ hideInToc: true
 <div class="note-text mt-md">The sum was repeated 1000 times on a Ryzen 7 9800X3D, 22 December 2026.</div>
 
 <!--
-**Say:** the machine has 16 logical cores. Here f comes from this machine's own times for the sum of PT. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
+**Say:** the machine has 8 cores, each running two threads, so 16 logical cores. Here f comes from this machine's own times for the sum of PT. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
 **If asked:** the loop of the demo took 637 ms, this program with one process 633 ms: two timings of the same work differ by a few milliseconds. With 637 in place of 633, f would be 0.964 and the ceiling 28.
 (~2 min)
 -->
@@ -1219,7 +1228,7 @@ class: "fill cern"
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_tiers.svg">
 
 <!--
-**Say:** a grid: computing centres in many countries joined to run jobs and store data as one. A tier is a centre's role: Tier 0 is the CERN Data Centre, 10 000 servers and 450 000 cores, with all raw data on tape and the first reconstruction, hits turned into tracks; fifteen Tier 1 centres keep second copies and reprocess; about 170 Tier 2 sites, mostly universities, simulate and analyse. Every site runs a batch system of its own.
+**Say:** a grid: computing centres in many countries joined to run jobs and store data as one. A tier is a centre's role: Tier 0 is the CERN Data Centre, 10 000 servers and 450 000 cores, with all raw data on tape and the first reconstruction; fifteen Tier 1 centres keep second copies and reprocess; about 170 Tier 2 sites, mostly universities, simulate and analyse. Every site runs a batch system of its own.
 **If asked:** over 2 million tasks a day for more than 12 000 physicists; CERN gives about 20% of the resources.
 (~2 min)
 -->
