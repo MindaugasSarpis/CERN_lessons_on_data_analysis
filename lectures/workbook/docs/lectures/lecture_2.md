@@ -128,6 +128,16 @@ pattern wraps round without an error: `01111111` + 1 = `10000000`, which is
 128 read as unsigned and 128 − 256 = −128 read as signed, where the
 patterns from `10000000` on stand for their value minus 256.
 
+Counters in real machines overflow in the same way. In 2015 the American
+aviation authority ordered that every Boeing 787 be switched off and on
+again before its generator control units had run for 248 days: a software
+counter in them overflows then, and with all four units started together the
+aircraft would lose its alternating current
+([airworthiness directive 2015-09-07](https://www.federalregister.gov/documents/2015/05/01/2015-10066/airworthiness-directives-the-boeing-company-airplanes)).
+The directive does not say how the counter is built. A signed 32-bit counter
+that adds 1 every hundredth of a second fits: its largest value is
+2³¹ − 1, and 2³¹ × 0.01 s = 21 474 836 s = 248.6 days.
+
 Going down the powers of ten, each value is the one before divided by ten
 and each power is one less: 10³ = 1000, 10² = 100, 10¹ = 10. The rule does
 not stop there: 10⁰ = 1, 10⁻¹ = 0.1, 10⁻² = 0.01, 10⁻³ = 0.001, 10⁻⁴ =
@@ -439,7 +449,8 @@ cores. Two programs that open the same file make two copies in memory and
 leave one on disk. A file is bytes under a path; the name, the size, the
 dates and the owner are kept by the operating system, beside the bytes.
 
-Bytes per value, for the 366 332 values: 10.7 as text, 4.8 as gzipped text,
+Bytes per value, for the 366 332 values: 10.7 as text, of which 9.7 are
+characters of the number and one is a comma or a line end, 4.8 as gzipped text,
 4.0 as float32, 3.5 as ROOT; in a Python list, 32.7 a mass.
 
 ??? info "For the lecturer"

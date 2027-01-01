@@ -48,13 +48,16 @@ class: fill
 
 # The Sizes of the Table as CSV, Compressed and **ROOT**
 
-<div class="note-text">91 583 rows × 4 numbers. <code>1880.649</code>: 8 bytes as text, 4 as a number.</div>
+<div class="note-text">91 583 rows × 4 numbers = 366 332 values, the same in every file.</div>
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes.svg">
+<img v-click class="fig fig-fill mt-sm" src="/figures/viz_p02_table_sizes.svg">
 
 <!--
-**Ask:** where do the bytes go? Collect two guesses, answer none.
-**Say:** a bit is a 0 or a 1; a byte is eight bits. The same 366 332 numbers in three files; CSV is 3.0 times ROOT. ROOT is the binary file format of CERN's experiments. The hatched bar is a prediction: four numbers of 4 bytes a row. CSV is the text table, a row a line, commas between the fields; compressed is the same file made smaller by the program gzip.
+**Say:** a bit is a 0 or a 1; a byte is eight bits. CSV is the text table, a row a line, commas between the fields: 3.9 MB. ROOT is the binary file format of CERN's experiments; it holds the same values.
+**Ask:** before the click: how large is the ROOT file: the same, half, a third, a tenth? A show of hands for each; write the counts on the board, they are read again at the end.
+**Do:** click: the four bars.
+**Say:** CSV is 3.0 times ROOT, and nothing was lost. Compressed is the same text made smaller by the program gzip. The hatched bar is a prediction: four numbers of 4 bytes a row.
+**Ask:** two things to explain: where do two thirds of the CSV's bytes go, and how can ROOT be smaller than the prediction? Collect two guesses, answer none.
 (~2.5 min)
 -->
 
@@ -419,16 +422,21 @@ hideInToc: true
 |--|--|
 | `01111111` + 1 | `10000000` |
 | unsigned | 128 |
-| signed | 128 − 256 = −128 |
+| signed | <span v-click="1">128 − 256 = −128</span> |
 
 </div>
 
 <div class="note-text mt-md">No error is raised.</div>
 
+<div v-click="2" class="note-text mt-md">Boeing 787, 2015: a counter in the generators' control units overflows after 248 days. 2³¹ × 0.01 s = 248.6 days.</div>
+
 <!--
+**Ask:** before the first click: read as signed, what is `10000000`?
 **Say:** the adder has eight columns, and both readings are of the same eight bits. The program sets which one applies, unsigned or signed.
 **Ask:** a 16-bit unsigned counter shows 65 535; add 1, what does it show? (0.)
-(~1 min)
+**Say:** after the second click: the American aviation authority (FAA) ordered in 2015 that every 787 be switched off and on before its generator control units had run for 248 days. All four would have stopped at the same time, and with them the aircraft's alternating current. A signed 32-bit counter that adds 1 every hundredth of a second passes its largest value, 2³¹ − 1, after 21 474 836 s, 248.6 days.
+**If asked:** the directive, 2015-09-07, gives the 248 days and "software counter"; the 32 bits and the hundredth of a second are worked back from the 248 days. New software replaced the order in 2018.
+(~1.5 min)
 -->
 
 ---
@@ -600,7 +608,7 @@ clicks: 25
 **Ask:** before each digit: 1 or 0? Before the 25th: up or down? Before the last click: above or below 1880.649?
 **Say:** at the end: with 13 places after the point, the 24 digits read as one whole number count steps of 1 ÷ 8192: 15 406 277 ÷ 8192 = 1880.6490478515625, 0.0000479 above the mass in the file. These four bytes are the mass as a number: 4 bytes, where the text took 8.
 **If asked:** the floats beside it are 1880.64892578125 and 1880.649169921875. Above 2048 one more digit stands before the point and one fewer after it: the step doubles to 0.000244. For 0.1 the step is 1 ÷ 2²⁷: 0.1 × 2²⁷ = 13 421 772.8, rounded to 13 421 773.
-(~4 min)
+(~5 min)
 -->
 
 ---
@@ -685,6 +693,7 @@ hideInToc: true
 
 <!--
 **Say:** the rows of the file are 32 to 48 bytes as text; as four float32 every row is 16 bytes. Text can be read in any editor and every digit costs a byte. Binary is fixed in size and needs the rule: which kind of number, in which order. Here nothing is lost going from one to the other: all 366 332 values print back the same.
+**Ask:** which part of the opening question is answered now? (Why text is larger. Why ROOT is smaller than 16 bytes a row is still open.)
 (~2 min)
 -->
 
@@ -698,6 +707,7 @@ hideInToc: true
 Switches, a processor that steps through instructions, and memory from the chip to tape.
 
 <!--
+**Say:** the adder and the 32 bits were drawings so far. This part is the machine that holds the bits and does the adding, and what a table costs in its memory.
 (~0.5 min)
 -->
 
@@ -924,6 +934,7 @@ class: demo
 **Do:** opens on mass 1: 16 bytes of header (the narrow first block) before its row, 1 line end counted; its cell starts at byte 0. Press 8: 313 bytes, 8 line ends; cell 7 × 4 = 28. Press 1000: 42 858 bytes, 1000 line ends; cell 999 × 4 = 3996. Press 91 583: 3 926 099 bytes, all of the file but its last row; cell 91 582 × 4 = 366 328.
 **Ask:** before 1000: about how many bytes come before row 1000 (1000 × 43 = 43 000), and where does its cell start? Before 91 583: the same two.
 **Say:** a text row is found by counting line ends; the rows are 32 to 48 bytes long. Equal sizes make any cell one multiplication away; a row of text has to be searched for. The toy CPU had 17 cells; this laptop's memory has 16 billion, one byte each.
+**Say:** these cells are 4 bytes each, packed side by side. Python's own container for numbers, the list, is stored in another way, so its memory is worked out next by hand and measured.
 (~3 min)
 -->
 
@@ -935,6 +946,8 @@ hideInToc: true
 
 <div class="note-text">Python keeps each number as a 64-bit float of 8 bytes. A list is its ordinary container.</div>
 
+<div v-click>
+
 <MachineCheck
   asked="How much memory do 91 583 masses take in Python? (the file given)"
   tool="Claude, told to answer as a chat assistant that runs Python; file given; three new sessions"
@@ -944,11 +957,14 @@ hideInToc: true
   machine="3.0 MB as a list (2 998 976 bytes, 32.7 bytes a mass); 0.73 MB as an array; the same in all three"
 />
 
+</div>
+
 <!--
 **Ask:** before the click: 8 bytes a number; how many MB? (0.73.)
 **Do:** read the machine's row aloud before the hand's.
 **Say:** this is a machine check: the same task, typed as a student would, with the file, given to Claude, told to answer as a chat assistant that runs Python, in three new sessions; its answers are checked against ours.
 **Say:** all three ran code on the file and gave 3.0 MB for a list, four times the hand's number, and 0.73 MB for an array.
+**Ask:** the list takes 33 bytes a mass, and the number itself is 8: what else must a list keep for each item?
 (~2.5 min)
 -->
 
@@ -963,7 +979,7 @@ class: demo
 
 <!--
 **Do:** opens on 4 masses as a list: 4 addresses, each pointing to a 24-byte float object. Press "array": one block of four 8-byte values. Slide to 91 583: 2 998 976 bytes as a list, 732 744 as an array.
-**Ask:** before the last stop: how many times larger is the list (4.09)?
+**Ask:** before "array": which of these bytes can go if every item is known to be the same kind of number? (The addresses and the labels.)
 **Say:** a Python list can hold anything, so it holds addresses, the numbers of memory cells, and every number is an object with a label: 800 984 + 2 197 992 = 2 998 976 bytes. An array fixes the kind of number, as a binary file does. Following 91 583 addresses is also 91 583 jumps through memory.
 **If asked:** a copy made with `list()` keeps almost no spare room: 732 728 bytes for the list itself.
 (~3 min)
@@ -1045,7 +1061,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** back from memory to transistors: the adder of eight columns took 464; these are whole chips. A package holds one piece of silicon (a die) or more; the B200 holds two, about 104 billion each. Four more chips lie between these: the 8086, 80386, Pentium 4 and Core 2 Duo; all nine are in For the Curious.
+**Say:** the list costs four times an array, and for most work nobody notices, because a laptop has 16 GB and 40 billion transistors. How a chip came to hold that many: the adder of eight columns took 464; these are whole chips. A package holds one piece of silicon (a die) or more; the B200 holds two, about 104 billion each. Four more chips lie between these: the 8086, 80386, Pentium 4 and Core 2 Duo; all nine are in For the Curious.
 **Ask:** how would you draw nine such numbers? (On a logarithmic axis.)
 **If asked:** sources: the 4004, Computer History Museum; the Pentium, Wikipedia, “Transistor count”; the H100, the B200 and the M2 Pro, their makers' pages.
 **If asked:** the counts are of the processor's dies; memory chips in the same package are not counted.
@@ -1113,14 +1129,14 @@ class: demo
 
 # Transistors per Package on a Linear and a Logarithmic **Axis**
 
-<div class="note-text">The same nine counts. The 4004 and the B200 are 8 tenfold steps apart.</div>
+<div class="note-text">The same nine counts on both axes.</div>
 
 <LogAxes src="p02_transistors" x="year" y="transistors" labels="names" x-label="year" y-label="transistors per package" log-axes="y" :doubling="2" ruler class="fig-fill mt-sm" />
 
 <!--
 **Do:** opens linear, the picture of the nine counts. Switch the vertical axis to logarithmic: the points glide onto a straight line. Click the 8086 and the Pentium 4: × 1448, 3.2 tenfold steps, 10.5 doublings. Click the 80386 and the Core 2 Duo: × 1058, 3.0 steps, 10.0 doublings, a bracket of nearly the same length; the first one stays in grey beside it. Click the 4004 and the B200: × 90 million, 8.0 steps, 26.4 doublings. Switch on "doubling every 2 years": the dashed line runs through the points.
 **If asked:** through is by eye. Seven of the other eight counts are within a factor 1.6 of the line; the M2 Pro, a laptop chip, is 3.9 times below it.
-**Ask:** before the switch to logarithmic: what shape? Before the doubling line: through the points?
+**Ask:** before the switch to logarithmic: what shape? Before the 4004 and the B200: how many tenfold steps (8)? Before the doubling line: through the points?
 **Say:** the two short brackets are 22 and 21 years wide and about as high: the same factor in the same time. That is what a straight line on this axis means.
 (~3 min)
 -->
@@ -1141,6 +1157,7 @@ hideInToc: true
 " />
 
 <!--
+**Ask:** before the first step: eight tenfold steps, how many doublings? (Ten doublings make about three steps, so about 27.)
 **Say:** ten doublings are about three tenfold steps, so a million is about twenty doublings; what is left, 90, is six to seven more. One doubling every two years for 53 years: Moore's observation.
 (~1.5 min)
 -->
@@ -1262,7 +1279,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** back to memory: near the processor a little fast memory, far from it a lot of slow storage. Registers sit inside the CPU and hold a few hundred bytes; cache is on the chip, megabytes; RAM beside the chip; the SSD on the board; a hard disk, about 10 TB; a tape is a cartridge on a shelf.
+**Say:** back to memory, and how long the processor waits for it: near the processor a little fast memory, far from it a lot of slow storage. Registers sit inside the CPU and hold a few hundred bytes; cache is on the chip, megabytes; RAM beside the chip; the SSD on the board; a hard disk, about 10 TB; a tape is a cartridge on a shelf.
 **If asked:** the two tape sizes are the native capacities of the cartridges CERN's archive uses most: IBM's LTO-9 page and the TS1170 drive's paper.
 (~1.5 min)
 -->
@@ -1299,7 +1316,7 @@ class: cern
 | | |
 |--|--|
 | LHC data stored, December 2025 | 1 exabyte = 10¹⁸ bytes |
-| Tapes | about 60 000 |
+| Tapes | <span v-click>about 60 000</span> |
 | The ROOT file of this lecture, 1.3 MB | fits 7.8 × 10¹¹ times |
 
 </div>
@@ -1307,6 +1324,7 @@ class: cern
 <div class="note-text mt-md">home.cern, “CERN hits one exabyte of stored experimental data from the LHC”, 17 December 2025 · cta.web.cern.ch</div>
 
 <!--
+**Ask:** before the click: with 18 TB on a tape, how many tapes? (10¹⁸ ÷ 1.8 × 10¹³ = 56 000.)
 **Say:** most of it is on tape: 10¹⁸ ÷ 60 000 = 17 TB a tape on average. A robot fetches the cartridge and a drive winds to the file: a few minutes before the first byte. Data read rarely is kept where a byte costs least. At an exabyte, a format three times smaller needs a third of the tapes.
 **If asked:** the archive as a whole holds over 1.4 EB, the LHC's exabyte and the data of other experiments.
 (~2 min)
@@ -1322,6 +1340,7 @@ hideInToc: true
 Predicting the size of a file, then what the operating system does with files and programs.
 
 <!--
+**Say:** the bytes of one number and the cells that hold it are known, so the size of a whole file can be worked out before it is opened.
 (~0.5 min)
 -->
 
@@ -1390,7 +1409,8 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** the first row predicts 0.3% too much, the first eight, 340 ÷ 8 = 42.5 bytes a row, 0.9% too little. No row is shorter than 32 bytes or longer than 48, so the file must lie between 2.9 and 4.4 MB.
+**Ask:** before the first click: no row is shorter than 32 bytes or longer than 48; between which two sizes must the file lie? Before the last: nearer to 3.94 or to 3.89 MB?
+**Say:** the first row predicts 0.3% too much, the first eight, 340 ÷ 8 = 42.5 bytes a row, 0.9% too little. The shortest and the longest row put the file between 2.9 and 4.4 MB.
 **Say:** the mean row is 42.87 bytes and the header adds 16. When a measured size is far from the prediction, something about the file is not understood.
 (~1.5 min)
 -->
@@ -1424,7 +1444,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p02_os.svg">
 
 <!--
-**Say:** programs (an editor, a browser, Python) sit on the operating system (macOS, Windows, Linux), which sits on the hardware. No program touches the hardware itself; it asks the operating system. The computers at CERN run Linux.
+**Say:** the size on disk is settled; who keeps the file there, and who gives a program its memory, is the operating system. Programs (an editor, a browser, Python) sit on the operating system (macOS, Windows, Linux), which sits on the hardware. No program touches the hardware itself; it asks the operating system. The computers at CERN run Linux.
 (~2 min)
 -->
 
@@ -1558,17 +1578,20 @@ hideInToc: true
 
 | Form | Bytes | Bytes per value |
 |--|--|--|
-| CSV | 3 926 142 | 10.7 |
-| CSV compressed | 1 742 225 | 4.8 |
-| Four float32 | 1 465 328 | 4.0 |
-| ROOT | 1 289 541 | 3.5 |
-| Python list, masses only | 2 998 976 | 32.7 |
+| CSV | 3 926 142 | <span v-click="1">10.7</span> |
+| CSV compressed | 1 742 225 | <span v-click="2">4.8</span> |
+| Four float32 | 1 465 328 | <span v-click="1">4.0</span> |
+| ROOT | 1 289 541 | <span v-click="2">3.5</span> |
+| Python list, masses only | 2 998 976 | <span v-click="3">32.7</span> |
 
 </div>
 
 <!--
-**Say:** back to the two guesses of the start. As text every digit, comma and line end is a byte. As numbers a value is four bytes. ROOT compresses each column on its own. In memory the list takes 8 times the masses' 366 332 bytes as float32.
-(~2 min)
+**Say:** back to the hands and the two guesses on the board.
+**Ask:** before the first click: 3 926 142 bytes for 366 332 values, how many each? (10.7; as numbers 4.)
+**Say:** where two thirds of the CSV go: as text a value is 9.7 characters on average and one comma or line end; as a number it is four bytes. Second click: why ROOT is under four: it compresses each column on its own. Third click: in memory the list takes 8 times the masses' 366 332 bytes as float32.
+**Say:** the table is a file under a path, and a program reads it as a process. Next week the same two things, files and processes, are worked from the keyboard.
+(~2.5 min)
 -->
 
 ---
