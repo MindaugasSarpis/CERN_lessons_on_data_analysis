@@ -19,6 +19,7 @@ L1 label — "nominal (a label)": everyday
 L1 temperature — the weather record, not a softmax temperature
 L1 grid — part of the name "Worldwide LHC Computing Grid", which the slide itself tells in one number; Lecture 13 explains it
 L1 path — a key of the 3D stage's camera settings in a slide's frontmatter (space: { path: … }), not shown on a slide
+L1 rate — a key of the 3D stage's clock settings in a slide's frontmatter (space: { rate: … }), not shown on a slide
 L2 value — everyday
 L2 name — a column of the process table
 L2 package — a chip package, not a software package

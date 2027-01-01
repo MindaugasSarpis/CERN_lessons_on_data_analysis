@@ -41,8 +41,8 @@ works; record 328).
    film from a person down to the quarks of a proton; the radius of a
    proton, 0.84 fm.
 2. **CERN and the LHC** (slides 6–12): CERN and its 25 member states; a
-   proton from a hydrogen bottle to the LHC, its energy and its speed as a
-   share of c (demo); a film into the LHC, its ring of 27 km; the magnets at
+   proton from a hydrogen bottle to the LHC, one machine a click, each with
+   its energy and its speed as a share of c; a film into the LHC, its ring of 27 km; the magnets at
    −271.3 °C; a proton at 99.999 999 05% of c; 160 000 000 000 protons in
    one bunch; 30 000 000 crossings a second.
 3. **The detectors** (slides 13–18): a film down a shaft to LHCb; one
@@ -84,8 +84,8 @@ machine check (84–87), the parts of a result (88–97), seven second examples
 (115) and the credits of the first hour (116).
 
 The first hour shows nine films (slides 2, 4, 8, 13, 14, 17, 18, 22, 26)
-and five photographs (6, 28–31). Seven **demo** slides of the main path
-(7, 16, 20, 50, 54, 57, 59) and five among For the Curious (67, 75, 78, 89,
+and five photographs (6, 28–31). Six **demo** slides of the main path
+(16, 20, 50, 54, 57, 59) and five among For the Curious (67, 75, 78, 89,
 94) are worked by the lecturer; the room says each number before the
 press. One **Quick Check** slide of the main path (56) and three among For
 the Curious (64, 79, 92) state a task; the answer appears on a click.
@@ -140,14 +140,16 @@ associate member since January 2018. On the aerial photograph of slide 6
 ground. On 31 December 2025 CERN had 12 639 users, 34 of them Lithuanian
 (CERN Personnel Statistics 2025).
 
-**The accelerator chain** (slide 7, demo). Energy is given in electronvolts
+**The accelerator chain** (slide 7). Energy is given in electronvolts
 (eV): what one electron gains across 1 volt; c is the speed of light. A
-proton reaches the LHC through five machines. The demo opens at the
-hydrogen bottle and its source: 45 keV, 0.979% of c. Each press moves one
-machine on: Linac4, 160 MeV, 52% of c; the Proton Synchrotron Booster
-(PSB), 2 GeV, 94.8%; the Proton Synchrotron (PS), 26 GeV, 99.939%; the
-Super Proton Synchrotron (SPS), 450 GeV, 99.99978%; the LHC, 6.8 TeV,
-99.999 999 05%, 2.85 m/s slower than light. From the PS on, the energy
+proton reaches the LHC through five machines, drawn in light one a click
+(a schematic: the rings are not to scale). The slide opens at the source,
+fed from a bottle of hydrogen: 45 keV, 0.979% of c. Each click adds one
+machine with its beam: Linac4, 160 MeV, 52% of c; the Proton Synchrotron
+Booster (PSB), 2 GeV, 94.8%; the Proton Synchrotron (PS), 26 GeV/c,
+99.935%; the Super Proton Synchrotron (SPS), 450 GeV/c, 99.99978%; the
+LHC, 6.8 TeV, 99.999 999 05%, 2.85 m/s slower than light. The PS's and the
+SPS's figures are momenta, as CERN gives them. From the PS on, the energy
 grows 17 times and then 15 times while the speed changes in the fourth
 decimal and beyond: no energy brings a proton to c. Linac4 accelerates H⁻
 ions, a proton with two electrons; a foil at the entrance of the PSB
@@ -165,7 +167,7 @@ ring is warm and open for its upgrade: the last beam was on 27 June 2026,
 and the numbers below are those of the run of 2022 to 2026.
 
 **The protons.** At 6.8 TeV a proton is 3 m/s slower than light (slide 10,
-99.999 999 05% of c; 2.85 m/s on slide 7) and went round the 27 km
+99.999 999 05% of c; 2.85 m/s to three digits) and went round the 27 km
 11 245 times a second. A beam came in bunches, about 2 500 in each beam,
 25 ns apart, and one bunch held up to 160 billion protons; the Milky Way
 has 100 to 400 billion stars (slide 11;
@@ -174,8 +176,9 @@ home.cern, the LHC's facts and figures). The design value is 115 billion
 were routinely filled to about 180 billion (CERN EP Newsletter, "LHC Run 3:
 A Marathon of Progress and Perseverance"; M. Solfaroli, Accelerator Report,
 home.cern, 15 April 2026). Where the two beams met in LHCb there were 30
-million crossings a second (slide 12), and in a crossing a few protons
-collided. Each collision made tens of new particles. A detector
+million crossings a second (slide 12, which plays one crossing recorded by
+LHCb, record 28040 of CERN's open data: two bunches run in, and the
+measured tracks fly out), and in a crossing a few protons collided. Each collision made tens of new particles. A detector
 stands round each of the four meeting points.
 
 ### The detectors (slides 13–18)

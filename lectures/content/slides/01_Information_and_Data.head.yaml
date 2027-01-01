@@ -25,5 +25,7 @@ stage:
   sound: { hum: false, flight: false, clip: false }
   options: { reach: 30, nebula: 0.12, exposure: 1.1, vignette: 0.7, grain: 0.012, aberration: 0, bloom: 0.42, maxBufferWidth: 1920, density: 0.1 }
   plugins: [lhcb]
+  # The stage's CSS kit only on the seminar slides (`class: s01 stage-kit`); the course part keeps the theme's look.
+  kit: opt-in
   check: { lang: en }
   motion: floor

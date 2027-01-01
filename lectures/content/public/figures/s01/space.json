@@ -31,6 +31,66 @@
    "yaw": 0,
    "pitch": 0
   },
+  "chain-source": {
+   "at": [
+    -29.25,
+    -300,
+    1.8
+   ],
+   "dist": 7.2,
+   "yaw": 0,
+   "pitch": 40
+  },
+  "chain-linac4": {
+   "at": [
+    -25.65,
+    -300,
+    1.35
+   ],
+   "dist": 12.9,
+   "yaw": 0,
+   "pitch": 40
+  },
+  "chain-psb": {
+   "at": [
+    -24.9,
+    -300,
+    0.75
+   ],
+   "dist": 15,
+   "yaw": 0,
+   "pitch": 40
+  },
+  "chain-ps": {
+   "at": [
+    -21,
+    -300,
+    1.35
+   ],
+   "dist": 20.4,
+   "yaw": 0,
+   "pitch": 40
+  },
+  "chain-sps": {
+   "at": [
+    -12.9,
+    -300,
+    2.05
+   ],
+   "dist": 31.8,
+   "yaw": 0,
+   "pitch": 40
+  },
+  "chain-lhc": {
+   "at": [
+    3.4,
+    -300,
+    1.6
+   ],
+   "dist": 61,
+   "yaw": 0,
+   "pitch": 40
+  },
   "ring": {
    "at": [
     146,
@@ -60,6 +120,26 @@
    "dist": 7,
    "yaw": -35,
    "pitch": 14
+  },
+  "cross-in": {
+   "at": [
+    150,
+    -360,
+    0
+   ],
+   "dist": 6.5,
+   "yaw": 14,
+   "pitch": 5
+  },
+  "cross-look": {
+   "at": [
+    154,
+    -360,
+    0
+   ],
+   "dist": 11,
+   "yaw": -32,
+   "pitch": 13
   },
   "det-approach": {
    "at": [
@@ -174,6 +254,36 @@
    }
   },
   {
+   "id": "chain",
+   "pos": [
+    0,
+    -300,
+    0
+   ],
+   "look": {
+    "target": [
+     3.4,
+     0,
+     -10.8
+    ],
+    "dist": 61,
+    "yaw": 0,
+    "pitch": 40,
+    "sway": 0
+   },
+   "objects": [
+    {
+     "type": "accel-chain",
+     "name": "chain",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
    "id": "ring",
    "pos": [
     150,
@@ -201,6 +311,39 @@
      ],
      "radius": 7,
      "assemble": false
+    }
+   ]
+  },
+  {
+   "id": "crossing",
+   "pos": [
+    150,
+    -360,
+    0
+   ],
+   "look": {
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "dist": 6.5,
+    "yaw": 14,
+    "pitch": 5,
+    "sway": 1
+   },
+   "objects": [
+    {
+     "type": "lhc-collision",
+     "name": "crossing",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "tone": "#cfe2ff",
+     "muonTone": "#ffffff",
+     "splashTone": "#e6f0ff"
     }
    ]
   },

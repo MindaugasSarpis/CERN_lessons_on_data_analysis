@@ -2,10 +2,10 @@
 title: "Information and Data"
 aims: [tool-agnosticism, reproducibility, automation, data-and-files]
 hideInToc: true
-class: s01
+class: s01 stage-kit
 layout: default
 space: { at: galaxy-far, dim: 0, ambient: 0, rest: true }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # Information and **Data**
@@ -25,9 +25,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: galaxy-far, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # From the Faculty of Physics Out to the **Galaxy**
@@ -42,9 +42,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { path: [[0, { at: [0, 0, 0], dist: 90, yaw: -30, pitch: 14 }], [14, { at: [-4, -3, 0], dist: 30, yaw: 6, pitch: 30 }], [90, { at: [-4, -3, 0], dist: 27, yaw: 50, pitch: 27 }]], dim: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The Milky Way, 100 000 Light-Years **Across**
@@ -61,9 +61,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # From a Person Down to the Quarks of a **Proton**
@@ -82,9 +82,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0.15 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The Radius of a **Proton**
@@ -100,9 +100,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: ring, dim: 0, ambient: 0, rest: true }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # CERN and Its 25 Member **States**
@@ -121,34 +121,52 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: demo
-space: { at: open, dim: 1, ambient: 0, rest: true }
+class: s01 stage-kit
+clicks: 5
+space: { at: chain-source, dim: 0, ambient: 0 }
+labelsPose: { at: [3.4, 0, 1.6], dist: 61, yaw: 0, pitch: 40 }
+shares: ['0.979%', '52%', '94.8%', '99.935%', '99.999 78%', '99.999 999 05%']
+machines: ['the source', 'Linac4', 'the PSB', 'the PS', 'the SPS', 'the LHC']
+steps: { det: 0, pq: 0, globe: 0, crossing: 0 }
 ---
 
-# A Proton's Way from a Hydrogen Bottle to the **LHC**
+# A Proton from a Hydrogen Bottle to the **LHC**
 
-<div class="note-text">Energy in eV: what one electron gains across 1 volt. c: the speed of light.</div>
+<StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<AcceleratorChain src="p01_accelerators" class="fig-fill mt-sm" />
+<StageSteps :set="{ chain: 1 }" :clicks="{ 1: { chain: 2 }, 2: { chain: 3 }, 3: { chain: 4 }, 4: { chain: 5 }, 5: { chain: 6 } }" />
+<StagePose :at="1" :pose="'chain-linac4'" /> <StagePose :at="2" :pose="'chain-psb'" /> <StagePose :at="3" :pose="'chain-ps'" /> <StagePose :at="4" :pose="'chain-sps'" /> <StagePose :at="5" :pose="'chain-lhc'" />
+<VisualLabels :of="'chain'" unit="accel-chain" :step="$clicks + 1"
+  :pose="$frontmatter.labelsPose"
+  :class="{ whole: $clicks > 4 }" />
+
+<div class="note-text head">eV: what one electron gains across 1 volt. c: the speed of light.</div>
+
+<div class="big low">
+<b v-text="$frontmatter.shares[
+$clicks]"></b>
+<span>of c, leaving <span v-text="$frontmatter.machines[
+$clicks]"></span></span>
+</div>
 
 <!--
-**Do:** opening state, the bottle: 0.979% of c.
-**Ask:** before each press, how close to c? The answer is the share that press shows.
-**Do:** "next", Linac4: 52%.
-**Do:** "next", PSB: 94.8%.
-**Do:** "next", PS: 99.939%.
-**Do:** "next", SPS: 99.99978%.
-**Do:** "next", LHC: 99.99999905%. Reset.
+**Do:** opening state, the source, fed from a bottle of hydrogen: 0.979% of c.
+**Ask:** before each click, how close to c? The answer is the share that click shows.
+**Do:** click, Linac4: 52%.
+**Do:** click, PSB: 94.8%.
+**Do:** click, PS: 99.935%.
+**Do:** click, SPS: 99.999 78%.
+**Do:** click, LHC: 99.999 999 05%.
 **Say:** from the PS on, the energy grows 17 times and then 15 times while the speed changes in the fourth decimal and beyond: no energy brings a proton to c.
-**If asked:** the energies: 45 keV, 160 MeV, 2 GeV, 26 GeV, 450 GeV, 6.8 TeV; at the LHC a proton is 2.85 m/s slower than light. Linac4 accelerates H⁻ ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded.
+**If asked:** the energies: 45 keV, 160 MeV, 2 GeV, 26 GeV/c, 450 GeV/c, 6.8 TeV; the PS's and the SPS's figures are momenta; at the LHC a proton is 2.85 m/s slower than light. Linac4 accelerates H⁻ ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded. The drawing is a schematic: the rings are not to scale. Source: CERN, home.cern, the pages of the accelerator complex and of each machine.
 (~3 min)
 -->
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: ring, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The Way into the LHC: the Ring, the Tunnel, a **Magnet**
@@ -169,9 +187,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: ring, dim: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The Temperature of the LHC's **Magnets**
@@ -187,9 +205,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: ring-low, dim: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The Speed of a Proton at 6.8 **TeV**
@@ -206,9 +224,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: ring-close, dim: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The Protons in One Bunch of the **LHC**
@@ -226,27 +244,30 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
-space: { path: [[0, { at: [157, -300, 0], dist: 7, yaw: -35, pitch: 14 }], [40, { at: [157, -300, 0], dist: 5, yaw: 20, pitch: 10 }]], dim: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+class: s01 stage-kit
+space: { path: [[0, { at: [150, -360, 0], dist: 6.5, yaw: 14, pitch: 5 }], [5.6, { at: [150, -360, 0], dist: 6.5, yaw: 10, pitch: 6 }], [10, { at: [154, -360, 0], dist: 11, yaw: -32, pitch: 13 }]], rate: [[0, 1.4], [2.0, 1.4], [2.7, 0.03], [5.6, 0.03], [6.4, 2.2], [8.5, 1]], cameraRate: 1, dim: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0 }
 ---
 
 # In LHCb, 30 Million Crossings a **Second**
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
+<CollisionRun name="crossing" start />
+
 <div class="big low"><b>30 000 000</b><span>crossings a second in LHCb, 2022 to 2026</span></div>
 
 <!--
-**Say:** where the two beams met in LHCb, there were 30 million crossings a second, and in a crossing a few protons collided. Each collision made tens of new particles. A detector stands round each of the four meeting points. The numbers of this hour are those of the run of 2022 to 2026; beams come back after the upgrade.
+**Say:** one crossing recorded by LHCb: two bunches run in, and the tracks LHCb measured fly out. Where the two beams met in LHCb, there were 30 million crossings a second, and in a crossing a few protons collided. Each collision made tens of new particles. A detector stands round each of the four meeting points. The numbers of this hour are those of the run of 2022 to 2026; beams come back after the upgrade.
+**If asked:** the crossing is LHCb record 28040 of CERN's open data portal (CC0); the picture slows down at the crossing.
 (~1.5 min)
 -->
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: det-approach, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # Down a Shaft to the Cavern of **LHCb**
@@ -262,9 +283,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: det-approach, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # One Crossing in LHCb, Slowed **Down**
@@ -281,9 +302,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { path: [[0, { at: [303, -300.8, 0], dist: 16, yaw: -28, pitch: 12 }], [9, { at: [309, -303.5, 0], dist: 24, yaw: 1, pitch: 4 }]], dim: 0 }
-steps: { det: 1, pq: 0, globe: 0 }
+steps: { det: 1, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # LHCb, One of the Four Detectors, 100 m Under the **Ground**
@@ -326,9 +347,9 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: det-side, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # One Decay Followed Through **LHCb**
@@ -345,9 +366,9 @@ Skip if late.
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # ATLAS, 46 m Long: the Largest of the **Four**
@@ -366,9 +387,9 @@ Skip if late.
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0.15 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # What LHCb Read Out Every **Second**
@@ -409,9 +430,9 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0.15 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # What LHCb Kept Every **Second**
@@ -427,9 +448,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The CERN Data **Centre**
@@ -446,9 +467,9 @@ Skip if late.
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0.15 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # One Exabyte of Stored **Data**
@@ -465,9 +486,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0.15 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The Worldwide LHC Computing **Grid**
@@ -484,9 +505,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: open, dim: 0.15 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # LHCb's Open Data: 800 TB Anyone Can **Download**
@@ -503,9 +524,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: pq, dim: 0, ambient: 0 }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The 2019 Pentaquark Peaks, Built from the **Data**
@@ -522,9 +543,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { path: [[0, { at: [450, -300.2, 0], dist: 22, yaw: -24, pitch: 8 }], [8, { at: [450, -300.2, 0], dist: 13, yaw: 0, pitch: 2 }]], dim: 0 }
-steps: { det: 0, pq: 1, globe: 0 }
+steps: { det: 0, pq: 1, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # A Pentaquark: Five Quarks in One **Particle**
@@ -540,9 +561,9 @@ steps: { det: 0, pq: 1, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: globe, dim: 0, ambient: 0, rest: true }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The First Website Ran on This Computer at CERN in **1990**
@@ -561,9 +582,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: globe, dim: 0, ambient: 0, rest: true }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # A Capacitive Touchscreen for an Accelerator's Control Room, **1972**
@@ -582,9 +603,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: globe, dim: 0, ambient: 0, rest: true }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # Accelerators That Treat **Cancer**
@@ -603,9 +624,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: globe, dim: 0, ambient: 0, rest: true }
-steps: { det: 0, pq: 0, globe: 0 }
+steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
 # The First PET Image at CERN, **1977**
@@ -623,9 +644,9 @@ steps: { det: 0, pq: 0, globe: 0 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { at: globe-wide, dim: 0 }
-steps: { det: 0, pq: 0, globe: 1 }
+steps: { det: 0, pq: 0, globe: 1, chain: 0, crossing: 0 }
 ---
 
 # The LHCb Collaboration: 1 891 **Members**
@@ -643,9 +664,9 @@ steps: { det: 0, pq: 0, globe: 1 }
 
 ---
 hideInToc: true
-class: s01
+class: s01 stage-kit
 space: { path: [[0, { at: [597.6, -1.3, 0], dist: 12, yaw: 0, pitch: 0 }], [7, { at: [599.2, 1.35, 0], dist: 6.5, yaw: 0, pitch: 2 }]], dim: 0 }
-steps: { det: 0, pq: 0, globe: 1 }
+steps: { det: 0, pq: 0, globe: 1, chain: 0, crossing: 0 }
 ---
 
 # An Associate Member Since **2024**

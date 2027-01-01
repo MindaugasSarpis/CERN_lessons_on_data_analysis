@@ -47,9 +47,6 @@ html[data-stage] .slidev-layout.s01 .by { position: absolute; right: 28px; botto
 /* The credits, in small print. */
 html[data-stage] .slidev-layout .credits { margin-top: 1.2rem; font-size: 12px; line-height: 1.55; color: #cfe2ff; opacity: 0.85; columns: 2; column-gap: 48px; }
 html[data-stage] .slidev-layout .credits p { margin: 0 0 6px; break-inside: avoid; }
-/* The accelerator chain: one machine a click, each in the same place. */
-html[data-stage] .slidev-layout.s01 .chain { position: absolute; left: 64px; bottom: 64px; z-index: 3; }
-html[data-stage] .slidev-layout.s01 .chain .big.low { position: absolute; left: 0; bottom: 0; white-space: nowrap; animation: none; }
 /* The lecture's title on its first slide: words, not a number. */
 html[data-stage] .slidev-layout .big.title b { font-size: 4.2rem; white-space: normal; }
 html[data-stage] .slidev-layout .big.title span { max-width: none; }
@@ -70,32 +67,14 @@ html[data-stage] .slidev-layout.section.section-2027 .s27-head { display: none !
 html[data-stage] .slidev-layout.section.section-2027 h1 { font-size: 3.4rem !important; font-weight: 700 !important; letter-spacing: -0.02em !important; line-height: 1.05 !important; text-transform: none !important; color: #fff !important; margin: 0 0 14px !important; }
 html[data-stage] .slidev-layout.section.section-2027 h1 + p { font-size: 1.45rem !important; font-weight: 500 !important; line-height: 1.3 !important; letter-spacing: 0 !important; text-transform: none !important; color: #9cc4ff !important; max-width: 40ch !important; }
 
-/* The course part keeps the course theme's type and cards: its tables, demos and the glossary are measured in
-   them (the overflow gate, the fits). The stage kit sets its own on every slide of a stage deck and gives a
-   slide no way out yet (asked of presentation_tools), so the theme's rules for the face, the title and a card
-   are named again here, by the theme's tokens, for the slides outside the seminar part. */
-html[data-stage] .slidev-layout:not(.s01),
-html[data-stage] .slidev-layout:not(.s01) .card,
-html[data-stage] .slidev-layout:not(.s01) table,
-html[data-stage] .slidev-layout:not(.s01) .caption { font-family: var(--font-sans); }
-html[data-stage] .slidev-layout.default:not(.s01) h1 { font-size: var(--title) !important; }
-html[data-stage] .slidev-layout:not(.s01) .card {
-  max-width: none; font-size: 1em; padding: 0.85em 1.1em; border-radius: var(--radius-lg);
-  background: var(--surface) !important; border-color: var(--hair) !important;
-  backdrop-filter: none; -webkit-backdrop-filter: none; animation: none;
-}
-html[data-stage] .slidev-layout:not(.s01) .card.pad-compact { padding: 0.7em 0.95em; }
-html[data-stage] .slidev-layout:not(.s01) .card.pad-tight { padding: 0.8em 1em; }
-html[data-stage] .slidev-layout:not(.s01) .card.pad-snug { padding: 0.8em 1.2em; }
-html[data-stage] .slidev-layout:not(.s01) .card.pad-balanced { padding: 1em 1.25em; }
-html[data-stage] .slidev-layout:not(.s01) .card h2 { font-size: calc(var(--card-text) * 1.3); font-weight: 600; line-height: 1.2; margin: 0; }
-html[data-stage] .slidev-layout:not(.s01) .card p { font-size: var(--card-text); line-height: 1.4; }
-html[data-stage] .slidev-layout:not(.s01) .card ul,
-html[data-stage] .slidev-layout:not(.s01) .card ol { font-size: var(--card-text); line-height: 1.4; padding-left: 0.2em; margin: 0; }
-html[data-stage] .slidev-layout:not(.s01) .card li { font-size: inherit; margin: 0.2em 0 0.2em 1.1em; line-height: 1.4; }
-html[data-stage] .slidev-layout:not(.s01) .card h2 + p,
-html[data-stage] .slidev-layout:not(.s01) .card h2 + ul,
-html[data-stage] .slidev-layout:not(.s01) .card h2 + ol { margin-top: 0.35em; }
+/* The course part keeps the course theme's type and cards: the deck's headmatter says `stage: { kit: opt-in }`,
+   and only the seminar slides (`class: s01 stage-kit`) take the stage kit's look. */
+/* The accelerator chain (slide 7): the package's labels are set for a close screen; a lecture room reads them
+   a size larger. The line that says what eV and c are stands at the head, clear of the chain and the number. */
+html[data-stage] .slidev-layout.s01 .vl-label.vl-machine { font-size: 0.8rem !important; }
+/* With the whole chain in the frame the small rings stand close: the labels at the package's own size. */
+html[data-stage] .slidev-layout.s01 .vl.whole .vl-label.vl-machine { font-size: 0.62rem !important; }
+html[data-stage] .slidev-layout.s01 .note-text.head { position: absolute; left: 64px; top: 48px; margin: 0; z-index: 3; color: #9cc4ff; font-size: 1.15rem; text-shadow: 0 0 12px #000206; }
 /* A line of words under a number, at the foot of the slide, clear of the number. */
 html[data-stage] .slidev-layout .note-text.foot { position: absolute; left: 52px; right: 52px; bottom: 44px; margin: 0; text-align: center; }
 /* The section slide that opens the course part stands on the photograph the lecture began with. */
