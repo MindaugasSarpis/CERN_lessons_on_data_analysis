@@ -7,8 +7,9 @@ aims: [reproducibility, data-and-files]
 <!--
 **Before the lecture:** a coin for each student (slide 49); run the slide 33 prompt on the room's chat tools with `penguins.csv`.
 **If late, skip in this order:** the slider presses of slide 45, slide 27, slide 9, the last two presses of slide 53.
-**Say:** one table of 344 birds, described by numbers and by counts.
-(~0.5 min)
+**Say:** a table of 344 penguins; the mean length of their flippers is 200.9 mm.
+**Ask:** how long is the flipper of most of these birds? Take two answers, write them on the board.
+(~1 min)
 -->
 
 ---
@@ -36,7 +37,6 @@ hideInToc: true
 <div class="note-text mt-sm">The 344 birds are a sample of those that nest on three islands.</div>
 
 <!--
-**Say:** a histogram counts values in bins; today, the numbers that describe one column and the rows they leave out.
 **Say:** three species, three islands, three summers, 2007 to 2009; each row is one adult bird at its nest. Row 4 is a bird with no measurement: the file writes `NA`.
 **If asked:** the species are Adelie 152, Chinstrap 68, Gentoo 124.
 (~3 min)
@@ -61,22 +61,25 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
-clicks: 1
+clicks: 2
 ---
 
-# Flipper Lengths of 342 of the 344 **Birds**
+# Flipper Lengths of 342 Birds and Their **Mean**
 
-<img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
+<img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_mean.svg">
+<img v-else-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
 <img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist_species.svg">
 
-<div class="note-text mt-sm">Each bar counts the birds in a bin 5 mm wide. The two peaks hold 62 and 36 birds.</div>
+<div v-if="$clicks < 1" class="note-text mt-sm">342 of the 344 birds were measured.</div>
+<div v-else class="note-text mt-sm">Each bar counts the birds in a bin 5 mm wide. 19 birds lie in the bin of the mean.</div>
 
 <!--
-**Ask:** which numbers describe this column, and which rows do they leave out? The mean, 200.9 mm, and the spread, s = 14.1 mm, over 342 rows; 2 left out. Slide 62, before the recap, comes back to them.
-**Say:** the bars hold 342 birds, not 344. The peaks are at 190–195 mm and 215–220 mm; the mean, 200.9 mm, lies between them.
+**Ask:** where will most of the 342 birds lie? Everyone draws the bars they expect on paper, around the mean. One peak at about 200 mm is the likely drawing.
+**Do:** click: the birds. The peaks are at 190–195 mm (62 birds) and 215–220 mm (36); the mean lies between them, in a bin of 19, 6% of the birds. Compare with the answers on the board.
 **Do:** click: the bars split by species. The 62 are 47 Adelie and 15 Chinstrap; the 36 are all Gentoo.
-**If asked:** the median is 197 mm.
-(~2.5 min)
+**Say:** a correct mean, and few birds near it. Which numbers do describe this column, and which rows do they leave out? The answer is on slide 62.
+**If asked:** the median is 197 mm; 6 birds measure 201 mm, the nearest whole millimetre to the mean.
+(~4 min)
 -->
 
 ---
@@ -89,6 +92,7 @@ hideInToc: true
 Before any mean, we count the missing cells and find out why.
 
 <!--
+**Say:** 342 values went into the 200.9 mm. First: which two are missing, and can the others be trusted?
 (~0.5 min)
 -->
 
@@ -131,10 +135,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">19 cells in 11 rows are NA. 342 of the 344 birds have measurements.</div>
+<div class="note-text mt-sm">2 × 5 + 9 × 1 = 19 cells in 11 rows are NA.</div>
 
 <!--
-**Ask:** how many rows have no NA at all? 344 − 11 = 333.
+**Ask:** four columns miss 2 cells each and sex misses 11, 19 in all: how many birds is that? 11: rows 4 and 272 miss all five, nine more rows miss only the sex.
 (~2 min)
 -->
 
@@ -176,9 +180,11 @@ class: demo
 
 <!--
 **Do:** the opening state: Completeness 11 rows; the other four checks 0.
+**Ask:** a mass of 3750 g is typed as 3.75, in kilograms: which of the five checks counts it?
 **Do:** press "mass in kg": Units 1.
 **Do:** press "row 1 twice": Uniqueness 1.
-**Do:** press "NA as −999": Units 2, Consistency 2.
+**Ask:** and NA written as −999? Completeness is the likely answer.
+**Do:** press "NA as −999": Units 2, Consistency 2; Completeness stays at 11 rows.
 **If asked:** each press starts from the published file. "mass in kg" makes row 1 3.75 g, so Units finds 3.75–6300 g; "row 1 twice" gives 345 rows; "NA as −999" leaves Completeness at 11 rows, 11 cells. Optional presses: "a depth erased", Completeness 12 and Consistency 1; "adelie", Validity 1.
 **Say:** the zeros are written down too. A rule comes from what a column means, not from the values found in it; a zero counts only because the rule can catch a mistake. −999 passes Completeness; Units catches it, and Consistency 2: its rule "bill longer than deep" fails, since −999 is not longer than −999. Each press starts from the published file.
 **If asked:** this table has no bird id; the raw table has one, so Uniqueness here means no two rows equal in every column. A flipper typed in centimetres, 18.1, breaks Units as well.
@@ -236,6 +242,7 @@ hideInToc: true
 Four bill lengths by hand, then all 342.
 
 <!--
+**Say:** the rows are checked. Now the mean, and the spread around it, are built from four birds whose values can be added by hand.
 (~0.5 min)
 -->
 
@@ -392,6 +399,7 @@ class: demo
 
 <!--
 **Do:** the opening state: the line on the mean, 38.9 mm; the squares add to 7.20 mm².
+**Ask:** the line moves off the mean: does the total area grow or shrink? Four squares change at once.
 **Do:** press "39.5": 8.64.
 **Do:** press "38": 10.44.
 **Do:** press "the mean": 7.20, the smallest.
@@ -440,6 +448,7 @@ class: demo
 <!--
 **Say:** four bills should tell the spread of the column they come from: ÷ 4 or ÷ 3? Here the 342 bills are the whole pool, so the target is the plain mean of their squares, 29.72 mm².
 **Do:** the opening state: target 29.72 mm², no draw.
+**Ask:** hands up for ÷ 4, hands up for ÷ 3.
 **Do:** press "draw four": ÷ 4 = 43.4, ÷ 3 = 57.9 mm².
 **Do:** press "100 000 draws": ÷ 4 = 22.3, ÷ 3 = 29.7 mm².
 **If asked:** the first four bills are 34.5, 45.7, 37.8 and 51.3 mm; one draw lands far from the target on either side. "1000 draws" gives 22.1 and 29.5 mm².
@@ -624,6 +633,7 @@ class: demo
 **Say:** 342 body masses; one value is added or changed.
 **Do:** the opening state: mean 4202 g, median 4050 g, s 802 g.
 **Do:** press "add a −999": mean 4187 g, median 4050 g.
+**Ask:** one mass gets a zero too many, 63 000 g for 6300 g: which moves, the mean, the median or both?
 **Do:** press "63 000 for 6300": mean 4368 g, median 4050 g.
 **Do:** press "zoom to the birds", then drag the arrow back to about 6300 g.
 **If asked:** with −999, N is 343 and s 849 g, and the axis starts at −2000 g; with 63 000 g, s is 3277 g and the axis reaches 70 000 g. Each mistake starts from the opening state.
@@ -719,6 +729,7 @@ hideInToc: true
 
 <!--
 **Prepared:** the prompt run on the room's chat tools before the lecture, `penguins.csv` attached; replace the machine's line if it differs.
+**Ask:** the machine writes only "43.92 mm": what else must it say before the number can be used?
 **Say:** the count, 342, shows which rows went into the mean. Here all three runs read the file, left the 2 NA out and said so.
 **If asked:** the same question as a specification (344 rows, NA is missing, the mean over the rows with a value, the counts, the code) gave the same 43.92 mm, 342 used, 2 left out, with a script of eleven lines.
 (~3.5 min)
@@ -761,6 +772,7 @@ hideInToc: true
 A probability is a share of rows.
 
 <!--
+**Say:** the mean said where the column is centred. The first picture also held a count, 19 birds of 342 near the mean; a count divided by a count is a probability.
 (~0.5 min)
 -->
 
@@ -790,6 +802,7 @@ hideInToc: true
   P(\text{Adelie}) = \frac{152}{344}
   = 0.44
   P(\text{not Adelie}) = 1 − 0.44 = 0.56
+  P(\text{flipper 200 to 205 mm}) = \frac{19}{342} = 0.06
 " />
 
 <div class="card card-primary pad-compact mt-md">
@@ -799,7 +812,7 @@ P(A) is read “P of A”. A is a statement, true or false for each row.
 </div>
 
 <!--
-**Say:** a probability lies between 0 and 1; A and not A add to 1: 152 + 192 = 344.
+**Say:** a probability lies between 0 and 1; A and not A add to 1: 152 + 192 = 344. The last line is the bin that holds the mean flipper length, 19 of the 342 measured birds: a bird drawn at random lies there with probability 0.06.
 (~2 min)
 -->
 
@@ -815,12 +828,12 @@ clicks: 2
 <img v-else-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_2.svg">
 <img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_one_bird_3.svg">
 
-<div class="note-text mt-sm">At random means every bird has the same chance. The share approaches P(Adelie) = 0.44.</div>
+<div class="note-text mt-sm">At random means every bird has the same chance.<span v-if="$clicks >= 2"> The share approaches P(Adelie) = 0.44.</span></div>
 
 <!--
 **Say:** one bird is drawn, written down and put back; A Adelie, C Chinstrap, G Gentoo. The line is the share of Adelie among the birds drawn so far. The first ten: 4 Adelie, 0.40.
-**Ask:** where will the line be after 100 draws? Near 0.44: 45 of 100, 0.45.
-**Do:** click: 45 of 100, 0.45. Click: 438 of 1000, 0.438; the table has 152 ÷ 344 = 0.442.
+**Ask:** where will the line be after 100 draws, and after 1000? Take two numbers for each.
+**Do:** click: 45 of 100, 0.45. Click: 438 of 1000, 0.438, and the dashed line of the table, 152 ÷ 344 = 0.442.
 **Say:** so a share of rows is also the chance for one row drawn at random. A coin is a table of two rows, heads and tails, drawn from again and again.
 **If asked:** the draws are seeded, so they repeat.
 **If asked:** how near? One draw is 1 (Adelie) or 0, with variance 0.442 × 0.558 = 0.247; the share of n draws scatters by √(0.247 ÷ n): 0.050 at 100, 0.016 at 1000. The draws came out 0.008 and 0.004 away.
@@ -946,7 +959,15 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
-| 100 000 people, 0.5% infected | test positive | test negative | all |
+| Infected | Positive among the infected | Positive among the others |
+|--|--|--|
+| 0.5% | 53.0% | 0.4% |
+
+</div>
+
+<div v-click class="card card-primary pad-compact table-compact mt-sm">
+
+| 100 000 people | test positive | test negative | all |
 |--|--|--|--|
 | infected | 265 | 235 | 500 |
 | not infected | 398 | 99 102 | 99 500 |
@@ -957,9 +978,10 @@ hideInToc: true
 <div class="note-text mt-sm">Rates for people without symptoms, from Cochrane review CD013705 (2025), applied to 100 000 people.</div>
 
 <!--
-**Say:** a rapid antigen test, which looks for a protein of the virus, on people without symptoms, from a Cochrane review: a new table, of people. A 2 × 2 table: truth in the rows, decision in the columns.
-**Ask:** a person tests positive. How likely are they infected? Collect two or three guesses. The answer is 0.40.
-(~1.5 min)
+**Say:** a rapid antigen test, which looks for a protein of the virus, on people without symptoms, from a Cochrane review: a new table, of people. Three rates are known.
+**Ask:** a person tests positive. How likely are they infected? Everyone writes a number, then hands up: above one half, or below?
+**Do:** click: the rates as counts. 0.5% of 100 000 is 500; 53% of 500 is 265; 0.4% of 99 500 is 398. A 2 × 2 table: truth in the rows, decision in the columns. The answer to the guess is counted from it: 0.40.
+(~2.5 min)
 -->
 
 ---
@@ -997,6 +1019,7 @@ class: demo
 **Say:** of the 663 positive, 398 are not infected, 265 are.
 **Do:** the opening state: purity 265 ÷ 663 = 0.40.
 **Skip if late:** the two slider presses; keep the opening state.
+**Ask:** ten times more people are infected: does a positive result mean more, or less?
 **Do:** share infected to 5%: purity 0.87.
 **Do:** share infected to 0.1%: purity 0.12; then back to 0.5%.
 **If asked:** at 5%, 2650 infected and 380 not among the positive; at 0.1%, 53 and 400.
@@ -1204,6 +1227,7 @@ hideInToc: true
 <div class="note-text mt-md">Independent looks, each at another column or group. A false find: a result on pure noise, chance <em>p</em>.</div>
 
 <!--
+**Ask:** one look finds something in pure noise with a chance of 5%. Twenty looks: what chance of at least one? Take guesses before the second line.
 **Say:** a find is a result that looks like something is there; a false find is one on pure noise, in data where nothing is there. Here each look gives one with probability 0.05. A look: another column, group, threshold or binning. The same steps as the coins, with 0.95 in place of 31 ÷ 32; k counts the looks, as 30 counted the people. One look 0.05, two 0.10, three 0.14; from 14 looks on (0.51), a false find is more likely than not.
 **If asked:** two binnings or thresholds on the same rows share their noise, so such looks are not independent: for twenty of them the chance lies between 0.05, as for one look, and 0.64.
 **If asked:** 5% is a convention; particle physics asks for about 3 in 10 million before it claims a discovery.
@@ -1223,6 +1247,7 @@ class: demo
 
 <!--
 **Do:** the opening state: k = 20, at least one false find 0.64.
+**Ask:** how many of the 20 boxes will light? On average 20 × 0.05 = 1.
 **Do:** press "run once": box 20 lights.
 **Do:** press "run 1000": 616 of 1000 runs have a find, 0.62.
 **Skip if late:** the last two presses. **Do:** k to 14, "run 1000": 487 of 1000, 0.51 computed. **Do:** k to 1, "run 1000": 49 of 1000, 0.05 computed.
@@ -1264,7 +1289,7 @@ hideInToc: true
 Means, and how two columns go together, within groups and over the whole table.
 
 <!--
-**Say:** after chance, groups: a mean over a whole table can differ from the means of its groups.
+**Say:** chance can make one find in twenty looks. The two peaks of the first picture are no chance find: they are species. What does a mean over a mixture of groups say?
 (~0.5 min)
 -->
 
@@ -1316,18 +1341,18 @@ hideInToc: true
 class: demo
 ---
 
-# Mean Body Mass on Three Islands, Split by **Species**
+# Mean Body Mass on Three **Islands**
 
-<div class="note-text">Bar width is the number of birds. A confounder is a third column that goes with both columns compared.</div>
+<div class="note-text">Bar width is the number of birds.<span v-click> A confounder is a third column that goes with both columns compared.</span></div>
 
-<SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Split the islands by species, then press a bar." class="fig-fill mt-sm" />
+<SimpsonSplit src="p8_penguins" field="mass_by_island_species" unit="g" split-label="split by species" color-by="stratum" instruction="Guess why Biscoe is higher, then split and press a bar." class="fig-fill mt-sm" />
 
 <!--
-**Ask:** does living on Biscoe make a penguin 1000 g heavier? No: an Adelie weighs the same on every island; Biscoe has the Gentoo.
+**Ask:** does living on Biscoe make a penguin 1000 g heavier? Take two reasons before any press. No: an Adelie weighs the same on every island; Biscoe has the Gentoo.
 **Do:** the opening state: Biscoe 4716 g, Dream 3713 g, Torgersen 3706 g.
 **Do:** press "split by species": the Adelie 3710, 3688 and 3706 g.
 **Do:** press the Biscoe bar: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g.
-**Do:** press "merge".
+**Do:** click: the definition of a confounder. Then press "merge".
 **If asked:** the counts are 167, 124 and 51 birds; the Chinstrap on Dream weigh 3733 g (68), the Gentoo on Biscoe 5076 g (123).
 **If asked:** is 22 g nothing? The 151 Adelie masses have s = 459 g, and the mean of about 50 birds scatters by s ÷ √50 = 65 g, so 22 g is well inside chance.
 **Say:** an Adelie weighs the same on every island, within 22 g. Within a species the 1000 g between the islands is gone. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared.
@@ -1414,23 +1439,40 @@ class: fill
 
 <img class="fig fig-fill" src="/figures/viz_p08_flipper_species.svg">
 
+<div>
+
 <div class="card card-primary pad-compact table-compact">
 
-| | mean (mm) | s (mm) |
-|--|--|--|
-| all 342 | 200.9 | 14.1 |
-| Adelie | 190.0 | 6.5 |
-| Chinstrap | 195.8 | 7.1 |
-| Gentoo | 217.2 | 6.5 |
+| | birds | mean (mm) | s (mm) |
+|--|--|--|--|
+| all | 342 | 200.9 | 14.1 |
+| Adelie | 151 | 190.0 | 6.5 |
+| Chinstrap | 68 | 195.8 | 7.1 |
+| Gentoo | 123 | 217.2 | 6.5 |
+
+</div>
+
+<div v-click class="mt-md">
+
+<FormulaSteps at="2" steps="
+  P(\text{Chinstrap}) = \frac{68}{342} = 0.20
+  P(\text{Chinstrap} | \text{200 to 205 mm}) = \frac{12}{19} = 0.63
+" />
+
+</div>
 
 </div>
 
 </div>
 
 <!--
-**Say:** the answer to the opening question: 342 of 344 birds, 2 not measured. Within a species s is 6.5 to 7.1 mm (151, 68 and 123 birds); over all, 14.1 mm. The two peaks of the first picture are two groups of species; the mean of all lies between them because it is their weighted mean. The band, mean − s to mean + s, 186.9–215.0 mm, holds 215 of 342 birds, 63%.
+**Say:** the answer to the first question. 200.9 mm is the weighted mean of three species, (151 × 190.0 + 68 × 195.8 + 123 × 217.2) ÷ 342, so it falls between their peaks. Report three means, each with its s and its count, and the 2 of 344 birds that were not measured.
+**Say:** within a species s is 6.5 to 7.1 mm; over all, 14.1 mm. The band, mean − s to mean + s, 186.9–215.0 mm, holds 215 of 342 birds, 63%.
+**Ask:** a measured bird is drawn at random: which species is the least likely? Now its flipper is known to lie in the bin of the mean, 200 to 205 mm: which species is the most likely?
+**Do:** click: Chinstrap, 68 of 342, 0.20. Click: of the 19 birds in that bin 12 are Chinstrap, 6 Adelie and 1 Gentoo: 0.63.
+**If asked:** how much of the spread is species? The squares from the overall mean add to 67 427 mm²; inside the species, each from its own mean, to 14 953 mm². The rest, 52 473 mm², 78%, is the distance of the species' means from 200.9 mm.
 **Say:** the values have a spread, s. How sure the mean itself is, from s and the count, is the next step.
-(~2.5 min)
+(~4 min)
 -->
 
 ---
@@ -1443,15 +1485,16 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Table | count the missing cells and check a table with rules and counts |
-| Spread | compute the mean, s² and s by hand, with units, and read a median |
-| Probability | count P(A) and P(A \| B) from a table; multiply for independent events |
-| Groups | split a table by a third column before reading a mean or an r |
+| Table | count the missing cells, here 19 in 11 rows, and check a table with rules |
+| Spread | compute the mean, s² and s by hand, here 38.9 mm, 2.40 mm², 1.55 mm |
+| Probability | count P(A \| B), here 0.40 for the positive test; multiply independent events |
+| Groups | split a table before reading a mean or r, here −0.24, then +0.39 to +0.65 |
 
 </div>
 
 <!--
-(~1.5 min)
+**Say:** go back to the board: how long is the flipper of most of these birds? About 190 mm for an Adelie, 196 mm for a Chinstrap, 217 mm for a Gentoo.
+(~2 min)
 -->
 
 ---

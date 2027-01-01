@@ -1897,6 +1897,13 @@ z
      <use xlink:href="#STIXGeneral-Regular-50" transform="translate(594.40625 0)"/>
     </g>
    </g>
+   <g id="text_21">
+    <!-- 19 -->
+    <g style="fill: #8a8cfe" transform="translate(334.454142 161.427044) scale(0.12 -0.12)">
+     <use xlink:href="#STIXGeneral-Regular-14"/>
+     <use xlink:href="#STIXGeneral-Regular-1c" transform="translate(50 0)"/>
+    </g>
+   </g>
   </g>
  </g>
  <defs>

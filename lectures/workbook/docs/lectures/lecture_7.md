@@ -120,8 +120,11 @@ Adelie 152, Chinstrap 68, Gentoo 124.
 The opening histogram counts the 342 flipper lengths in 13 bins of 5 mm
 from 170 mm: 2, 6, 24, 45, 62, 51, 19, 19, 35, 36, 24, 11, 8. The peaks
 are at 190–195 mm (62 birds: 47 Adelie and 15 Chinstrap) and 215–220 mm
-(36, all Gentoo). The mean, 200.9 mm, lies between them, in a bin of 19;
-the median is 197 mm.
+(36, all Gentoo). The mean, 200.9 mm, lies between them, in the bin from
+200 to 205 mm, which holds 19 of the 342 birds, 6%: 6 Adelie, 12 Chinstrap
+and 1 Gentoo. Slide 5 shows the mean alone first, and the room draws the
+bars it expects around it, mostly one peak; the birds follow on a click.
+The mean is correct, and few birds are near it. The median is 197 mm.
 
 The bill is measured along its upper ridge (the culmen), its depth as its
 height at the base; flipper length in millimetres, body mass in grams.
@@ -397,7 +400,9 @@ A probability is the share of the rows where a statement is true:
 P(A) = rows where A is true ÷ N, read "P of A". Species and island are
 never `NA`, so N = 344: P(Adelie) = 152 ÷ 344 = 0.44, P(Chinstrap) = 0.20,
 P(Gentoo) = 0.36. A probability lies between 0 and 1, and A and not A add
-to 1: P(not Adelie) = 192 ÷ 344 = 0.56.
+to 1: P(not Adelie) = 192 ÷ 344 = 0.56. The bin that holds the mean
+flipper length has 19 of the 342 measured birds, so a bird drawn at random
+lies there with probability 19 ÷ 342 = 0.06.
 
 A share of rows is also the chance of one draw (slide 38). At random means
 that each of the 344 birds has the same chance of being drawn; 152 of the
@@ -442,7 +447,8 @@ tested where testing was open to anyone, a sensitivity of 53.0% and a
 specificity of 99.6%, and works the example of a prevalence of 0.5%. On
 100 000 people: 500 infected, of whom 265 test positive and 235 negative;
 99 500 not infected, of whom 398 test positive and 99 102 negative; 663
-positive in all. The table is a 2 × 2 table: four counts, the truth in
+positive in all. Slide 43 shows the three rates first, and the counts on a
+click, after the room has guessed. The table is a 2 × 2 table: four counts, the truth in
 the rows and the test's decision in the columns, with margins labelled
 "all". Efficiency (also called sensitivity, or recall) is the share of
 true cases kept, read along the infected row: P(positive | infected) =
@@ -593,7 +599,20 @@ By species: Adelie 190.0 mm (s 6.5 mm, 151 birds), Chinstrap 195.8 mm
 mean + s, 186.9–215.0 mm, holds 215 of the 342 birds, 63%. Within a
 species s is 6.5 to 7.1 mm; over all 342 birds, 14.1 mm. The two
 peaks of the opening histogram are two groups of species, and the mean of
-all lies between them because it is their weighted mean.
+all lies between them because it is their weighted mean: (151 × 190.0 +
+68 × 195.8 + 123 × 217.2) ÷ 342 = 200.9 mm.
+
+How much of the spread is species? The squares of the 342 deviations from
+200.9 mm add to 67 427 mm². Taken inside each species, from the species'
+own mean, they add to 14 953 mm²; the other 52 473 mm² are 151, 68 and
+123 times the squared distance of each species' mean from 200.9 mm. So 78%
+of the sum is the distance between the species, and 22% the spread within
+them.
+
+A condition turns the count around in the bin of the mean. Of all 342
+birds 68 are Chinstrap, P(Chinstrap) = 0.20, the smallest of the three
+shares; of the 19 birds from 200 to 205 mm 12 are, P(Chinstrap | 200 to
+205 mm) = 12 ÷ 19 = 0.63, the largest.
 
 ### For the Curious (slides 64–71)
 

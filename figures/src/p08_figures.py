@@ -313,18 +313,26 @@ def _named(ax, x, y, name, value, *, ha="left", size=16):
 
 # ---- slide 4: the flipper lengths ------------------------------------------------------
 
-def _flipper_hist(by_species):
-    """The 342 flipper lengths in 13 bins of 5 mm, the mean marked, the counts
-    of the two peaks; after the click the same bars stacked by species."""
+def _flipper_hist(state):
+    """The mean of the 342 flipper lengths alone on the axes ("mean"); after a
+    click the birds in 13 bins of 5 mm, with the counts of the two peaks and of
+    the bin that holds the mean ("bars"); after the next the same bars stacked
+    by species ("species")."""
     fig, ax = plt.subplots(figsize=FILL_IN)
-    if by_species:
+    if state == "species":
         _stacked(ax)
-    else:
+    elif state == "bars":
         _bars(ax, F_START, F_WIDTH, F_COUNTS)
-    _peak_counts(ax)
+    if state != "mean":
+        _peak_counts(ax)
+        b = int((F_MEAN - F_START) // F_WIDTH)      # the bin of the mean, 200 to 205 mm
+        assert (b, F_COUNTS[b]) == (6, 19)
+        ax.text(F_START + F_WIDTH * (b + 0.5) + 0.35, F_COUNTS[b] + 1.2, str(F_COUNTS[b]),
+                color=MEAN, fontsize=TEXT_PT, ha="center", va="bottom", zorder=7)
     _mean_line(ax, F_MEAN, 57, f" mean {n(F_MEAN, 1)} mm", ha="left", va="top")
     _hist_axes(ax, F_START, F_WIDTH, 13, (0, 72), "flipper length (mm)", "5 mm", 10)
-    style.save(fig, "viz_p08_flipper_hist_species" if by_species else "viz_p08_flipper_hist")
+    style.save(fig, {"mean": "viz_p08_flipper_mean", "bars": "viz_p08_flipper_hist",
+                     "species": "viz_p08_flipper_hist_species"}[state])
 
 
 # ---- slide 5: what was measured --------------------------------------------------------
@@ -674,7 +682,8 @@ def _species_bar():
 def _one_bird(shown):
     """Birds drawn one at a time from the 344 rows: the share of Adelie among
     the first k, for k up to 10, 100 and 1000, one panel a click; the dashed
-    line is the share of Adelie in the table, 152 / 344 = 0.442. The first ten
+    line, drawn with the last panel, is the share of Adelie in the table,
+    152 / 344 = 0.442, so the room can guess it first. The first ten
     birds are written under their dots by the first letter of the species."""
     ob = PENGUINS["one_bird"]
     adelie = np.array([c == "A" for c in ob["draws"]])
@@ -692,7 +701,8 @@ def _one_bird(shown):
         ax.xaxis.set_minor_locator(mticker.MultipleLocator(m / 10))
         ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: n(v)))
         ax.yaxis.set_major_locator(mticker.MultipleLocator(0.2))
-        ax.axhline(table, color=DIM, lw=1.4, ls=(0, (5, 4)), zorder=2)
+        if shown == 3:
+            ax.axhline(table, color=DIM, lw=1.4, ls=(0, (5, 4)), zorder=2)
         if j == 0:
             ax.set_ylabel("share of Adelie so far")
         if j >= shown:
@@ -707,8 +717,9 @@ def _one_bird(shown):
             name = dict(zip(ob["letters"], ob["order"]))
             for x, c in enumerate(ob["draws"][:m], start=1):
                 ax.text(x, 0.06, c, color=COLOUR[name[c]], fontsize=13, ha="center", va="center")
-    axes[0].text(10.2, table + 0.02, f"table: {n(table, 3)}", color=FG2, fontsize=TEXT_PT,
-                 ha="right", va="bottom")
+    if shown == 3:
+        axes[0].text(10.2, table + 0.02, f"table: {n(table, 3)}", color=FG2, fontsize=TEXT_PT,
+                     ha="right", va="bottom")
     style.save(fig, f"viz_p08_one_bird_{shown}")
 
 
@@ -893,8 +904,9 @@ def _flipper_species():
 
 
 FIGURES = {
-    "viz_p08_flipper_hist": lambda: _flipper_hist(False),
-    "viz_p08_flipper_hist_species": lambda: _flipper_hist(True),
+    "viz_p08_flipper_mean": lambda: _flipper_hist("mean"),
+    "viz_p08_flipper_hist": lambda: _flipper_hist("bars"),
+    "viz_p08_flipper_hist_species": lambda: _flipper_hist("species"),
     "viz_p08_measures": _measures,
     "viz_p08_dq_chain": _dq_chain,
     "viz_p08_four_bills": lambda: _four_bills(False),
