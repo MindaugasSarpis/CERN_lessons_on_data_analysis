@@ -115,8 +115,8 @@ const readout = computed(() => {
   if (!s) return [...out, { wide: 'no draw yet', tone: 'dim' }]
   out.push({ wide: `draw ${fmt(state.n)} (${props.unit})`, tone: 'dim' })
   out.push({ wide: s.last.values.map(one).join(', ') })
-  out.push({ label: 'their mean *x̄*', value: one(s.last.mean), unit: props.unit })
-  out.push({ label: 'Σ (*x_i* − *x̄*)²', value: one(s.last.ss), unit: u2.value })
+  out.push({ label: 'their mean', value: one(s.last.mean), unit: props.unit })
+  out.push({ label: 'Σ (*x_i* − their mean)²', value: one(s.last.ss), unit: u2.value })
   out.push({ label: `Σ (*x_i* − ${two(c.mean)})²`, value: one(s.last.ssColumn), unit: u2.value, tone: 'dim' })
   out.push({ label: `÷ ${props.size}`, value: one(s.last.overN), unit: u2.value })
   out.push({ label: `÷ ${props.size - 1}`, value: one(s.last.overN1), unit: u2.value })
