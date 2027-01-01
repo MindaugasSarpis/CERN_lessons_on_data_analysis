@@ -158,7 +158,7 @@ hideInToc: true
 
 <!--
 **Skip if late.**
-**Say:** the reasons are in the `Comments` column of the package's raw table, the same 344 birds with 17 columns. Rows 9–12 are the two pairs of nests N5 and N6 on Torgersen, 9 November 2007: missing values come in clusters.
+**Say:** the reasons are in the `Comments` column of the package's raw table, the same 344 birds with 17 columns. Rows 9–12 are the two pairs of nests N5 and N6 on Torgersen, 9 November 2007: missing values come in clusters. A primer is the short piece of DNA that starts the copying of a gene in the test.
 **If asked:** the nine birds without sex but with a mass weigh 4006 g on average, against 4202 g for all 342.
 (~2 min)
 -->
@@ -374,6 +374,7 @@ hideInToc: true
 
 <!--
 **Say:** they add to 0 for any values, so their mean says nothing about the spread.
+**If asked:** why 0: Σ(xᵢ − x̄) = Σxᵢ − N × x̄ = 155.6 − 4 × 38.9 = 0, since x̄ is Σxᵢ ÷ N.
 **Ask:** how can a spread be measured if the deviations always cancel? Square them first.
 (~1.5 min)
 -->
@@ -395,6 +396,7 @@ class: demo
 **Do:** press "38": 10.44.
 **Do:** press "the mean": 7.20, the smallest.
 **If asked:** the four squares at the mean are 0.04, 0.36, 1.96 and 4.84 mm².
+**If asked:** for a line at m the sum is 7.20 + 4 × (m − 38.9)²: 8.64 at 39.5, 10.44 at 38. The second part is never negative, so the mean gives the smallest sum (the same identity as in Why the Divisor Is N − 1).
 **Say:** the bird 2.2 mm below the mean gives two thirds of the total area: a far value counts most.
 (~3 min)
 -->
@@ -441,8 +443,9 @@ class: demo
 **Do:** press "draw four": ÷ 4 = 43.4, ÷ 3 = 57.9 mm².
 **Do:** press "100 000 draws": ÷ 4 = 22.3, ÷ 3 = 29.7 mm².
 **If asked:** the first four bills are 34.5, 45.7, 37.8 and 51.3 mm; one draw lands far from the target on either side. "1000 draws" gives 22.1 and 29.5 mm².
-**Say:** four values lie closer to their own mean than to the mean of all 342, so ÷ 4 comes out at 0.75 of the target; ÷ 3 agrees on average. The draws are seeded and a bill can be drawn twice.
+**Say:** four values lie closer to their own mean than to the mean of all 342, so ÷ 4 comes out at 0.75 of the target; ÷ 3 agrees on average. The draws are seeded: a fixed start number makes them repeat. A bill can be drawn twice.
 **If asked:** For the Curious splits the first draw's 183.8 mm² into 173.6 and 10.2.
+**If asked:** ÷ 3 is right for s² on average, not for s: the root of four bills averages 5.13 mm over the 100 000 draws, against 5.45 mm for all 342.
 (~4 min)
 -->
 
@@ -579,6 +582,7 @@ class: demo
 **Do:** press "count": 204 of 342, 0.60.
 **Do:** press "2 s": 336 of 342, 0.98.
 **If asked:** at k = 1, 69 lie below and 69 above; at 2 s the band is 33.00–54.84 mm, 1 below and 5 above; at k = 3 all 342 are inside.
+**If asked:** in any column fewer than a quarter of the values lie beyond 2 s: each adds more than 4 s² to a sum of squares that is (N − 1) s². Here 6 of 342. The share within one s depends on the shape.
 **Say:** the band runs from 43.92 − 5.46 = 38.46 mm to 43.92 + 5.46 = 49.38 mm. The count is the check of what s means: most values within one s, nearly all within two.
 (~2.5 min)
 -->
@@ -669,6 +673,7 @@ class: demo
 **Do:** press "63 000 for 6300": the upper whisker stops at 6050 g.
 **Do:** press "mean and s": s 3277 g; the dimmed box has not moved.
 **If asked:** the box is 1200 g wide and holds the middle half of the birds; the median is 4050 g; the limits 1.5 box lengths out are 1750 and 6550 g, and no mass lies beyond them. With 63 000 g the mean is 4368 g and the band 1090–7645 g.
+**If asked:** 1.5 box lengths is a convention; on a Gaussian curve it leaves 0.7% of the values beyond the whiskers.
 **Say:** look up a value beyond the whiskers in the source before deciding whether to delete it.
 (~2 min)
 -->
@@ -818,6 +823,7 @@ clicks: 2
 **Do:** click: 45 of 100, 0.45. Click: 438 of 1000, 0.438; the table has 152 ÷ 344 = 0.442.
 **Say:** so a share of rows is also the chance for one row drawn at random. A coin is a table of two rows, heads and tails, drawn from again and again.
 **If asked:** the draws are seeded, so they repeat.
+**If asked:** how near? One draw is 1 (Adelie) or 0, with variance 0.442 × 0.558 = 0.247; the share of n draws scatters by √(0.247 ÷ n): 0.050 at 100, 0.016 at 1000. The draws came out 0.008 and 0.004 away.
 (~2 min)
 -->
 
@@ -951,7 +957,7 @@ hideInToc: true
 <div class="note-text mt-sm">Rates for people without symptoms, from Cochrane review CD013705 (2025), applied to 100 000 people.</div>
 
 <!--
-**Say:** a rapid antigen test on people without symptoms, from a Cochrane review: a new table, of people. A 2 × 2 table: truth in the rows, decision in the columns.
+**Say:** a rapid antigen test, which looks for a protein of the virus, on people without symptoms, from a Cochrane review: a new table, of people. A 2 × 2 table: truth in the rows, decision in the columns.
 **Ask:** a person tests positive. How likely are they infected? Collect two or three guesses. The answer is 0.40.
 (~1.5 min)
 -->
@@ -994,6 +1000,7 @@ class: demo
 **Do:** share infected to 5%: purity 0.87.
 **Do:** share infected to 0.1%: purity 0.12; then back to 0.5%.
 **If asked:** at 5%, 2650 infected and 380 not among the positive; at 0.1%, 53 and 400.
+**If asked:** the slider keeps the 53.0% and the 99.6% fixed; in practice both depend on who is tested. Purity hangs on the 99.6%: with 99.5% it is 0.35, with 99.7% 0.47.
 **Say:** 0.4% of the 99 500 not infected is more people than 53% of the 500 infected. P(positive | infected) = 0.53 and P(infected | positive) = 0.40 are different counts: the first is read along the infected row, the second down the positive column.
 (~3 min)
 -->
@@ -1022,6 +1029,7 @@ hideInToc: true
 
 <!--
 **Say:** back to the penguins, "and" and "given" in one line: 44 Adelie of 344 birds, 168 birds on Biscoe. The share of Adelie on the island, 44 of 168, times the share of the island among all birds, 168 of 344: the 168 is divided out and multiplied back in. The first fraction is P(Adelie | Biscoe), the second P(Biscoe). Nothing about penguins was used, only that both fractions count rows.
+**If asked:** the same cell from the other side: P(Biscoe | Adelie) × P(Adelie) = 0.289 × 0.442 = 0.128. Setting the two products equal and dividing by P(B) gives Bayes' rule (For the Curious).
 **Ask:** the same for the Gentoo on Biscoe? 124 ÷ 168 × 168 ÷ 344 = 0.738 × 0.488 = 0.360 = 124 ÷ 344. And P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo lives on Biscoe, not every bird on Biscoe is a Gentoo.
 (~2.5 min)
 -->
@@ -1046,8 +1054,9 @@ hideInToc: true
 <div class="note-text mt-md">Independent means that B (species) says nothing about A (female), so P(A | B) = P(A).</div>
 
 <!--
-**Say:** knowing the species does not help guess the sex; knowing the island does help guess the species: P(Gentoo) = 124 ÷ 344 = 0.36, P(Gentoo | Biscoe) = 124 ÷ 168 = 0.74. Counts give independence only approximately: 165 ÷ 333 × 119 = 59.0 Gentoo females expected, 58 counted.
+**Say:** an event is a statement that is true or false for a row drawn at random. Knowing the species does not help guess the sex; knowing the island does help guess the species: P(Gentoo) = 124 ÷ 344 = 0.36, P(Gentoo | Biscoe) = 124 ÷ 168 = 0.74. Counts give independence only approximately: 165 ÷ 333 × 119 = 59.0 Gentoo females expected, 58 counted.
 **Say:** the study measured both adults of each nest, a male and a female: 172 nests of two birds. The equal sexes are how the birds were chosen, not a fact about penguins.
+**If asked:** 119 birds with a chance of one half give a count that scatters by √(119 × 0.5 × 0.5) = 5.5, so 58 against 59.0 is no sign of dependence.
 (~2 min)
 -->
 
@@ -1134,6 +1143,7 @@ hideInToc: true
 <!--
 **Do:** click: five heads, 1 ÷ 32; click: not five, 31 ÷ 32.
 **Say:** one toss does not change the next: independent, so the halves multiply. Two tosses have four outcomes, one of them HH: a half of a half. Five heads: five tosses, five factors of one half; the 32 outcomes are the four of two tosses, doubled three more times.
+**If asked:** the one half is assumed, not measured: both sides equally likely. Then all 32 outcomes are equally likely too.
 (~2 min)
 -->
 
@@ -1191,10 +1201,12 @@ hideInToc: true
   P(\text{at least one}) = 1 − 0.36 = 0.64
 " />
 
-<div class="note-text mt-md">A look tries one column or group. A false find is a result on pure noise, with chance <em>p</em>.</div>
+<div class="note-text mt-md">Independent looks, each at another column or group. A false find: a result on pure noise, chance <em>p</em>.</div>
 
 <!--
-**Say:** a find is a result that looks like something is there; a false find is one on pure noise, in data where nothing is there. Here each look gives one with probability 0.05. A look: another column, group, threshold or binning. The same steps as the coins, with 0.95 in place of 31 ÷ 32; k counts the looks as it counted the people. One look 0.05, two 0.10, three 0.14; from 14 looks on (0.51), a false find is more likely than not.
+**Say:** a find is a result that looks like something is there; a false find is one on pure noise, in data where nothing is there. Here each look gives one with probability 0.05. A look: another column, group, threshold or binning. The same steps as the coins, with 0.95 in place of 31 ÷ 32; k counts the looks, as 30 counted the people. One look 0.05, two 0.10, three 0.14; from 14 looks on (0.51), a false find is more likely than not.
+**If asked:** two binnings or thresholds on the same rows share their noise, so such looks are not independent: for twenty of them the chance lies between 0.05, as for one look, and 0.64.
+**If asked:** 5% is a convention; particle physics asks for about 3 in 10 million before it claims a discovery.
 (~2.5 min)
 -->
 
@@ -1205,7 +1217,7 @@ class: demo
 
 # At Least One False Find in k **Looks**
 
-<div class="note-text">Each box is a look at noise. A box lights with probability 0.05.</div>
+<div class="note-text">Each box is an independent look at noise. A box lights with probability 0.05.</div>
 
 <TwentyLooks src="p8_tables" field="twenty_looks" instruction="Nothing is there. Press run and count the false finds." class="fig-fill mt-sm" />
 
@@ -1215,6 +1227,7 @@ class: demo
 **Do:** press "run 1000": 616 of 1000 runs have a find, 0.62.
 **Skip if late:** the last two presses. **Do:** k to 14, "run 1000": 487 of 1000, 0.51 computed. **Do:** k to 1, "run 1000": 49 of 1000, 0.05 computed.
 **Say:** nothing is there in any box. The computed share and the counted share agree.
+**If asked:** do they agree? 642 of 1000 are expected, and such a count scatters by √(1000 × 0.64 × 0.36) = 15: 616 is 1.7 of these away. At k = 14, 487 against 512: 1.6.
 (~4 min)
 -->
 
@@ -1227,7 +1240,7 @@ hideInToc: true
 <QuickCheck>
 <template #task>
 
-Ten looks at noise, 5% each: at least one false find?
+Ten independent looks at noise, 5% each: at least one false find?
 
 </template>
 <template #answer>
@@ -1316,7 +1329,8 @@ class: demo
 **Do:** press the Biscoe bar: (44 × 3710 + 123 × 5076) ÷ 167 = 4716 g.
 **Do:** press "merge".
 **If asked:** the counts are 167, 124 and 51 birds; the Chinstrap on Dream weigh 3733 g (68), the Gentoo on Biscoe 5076 g (123).
-**Say:** an Adelie weighs the same on every island, within 22 g. The 1000 g between the islands is gone inside a species: nothing reverses, the difference vanishes. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared.
+**If asked:** is 22 g nothing? The 151 Adelie masses have s = 459 g, and the mean of about 50 birds scatters by s ÷ √50 = 65 g, so 22 g is well inside chance.
+**Say:** an Adelie weighs the same on every island, within 22 g. Within a species the 1000 g between the islands is gone. Biscoe's mean is high because 123 of its 167 birds are Gentoo: an island's mean is the weighted mean of its species. Species goes with the island and with the mass: a confounder, a third column that goes with both columns compared.
 (~3 min)
 -->
 
@@ -1334,6 +1348,8 @@ class: fill
 <!--
 **Say:** now two columns at once. r runs from −1 to +1. It says how closely two columns follow a line: its size, how close to a line; its sign here, the larger count, same side or opposite. The two lines are the two means. A filled point is on the same side of both: a long flipper and a heavy bird, or a short one and a light bird. An open point is on opposite sides. Flipper and mass: 297 of 342 on the same side, 45 opposite, r = +0.87. Bill length and depth: 107 and 235, r = −0.24. r adds the products of the two deviations, so a bird far from both means counts more than one near them; the count agrees with the sign here, it does not have to.
 **If asked:** the formula is in For the Curious.
+**If asked:** why −1 to +1? Write both deviations in units of s, u and v: r = Σuv ÷ (N − 1). Σ(u − v)² = 2 (N − 1)(1 − r) is never negative, so r ≤ 1; Σ(u + v)² gives r ≥ −1.
+**If asked:** r sees lines only: for x = −2, −1, 0, 1, 2 and y = x², r is 0.
 (~2.5 min)
 -->
 
@@ -1358,6 +1374,7 @@ class: demo
 **Do:** press "species means": from Adelie to Gentoo, 8.7 mm longer and 3.4 mm shallower.
 **Do:** click: the definition of Simpson's paradox.
 **If asked:** the species means are Adelie 38.79 and 18.35 mm, Chinstrap 48.83 and 18.42, Gentoo 47.50 and 14.98.
+**If asked:** could r be chance? With the depths shuffled among the 342 birds r scatters about 0 by 1 ÷ √341 = 0.054: −0.24 is 4.3 of these away. For the species, 1 ÷ √(N − 1) is 0.08, 0.12 and 0.09: 4.8, 5.3 and 7.1 away.
 (~3.5 min)
 -->
 
@@ -1377,10 +1394,11 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">An experiment assigns the treatment at random, so no third column goes with it.</div>
+<div class="note-text mt-sm">An experiment assigns the treatment at random, so a third column goes with it only by chance.</div>
 
 <!--
-**Say:** cause: a change in one thing that brings a change in another. Species goes with the island, body mass, bill length and bill depth; the birds are adults at study nests, in the egg stage. Nobody assigned a bird to an island or a bill to a bird: the table is an observation.
+**Say:** cause: a change in one thing that brings a change in another. The treatment is what an experiment changes on purpose. Species goes with the island, body mass, bill length and bill depth; the birds are adults at study nests, in the egg stage. Nobody assigned a bird to an island or a bill to a bird: the table is an observation.
+**If asked:** the direction must be settled too: r is the same with the two columns swapped, so it cannot tell "A causes B" from "B causes A".
 **If the admissions or the vaccine table were shown:** the department, and age, are the confounders there.
 (~2.5 min)
 -->
@@ -1464,6 +1482,10 @@ Four bills drawn from the 342, whose mean is 43.92 mm and Σ ÷ 342 is 29.72 mm
 
 </div>
 
+<!--
+**If asked:** why one quarter: x̄ − 43.92 is the four deviations added and divided by 4. In its square the cross terms average 0 (independent draws); four squares of 29.72 mm² on average, divided by 16, leave 7.43 mm²; times 4 that is 29.72, one of the four parts of the left side. Counted: 29.74.
+-->
+
 ---
 hideInToc: true
 ---
@@ -1478,6 +1500,10 @@ hideInToc: true
 " />
 
 <div class="note-text mt-md">The first four measured birds have lengths 39.1, 39.5, 40.3, 36.7 mm and depths 18.7, 17.4, 18.0, 19.3 mm, with means 38.9 and 18.35 mm. These four give −0.80; all 151 Adelie give +0.39.</div>
+
+<!--
+**If asked:** the sum divided by N − 1, −3.08 ÷ 3 = −1.03 mm², is the covariance. Divided by both s, 1.549 × 0.827 = 1.281 mm², it loses its unit: −0.80.
+-->
 
 ---
 hideInToc: true
@@ -1498,6 +1524,11 @@ Counted: 265 ÷ 663 = 0.40.
 </div>
 
 <div class="note-text mt-md">The same purity, from the three shares of the rapid test in place of its counts.</div>
+
+<!--
+**If asked:** from the product rule, written both ways: P(A | B) × P(B) = P(A and B) = P(B | A) × P(A); divide by P(B).
+**If asked:** P(positive) adds the two rows: 0.53 × 0.005 + 0.004 × 0.995 = 0.00265 + 0.00398 = 0.00663.
+-->
 
 ---
 hideInToc: true
