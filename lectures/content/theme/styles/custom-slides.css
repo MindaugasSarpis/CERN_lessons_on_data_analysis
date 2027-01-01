@@ -743,7 +743,7 @@
 .rendered-md ol { list-style: decimal; }
 .rendered-md li { margin: 0.1em 0; }
 .rendered-md a {
-  color: #7dd3fc;
+  color: var(--accent);
   text-decoration: underline;
 }
 .rendered-md table {
