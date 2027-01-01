@@ -183,6 +183,8 @@ def _hist_1c_mean():
     ax.text(MEAN + 0.5, 2330, f"mean {n(MEAN, 1)} °C", color=MARK, fontsize=ex.TEXT_PT, ha="left", va="top")
     _t_axis(ax)
     ax.set(ylabel=PER_1, ylim=(0, 2400))
+    for label in ax.get_yticklabels():   # kept in the layout, not seen: they would give the tallest bar away
+        label.set_alpha(0)
     style.save(fig, "viz_p07_hist_1c_mean")
 
 
@@ -216,12 +218,12 @@ def _hist_seasons():
     style.save(fig, "viz_p07_hist_seasons")
 
 
-def _cycle():
+def _cycle(model_shown=True):
     """Why the dip lies at the mean (slide 63, after its click). Left: the
     cosine of one year through the values, with the days it spends in the
     degree at its middle and in the degree at its top. Right: the counts of
     slide 4 and, as a step line, what the cosine with the scatter of the days
-    about it predicts."""
+    about it predicts (without it: the click before)."""
     start = dt.date.fromisoformat(SERIES["start"])
     days = [(start + dt.timedelta(k), t / 10) for k, t in enumerate(SERIES["tenths"]) if t is not None]
     v = np.array([t for _, t in days])
@@ -251,13 +253,15 @@ def _cycle():
     left.set(xlim=(0, 365), ylim=(-6, 29), xlabel="day of the year", ylabel=T_LABEL)
     left.set_xticks([0, 100, 200, 300])
     _hist(right, EDGES, RECORD)
-    right.stairs(model, EDGES, color=PICK, lw=1.8, baseline=None, zorder=5)
     right.text(-27, 2230, f"{n(N)} days", color=FG, fontsize=ex.TEXT_PT, ha="left", va="top")
-    right.text(-27, 2040, "cosine with the\ndays’ scatter", color=PICK, fontsize=ex.TEXT_PT, ha="left", va="top",
-               linespacing=1.15)
+    assert (round(model[bin_of(-3)]), RECORD[bin_of(-3)]) == (1149, 866)   # too many days below zero
+    if model_shown:
+        right.stairs(model, EDGES, color=PICK, lw=1.8, baseline=None, zorder=5)
+        right.text(-27, 2040, "cosine with the\ndays’ scatter", color=PICK, fontsize=ex.TEXT_PT, ha="left", va="top",
+                   linespacing=1.15)
     _t_axis(right)
     right.set(ylabel=PER_1, ylim=(0, 2400))
-    style.save(fig, "viz_p07_cycle")
+    style.save(fig, "viz_p07_cycle" if model_shown else "viz_p07_cycle_open")
 
 
 # ---- slide 5 -------------------------------------------------------------------------
@@ -951,6 +955,7 @@ FIGURES = {
     "viz_p07_hist_1c_mean": _hist_1c_mean,
     "viz_p07_hist_seasons": _hist_seasons,
     "viz_p07_cycle": _cycle,
+    "viz_p07_cycle_open": lambda: _cycle(model_shown=False),
     "viz_p07_hist_1c_side": lambda: _hist_1c(side=True),
     "viz_p07_series": _series,
     "viz_p07_bin": _bin,

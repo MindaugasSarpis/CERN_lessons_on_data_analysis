@@ -660,8 +660,7 @@ and falls along the scale. In the demo the room sees two weeks as
 patches, without the colour bar, and says which is the warmer. A is the
 week of 2 April 1966, 10.7 °C; B is the week of 29 October 1966, 0.8 °C.
 The rainbow draws both almost equally light (CIE lightness 92 and 90 of
-100): the answer needs the order of its hues, known by heart or worked
-out from the months. Viridis gives 59
+100): only who knows the order of its hues can answer. Viridis gives 59
 and 45, the greys 59 and 41, and the lighter week is the warmer. With the
 colour bar beside it a value can be read from either palette; the rainbow
 lacks an order that is seen without the bar. About 8% of men and 0.4% of women of European
@@ -766,9 +765,13 @@ in winter (2015: 239 of 365 days measured, 41 of the 90 days of January,
 February and December), so the ice days of incomplete years cannot be
 compared with complete ones: 2003–2025: 58, 56, 65, 64, 46, 28, 53, 44,
 27, 36, 39, 30, 8, 12, 17, 50, 21, 9, 38, 21, 9, 13, 17 (2025 to 24
-August). From 30 August to 4 October 2022 no value was recorded (36
-days); a line joined across the gap shows about 22 °C on 15 September,
-which nobody measured.
+August). The file has the mean temperature of every day of 2015: January,
+February and December average 0.0 °C, against −3.7 °C in 2009, so 2015
+was milder. But 24 days of 2015 have a mean below zero and no maximum, so
+its ice days number between 8 and 32. From 30 August to 4 October 2022 no
+maximum was recorded (36 days); a line joined across the gap shows about
+22 °C on 15 September. The mean of that day is in the file, 12.6 °C; in
+September the maximum is usually 4 to 7 °C above the mean.
 
 The answer (slide 63): the mean, 10.4 °C, leaves out that there are two
 kinds of day, winter near 1–2 °C and summer near 20–21 °C, and about half
@@ -794,8 +797,8 @@ hold the air there.
 
 ??? info "For the lecturer"
 
-    **Slide 56, with the room:** step 1, ask "How many times more warm
-    days had 2006 than 2008? Hands up for about the same, for twice, for
+    **Slide 56, with the room:** step 1, ask "How many times as many warm
+    days had 2006 as 2008? Hands up for about the same, for twice, for
     four times or more." Count the hands aloud before step 2; ask one
     person who said "four times" what they looked at; then the numbers
     (97 and 90); then drag the axis from 88 to 0. `AxisStartBars` with
@@ -851,8 +854,8 @@ hold the air there.
       reads its three numbers; a tap on a continent's name dims the
       others.
     - Slide 42: "rainbow", "viridis", "diverging", "greys" for the two
-      patches; "show the value" brings the colour bar, the dates and the
-      values. "coldest", "warmest" or a tap on the grid leaves the
+      patches; "show the value" brings the grid, the colour bar, the
+      dates and the values. "coldest", "warmest" or a tap on the grid leaves the
       patches and reads a week; "reset" brings them back.
     - Slide 44: "surface", "map", "turn"; a drag turns it.
     - For the Curious: slide 67, the month and "play"; slide 68, the

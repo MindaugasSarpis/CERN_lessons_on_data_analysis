@@ -172,6 +172,7 @@
  "viz_p07_comb": [6.47, 4.83],
  "viz_p07_cvd": [9.73, 4.13],
  "viz_p07_cycle": [9.73, 4.13],
+ "viz_p07_cycle_open": [9.73, 4.13],
  "viz_p07_density": [9.73, 4.43],
  "viz_p07_density_smooth": [9.73, 4.43],
  "viz_p07_even_tenths": [9.73, 4.13],

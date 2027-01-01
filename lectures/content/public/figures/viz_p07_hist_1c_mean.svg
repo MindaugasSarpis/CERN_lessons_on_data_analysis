@@ -1020,7 +1020,7 @@ L -5 0
      </g>
      <g id="text_8">
       <!-- 0 -->
-      <g style="fill: #f2f5f9" transform="translate(40.2 270.18452) scale(0.11 -0.11)">
+      <g style="fill: #f2f5f9; opacity: 0" transform="translate(40.2 270.18452) scale(0.11 -0.11)">
        <use xlink:href="#STIXGeneral-Regular-13"/>
       </g>
      </g>
@@ -1038,7 +1038,7 @@ L -5 0
      </g>
      <g id="text_9">
       <!-- 500 -->
-      <g style="fill: #f2f5f9" transform="translate(29.2 216.255453) scale(0.11 -0.11)">
+      <g style="fill: #f2f5f9; opacity: 0" transform="translate(29.2 216.255453) scale(0.11 -0.11)">
        <defs>
         <path id="STIXGeneral-Regular-18" d="M 2803 4358 
 L 2573 3814 
@@ -1089,7 +1089,7 @@ z
      </g>
      <g id="text_10">
       <!-- 1000 -->
-      <g style="fill: #f2f5f9" transform="translate(23.7 162.326387) scale(0.11 -0.11)">
+      <g style="fill: #f2f5f9; opacity: 0" transform="translate(23.7 162.326387) scale(0.11 -0.11)">
        <use xlink:href="#STIXGeneral-Regular-14"/>
        <use xlink:href="#STIXGeneral-Regular-13" transform="translate(50 0)"/>
        <use xlink:href="#STIXGeneral-Regular-13" transform="translate(100 0)"/>
@@ -1110,7 +1110,7 @@ z
      </g>
      <g id="text_11">
       <!-- 1500 -->
-      <g style="fill: #f2f5f9" transform="translate(23.7 108.39732) scale(0.11 -0.11)">
+      <g style="fill: #f2f5f9; opacity: 0" transform="translate(23.7 108.39732) scale(0.11 -0.11)">
        <use xlink:href="#STIXGeneral-Regular-14"/>
        <use xlink:href="#STIXGeneral-Regular-18" transform="translate(50 0)"/>
        <use xlink:href="#STIXGeneral-Regular-13" transform="translate(100 0)"/>
@@ -1131,7 +1131,7 @@ z
      </g>
      <g id="text_12">
       <!-- 2000 -->
-      <g style="fill: #f2f5f9" transform="translate(23.7 54.468253) scale(0.11 -0.11)">
+      <g style="fill: #f2f5f9; opacity: 0" transform="translate(23.7 54.468253) scale(0.11 -0.11)">
        <use xlink:href="#STIXGeneral-Regular-15"/>
        <use xlink:href="#STIXGeneral-Regular-13" transform="translate(50 0)"/>
        <use xlink:href="#STIXGeneral-Regular-13" transform="translate(100 0)"/>

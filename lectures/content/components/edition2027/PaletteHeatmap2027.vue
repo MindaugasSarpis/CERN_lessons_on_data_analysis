@@ -63,10 +63,10 @@
 
   With `question pair`: that missing order is the question, "which week is
   the warmer?". While no week is picked, two weeks stand as two large patches
-  of their colours, A and B, on a plate over the grid. The colour bar is
-  hidden and no week is outlined: the bar would give the order away, and so
-  would the season of a week. "show the value" brings the bar back, with a
-  mark for each, and the readout gives the two dates and values. A palette
+  of their colours, A and B, on a plate over the empty axes. The grid and
+  the colour bar are hidden: the bar would give the order away, and so would
+  the seasons in the grid. "show the value" brings both back, with a mark for
+  each week on the bar, and the readout gives the two dates and values. A palette
   press keeps the two weeks. Picking a week leaves the vote, "reset" returns
   to it. The two weeks come from the data: 5 °C above (A) and below (B) the
   value of the question's rainbow week, each of the year nearest the middle
@@ -383,10 +383,10 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
               <path class="phm7-hatch" :d="`M${HATCH / 2} 0v${HATCH}`" />
             </pattern>
           </defs>
-          <svg class="phm7-cells" :x="ax.box.l" :y="ax.box.t" :width="ax.box.w" :height="ax.box.h" :viewBox="`0 0 ${nw} ${ny}`" preserveAspectRatio="none">
+          <svg v-if="!(voting && hidden)" class="phm7-cells" :x="ax.box.l" :y="ax.box.t" :width="ax.box.w" :height="ax.box.h" :viewBox="`0 0 ${nw} ${ny}`" preserveAspectRatio="none">
             <path v-for="c in paths" :key="c.i" :d="c.d" :fill="c.fill" />
           </svg>
-          <path v-if="empty" class="phm7-empty" :d="empty" :fill="`url(#${hatchId})`" />
+          <path v-if="empty && !(voting && hidden)" class="phm7-empty" :d="empty" :fill="`url(#${hatchId})`" />
           <svg v-if="!(voting && hidden)" class="phm7-cells" :x="bar.x" :y="ax.box.t" :width="BAR.w" :height="ax.box.h" :viewBox="`0 0 1 ${N}`" preserveAspectRatio="none">
             <path v-for="(c, i) in colours" :key="i" :d="`M0 ${N - 1 - i}h1v1h-1z`" :fill="c" />
           </svg>
@@ -397,7 +397,7 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
             <text v-for="t in bar.ticks" :key="t.text" class="ixf-tl" :x="bar.x + BAR.w + 6" :y="t.y" dy="0.33em">{{ t.text }}</text>
             <text class="ixf-tl" :x="bar.x + BAR.w / 2" :y="ax.box.t - 8" text-anchor="middle">{{ unit }}</text>
           </template>
-          <template v-if="empty">
+          <template v-if="empty && !(voting && hidden)">
             <rect class="phm7-key" :x="bar.x" :y="ax.box.b + 11" :width="BAR.w" height="10" :fill="`url(#${hatchId})`" />
             <text class="ixf-tl" :x="bar.x + BAR.w + 6" :y="ax.box.b + 16" dy="0.33em">empty</text>
           </template>
