@@ -21,8 +21,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 **If late, skip in this order:** 17 (data-centre film), 53 (Quick Check).
 **Ask:** one minute with your neighbour: name a number you rely on and have never checked. Why do you rely on it? Take two answers.
 **Ask:** how do thousands of people in many countries come to rely on one measurement?
-**Say:** thousands of people at CERN rely on one result because of how the work is done: the tools can be exchanged, programs do the routine steps, others can repeat the analysis, and the files are kept and described. These four practices are the aims of this course, and each part of CERN in the seminar shows one of them.
-**Do:** write four words on the board: tools, programs, others, files. One student puts a mark beside a word each time the seminar shows it; slide 31 reads the marks.
+**Do:** write four words on the board, without explaining them: tools, programs, others, files. One student puts a mark beside a word each time the seminar shows it at work. Slide 31 reads the marks and gives the answer.
 **Say:** after the seminar come the course and one file of a weather station.
 (~2 min)
 -->
@@ -76,14 +75,18 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b v-click="1">0.84 fm</b><span>the radius of a proton<span v-click="1">, 60 000 times smaller than an atom</span></span></div>
+<div class="big"><b v-click="1">0.84 fm</b><span>the radius of a proton<span v-click="1">, 60 000 times smaller than an atom</span><span v-click="2">; 0.88 fm before 2010</span></span></div>
 
 <!--
 **Ask:** an atom is enlarged to the length of a football pitch. How large is the proton in it? Take three guesses. 2 mm across.
 **Do:** click: 0.84 fm.
-**Say:** a femtometre is 10⁻¹⁵ m. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured. The instrument for this length is an accelerator and a detector, and the laboratory that builds them is CERN.
+**Say:** a femtometre is 10⁻¹⁵ m. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured.
+**Do:** click: 0.88 fm before 2010.
+**Ask:** for years the measurements said 0.88. In 2010 another method gave 0.84, 4% less. Which would you rely on, and what would you ask for before you decide? Leave it open; slide 13 comes back to it.
+**Say:** to study what is this small, people build accelerators and detectors. The laboratory with the largest accelerator is CERN.
 **If asked:** an atom's radius is about 0.05 nm: 0.05 nm ÷ 0.84 fm ≈ 60 000. A pitch is 105 m long: 105 m ÷ 60 000 ≈ 1.8 mm.
-(~2 min)
+**If asked:** neither number is CERN's. Before 2010: 0.8768 ± 0.0069 fm from the light of hydrogen, and about the same from electrons scattered on protons. 2010: 0.8418 ± 0.0007 fm from muonic hydrogen, at the Paul Scherrer Institute (R. Pohl et al., Nature 466 (2010) 213). The value recommended today is 0.84075 ± 0.00064 fm (CODATA 2022).
+(~2.5 min)
 -->
 
 ---
@@ -301,8 +304,9 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <!--
 **Say:** another of the four, ATLAS: 46 m long, 25 m high. CMS, on the other side of the ring, is built to another design and studies the same kind of collisions.
 **Do:** let the film run to its end, 49 s; the two numbers come in its last seconds.
-**Say:** in July 2012 each of them gave the mass of a new particle, the Higgs boson: 126.0 GeV from ATLAS, 125.3 GeV from CMS. A GeV is a billion of the eV of slide 6. Two detectors, two teams, two sets of programs, and each number could be off by about 0.6 GeV. They are 0.7 apart, no more than two such numbers often differ by chance: the two do not disagree. Everything was exchanged, from the detector to the program, and the answer stayed.
-**If asked:** ATLAS 126.0 ± 0.4 ± 0.4 GeV, CMS 125.3 ± 0.4 ± 0.5 GeV, both in Phys. Lett. B 716 (2012). The two parts of each, combined as √(0.4² + 0.4²) and √(0.4² + 0.5²), give 0.57 and 0.64; for the difference √(0.57² + 0.64²) ≈ 0.85, more than the 0.7 between them. Slide 91 draws them side by side. The film is of ATLAS: home.cern, the ATLAS experiment's page.
+**Say:** in July 2012 each of them gave the mass of a new particle, the Higgs boson: 126.0 GeV from ATLAS, 125.3 GeV from CMS. A GeV is a billion of the eV of slide 6. Two detectors, two teams, two sets of programs, and each number could be off by about 0.6 GeV. How far apart may two such numbers lie by chance? About 0.85 GeV, both uncertainties taken together. They are 0.7 apart, less than that: the two do not disagree. Everything was exchanged, from the detector to the program, and the answer stayed.
+**Say:** the two radii of slide 4, 0.88 and 0.84 fm, lay 0.035 apart, five times what chance explains: 0.007. They did disagree, so the proton was measured again, by several methods. Those measurements gave about 0.84.
+**If asked:** ATLAS 126.0 ± 0.4 ± 0.4 GeV, CMS 125.3 ± 0.4 ± 0.5 GeV, both in Phys. Lett. B 716 (2012). The two parts of each, combined as √(0.4² + 0.4²) and √(0.4² + 0.5²), give 0.57 and 0.64; for the difference √(0.57² + 0.64²) ≈ 0.85, and 0.7 ÷ 0.85 ≈ 0.8. For the proton: 0.8768 − 0.8418 = 0.035, √(0.0069² + 0.0007²) ≈ 0.007, and 0.035 ÷ 0.007 = 5. Slide 91 draws them side by side. The film is of ATLAS: home.cern, the ATLAS experiment's page.
 (~2.5 min)
 -->
 
@@ -526,11 +530,10 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <img class="bleed" src="/figures/viz_p01_two_peaks.svg" alt="LHCb's published counts of 2019 against mass, with two peaks, at 4440 and 4457 MeV">
 
-<div v-click class="big low on-chart"><b>2 peaks</b><span>where LHCb reported one in 2015</span></div>
+<div class="big low on-chart"><b>2 peaks</b><span>where LHCb reported one in 2015</span></div>
 
 <!--
-**Ask:** how many narrow peaks are in this picture? In 2015 LHCb reported one here.
-**Do:** click: 2 peaks.
+**Ask:** in 2015 LHCb reported one peak here. Why could nobody see two then? Too few decays: with nine times fewer, the dip between the two is lost in the random up-and-down.
 **Say:** LHCb repeated its own analysis in 2019, with nine times more decays, those of 2015 among them. Where it had reported one narrow peak in 2015 there are two, and the one at 4312 MeV is new. The first data had been kept, so they could be analysed again together with the new ones. A result is relied on when it is repeated, also by those who found it.
 **If asked:** 4450 MeV in 2015; 4440 and 4457 MeV in 2019, two peaks preferred over one by 5.4 σ. LHCb, Phys. Rev. Lett. 115 (2015) 072001 and 122 (2019) 222001. The picture is drawn from the counts of slide 22, HEPData ins1728691, table 2.
 (~2 min)
@@ -794,7 +797,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 One file of a weather station: its rows, its mean, its bytes.
 
 <!--
-**Say:** the second half starts from one file that fits on any laptop: first its rows and one number made from them, then the switches it is made of.
+**Say:** the rest of the lecture starts from one file that fits on any laptop: first its rows and one number made from them, then the switches it is made of.
 (~0.5 min)
 -->
 
@@ -870,7 +873,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <div class="note-text foot">Mean: the values added, divided by how many there are.</div>
 
 <!--
-**Ask:** what must be known so that two people get the same number from one file? Write two answers on the board. The Recap closes it: the unit, the mark for "not measured", the file and its date.
+**Ask:** what must be known so that two people get the same number from one file? Write the answers on the board under three words: which file, what is missing, which rule. Slides 42, 54 and 57 come back to them and slide 58 closes them.
 **Say:** five days of July 2025 have an empty `TMAX` field: an empty field is this file's mark for "not measured".
 **Say:** CERN's data centre keeps every file with its size in bytes and a checksum, a number computed from its bytes that shows whether a copy is the same file. Of a data file we ask one more thing: what is missing from it. This one: 6 119 696 bytes, as text; 5 days of July 2025 missing; no checksum given.
 **Say:** what follows takes the missing days first and makes the mean without them; then come the bytes a file is made of.
@@ -902,6 +905,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** between two commas there is nothing: that is the mark. Every file has one; it is the first thing to look for.
+**Do:** on the board, under "what is missing": 5 days of July 2025.
 (~1.5 min)
 -->
 
@@ -921,7 +925,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <div class="note-text mt-md">26 values, in tenths of °C. 6428 over 26 is 6428 ÷ 26. ≈ is read “is about”.</div>
 
 <!--
-**Ask:** after the sum: divide by 31 or by 26? 26, the days that have a value.
+**Ask:** why by 26 and not by 31? Dividing by 31 would count the five blank days as 0.
 **Say:** three steps: add the 26 values, divide by how many there are, divide by 10 for °C. Two of them are choices the file does not make for us: the 26 and the 10.
 **If asked:** four days of the same month, added by hand, are on slide 71. 6428 ÷ 26 = 247.23….
 (~2 min)
@@ -940,7 +944,9 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <TwoAnswers src="p01_july2025" class="fig-fill mt-sm" />
 
 <!--
-**Do:** opening state 24.7 °C; the room says each number before the press. "then by 10": press "no": 247.2. Press "yes". Press "all 31 days": the five blank days stand at 0 and the line drops to 20.7 °C. Press "no": 207.4. Reset: 24.7 °C.
+**Do:** opening state 24.7 °C.
+**Ask:** divided by all 31 days: higher or lower, and by how much?
+**Do:** press "all 31 days": the five blank days stand at 0 and the line drops to 20.7 °C. "then by 10": press "no": 207.4. Press "26 days measured": 247.2. Reset: 24.7 °C.
 **Say:** four numbers from one file, and nothing in the file says which is right.
 (~3 min)
 -->
@@ -1010,7 +1016,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 # Each Added Bit Doubles the Number of **Patterns**
 
-<div class="note-text">One more bit: every old pattern, with the new bit off and again with it on.</div>
+<div class="note-text">One more bit: every old pattern, with the new bit off and again with it on. 5 bits: 2 × 2 × 2 × 2 × 2 = 32.</div>
 
 <Doublings src="p01_bits" :start="3" class="fig-fill mt-sm" />
 
@@ -1023,6 +1029,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** drag to 15: 32 768, too few.
 **Do:** drag to 16: 65 536, enough. Reset: 3 bits.
 **If asked:** 32 − 31 = 1 pattern unused; 65 536 − 51 041 = 14 495 unused.
+**Say:** k bits give 2ᵏ patterns, 2 multiplied by itself k times: 2⁵ = 32, 2¹⁶ = 65 536.
 **Say:** to give each thing its own pattern, keep doubling until the count is reached.
 **Do:** one person thinks of a day of July. The room finds it with yes-or-no questions that halve the days left, the first one "after the 16th?": 31, 16, 8, 4, 2, 1.
 **Say:** five answers at most, and 5 bits: the information that picks one day out of 31.
@@ -1097,7 +1104,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** eight volunteers stand in a row, cards 128 to 1 from the room's left. Call the numbers 0 to 5, one every few seconds.
 **Do:** ask for 26 and let the row work it out: `00011010`, as on slide 50.
 **Do:** the row shows 65, as in the table; write `01000001 = 65` on the board and leave it there.
-**Ask:** the largest number this row can show? 255, every arm up.
+**Ask:** the row shows 26. Every arm changes, up to down and down to up: which number now? 229, that is 255 − 26.
 **If asked:** with fewer than eight volunteers: four, cards 8 … 1, count 0 to 5, then 9.
 (~4 min)
 -->
@@ -1169,8 +1176,12 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Say:** 123 characters and the line end, 124 bytes; the `TMAX` field `"  204"` is `22 20 20 32 30 34 22`.
 **Say:** a checksum is one number computed from all the bytes of a file. Here the bytes are added, the line end too: 5847. That needs two bytes: 5847 = 22 × 256 + 215, hex `16 D7`. The last byte is kept: `D7`, which is 13 × 16 + 7 = 215.
-**Do:** press "204 → 205": checksum 216. Reset.
-**Say:** a file is bytes, plus a rule kept somewhere else.
+**Ask:** one digit of the file is damaged, 204 becomes 205: does the checksum notice?
+**Do:** press "204 → 205": checksum 216, it does. Reset.
+**Ask:** and if two digits change places, 240 for 204?
+**Do:** type 240: the sum is 5847 again, checksum 215. It does not notice. Reset.
+**Say:** a sum does not depend on the order. The checksums used for real files do, so they notice this too.
+**Say:** a file is bytes, plus a rule kept somewhere else: on the board, "which rule".
 **If asked:** with `205` the sum is 5848, hex `16 D8`. The last cell, `0A`, is the line end: a byte of the file like any other, so it is in the sum.
 (~3 min)
 -->
@@ -1209,7 +1220,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <!--
 **Do:** opening state: 625 numbers, no key.
 **Ask:** what is in the picture? Nobody can tell from the numbers alone.
-**Do:** press "1965 key": six crayons; the bright edge of Mars and dark space.
+**Do:** press "1965 key", six crayons after the key of 1965; the bright edge of Mars and dark space.
 **Do:** press "wrong key": the crayons reversed, a negative.
 **Do:** drag the band width to 1: only 63 to 58 coloured.
 **Do:** press "50 × 50": 2500 numbers of the same picture, the same key, a finer picture. Reset.
@@ -1233,13 +1244,12 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <div class="note-text foot">From one row of 124 bytes: 51 041 × 124 ≈ 6.3 million.</div>
 
 <!--
-**Ask:** the line of slide 54 has 124 bytes, and the file has 51 041 rows. Is the whole file larger or smaller than 6.3 million bytes, and why?
-**Do:** click: 6 119 696.
-**Say:** smaller, by 3%: a row has 120 bytes on average, because many rows have more empty fields than that one.
+**Ask:** the line of slide 54 has 124 bytes, and 51 041 such rows make 6.3 million. The file has 6.1 million: what is different in the other rows? Many have more empty fields than that one, so a row has 120 bytes on average, 3% less.
+**Do:** click: the exact size, 6 119 696.
 **Say:** about 6.1 MB, a megabyte being a million bytes. The file is plain ASCII, no byte above 7F, so each character is one byte: 51 041 rows, the line of column names, and 51 042 line ends, each the byte `0A`.
 **Say:** LHCb read out as many bytes in 1.2 millionths of a second; this file took 145 years of daily weather.
 **If asked:** 6 119 696 ÷ 5 TB a second ≈ 1.2 µs.
-**Say:** that answers the first of the three questions, the size. Whether a copy is the same file needs a checksum; what is missing was read by the file's rule, on slide 42.
+**Say:** that is the first of the three words on the board, which file: its name, its date and its size. Whether a copy is the same file needs a checksum; what is missing was read by the file's rule, on slide 42.
 (~2.5 min)
 -->
 
@@ -1293,6 +1303,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Say:** the file has no maximum for the five blank days. If none of them was colder than the coldest measured day of the month, 17.0 °C, or warmer than the warmest, 28.2 °C, the mean of all 31 days lies between 23.5 and 25.3 °C.
 **Do:** back to the board's answers of slide 41: each belongs in the third card. Click: what is still missing from them?
 **Say:** a result is a number with these two beside it: with the third card another person gets 24.7 again; with the second they know how far to trust it.
+**Say:** the range covers the blank days only. How well the thermometer measured is not in the file.
 **If asked:** it is an "if": a blank day may have been colder than 17.0 °C. Slides 89 and 90 work out the two ends.
 (~2.5 min)
 -->

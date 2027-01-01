@@ -118,8 +118,8 @@ number from the file pushed through, and a check.
 ### The opening (slides 1–4)
 
 The cover is an aerial picture of the Faculty of Physics of Vilnius
-University (Google Earth). Thousands of people at CERN rely on one result
-because of how the work is done: the tools can be exchanged, programs do
+University (Google Earth). The lecture asks how people come to rely on one
+measurement. Thousands of people at CERN rely on one result because of how the work is done: the tools can be exchanged, programs do
 the routine steps, others can repeat the analysis, and the files are kept
 and described. These four practices are the aims of this course, and each
 part of CERN in the seminar shows one of them. After the seminar come the
@@ -139,8 +139,16 @@ proton, 0.84 fm, a femtometre being 10⁻¹⁵ m: about 60 000 times smaller t
 an atom, whose radius is about 0.05 nm. In an atom enlarged to the length of a
 football pitch (105 m) the proton is 105 m ÷ 60 000 ≈ 1.8 mm across. No microscope reaches this
 length, so nobody can check the number by eye: people rely on it because of
-how it was measured. The instrument for this length is an accelerator and a
-detector, and the laboratory that builds them is CERN.
+how it was measured. Before 2010 the measurements gave 0.88 fm (0.8768 ±
+0.0069 fm, from the light of hydrogen). In 2010 another method, muonic
+hydrogen at the Paul Scherrer Institute, gave 0.8418 ± 0.0007 fm, 4% less
+(R. Pohl et al., Nature 466 (2010) 213). The two lie 0.035 fm apart, five
+times the 0.007 fm that both uncertainties together explain, so the proton was
+measured again, by several methods; those measurements gave about 0.84 fm, and
+the value recommended today is 0.84075 ± 0.00064 fm (CODATA 2022,
+<https://physics.nist.gov/cgi-bin/cuu/Value?rp>). None of these numbers is
+CERN's. To study what is this small, people build accelerators and detectors;
+the laboratory with the largest accelerator is CERN.
 
 ### CERN and the LHC (slides 5–9)
 
@@ -232,7 +240,7 @@ GeV is a billion eV). Two detectors, two teams, two sets of programs, and
 each number could be off by about 0.6 GeV: 0.57 for ATLAS, √(0.4² + 0.4²),
 and 0.64 for CMS, √(0.4² + 0.5²). For the difference the two combine to
 √(0.57² + 0.64²) ≈ 0.85 GeV, more than the 0.7 GeV between the numbers, so
-the two do not disagree (Phys. Lett. B 716 (2012) 1 and 30; slide 91 draws them side by side, with
+the two do not disagree, unlike the two proton radii of slide 4 (Phys. Lett. B 716 (2012) 1 and 30; slide 91 draws them side by side, with
 their uncertainties). Everything was exchanged, from the detector to the
 program, and the answer stayed.
 
@@ -444,7 +452,7 @@ taking "it ran once" for proof that it runs again.
 
 ### The file and the number (slides 37–44)
 
-The second half starts from one file that fits on any laptop, 6.1 MB: CERN's
+The rest of the lecture starts from one file that fits on any laptop, 6.1 MB: CERN's
 exabyte (slide 18) is 163 billion files of this size, 10¹⁸ ÷ 6 119 696
 (slide 38). The questions asked of one are the same: what was recorded, what
 was left out, by which rule it is read. So are the four practices.
@@ -482,7 +490,8 @@ maximum, the values added and divided by how many there are, is 6428 ÷ 26 ÷ 10
 ≈ 24.7 °C. The five other days of July 2025 have an empty `TMAX` field: an
 empty field is this file's **mark** for "not measured". Slide 41 asks the room
 what must be known so that two people get the same number from one file; two
-answers go on the board, and the Recap (slide 59) closes the question. CERN's
+answers go on the board under three words, which file, what is missing, which
+rule; slides 42, 54 and 57 come back to them and slide 58 closes them. CERN's
 data centre keeps every file with its size in bytes and a checksum, a number
 computed from its bytes that shows whether a copy is the same file. Of a data
 file we ask one more thing: what is missing from it. For this one: 6 119 696
@@ -572,7 +581,10 @@ is not in the file. A checksum is one number computed from all the bytes:
 here the 124 bytes are added, the line end too (it is a byte of the file
 like any other), 5847, which is hex `16 D7` (22 × 256 = 5632, 5847 − 5632
 = 215), and the last byte is kept, `D7` = 13 × 16 + 7 = 215. With `205`
-for `204` the sum is 5848, hex `16 D8`, and the checksum 216. A file is
+for `204` the sum is 5848, hex `16 D8`, and the checksum 216: the damage
+shows. With `240`, two digits exchanged, the sum is 5847 again and the
+checksum 215: a sum does not depend on the order, so this damage does not
+show. The checksums used for real files depend on the order too. A file is
 bytes, plus a rule kept somewhere else.
 
 **Mariner 4** flew past Mars on 14 and 15 July 1965 and took 21 pictures and
@@ -607,8 +619,8 @@ fields than that one. The file is plain ASCII, no byte above `7F`, so each
 character is one byte: 51 041 rows, the line of column names, and 51 042
 line ends, each the byte `0A`. LHCb read out as many bytes in 1.2 millionths
 of a second (6 119 696 ÷ 5 TB a second); this file took 145 years of daily
-weather. That answers the first of the three
-questions of slide 41, the size. Whether a copy is the same file needs a
+weather. That is the first of the three words of
+slide 41, which file: its name, its date and its size. Whether a copy is the same file needs a
 checksum; what is missing was read by the file's rule (slide 42).
 
 **What goes with the number** (slide 58). A result is the number with two
@@ -621,7 +633,9 @@ maximum for the five blank days. If none of them was colder than the coldest
 measured day of the month, 17.0 °C, or warmer than the warmest, 28.2 °C, the
 mean of all 31 days lies between (6428 + 5 × 170) ÷ 31 ÷ 10 ≈ 23.5 °C and
 (6428 + 5 × 282) ÷ 31 ÷ 10 ≈ 25.3 °C; slides 89–90 take the two ends step by
-step. It is an "if": a blank day may have been colder than 17.0 °C.
+step. It is an "if": a blank day may have been colder than 17.0 °C. The
+range covers the blank days only; how well the thermometer measured is not in
+the file.
 
 The Recap (slide 59) lists, part by part, what the room can now do:
 follow a crossing to a result that others can repeat; name the four aims and what is
@@ -1197,7 +1211,7 @@ named above; the music, Scott Buckley, "Age of Wonder"
     until slides 58 and 59.
 
     **Numbers that wait for a click**, after the room has guessed or worked
-    them out: slides 4, 9, 14, 16, 24, 57 and 58.
+    them out: slides 4, 9, 14, 16, 57 and 58.
 
     **The demos** (slides 6, 12, 15, 44, 48, 54, 56; among For the Curious
     62, 66, 74, 85, 90): each note's **Do:** line gives the presses and the
