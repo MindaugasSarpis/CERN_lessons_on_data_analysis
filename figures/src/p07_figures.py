@@ -25,7 +25,7 @@ counts, the bars that do not reach the expected count, the extremes) in
 coral C2; the bins of 2 °C in mint C3; the names of the parts in violet C4;
 the two years of the legend pair in blue C5 and ochre C6.
 
-The slide of each figure (deck 06_Data_Visualisation.md): hist_1c 4,
+The slide of each figure (deck 06_Data_Visualisation.md): hist_1c and hist_1c_mean 4,
 hist_1c_side 63, series 5, bin 7, one_bar 10, comb 13, bin2 15, density 17, sample
 19, expected 20, spread_counts and spread 22, repeats 23, widths 25, pull
 26, anatomy_stage1-7 27, labels_* 28, legend_* 29, size_* 30, log 31, lhcb
@@ -173,6 +173,17 @@ def _hist_1c(side=False):
     _record(ax)
     assert n(MEAN, 1) == "10.4"
     style.save(fig, "viz_p07_hist_1c_side" if side else "viz_p07_hist_1c")
+
+
+def _hist_1c_mean():
+    """The axes of viz_p07_hist_1c with the mean alone: slide 4 before its
+    click, while the room sketches the bars it expects."""
+    fig, ax = plt.subplots(figsize=(9.4, 3.3))
+    ax.plot([MEAN, MEAN], [0, 2330], color=MARK, lw=1.2, zorder=4)
+    ax.text(MEAN + 0.5, 2330, f"mean {n(MEAN, 1)} °C", color=MARK, fontsize=ex.TEXT_PT, ha="left", va="top")
+    _t_axis(ax)
+    ax.set(ylabel=PER_1, ylim=(0, 2400))
+    style.save(fig, "viz_p07_hist_1c_mean")
 
 
 # ---- slide 5 -------------------------------------------------------------------------
@@ -854,6 +865,7 @@ def _machine():
 
 FIGURES = {
     "viz_p07_hist_1c": _hist_1c,
+    "viz_p07_hist_1c_mean": _hist_1c_mean,
     "viz_p07_hist_1c_side": lambda: _hist_1c(side=True),
     "viz_p07_series": _series,
     "viz_p07_bin": _bin,

@@ -7,7 +7,7 @@ aims: [tool-agnosticism, data-and-files, reproducibility]
 <!--
 **Say:** this lecture draws one column of one file, the daily maximum temperature, and checks each figure against the numbers.
 **Before the lecture:** press ▶ once on slide 9, so that the browser's Python is loaded; if there is time, run the student's prompt of slide 34 on the room's own chat tool.
-**If late, skip in this order:** slide 44 (Maunga Whau), 30 (label size), 61 (the line through the gap), 25 (three bin widths): 120 min without them.
+**If late, skip in this order:** slide 44 (Maunga Whau), 30 (label size), 61 (the line through the gap): 125 min without them.
 (~1 min)
 -->
 
@@ -44,18 +44,23 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
+clicks: 1
 ---
 
 # 42 439 Daily Maxima in Bins of 1 **°C**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c_mean.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c.svg">
 
-<div class="note-text mt-sm">The mean is 10.4 °C. The bin 1–2 °C holds 2016 days, 10–11 °C 997, 20–21 °C 1490.</div>
+<div v-click="1" class="note-text mt-sm">The bin of the mean, 10–11 °C, holds 997 days, 1–2 °C 2016 and 20–21 °C 1490.</div>
 
 <!--
-**Ask:** what does the mean, 10.4 °C, leave out that this figure shows? Left open; the closing slide answers it: two kinds of day.
-**Say:** a bar per degree, as tall as its days. The mean: the 42 439 values added up ÷ 42 439, 10.4 °C; it lies in the dip. 94% of the 2016 days at 1–2 °C are from November to March, 92% of the 1490 at 20–21 °C from May to September.
-(~2 min)
+**Say:** the mean: the 42 439 values added up ÷ 42 439, 10.4 °C. The axes are ready for the days, a bar per degree, as tall as its days.
+**Ask:** sketch the bars on paper, half a minute. Where is the tallest, and how many of the 42 439 days lie in the degree that holds the mean? Hands up for the tallest bar near 10 °C; take two or three guesses of the number.
+**Do:** click: the bars. 997 days, 1 in 43, lie at 10–11 °C, half as many as at 1–2 °C.
+**Ask:** why are there so few days at the mean, and what does the mean leave out? Left open; the closing slide answers it: two kinds of day.
+**If asked:** 94% of the 2016 days at 1–2 °C are from November to March, 92% of the 1490 at 20–21 °C from May to September.
+(~3 min)
 -->
 
 ---
@@ -271,10 +276,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_bin2.svg">
 
-<div class="note-text mt-sm">The tallest bar holds 2016 days in bins of 1 °C and 3873 in bins of 2 °C.</div>
+<div v-click class="note-text mt-sm">The bin 0–2 °C holds 1857 + 2016 = 3873 days, two bars of the left panel.</div>
 
 <!--
-**Ask:** did the cold peak get taller? No: each bar now holds two old bars, 1857 + 2016.
+**Ask:** before the click: the right peak is almost twice as tall. Did the record gain cold days? No: each bar now holds two old bars, 1857 + 2016.
 **Say:** the heights of two histograms with different bins cannot be compared.
 (~1.5 min)
 -->
@@ -415,7 +420,7 @@ class: fill
 **Say:** the bin with 18 times as many days has a scatter only 4.25 times as wide. 4.25 is √18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
 **Ask:** would "10% of the count" or "8.4 days for every bin" do as well? No.
 **If asked:** of the 200 draws, within 10% of the expected count: 39, 94, 106, 115 (from 31–32 to 1–2 °C); within 8.4 days: 200, 170, 157, 136; within the root: 142, 136, 142, 136.
-**If asked:** the root is seen here, not derived. It is a little wide: for 1500 of 42 439 days the exact scatter is √(71.3 × (1 − 0.0475) × (1 − 1500 ÷ 42 439)) = 8.1, not 8.4. The difference is small while a bin holds a small share.
+**If asked:** why the root? One drawn day falls in the bin (1) with share p = 0.0475, or not (0). Its squared distance from p is on average p(1 − p)² + (1 − p)p² = p(1 − p) = 0.0452. Over 1500 separate days the squares add, because the products of two different days average to zero: 1500 × 0.0452 = 67.9, and √67.9 = 8.2. For a small share 1 − p is near 1, and the root of the expected count, 8.4, is left. No day is drawn twice, which takes it to 8.1.
 (~2.5 min)
 -->
 
@@ -434,10 +439,11 @@ class: fill
   \text{bar} = \text{the square root of the count}
 " />
 
-<div class="note-text mt-sm">133 of the 200 bars reach 71.3, about two in three.</div>
+<div v-click="3" class="note-text mt-sm">133 of the 200 bars reach 71.3, about two in three.</div>
 
 <!--
-**Say:** a measurement has one draw and no expected count to take the root of. The root of the count itself stands in for it: 8.3 for 8.4. The bar runs from count − bar to count + bar. It says how far away the expected count may well be: about two bars in three reach it, one in three does not.
+**Say:** a measurement has one draw and no expected count to take the root of. The root of the count itself stands in for it: 8.3 for 8.4. The bar runs from count − bar to count + bar. It says how far away the expected count may well be.
+**Ask:** before the last click: 6 of these 10 bars reach 71.3; how many of all 200? 133, about two in three; one in three does not.
 **Do:** optional: back to the demo, "bars" on: draws 1 to 6, 5 of 6 bars reach 71.3; "200 draws": 133 of 200.
 **If asked:** in the four bins: 132 to 149 of 200. Draw 7 just misses: 63 + 7.9 = 70.9, under 71.3. Over the 39 bins with an expected count of 10 or more, 60% to 79% of the bars reach it, 70% on average.
 **If asked:** the root needs separate draws. Days in a row are alike: over the 86 complete years, the days of 20 °C or more are 84 on average and scatter by 16, where the root gives 9.
@@ -478,13 +484,16 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_widths.svg">
 
-<div class="note-text mt-sm">The bar is a fifth of the count at 0.2 °C and a twentieth at 10 °C.</div>
+<div v-click class="note-text mt-sm">Peak − dip at 1 °C: 69 − 29 = 40, its bar √(69 + 29) = 9.9. At 0.2 °C: 16 ± 5.7. At 10 °C: no dip.</div>
 
 <!--
-**Skip if late.**
-**Say:** the bin width again, now with bars. At 0.2 °C the bar is a fifth of the count;  neighbouring bins jump by about a bar; at 1 °C the peak, 69 ± 8.3, stands clear of the dip, 29 ± 5.4; at 10 °C the bars are short, 480 ± 21.9, and the dip is gone.
+**Ask:** the mean lies in a dip. From 1500 days alone, could the dip be chance?
+**Say:** the bin width again, now with bars: 24 ± 4.9 at 0.2 °C, a fifth of the count, and neighbouring bins jump by about a bar; 480 ± 21.9 at 10 °C, a twentieth, and the dip is gone.
+**Do:** click. The two counts scatter separately, so their bars add in squares: 8.3² + 5.4² = 69 + 29 = 98, and √98 = 9.9. The dip at 1 °C is 40 ÷ 9.9 = 4.0 bars deep, at 0.2 °C 16 ÷ 5.7 = 2.8.
+**Say:** the 200 draws agree: the count at 1–2 °C minus the count at 11–12 °C runs from 13 to 64, above zero in every draw, and the middle 136 differences span ± 10.5. The dip is in the record, not in the draw.
+**If asked:** the fullest bin was picked after looking, which makes the peak a little too high: over the 200 draws the difference is 37 on average, not 40. In bins of 2 °C it is 68 ± 14.0, 4.9 bars; in bins of 5 °C 110 ± 21.6, 5.1.
 **Do:** optional: back to the bin-width demo, "a sample of 1500": the bars appear; at 0.5 °C the peak is 38 ± 6.2, at 10 °C 480, 441, 334.
-(~1.5 min)
+(~2.5 min)
 -->
 
 ---
@@ -621,17 +630,19 @@ class: demo
 
 <div class="note-text">Each mark is ten times the one below: 1, 10, 100, 1000 days.</div>
 
-<LogAxes src="p07_log" x="middle" y="days" labels="names" x-label="daily maximum (°C)" y-label="days" log-axes="y" mode="line" ruler bins="1–2 °C,31–32 °C,34–35 °C,35–36 °C" class="fig-fill mt-sm" />
+<LogAxes src="p07_log" x="middle" y="days" labels="names" x-label="daily maximum (°C)" y-label="days" log-axes="y" mode="line" ruler bins="25–26 °C,28–29 °C,31–32 °C,34–35 °C" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on the linear axis, 0 to 2500 days; the readout gives 2016, 112, 14 and 1 days.
+**Do:** it opens on the linear axis, 0 to 2500 days; the readout gives 924, 418, 112 and 14 days, bins 3 °C apart.
 **Ask:** one day of the record reached 35.4 °C, alone in its bin: can it be seen on this axis? No; the 14 days of 34–35 °C barely.
 **Do:** "log": the points of the warm end move up, clear of the axis.
-**Do:** press the dots of 35–36 °C and 34–35 °C: × 14, 1.1 tenfold steps.
-**Do:** press those of 31–32 °C and 34–35 °C: × 8.0, 0.9 steps; the first bracket stays on screen, greyed, for comparison.
-**Say:** on the linear axis every bin beyond 32 °C lies close to zero; on the logarithmic axis the single day can be read. Equal distances are equal factors: the longer bracket is the larger factor.
+**Say:** on the linear axis every bin beyond 32 °C lies close to zero; on the logarithmic axis the single day can be read. Equal distances are equal factors.
+**Ask:** from 25 to 28 °C the days fall from 924 to 418, 2.2 times fewer. If every 3 °C more cost the same factor, what would the points follow on this axis? A straight line, with 86 days left at 34–35 °C.
+**Do:** press the dots of 25–26 and 28–29 °C: × 2.2. Then 28–29 and 31–32 °C: × 3.7. Then 31–32 and 34–35 °C: × 8.0. The brackets grow, the last one stays in grey for comparison.
+**Say:** the points bend down. The factor is not constant: 14 days ± 3.7, not 86. The logarithmic axis tells the two laws apart at a glance; on the linear axis both look like a curve that falls to zero.
+**If asked:** a bell curve (a Gaussian) bends down on this axis as a parabola: its factor grows with each step, as here.
 **If asked:** the 42 439 daily maxima in 63 bins of 1 °C, one empty. Points, not bars: a logarithmic axis has no zero for a bar to stand on. The line breaks at −26 to −25 °C: no day fell in that bin.
-(~3 min)
+(~4 min)
 -->
 
 ---
@@ -937,17 +948,17 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| What is compared | Chart |
-|--|--|
-| Amounts across categories | bars from zero, dots |
-| The distribution of one column | histogram, box plot |
-| Two columns, their association | scatter plot |
-| A change over time | line on a time axis |
+| What is compared | Chart | In the Vilnius record |
+|--|--|--|
+| Amounts across categories | bars from zero, dots | the means of five Julys |
+| The distribution of one column | histogram, box plot | 42 439 maxima |
+| Two columns, their association | scatter plot | a day and the day before |
+| A change over time | line on a time axis | 86 yearly means |
 
 </div>
 
 <!--
-**Say:** what is compared decides the chart. A box plot draws the median and the middle half of the values. A heatmap, not in the table, shows a value on a grid of two columns.
+**Say:** what is compared decides the chart; the last column is the record's own case of each. A box plot draws the median and the middle half of the values. A heatmap, not in the table, shows a value on a grid of two columns.
 (~1.5 min)
 -->
 
@@ -978,9 +989,10 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">As a ratio 27.1 ÷ 21.6 = 1.25, but in kelvin (°C + 273.15) it is 300.2 ÷ 294.8 = 1.02.</div>
+<div v-click="1" class="note-text mt-sm">As a ratio 27.1 ÷ 21.6 = 1.25, but in kelvin (°C + 273.15) it is 300.2 ÷ 294.8 = 1.02.</div>
 
 <!--
+**Ask:** before the click: was July 2006 1.25 times as warm as July 2007? The bars say so, 27.1 against 21.6.
 **Say:** the first row of the table: an amount as bars from zero, or as dots. 0 °C is where water freezes, not "no temperature", so a bar from 0 °C has a length without a meaning, and "1.25 times warmer" says nothing about the air; on the kelvin scale the ratio is 1.02. A dot shows the value by its position only.
 **Ask:** the bars of the histogram stand on zero. Why is that right there? A count has a zero that means none.
 (~1.5 min)
@@ -1046,7 +1058,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_box.svg">
 
-<div class="note-text mt-sm">The box spans the quartiles, the line is the median, the whiskers reach up to 1.5 box lengths.</div>
+<div class="note-text mt-sm">Half of the 42 439 days lie in the box, from 1.7 to 19.4 °C. The whiskers reach up to 1.5 box lengths.</div>
 
 <!--
 **Say:** the same four steps on 42 439 values. Half of 42 439 is 21 219.5 places: the 21 220th value, 10.5 °C. A quarter: the 10 610th, 1.7 °C; three quarters: the 31 830th, 19.4 °C. The box holds the middle half of the days and is 17.7 °C long. The whiskers end at −24.8 and 35.4 °C; three colder days are dots: −24.9, −25.0, −27.0 °C.
@@ -1127,20 +1139,19 @@ class: demo
 
 # Anscombe's Four Tables with the Same **r**
 
-<div class="note-text">Made by F. J. Anscombe (1973): 11 points each, means of 9.0 and 7.5, r = 0.82.</div>
+<div class="note-text">F. J. Anscombe (1973): 11 points each, means of 9.0 and 7.5. Table I: r = 55.01 ÷ √(110 × 41.27) = 0.82.</div>
 
 <DragOneR src="p07_anscombe" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the means are of x and of y.
+**Say:** the means are of x and of y. r in numbers, for table I: for each point take its distance from the mean of x and from the mean of y. The point (14, 9.96): 5.0 and 2.46, product 12.3. The 11 products add to 55.01; the squared distances add to 110 in x and to 41.27 in y. r = 55.01 ÷ √(110 × 41.27). A point on the same side of both means adds a positive product, on opposite sides a negative one.
 **Do:** it opens on table I, points around a line: 10 on the same side of both means, 0 on opposite sides.
 **Ask:** before each press: the same two means and the same r as table I; what does this table look like? The presses answer it.
 **Do:** "II": a curve. "III": a line with one point off it. "IV": ten points at x = 8, one at x = 19. The readout stays at 9.00, 7.50 and 0.82.
 **Do:** back on "III", drag the point (13, 12.74) straight down to (13, 8.5), onto the line of the other ten: r goes from 0.82 to 1.00.
 **Say:** r did not tell the four tables apart; the plot does. One point of the eleven moved r from 0.82 to 1.00: r also weighs how far each point lies from the two means.
 **If asked:** table IV, (19, 12.5) down to (19, 7.0): r = 0.00. Table I, (14, 9.96) down to (14, 2.5): r = 0.23. F. J. Anscombe, The American Statistician 27 (1973) 17.
-**If asked:** r = (sum of the products of the two distances from the means) ÷ √(sum of squares in x × sum of squares in y). Table I: 55.01 ÷ √(110 × 41.27) = 0.82.
-(~3 min)
+(~4 min)
 -->
 
 ---
@@ -1152,9 +1163,10 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_yearly.svg">
 
-<div class="note-text mt-sm">The coldest of 86 complete years was 1980 at 8.0 °C, the warmest 1934 at 12.5 °C.</div>
+<div v-click class="note-text mt-sm">The coldest of 86 complete years was 1980 at 8.0 °C, the warmest 1934 at 12.5 °C.</div>
 
 <!--
+**Ask:** before the click: from the coldest year to the warmest, how many degrees? From 8.0 to 12.5 °C, 4.5.
 **Say:** a complete year here: 360 or more measured days; their mean is 10.3 °C. A time series: each value at its date, a line between neighbours, so a change is read as a slope. The line stops where a year is incomplete.
 **If asked:** whether these years rise cannot be settled by eye; it takes a fit with an uncertainty.
 (~1.5 min)
@@ -1265,7 +1277,7 @@ class: fill
 
 </div>
 
-<div>
+<div v-click="1">
 
 ## Honest: bars from zero
 
@@ -1275,9 +1287,10 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">2005 had 1.41 times the ice days of 2007, but a circle with 2.0 times the area.</div>
+<div v-click="1" class="note-text mt-sm">2005 had 1.41 times the ice days of 2007, but a circle with 2.0 times the area.</div>
 
 <!--
+**Ask:** before the click: by the circles, how many times as many ice days had 2005 as 2007? Most say about twice.
 **Say:** an ice day: a day whose maximum stays below 0 °C. 65 days against 46 is 1.41 times; lie factor 1.0 ÷ 0.41 = 2.4. The circle of 2005 looks twice as large; the count is 41% higher. Where circles are wanted, the area follows the value.
 (~1.5 min)
 -->
@@ -1299,7 +1312,7 @@ class: fill
 
 </div>
 
-<div>
+<div v-click="1">
 
 ## Honest: each year's own count
 
@@ -1309,10 +1322,10 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">From 2007 to 2008 the days fell from 40 to 24, while the total rose.</div>
+<div v-click="1" class="note-text mt-sm">From 2007 to 2008 the days fell from 40 to 24, while the total rose.</div>
 
 <!--
-**Ask:** which year had the fewest hot days? The total cannot say: it never falls.
+**Ask:** before the click: which year had the fewest hot days? It can be read only from the smallest step of the total, 184 to 203: 2009, with 19.
 **Say:** the year fell by 40%, the total rose from 160 to 184, by 15%: a lie factor of −0.38. A change from year to year needs each year's own count. The total: 32, 52, 84, 120, 160, 184, 203; the years: 32, 20, 32, 36, 40, 24, 19.
 (~1.5 min)
 -->
@@ -1369,7 +1382,7 @@ class: fill
 
 </div>
 
-<div>
+<div v-click="1">
 
 ## Honest: the gap left open
 
@@ -1383,7 +1396,7 @@ class: fill
 
 <!--
 **Skip if late.**
-**Ask:** how warm was 15 September 2022 in Vilnius? The left figure says about 22 °C; nobody measured it.
+**Ask:** before the click: how warm was 15 September 2022 in Vilnius? The left figure says about 22 °C; nobody measured it.
 **Say:** the line on the left runs through 36 days without a measurement.
 (~1.5 min)
 -->
@@ -1421,12 +1434,13 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c.svg">
 
-<div class="note-text mt-sm">The mean lies in the dip between two kinds of day, cold and warm.</div>
+<div class="note-text mt-sm">The mean lies in the dip between two kinds of day, cold and warm: 997 days, against 2016 and 1490 at the peaks.</div>
 
 <!--
 **Say:** the answer to the opening question: the mean leaves out that there are two kinds of day, and few between them; the figure shows it because each choice was made on a number: the 42 439 values with the flagged left out, bins of 1 °C (ten steps of the file), the axis from zero.
 **Say:** the next lecture describes such a histogram, two peaks with a mean between them, by numbers.
-**Ask:** which slide gave each choice? The flags: the data card and the machine check; 1 °C: the bin-width demo and the comb; the zero: the warm-days bars. The mean bin, 10–11 °C, holds 997 days, between peaks of 2016 and 1490.
+**Ask:** which slide gave each choice? The flags: the data card and the machine check; 1 °C: the bin-width demo and the comb; the zero: the warm-days bars.
+**If asked:** why a dip at the mean? The temperature swings once a year about its mean, like a pendulum, and passes the middle fastest. A cosine through the record has an amplitude of 13.35 °C and spends 1 ÷ (π × 13.35) = 2.4% of the year in the degree at its middle: 1012 days of 42 439, where 997 were counted. At its turning points it spends 12% in one degree; the daily scatter of 4.6 °C about the cosine spreads that into two broad peaks.
 (~2 min)
 -->
 

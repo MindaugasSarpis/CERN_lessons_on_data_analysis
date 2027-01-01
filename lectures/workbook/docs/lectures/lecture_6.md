@@ -215,6 +215,18 @@ days, 200, 170, 157 and 136; within the square root, 142, 136, 142 and
 136. The square root is the only one of the three that means the same in
 every bin.
 
+Why the root: one drawn day falls in the bin with probability p, its share
+of the record, or it does not. Write 1 for yes and 0 for no. The average is
+p, and the squared distance from it is on average p × (1 − p)² + (1 − p) ×
+p² = p(1 − p); at 1–2 °C, 0.0475 × 0.9525 = 0.0452. Add n separate days: the
+squared distance of the sum from its average np is the sum of the n squares
+plus products of two different days, and each product averages to zero, since
+one day says nothing about another. So the squared scatter is np(1 − p) =
+1500 × 0.0452 = 67.9, and the scatter √67.9 = 8.2. When the share is small,
+1 − p is near 1 and only √(np) is left, the square root of the expected
+count, here √71.3 = 8.4. No day is drawn twice, which multiplies the squared
+scatter by 1 − 1500 ÷ 42 439 = 0.965 and gives 8.1.
+
 A real measurement has one draw and no expected count. The square root of
 the count itself stands in for it: the root of 69 is 8.3, where the root
 of 71.3 is 8.4. So an error bar on a count runs from the count minus its
@@ -259,6 +271,16 @@ bins differ by about a bar, so most of the jumps say nothing; at 10 °C the
 bars are short and the dip is gone. At 1 °C peak and dip are both there,
 and far apart in bars.
 
+Is the dip chance? The difference of two counts that scatter separately
+scatters by the root of the sum of the squared bars, and the square of a
+count's bar is the count: √(69 + 29) = 9.9. So at 1 °C the dip is 40 ± 9.9
+days deep, 4.0 bars; at 0.2 °C 24 − 8 = 16 ± 5.7, 2.8 bars; at 2 °C 68 ±
+14.0, 4.9; at 5 °C 110 ± 21.6, 5.1; at 10 °C there is no dip. The 200 draws
+check it at 1 °C: the count at 1–2 °C minus the count at 11–12 °C runs from
+13 to 64, is above zero in every draw and 37 on average, and half the width
+of its middle 136 values is 10.5. The fullest bin of draw 1 was picked after
+looking, so its 40 is a little high.
+
 A pull is the distance of a count from its expected count, counted in
 bars. At 20–21 °C: expected 1490 ÷ 42 439 × 1500 = 52.7, counted 67, its
 bar 8.2: (67 − 52.7) ÷ 8.2 = +1.7; unrounded, (67 − 52.66) ÷ 8.19 = +1.75, as the demo prints it. It is the farthest of
@@ -299,8 +321,14 @@ distances are equal factors: the counts 1 (35–36 °C), 14 (34–35 °C), 112
 (31–32 °C) and 2016 all read on one axis, where on a linear axis every
 bin beyond 32 °C lies on the floor. A logarithmic axis has no zero, so
 the counts are drawn as points. The demo opens on the linear axis; on
-the logarithmic one, the ruler reads 14 times from 35–36 to 34–35 °C and
-8 times from there to 31–32 °C.
+the logarithmic one, the ruler compares bins 3 °C apart: from 25–26 to
+28–29 °C the days fall from 924 to 418, 2.2 times; from there to 31–32 °C
+(112 days) 3.7 times; from there to 34–35 °C (14 days) 8.0 times. This
+decides between two laws. If every 3 °C cost the same factor, the points
+would lie on a straight line on this axis and 924 ÷ 2.21³ = 86 days would be
+left at 34–35 °C; the record has 14, with a bar of 3.7. The points bend
+down: the factor grows with the temperature, as it does in the tail of a
+bell curve, which on this axis is a parabola.
 
 The CERN figure (slide 33) is Figure "final_0" of LHCb, "Measurement of
 prompt charged-particle production in pp collisions at √s = 13 TeV",
@@ -743,6 +771,21 @@ between them (997 days at 10–11 °C). The histogram shows it because each
 choice was made on a number: the 42 439 unflagged values of 42 719; bins
 of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
 
+Why the dip lies at the mean: over a year the temperature swings about its
+mean, like a pendulum, and passes the middle fastest. The best cosine of
+period one year through the 42 439 values has an amplitude A = 13.35 °C.
+Write T = A cos φ for the distance from the mean, with the angle φ growing
+evenly in time. T changes by A sin φ for each step of φ, and at the mean
+sin φ = 1, so one degree there takes 1 ÷ A of an angle, twice a year, out of
+2π: a share of 1 ÷ (π × 13.35) = 2.4% per °C, 1012 of the 42 439 days. The
+bin of the mean holds 997. At a turning point the cosine spends arccos(1 −
+1 ÷ 13.35) ÷ π = 12% of the year within one degree. The days scatter about
+the cosine by 4.6 °C, which spreads each turning point into a broad peak:
+cosine and scatter together give two peaks of about 1350 days, at 1–2 and
+19–20 °C, and 1100 between them. The record has more at 1–2 °C, 2016:
+winter days gather just above 0 °C, probably because melting snow and ice
+hold the air there.
+
 ??? info "For the lecturer"
 
     **Slide 56, with the room:** step 1, ask "How many times more warm
@@ -762,11 +805,16 @@ of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
     differ; the three checks of slide 35 stay. Press ▶ once on slide 9 so
     that the browser's Python is loaded.
 
-    **Time:** the main path is 127 minutes by the notes.
+    **Slide 4, before the click:** the axes stand empty but for the mean.
+    Half a minute for a sketch of the bars, then hands for "the tallest bar
+    is near 10 °C" and two or three guesses of the number of days in the
+    bin of the mean (997, 1 in 43). Then click.
+
+    **Time:** the main path is 131 minutes by the notes.
 
     **Skip list, in this order:** slide 44 (Maunga Whau, 3 min), slide 30
-    (label size, 1), slide 61 (the line through the gap, 1.5), slide 25
-    (three bin widths, 1.5): 120 min without them. Anscombe's tables
+    (label size, 1), slide 61 (the line through the gap, 1.5): 125 min
+    without them. Slide 25 stays: it shows that the dip is not chance. Anscombe's tables
     (slide 52) stay: they are the check of r. Slide 48 stays: it defines
     the median and the quartiles.
 
