@@ -219,7 +219,7 @@
     "columns_used": "year, average, sdev (how much the month's days differ), ndays (days measured)",
     "row_verbatim": "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99",
     "notes": "Line 43, March 1958, 315.71 ppm. Slide 3 'The Data: Mauna Loa Monthly CO₂': the five rows and the first row verbatim; numbers 867 lines = 41 + 1 + 825; marks −1, −9.99, −0.99; Do: point at -9.99 in the row. The brief words no row_reading line.",
-    "row_reading": "March 1958: 315.71 ppm; sdev −9.99, the mark for “not measured”",
+    "row_reading": "March 1958: 315.71 ppm; sdev −9.99, the mark for “no information”",
     "use": "card"
    },
    "p5": {
