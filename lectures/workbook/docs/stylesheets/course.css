@@ -3,8 +3,10 @@
   --md-default-bg-color: #0b0d12;
   --md-default-fg-color: #f2f5f9;
   --md-primary-fg-color: #0b0d12;
+  /* the course's accent: the value of --accent in the slides' tokens.css
+     (scripts/set-accent.mjs writes both) */
   --md-accent-fg-color: #7dd3fc;
-  --md-typeset-a-color: #7dd3fc;
+  --md-typeset-a-color: var(--md-accent-fg-color);
   --md-code-bg-color: #12161f;
 }
 .md-header { border-bottom: 1px solid rgba(255,255,255,0.08); }
@@ -13,7 +15,7 @@
 /* Seminar pages are read live from a second screen: clear breaks between
    sections, section titles that stand out, typed text large enough. */
 .md-typeset hr {
-  border-bottom: 1px solid rgba(125, 211, 252, 0.35);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-accent-fg-color) 35%, transparent);
   margin: 2.5em 0 1.5em;
 }
 .md-typeset h3 { font-size: 1.3em; font-weight: 600; margin-top: 0.4em; }
@@ -35,7 +37,7 @@
   padding: max(0.8rem, env(safe-area-inset-top)) 1rem max(0.8rem, env(safe-area-inset-bottom));
 }
 .steps-view[hidden] { display: none; }
-.steps-head { display: flex; align-items: flex-start; gap: 1rem; border-bottom: 1px solid rgba(125,211,252,0.35); padding-bottom: 0.5rem; }
+.steps-head { display: flex; align-items: flex-start; gap: 1rem; border-bottom: 1px solid color-mix(in srgb, var(--md-accent-fg-color) 35%, transparent); padding-bottom: 0.5rem; }
 .steps-where { flex: 1; min-width: 0; }
 .steps-section { font-size: 1.25rem; font-weight: 600; }
 .steps-meta { font-size: 0.85rem; opacity: 0.75; margin-top: 0.2rem; }
@@ -50,8 +52,8 @@
 .steps-tab-label { margin: 0.9em 0 0.2em; font-size: 0.75em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
 .steps-foot { display: flex; align-items: center; gap: 0.8rem; padding-top: 0.6rem; border-top: 1px solid rgba(255,255,255,0.08); }
 .steps-foot button {
-  flex: 1; padding: 0.9rem; border-radius: 0.6rem; border: 1px solid rgba(125,211,252,0.5);
-  background: rgba(125,211,252,0.08); color: inherit; font: 600 1rem/1 var(--md-text-font-family, sans-serif); cursor: pointer;
+  flex: 1; padding: 0.9rem; border-radius: 0.6rem; border: 1px solid color-mix(in srgb, var(--md-accent-fg-color) 50%, transparent);
+  background: color-mix(in srgb, var(--md-accent-fg-color) 8%, transparent); color: inherit; font: 600 1rem/1 var(--md-text-font-family, sans-serif); cursor: pointer;
 }
 .steps-foot button:disabled { opacity: 0.3; cursor: default; }
 .steps-count { font-size: 0.85rem; opacity: 0.7; white-space: nowrap; }
