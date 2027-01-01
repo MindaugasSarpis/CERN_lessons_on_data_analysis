@@ -35,6 +35,7 @@ hideInToc: true
 <DataCard id="lhcb-d0-401" deck="p13" />
 
 <!--
+**Say:** LHCb is a detector at CERN's Large Hadron Collider. A D⁰ is a short-lived particle that can decay into a kaon and a pion.
 **Say:** each row is a kaon and a pion found together; pairs from a D⁰ have a mass near 1865 MeV/c², random pairs any mass.
 **Say:** school students use this file in LHCb's masterclass to measure the D⁰ lifetime; today the column is `PT`.
 **If asked:** the record holds a ROOT file; the CSV is its four filled columns in the same row order.
@@ -48,13 +49,13 @@ class: fill
 
 # A Cut on PT Keeps 3649 of 91 583 **Candidates**
 
-<div class="note-text">The cut keeps 4% of the candidates and loses 89% of the D⁰.</div>
+<div class="note-text">Kept: candidates with PT above 6000 MeV/c, 4% of all. 89% of the D⁰ are lost.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_cut_before_after.svg">
 
 <!--
 **Ask:** the cut throws away 89% of the D⁰ in the file. Who would choose it, and why? Left open: slide 58 answers it.
-**Say:** the lecture follows one collision from the detector to this plot. The p<sub>T</sub> of the plot is the column PT of the file; what it measures comes with its own slide.
+**Say:** the lecture follows one collision from the detector to this plot. The p<sub>T</sub> of the plot is the column PT of the file, the momentum across the beam.
 (~2 min)
 -->
 
@@ -68,6 +69,7 @@ hideInToc: true
 40 million bunch crossings a second; a small share was stored.
 
 <!--
+**Say:** a trigger decides, while the collisions happen, which of them are stored.
 (~0.5 min)
 -->
 
@@ -133,11 +135,12 @@ class: demo
 
 # The Rate After Each Trigger **Level**
 
-<div class="note-text">The trigger picks, crossing by crossing, what is stored. Each mark is ten times the one below.</div>
+<div class="note-text">The trigger picks, crossing by crossing, what is stored. Each mark is ten times the one before.</div>
 
 <RateFunnel src="p13_trigger_rates" experiment="lhcb" class="fig-fill mt-sm" />
 
 <!--
+**Say:** a level is one stage of the decision; what it keeps goes on to the next. ATLAS and CMS are two other detectors at the LHC.
 **Do:** opens on LHCb: 1 in 30 go on, 1 MHz.
 **Do:** press ATLAS: 1 in 400 after the first level.
 **Do:** drag the first level to 1 in 40: the next level must keep 1 in 333.
@@ -195,6 +198,7 @@ hideInToc: true
 <div class="note-text mt-md">A core is the part of a chip that runs one step at a time.</div>
 
 <!--
+**Say:** the first level sees every crossing; how much it can compute depends on its chip. CPU: central processing unit, the chip that runs a laptop's programs.
 **Say:** a graphics card does not run Python; a program hands it an array and one operation, and the data is copied to the card first. 91 583 ÷ 16 384 = 5.6, so six passes of one comparison.
 **Ask:** which of the two would you give a sum over a million numbers? Answer: the graphics card if the numbers are already on it; copying them there first can cost more than the sum.
 **If asked:** the makers' pages: 12-core CPU (Apple); 16 384 CUDA cores, 24 GB (Nvidia).
@@ -210,7 +214,7 @@ hideInToc: true
 <!--
 Skip if late.
 **Say:** a CPU paints one dot after another; a graphics card fires all the dots at once.
-**Ask:** the first level of ATLAS had 2.5 µs for each decision, the same delay every time: could either of these two chips promise that? Answer: neither; the chip of the next slide can.
+**Ask:** the first level of ATLAS had 2.5 µs for each decision, the same delay every time: could either of these two chips promise that? Answer: neither.
 (~2 min)
 -->
 
@@ -258,7 +262,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Which Chip for Which **Work**
+# A Chip for Each of Three **Tasks**
 
 <QuickCheck>
 <template #task>
@@ -306,6 +310,7 @@ hideInToc: true
 <div class="note-text mt-lg">PT, written <em>p</em><sub>T</sub> on the plots, is the part of the momentum across the beam, in MeV/c.</div>
 
 <!--
+**Say:** back to the file: a cut on its column PT is the same kind of choice as a trigger's.
 **Say:** the beams carry no momentum across their own line, so all of it comes from the collision; the decay of a heavy particle gives its products more.
 (~0.75 min)
 -->
@@ -322,7 +327,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_pt_hist.svg">
 
 <!--
-**Say:** on the count axis each mark is ten times the one below: 233 candidates lie above 12 000 MeV/c. The first row of the file has 3000.95.
+**Say:** on the count axis each mark is ten times the one below: 233 candidates lie above 12 000 MeV/c. The median: half of the candidates lie below it. The first row of the file has 3000.95.
 (~1 min)
 -->
 
@@ -355,7 +360,7 @@ class: fill
 
 <!--
 **Say:** no row says "D⁰"; the yield is a count minus an expected count. The window is 1841–1889 MeV/c², 48 wide; the sidebands, 1816–1836 and 1894–1914, hold only random pairs, 40 MeV/c² together. With the same number of them per MeV/c² under the peak, the window holds 48 ÷ 40 of their count.
-**Say:** a candidate is a pair that may come from the decay; signal the candidates from the D⁰, background the rest; the signal window, the sidebands, and the yield N<sub>sig</sub>.
+**Say:** a candidate is a pair that may come from the decay; signal the candidates from the D⁰, background the rest; the yield N<sub>sig</sub>, the number of signal candidates. The bars of √n: a count n, repeated, scatters by about √n.
 (~3 min)
 -->
 
@@ -401,7 +406,7 @@ hideInToc: true
 
 <!--
 **Do:** the rows are the truth, the columns the cut's decision. Read the column "all" first, the counts of the peak slide; click: the sidebands after the cut give 574 random pairs among the 2997 seen, so 2423 D⁰; then "removed" is all minus kept.
-**Say:** four counts describe any cut: what it kept and what it removed, of what was wanted and of what was not.
+**Say:** four counts describe any cut: the signal kept and removed, the background kept and removed.
 **Ask:** which of the four would the experiment like to be zero? Answer: the D⁰ removed (19 312) and the random pairs kept (574).
 (~2 min)
 -->
@@ -523,7 +528,7 @@ hideInToc: true
 
 <!--
 **Say:** the ± of the yield uses what was seen, 2997. z asks how large an excess chance would give with no D⁰ there: random pairs alone, expected 574, scatter by 24.0, and the 574 is known only to ± 26.2.
-**Say:** the same two parts without the cut: the 33 377 random pairs scatter by √33 377 = 183, and their 27 814 sideband candidates give 1.2 × √27 814 = ± 200. The cut lowers z from 80 to 68: a cleaner peak, fewer D⁰.
+**Say:** the same two parts without the cut: the 33 377 random pairs scatter by √33 377 = 183, and their 27 814 sideband candidates give 1.2 × √27 814 = ± 200. The cut lowers z from 80 to 68: the peak is purer, but it holds fewer D⁰.
 **If asked:** N<sub>sig</sub> ÷ √N<sub>bkg</sub>, here 2423 ÷ 24.0 = 101, holds only for a background known without a ± of its own, as from a large simulation. With these sidebands it is too large by √2.2 = 1.48.
 (~2 min)
 -->
@@ -558,7 +563,7 @@ class: fill
 
 # 69 of 91 583 Candidates Lie Below 2500 **MeV/c**
 
-<div class="note-text">Every share in this file is a share of what was selected into it.</div>
+<div class="note-text">The file was selected before: every share here is a share of selected candidates.</div>
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_pt_low.svg">
 
@@ -577,6 +582,7 @@ hideInToc: true
 Work shared between cores.
 
 <!--
+**Say:** the cut looks at each row by itself, so the rows can be shared between cores.
 (~0.5 min)
 -->
 
@@ -763,7 +769,7 @@ print(total)
 <div class="note-text mt-md">A process is a running program with its own memory. Four can run on four cores.</div>
 
 <!--
-**Say:** this loop is one process on one core, one addition after another. A time without its machine is not a measurement: here the smallest of five runs on the machine named under the table.
+**Say:** the sum gives the mean PT: 315 863 189.7 ÷ 91 583 = 3449 MeV/c. This loop is one process on one core, one addition after another. The time is the smallest of five runs on the machine named in the table.
 **If asked:** the loop starts from 0.0, so it makes one addition more than the 91 582 of the table of rounds.
 **If asked:** 6.9 ns a row; the machine has 16 logical cores.
 (~2 min)
@@ -785,6 +791,7 @@ hideInToc: true
 />
 
 <!--
+**Say:** multiprocessing is Python's module for running several processes; a pool is a group of them that shares out the work.
 **Say:** the question as a student types it, with the file, in three new sessions. All three ran code, timed a pool of processes on the sum, found it slower than the loop, and moved to reading the file, which takes about 95% of the run.
 **Ask:** the three chat answers say four processes are slower here. When would four be faster? (Slide 37: from about 100 passes over the rows.)
 (~4 min)
@@ -808,7 +815,7 @@ class: fill
 <div class="note-text mt-sm">Overhead is the fixed price of splitting a run over processes.</div>
 
 <!--
-**Say:** the check is a stopwatch: the loop 0.63 ms; four processes started each time 14.4 ms, 23 times the loop; four processes already running 2.87 ms; one array operation 0.011 ms. The sums: 315 863 189.718998 and, in four parts, 315 863 189.7190018. The three chat answers were right.
+**Say:** the four ways, timed on one machine: the loop 0.63 ms; four processes started each time 14.4 ms, 23 times the loop; four processes already running 2.87 ms; one array operation, a single NumPy call on the whole column, 0.011 ms. The sums: 315 863 189.718998 and, in four parts, 315 863 189.7190018. The three chat answers were right.
 **Say:** at CERN a trigger algorithm is timed on the trigger's own hardware before it may run.
 (~2.5 min)
 -->
@@ -931,7 +938,7 @@ hideInToc: true
 <div class="note-text mt-md">The sum was repeated 1000 times on a Ryzen 7 9800X3D, 22 December 2026.</div>
 
 <!--
-**Say:** the machine has 16 logical cores. The law on this deck's own sum and this machine's own times: f is measured, not chosen. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
+**Say:** the machine has 16 logical cores. Here f comes from this machine's own times for the sum of PT. The same program ran twice, once with one process and once with two; both times include starting the processes. The 27 ms are that overhead and the parts that run one after another.
 **If asked:** the loop of the demo took 637 ms, this program with one process 633 ms: two timings of the same work differ by a few milliseconds. With 637 in place of 633, f would be 0.964 and the ceiling 28.
 (~2 min)
 -->
@@ -960,7 +967,7 @@ clicks: 2
 <!--
 **Ask:** before the clicks: will the measured time of eight processes lie above the predicted one, on it or under it? Answer: above, 107 ms against 102.8.
 **Do:** click: 178 ms, on the curve, 0.5 ms under the predicted time. Click: 107 ms, 4.2 ms above it. The hollow points, one and two processes, gave the 27 and the 606, so they lie on the law by construction.
-**Say:** the check of a law is a time it was not fitted to. Eight take 4% longer than predicted: the law has no term that grows with the number of processes, and starting eight costs more than starting two.
+**Say:** neither time was used to get f, so the two check the law. Eight take 4% longer than predicted: the law has no term that grows with the number of processes, and starting eight costs more than starting two.
 **If asked:** the machine has 8 cores that run 16 threads; with all eight busy the clock is lower and the memory is shared, so some of the 4% may come from there. The times are each the smallest of five. With the loop's 637 ms in place of 633, the predicted time is 99.8 ms and eight processes are 7% longer: longer in both cases.
 (~2 min)
 -->
@@ -983,7 +990,7 @@ class: demo
 **Do:** press "measured": f = 95.7%, 8.15 on 12 cores.
 **Do:** press 99%: 10.81 on 12 cores.
 **Do:** press 50%: at most 2.
-**Say:** the dotted line is all of the work splitting; every real program bends away from it.
+**Say:** the dotted line is all of the work splitting; with any f below 1 the curve bends away from it.
 **If asked:** with "measured" the ceiling is 23.3; the timed points lie at 1.92 on 2 (hollow: it gave f), 3.56 on 4 (the curve: 3.54) and 5.92 on 8 (the curve: 6.15); the table beside the plot shows the 4% of the slide before. With 99% the ceiling is 100.
 (~4 min)
 -->
@@ -1018,7 +1025,7 @@ hideInToc: true
 
 # Many **Machines**
 
-Data too large to move is computed where it is stored.
+Work on data too large to move runs where the data is stored.
 
 <!--
 (~0.5 min)
@@ -1131,6 +1138,7 @@ Minimum = 42ms, ... Average = 42ms
 
 <!--
 **Prepared:** a terminal open; if `ping` gets no answer on the room's network, show the recorded lines on the slide.
+**Say:** `ping` sends a small packet and times the answer.
 **Live:** run the command of the lecturer's system and compare with 16.5 ms.
 **Say:** the cable does not run straight and every router, a box that passes packets on, adds a little; a faster link does not shorten this wait.
 **If asked:** on macOS `ping` runs until Ctrl-C without `-c 4`; on Windows it stops after four answers. The times shown are one run on the course's workstation on 22 December 2026 (four answers, 41.9 to 42.1 ms), written in each system's format; rerecord on both systems before the lecture.
@@ -1195,7 +1203,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_batch.svg">
 
 <!--
-**Say:** hundreds of users share thousands of cores; a program, the batch system, decides who runs where: a job script asks for commands, cores, memory and time, waits in the queue, starts on a free node, and writes its output to a log file. A job that passes its time or memory limit is stopped. Slurm is the batch system at many universities, HTCondor at CERN.
+**Say:** at a computing centre hundreds of users share thousands of cores; a program, the batch system, decides who runs where: a job script asks for commands, cores, memory and time, waits in the queue, starts on a free node, one computer of the centre, and writes its output to a log file. A job that passes its time or memory limit is stopped. Slurm is the batch system at many universities, HTCondor at CERN.
 (~2 min)
 -->
 
@@ -1211,7 +1219,7 @@ class: "fill cern"
 <img class="fig fig-fill mt-sm" src="/figures/viz_p13_tiers.svg">
 
 <!--
-**Say:** a grid: computing centres in many countries joined to run jobs and store data as one. A tier is a role, not a size: Tier 0 is the CERN Data Centre, 10 000 servers and 450 000 cores, with all raw data on tape and the first reconstruction; fifteen Tier 1 centres keep second copies and reprocess; about 170 Tier 2 sites, mostly universities, simulate and analyse. Every site runs a batch system of its own.
+**Say:** a grid: computing centres in many countries joined to run jobs and store data as one. A tier is a centre's role: Tier 0 is the CERN Data Centre, 10 000 servers and 450 000 cores, with all raw data on tape and the first reconstruction, hits turned into tracks; fifteen Tier 1 centres keep second copies and reprocess; about 170 Tier 2 sites, mostly universities, simulate and analyse. Every site runs a batch system of its own.
 **If asked:** over 2 million tasks a day for more than 12 000 physicists; CERN gives about 20% of the resources.
 (~2 min)
 -->
@@ -1251,7 +1259,7 @@ hideInToc: true
 <!--
 Skip if late.
 **Say:** one run with 5% that does not split ends 20 times sooner on the whole grid, as on 16 384 cores.
-**Say:** the grid is not one fast computer. Its two million jobs a day each run on a few cores, and none waits for another's result, so the ceiling of 20 holds for each job and not for the day.
+**Say:** the grid's two million jobs a day each run on a few cores, and none waits for another's result, so the ceiling of 20 holds for each job and not for the day.
 (~1.5 min)
 -->
 
@@ -1286,7 +1294,7 @@ hideInToc: true
 <div class="note-text mt-md">The efficiency is 11.1%, so 89% of the D⁰ are lost.</div>
 
 <!--
-**Say:** the answer to the opening question: the cut at 6000 buys a file 25 times smaller and a purer peak, 81% against 39%. It costs 89% of the D⁰, z falls from 80 to 68, and the ± of the yield grows from 1.4% to 2.5%.
+**Say:** the answer to the opening question: the cut at 6000 makes the file 25 times smaller and the peak purer, 81% against 39%. It loses 89% of the D⁰, z falls from 80 to 68, and the ± of the yield grows from 1.4% to 2.5%.
 **Say:** 6000 is best in none of the three columns of the demo; it was chosen by hand, for a file 25 times smaller.
 (~1.5 min)
 -->
