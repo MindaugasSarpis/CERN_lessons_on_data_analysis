@@ -9,6 +9,9 @@
    "scripts/mean_co2.py"
   ],
   "lines": 30,
+  "as_in_parent": [
+   "README.md"
+  ],
   "file": "data/raw/co2_2024.csv",
   "line": 7
  },

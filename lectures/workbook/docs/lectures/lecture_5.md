@@ -156,7 +156,8 @@ working folder with the staging area; `git diff --staged` the staging area
 with the last commit.
 
 A commit keeps every file whole, as staged; its diff is computed from it and the commit before when somebody asks. The second commit, `f89c96f`,
-holds all three files, 30 lines, though it added two. It also keeps the id
+holds all three files, 30 lines, though it added two; the README it did not
+change has the checksum it had in `aad8806`, and Git stores it once. It also keeps the id
 of its parent, the commit before it (`aad8806`), who and when, and why. Its id is a checksum: the
 SHA-1 of its content, 40 hexadecimal digits. The table's own checksum is
 `6c0d1c06…` with June at `426,91`, `55d0bb81…` with `426,90` (one digit
@@ -182,7 +183,9 @@ new repository the first branch is called `main` here, after a setting
 commits already made do not change. `git log --oneline` prints one line per
 commit, newest first. `HEAD` is the commit the working folder is at:
 `(HEAD -> main)` beside `2e63716` means that it is at this commit, the
-newest of the branch `main`.
+newest of the branch `main`. An old version is read from its commit:
+`git show aad8806:README.md` prints the README of 10:00, 8 lines, while the
+folder holds 12.
 
 A remote is the same repository on another computer, with the same
 commits under the same ids; `origin` is the usual name of the first.
@@ -570,7 +573,7 @@ answers none of these questions.
     **Skip list, in this order (5 min):** slide 51 (1 min), 12 (2 min; its
     caption is then said on slide 14), 13 (2 min). The machine check, the live slides and the CERN slide stay.
 
-    **Two parts.** Alone is slides 1–34 (76.5 min) and stands by itself.
+    **Two parts.** Alone is slides 1–34 (77 min) and stands by itself.
     Together (slides 35–57, 52 min) uses add, commit and push, parent and
     branch, and the practice repository; a block that starts there opens
     with slides 8, 9, 22 and 25 as a recall of about 7.5 min.

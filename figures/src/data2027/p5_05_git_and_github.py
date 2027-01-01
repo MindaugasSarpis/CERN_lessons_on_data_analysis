@@ -825,6 +825,9 @@ def replay(S: Path, table: str, git_bin: str) -> dict:
     out["restore_equals_staged"] = str((P / "README.md").read_text(encoding="utf-8") == staged)
     snap("laptop", "restore", "git restore README.md", lost={"version": "v3", "lines": gone})
     g(P, "log", "--oneline", "--decorate", key="log_3")
+    # an old version read from its commit, beside the README of today
+    out["old_readme_tail"] = g(P, "show", ids["aad8806"] + ":README.md").rstrip("\n").splitlines()[-1]
+    out["new_readme_tail"] = g(P, "show", "HEAD:README.md").rstrip("\n").splitlines()[-1]
     g(P, "remote", "add", "origin", URL)
     snap("github", None)
     g(P, "push", "-u", "origin", "main", key="push_1")
@@ -1167,6 +1170,9 @@ def commit_ids(table: str, git_bin: str, parent_full: str, child_full: str) -> d
         files = g("ls-files").splitlines()
         lines = sum((P / f).read_text(encoding="utf-8").count("\n") for f in files)
         row = next(l for l in table.splitlines() if l.endswith(";" + june[0]))
+        # a file this commit did not change has the id it had in the parent: stored once
+        same = [f for f in g("ls-tree", "-r", "--name-only", parent).splitlines()
+                if g("rev-parse", f"{parent}:{f}") == g("rev-parse", f":{f}")]
         rows, trees = [], []
         for value in june:
             text = table.replace(row, row.replace(june[0], value))
@@ -1214,7 +1220,7 @@ def commit_ids(table: str, git_bin: str, parent_full: str, child_full: str) -> d
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return {"commit": expect[:7], "id": expect, "parent": parent[:7],
-            "snapshot": {"files": files, "lines": lines, "file": "data/raw/co2_2024.csv",
+            "snapshot": {"files": files, "lines": lines, "as_in_parent": same, "file": "data/raw/co2_2024.csv",
                          "line": table.splitlines().index(row) + 1},
             "june": rows,
             "who_when": [dict(zip(("name", "mail", "time"), p)) for p in who_when],

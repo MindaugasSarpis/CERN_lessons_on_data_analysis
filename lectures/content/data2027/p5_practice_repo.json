@@ -52,6 +52,8 @@
   "places_after_restore_long": "On branch main\nnothing to commit, working tree clean",
   "restore_equals_staged": "True",
   "log_3": "2e63716 (HEAD -> main) Give the mean of 2024 in the README\nf89c96f Add the table of 2024 and the script\naad8806 Add the README",
+  "old_readme_tail": "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
+  "new_readme_tail": "Mean of 2024: 424.60 ppm (12 months).",
   "push_1": "branch 'main' set up to track 'origin/main'.\nTo git@github.com:smilte-example/co2-2024.git\n * [new branch]      main -> main",
   "status_after_push": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean",
   "restore_slide_stat": " README.md | 2 --\n 1 file changed, 2 deletions(-)",

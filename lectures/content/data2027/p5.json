@@ -1629,8 +1629,22 @@
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
   "status": "computed"
  },
+ "practice.out.new_readme_tail": {
+  "value": "Mean of 2024: 424.60 ppm (12 months).",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
  "practice.out.old_git_version": {
   "value": "2.47.3",
+  "unit": "",
+  "how": "Git's or Python's output, temp path written as the brief's",
+  "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",
+  "status": "computed"
+ },
+ "practice.out.old_readme_tail": {
+  "value": "Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.",
   "unit": "",
   "how": "Git's or Python's output, temp path written as the brief's",
   "source": "replay of the story of brief 1.1 B with Git 2.56.1, two folders",

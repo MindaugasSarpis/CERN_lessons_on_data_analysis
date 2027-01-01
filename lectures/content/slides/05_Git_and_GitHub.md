@@ -493,7 +493,7 @@ class: demo
 <CommitId src="p5_commit_id" class="fig-fill mt-sm" />
 
 <!--
-**Say:** the second commit, `f89c96f`, added two files and keeps all three, 30 lines: a commit is the whole project as staged, and its diff is worked out from two commits when somebody asks.
+**Say:** the second commit, `f89c96f`, added two files and keeps all three, 30 lines. The README did not change, so its checksum is the one it had in `aad8806`, and Git stores it once: a commit is the whole project as staged, and its diff is worked out from two commits when somebody asks.
 **Ask:** June changes by one digit, 91 to 90. How many of the 40 digits of the id change?
 **Do:** June `426,90`: the commit id changes, 36 of 40 digits.
 **Do:** June `426,91` again: the old id, 0 of 40.
@@ -503,7 +503,7 @@ class: demo
 **Do:** click. A digit stays the same by chance 1 time in 16, so about 37.5 change whatever the edit: the count does not show how large it was. The next commit's text holds its parent's id, so its own id changes, and so on up to the newest: an old commit cannot be altered without every later id changing.
 **Say:** a checksum is a number computed from all the bytes, written here in base 16, with the digits 0 to 9 and a to f; the parent is the commit before, `aad8806`; the first commit has none.
 **If asked:** Git puts a short header before the bytes, `blob 194` and a zero byte; For the Curious hashes one by hand.
-**If asked:** 36 to 38 is what chance gives: 37.5 ± 1.5.
+**If asked:** the counts in the demo run from 34 to 40; chance gives 37.5 ± 1.5.
 (~4 min)
 -->
 
@@ -614,12 +614,20 @@ hideInToc: true
 
 ## 💻 **zsh · Git Bash**
 
+````md magic-move
 ```text
 $ git log --oneline
 2e63716 (HEAD -> main) Give the mean of 2024 in the README
 f89c96f Add the table of 2024 and the script
 aad8806 Add the README
 ```
+```text
+$ tail -1 README.md
+Mean of 2024: 424.60 ppm (12 months).
+$ git show aad8806:README.md | tail -1
+Source: NOAA Global Monitoring Laboratory, `co2_mm_mlo.csv`.
+```
+````
 
 </div>
 
@@ -627,7 +635,9 @@ aad8806 Add the README
 
 <!--
 **Say:** one line per commit: this is where the first line of the message is read. `(HEAD -> main)` stands on the newest commit of `main`, as the name in the figure.
-(~1.5 min)
+**Ask:** the README has had 12 lines since 10:20. Can its version of 10:00, with 8 lines, still be read?
+**Do:** click: `git show ID:FILE` prints a file as that commit keeps it. The last line of today's README is the mean; the last line of the first version is NOAA's source. The folder does not change.
+(~2 min)
 -->
 
 ---
@@ -658,7 +668,7 @@ $ git log --reverse --format="%h %ad %an: %s" --date=short | head -1
 <div class="note-text mt-sm">99 890 commits ÷ 9715 days = 10.3 a day on ROOT's branch <code>master</code>.</div>
 
 <!--
-**Say:** the same commands on a clone of ROOT, a copy with every commit. The oldest commit names no author: what was not recorded in 2000 cannot be read from the history now.
+**Say:** the history of ROOT, on a clone of it, a copy with every commit. The oldest commit names no author: what was not recorded in 2000 cannot be read from the history now.
 **If asked:** cvs2svn: ROOT's history moved from CVS to Subversion to Git and kept every commit. 14 of the 99 890 commits changed `TTimeStamp.h` at its present path.
 **Say:** 9715 days are 16 May 2000 to 21 December 2026.
 (~1.5 min)
@@ -932,7 +942,10 @@ hideInToc: true
 
 ````md magic-move
 ```text
+$ git status --short -- data/raw
 $ git restore README.md scripts/mean_co2.py
+```
+```text
 $ git status --short
 ?? data/clean/
 ?? scripts/clean_co2.py
@@ -957,8 +970,8 @@ $ python scripts/mean_co2.py
 <div class="note-text mt-md"><code>restore</code> brings back files Git has; <code>clean</code> deletes files it never had.</div>
 
 <!--
-**Say:** the README of session 3 names the cleaned copy and the script reads it, so the whole session goes.
-**Ask:** after the restore, which entries are still in the list, and why? The two new files: Git has no version of them to bring back.
+**Say:** the first command is the check of the slide before: it prints nothing, so nothing under `data/raw` changed. The README of session 3 names the cleaned copy and the script reads it, so the whole session goes.
+**Ask:** after the restore, which entries are still in the list, and why? Click: the two new files, because Git has no version of them to bring back.
 **Do:** click: `-n` only lists what would be deleted. Click: `-f` deletes it for good; the status is empty, the script prints 424.6 again. The story goes on from `007e2ba`.
 **Say:** the request, written out in full: nothing under `data/raw` changes, and cleaned copies go to `data/processed`.
 **If asked:** a cleaned copy worth keeping is moved to `data/processed` before the clean.
@@ -1257,7 +1270,7 @@ hideInToc: true
 class: fill
 ---
 
-# A Second Branch, Made on the **Fork**
+# A Branch on the Fork, and How a Branch Is **Made**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p05_fork_branch.svg">
 
@@ -1475,7 +1488,7 @@ $ git show 2bf681e
 
 </div>
 
-<div v-click class="note-text mt-sm">Commit <code>2bf681e</code> set June to <code>429,61</code>, but NOAA reads <code>426.91</code>. Reverting it brings back 424.60 ppm.</div>
+<div v-click class="note-text mt-sm">Commit <code>2bf681e</code> set June to <code>429,61</code>, but NOAA reads <code>426.91</code>. The revert, <code>29b6ce8</code>, brings back 424.60 ppm.</div>
 
 <!--
 **Do:** point back at the two copies of the table: the history now says which one is whose, when and why: line 7, June, Tomas, 5 October 2027, 11:30, "As in my download of NOAA's file".

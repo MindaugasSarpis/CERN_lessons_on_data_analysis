@@ -7,7 +7,7 @@
 
   Props
     src     the data file: { commit, id, parent, snapshot: { files, lines,
-            file, line }, june: [{ value, row, blob, bytes, prints }],
+            as_in_parent: [files the parent holds unchanged], file, line }, june: [{ value, row, blob, bytes, prints }],
             who_when: [{ name, time }], why: [text], ids: { "j-w-m": id },
             next: { commit, id, name, time, message, ids: { "j-w-m": id } } },
             every id made by Git for that combination of the three rows;
@@ -88,6 +88,7 @@ const rows = computed(() => [
             <div class="ci-label">Snapshot</div>
             <div class="ci-value" :class="{ 'ci-changed': state.june !== 0 }">
               <div>every file as staged: {{ plural(data.snapshot.files.length, 'file') }}, {{ plural(data.snapshot.lines, 'line') }}</div>
+              <div v-if="data.snapshot.as_in_parent?.length" class="ci-file"><span class="gd-mono">{{ data.snapshot.as_in_parent.join(', ') }}</span><span class="ci-dim">as in {{ data.parent }}: the same checksum, stored once</span></div>
               <div class="ci-file">
                 <span class="gd-mono">{{ data.snapshot.file }}</span>
                 <span class="ci-dim">line {{ fmt(data.snapshot.line) }}</span>
