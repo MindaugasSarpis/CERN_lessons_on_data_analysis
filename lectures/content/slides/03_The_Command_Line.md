@@ -45,19 +45,26 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Busiest Hour in the Log of July **1995**
+# Requests from 09:00 to 10:00, on 13 July and on Other **Weekdays**
 
 <div class="card card-primary pad-balanced mt-lg">
 
-## **14 926 requests**
-
-13 July 1995, from 09:00 to 10:00 on the server's clock, was the busiest of 662 hours.
+| 09:00–10:00 on the server's clock | Requests |
+|--|--|
+| Thursday, 13 July 1995 | 14 926 |
+| The other 19 weekdays, on average | 3860 |
 
 </div>
 
+<FormulaSteps class="mt-lg" steps="
+  \frac{14\,926}{3860}
+  = 3.9
+" />
+
 <!--
-**Say:** the hour as the file writes it: `13/Jul/1995:09`, on the server's clock.
-**Ask:** which hour, on whose clock, and how many lines were read to find it? Take two answers, leave them open.
+**Say:** the web server of a space centre, on a Thursday morning: 3.9 times the requests of the same hour on the other weekdays of the file, where it has 2275 to 5406.
+**Ask:** what could have happened that morning? And was any other hour of the month busier still? Take two or three answers, write them on the board, leave them open.
+**Say:** the file is too long to read by eye. Today's programs count it.
 (~1.5 min)
 -->
 
@@ -638,6 +645,7 @@ hideInToc: true
 <div class="note-text mt-md">A checksum is a short number computed from every byte. Equal bytes give an equal checksum.</div>
 
 <!--
+**Say:** was the copy cut on the way? One short number for each copy answers that.
 **Say:** the last two fields of line 1, `200 6245`; in hexadecimal the bytes are `32 30 30 20 36 32 34 35`. Two copies of 205 million bytes cannot be compared by eye; two short numbers can. The simplest such number is the sum.
 **Ask:** the sum for `404`? 52 + 48 + 52 = 152.
 (~2 min)
@@ -840,10 +848,11 @@ class: demo
 
 <!--
 **Skip if late:** the button `-v GET`.
+**Ask:** before each press: how many of the twelve lines will light? Take a number, then press. (2, then 1, then 3.)
 **Do:** `404`: 2 of 12 lines lit; `16045`.
 **Do:** `" 404 `: 1 of 12; `10845`.
 **Do:** `-v GET`: 3 of 12; `4069`.
-**If asked:** the lit lines: `404` lights 51 (status 404) and 281 (status 200, size 4045); `" 404 ` only 51; `-v GET` lights 1079 (a `HEAD` request), 1 421 675 (no method, status 400) and 1 891 715 (the broken last line `alyssa.p`). Let the room count the lit lines before the number is read.
+**If asked:** the lit lines: `404` lights 51 (status 404) and 281 (status 200, size 4045); `" 404 ` only 51; `-v GET` lights 1079 (a `HEAD` request), 1 421 675 (no method, status 400) and 1 891 715 (the broken last line `alyssa.p`).
 **Say:** each request is cut in the middle to fit the row; host, time, status and size are whole. On the whole file the three counts are 16 045, 10 845 and 4069.
 **If asked:** the button not pressed, `13/Jul/1995:09`: 3 of 12, `14926` on the file.
 (~3 min)
@@ -853,23 +862,24 @@ class: demo
 hideInToc: true
 ---
 
-# `grep -c 404` Counts 16 045 **Lines**
+# The Hours That `13/Jul/1995:1` **Matches**
 
 <QuickCheck>
 <template #task>
 
-Only 10 845 of them have status 404. What else holds `404`?
+`grep -c '13/Jul/1995:1'` prints `68153`. Which hours does it count?
 
 </template>
 <template #answer>
 
-Sizes and paths, as in `200 4045`.
+Ten hours, 10:00 to 19:59: each starts with `1`.
 
 </template>
 </QuickCheck>
 
 <!--
-**Say:** `grep -c '" 404 '`, the status with its quote and spaces, prints 10 845.
+**Say:** a pattern is text, so `:1` is the start of `:10` and of `:19`. 01:00 is written `:01` and does not match.
+**If asked:** the ten hours are 10 214 + 9748 + 8533 + 7327 + 7478 + 7298 + 7150 + 3585 + 4551 + 2269 = 68 153.
 (~1 min)
 -->
 
@@ -1013,6 +1023,7 @@ b
 <!--
 **Skip if late:** type `export LC_ALL=C` and go on.
 **Do:** type `export LC_ALL=C` in the terminal now: it holds until the window is closed.
+**Say:** row 2 of the room put the smallest hour on top; `sort` needs a rule for what comes first.
 **Say:** `LC_ALL` names the language whose order `sort` follows; `C` means no language.
 **Ask:** with the numbers on the screen, before the second click: the four letters sorted by their numbers, in which order? (`A B a b`.)
 **Say:** `printf` prints the text, `\n` is a line end. A dictionary puts `a` beside `A`; the numbers put every capital letter first. The same command on two computers can give two orders; with `C` it gives one. In the log's list of pages `/images/ksclogosmall.gif` comes before `/images/KSC-logosmall.gif` in US English and after it in `C`.
@@ -1087,13 +1098,14 @@ class: demo
 
 # Lines In and Out of Each **Stage**
 
-<div class="note-text">1 891 715 lines enter <code>uniq -c</code> and 25 leave. Without <code>sort</code>, 663 leave.</div>
+<div class="note-text">1 891 715 lines enter <code>uniq -c</code> and 25 leave.</div>
 
 <PipeStages src="p3_pipe" keyname="hour_of_day" stage="uniq -c" class="fig-fill mt-sm" />
 
 <!--
 **Do:** opening, no press: read under the boxes 1 891 715 lines out of `cut`, 25 out of `uniq -c`, 1 out of `tail -n 1`.
 **Do:** the stage `sort`: `00` in, `00` out.
+**Ask:** before "without sort": 25 rows again, fewer or more? (More, 663.)
 **Do:** "without sort": 663 rows.
 **Do:** "with sort": 25 rows again.
 **If asked:** the file holds 1 891 714 requests and a broken last line of 8 bytes; the last row is `122479 14`; without `sort` the first row is `3565 00` and the last after `sort -n` is `14926 09`.
@@ -1146,6 +1158,14 @@ hideInToc: true
 
 ## 💻 **zsh · Git Bash**
 
+````md magic-move {at:3}
+```text
+$ ... | cut -c2-15 | sort | uniq -c | wc -l
+```
+```text
+$ ... | cut -c2-15 | sort | uniq -c | wc -l
+663
+```
 ```text
 $ ... | cut -c2-15 | sort | uniq -c | wc -l
 663
@@ -1154,22 +1174,26 @@ $ ... | uniq -c | sort -n | tail -n 3
   11567 13/Jul/1995:08
   14926 13/Jul/1995:09
 ```
+````
 
 </div>
 
-<FormulaSteps steps="
-  27 \times 24 + 14
-  = 662 \; \text{hours}
+<FormulaSteps at="1" steps="
+  \text{rows} = \text{hours} + \text{broken last line}
+  = (27 \times 24 + 14) + 1
+  = 663
 " />
 
 </div>
 
-<div class="note-text mt-sm"><code>-c2-15</code> keeps characters 2 to 15. The largest row is 14 926, as <code>grep -c</code> gave.</div>
+<div v-click="4" class="note-text mt-sm">No hour of the 662 has more than 14 926, the count that <code>grep -c</code> gave.</div>
 
 <!--
 **Say:** `...` is `cut -d' ' -f4 data/raw/jul95.log`.
-**Ask:** how many rows, before the first command? (663.)
-**Say:** one stage changed. 663 rows: 662 hours and the broken last line. 1 July 00:00 to 28 July 13:32: 27 whole days and 14 hours. Step 6 of the eight. Every hour has a row, so no hour is missing from the count; two ways of counting give 14 926. A mean hour has 2858.
+**Say:** one stage changed: `-c2-15` keeps characters 2 to 15, the day and the hour.
+**Ask:** how many rows will it print? The file runs from 1 July 00:00 to 28 July 13:32. (Clicks 1 and 2: 27 whole days and 14 hours, 662, and the broken last line: 663.)
+**Ask:** before the last click: will 13 July 09:00 be the largest row? (Yes, and the two next are its neighbours.)
+**Say:** step 6 of the eight. The command gives the 663 that was worked out, so every hour has a row; two ways of counting give 14 926. A mean hour has 2858.
 (~3 min)
 -->
 
@@ -1565,15 +1589,22 @@ hideInToc: true
 ```text
 $ rm -r data results
 $ bash rebuild.sh
+```
+
+<v-click>
+
+```text
 data/raw/jul95.log.gz: OK
   14926 13/Jul/1995:09
 ```
+
+</v-click>
 
 </div>
 
 <!--
 **Do:** run the two lines in the terminal, still open from the script.
-**Ask:** after `rm -r`, what will the last line print? (`14926 13/Jul/1995:09`.)
+**Ask:** before the click: the folder is empty, so what will the last line print? (`14926 13/Jul/1995:09`.)
 **Say:** `rm -r` deletes the two folders and all files in them. From the address to the number, with nothing left from before.
 (~1 min)
 -->
@@ -1639,6 +1670,7 @@ $ echo $?
 <div class="note-text mt-md">A program ends with a number, its exit status. 0 means success; <code>grep</code> gives 1 when nothing matched.</div>
 
 <!--
+**Say:** `rebuild.sh` printed a number. Whether each of its lines worked is a second answer, which every program gives when it ends.
 **Say:** `$?` holds the last exit status. Each program says what its numbers mean. The program hands this number to the shell when it ends. Every program of today ended with such a number; the shell kept it and showed nothing.
 (~2 min)
 -->
@@ -1745,19 +1777,22 @@ class: demo
 
 # Requests per Hour, 1–28 July **1995**
 
-<div class="note-text">Each bar is one row of the tally. Discovery lifted off on 13 July at 09:41:55 (NASA).</div>
+<div class="note-text">One step or one bar for each row of the tally.</div>
 
 <TallyChart src="p3_pipe" keyname="day_hour" class="fig-fill mt-sm" />
 
 <!--
 **Do:** opening: row 298, `13/Jul/1995:09`, 14 926.
 **Do:** "smallest": `18/Jul/1995:04`, 316.
+**Do:** "lift-off": a mark at 13 July, 09:41:55.
 **Do:** "day": 29 rows, `13`, 134 203.
 **Do:** "hour of the day": 25 rows, `14`, 122 479.
-**Ask:** before the third press: which bar will be the tallest? (The hour 14, 122 479.)
-**Say:** back to the log: the tally that `rebuild.sh` writes, drawn as bars. Space Shuttle Discovery lifted off from Kennedy Space Center that morning. The same 1 891 715 lines, the requests and the broken last line, counted by three keys; the counts add up to it each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
+**Say:** back to the log: the tally that `rebuild.sh` writes, drawn.
+**Ask:** before "lift-off": the requests rise from 07:00 and fall after 10:00. Back to the board: what happened that morning? (Space Shuttle Discovery lifted off from Kennedy Space Center, 09:41:55 by NASA's page.)
+**Say:** against the mean of the same hour on the other 19 weekdays: 2.8 times at 07:00, 3.5 at 08:00, 3.9 at 09:00, 2.4 at 10:00. People came before the lift-off too. The log shows when they came, not why; the time of the launch comes from NASA.
+**Ask:** before "hour of the day": which bar will be the tallest? (The hour 14, 122 479.)
+**Say:** the same 1 891 715 lines, the requests and the broken last line, counted by three keys; the counts add up to it each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
 **If asked:** 14 926 is 5.2 times the mean hour of 2858; 663 rows, counts added 1 891 715; the shaded bars are the weekends. 1 and 2 July, also a Saturday and a Sunday, have 64 714 and 60 265, more than some weekdays; the log does not say why. 28 July is low because the file ends at 13:32.
-**Say:** the fair comparison is the same hour: on the other 19 weekdays 09:00–10:00 has 2275 to 5406 requests, 3860 on average. 14 926 is 3.9 times that. The log shows when people came, not why.
 (~3 min)
 -->
 
@@ -1767,18 +1802,21 @@ hideInToc: true
 
 # The Count of 13 July, 09:00, Rebuilt by One **Command**
 
-<div class="card card-primary pad-balanced mt-md">
+<div class="card card-primary pad-compact mt-md">
 
-## **14 926 of 1 891 714 requests**
-
-13 July 1995, 09:00–10:00 on the server's clock, 13:00–14:00 UTC.
+| 13 July 1995, 09:00–10:00 | |
+|--|--|
+| Requests | 14 926 of 1 891 714 |
+| Among the hours of the file | the largest of 662 |
+| On the UTC clock | 13:00–14:00 |
+| Same hour, other weekdays | 3860, so 3.9 times |
+| Lift-off of Space Shuttle Discovery | 09:41:55 (NASA) |
+| Made again by | `bash rebuild.sh`, `$?` 0 |
 
 </div>
 
-<div class="note-text mt-md"><code>rebuild.sh</code> with <code>set -e</code> fetches, checks and counts the log.</div>
-
 <!--
-**Say:** the most of the 662 hours in the file. `echo $?` after `rebuild.sh` prints 0. Arithmetic over a column is easier in a programming language.
+**Say:** the opening number, with what was added to it: that no other hour has more, on which clock it is, what else happened in that hour, and one command that fetches, checks and counts the log again. Arithmetic over a column is easier in a programming language.
 (~2 min)
 -->
 

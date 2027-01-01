@@ -17,7 +17,7 @@
   Draws. Day and hour: the rows that are hours as a step line in the order of
   the file (the data script checks that they are every hour from the first to
   the last), Saturdays and Sundays shaded, a --dim line at the mean hour, a
-  mark at the lift-off, the place where the file ends. Day, hour of the day:
+  mark at the lift-off once its button is pressed, the place where the file ends. Day, hour of the day:
   bars. The row the piece of a line becomes is counted in "rows" and in
   "counts added" and is not drawn. The cursor (the slider, a press or a drag
   on the plot, "largest", "smallest") is in the accent. The mean hour is
@@ -61,7 +61,7 @@ const WORDS = {
 }
 
 const data = useData(() => props.src)
-const state = useDemoSync(`TallyChart${props.syncId}`, { key: props.keyname, row: props.row })
+const state = useDemoSync(`TallyChart${props.syncId}`, { key: props.keyname, row: props.row, launch: false })
 const entry = computed(() => data.value?.keys?.[state.key] ?? null)
 const ready = computed(() => !!entry.value?.with_sort?.tally?.length)
 const words = computed(() => WORDS[state.key] ?? { name: state.key, unit: 'rows', x: 'key', y: 'lines' })
@@ -82,14 +82,22 @@ const row = computed({
 })
 const cur = computed(() => bars.value[row.value - 1] ?? null)
 function setKey(id) { state.key = id; state.row = null }
-function go(id) { row.value = (id === 'largest' ? largest.value : smallest.value) + 1 }
+function go(id) {
+  if (id === 'launch') { state.launch = !(state.launch && stepped.value); if (!stepped.value) setKey('day_hour'); return }
+  row.value = (id === 'largest' ? largest.value : smallest.value) + 1
+}
 
 const keyButtons = computed(() => Object.keys(WORDS).filter((k) => data.value?.keys?.[k]).map((id) => ({ id, label: WORDS[id].name })))
 const jump = computed(() => [
   { id: 'largest', label: 'largest' },
   { id: 'smallest', label: 'smallest' },
+  ...(data.value?.launch ? [{ id: 'launch', label: data.value.launch.what }] : []),
 ])
-const jumpOn = computed(() => (cur.value?.i === largest.value ? 'largest' : cur.value?.i === smallest.value ? 'smallest' : null))
+const jumpOn = computed(() => [
+  cur.value?.i === largest.value && 'largest',
+  cur.value?.i === smallest.value && 'smallest',
+  state.launch && stepped.value && 'launch',
+].filter(Boolean))
 
 // ---- the axes -------------------------------------------------------------------------------------
 const box = usePlotBox()
@@ -162,7 +170,7 @@ const cursor = computed(() => {
 const launch = computed(() => {
   const a = ax.value
   const l = data.value?.launch
-  if (!a.ready || !l || !stepped.value) return null
+  if (!a.ready || !l || !stepped.value || !state.launch) return null
   const at = bars.value.find((b) => b.key === l.key)
   if (!at) return null
   const [, m, s] = String(l.time).split(':').map(Number)

@@ -464,6 +464,11 @@
   "unit": "lines",
   "value": 14926
  },
+ "grep_c_13Jul_1": {
+  "how": "grep -c '13/Jul/1995:1': the hours 10 to 19",
+  "unit": "lines",
+  "value": 68153
+ },
  "grep_twelve_counts": {
   "how": "matches among the twelve lines",
   "unit": "lines",
@@ -482,6 +487,21 @@
    "POST": 111,
    "no method": 5,
    "piece": 1
+  }
+ },
+ "hour09_13jul_over_other_weekdays": {
+  "how": "14 926 / mean of the other weekdays",
+  "unit": "",
+  "value": 3.9
+ },
+ "hour09_other_weekdays": {
+  "how": "09:00-10:00 on the other weekdays of 1-28 July",
+  "unit": "requests",
+  "value": {
+   "days": 19,
+   "max": 5406,
+   "mean": 3859.8,
+   "min": 2275
   }
  },
  "hour_fewest": {
@@ -567,6 +587,16 @@
   "how": "sum of the 24 rows",
   "unit": "requests",
   "value": 1891714
+ },
+ "hours07_10_13jul_over_other_weekdays": {
+  "how": "13 July / mean of the same hour on the other weekdays",
+  "unit": "",
+  "value": {
+   "07": 2.8,
+   "08": 3.5,
+   "09": 3.9,
+   "10": 2.4
+  }
  },
  "hours_27x24p14": {
   "how": "arithmetic",

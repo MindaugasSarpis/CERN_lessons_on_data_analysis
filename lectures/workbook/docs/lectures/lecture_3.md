@@ -30,8 +30,8 @@ Data Structures](lecture_12.md) (a bucket by remainder); Machine Learning
 ## What the lecture covers
 
 1. **The data and the number** (slides 1–6): the web server log of NASA
-   Kennedy Space Center, July 1995; its busiest hour, 14 926 requests; one
-   line field by field; the eight steps to the count.
+   Kennedy Space Center, July 1995; 14 926 requests on 13 July from 09:00 to
+   10:00, and 3860 in that hour on the other weekdays; one line field by field; the eight steps to the count.
 2. **The shell** (slides 7–15): terminal, shell and program; the prompt;
    what the shell does with a line, step by step (`ShellLine`, demo); each
    program started as a process; the parts of a command; absolute and
@@ -106,9 +106,12 @@ stamped 28 July, 13:32:25. The file marks an unknown size with `-` and its
 own early end with nothing at all.
 
 The opening number, 14 926 requests in the hour 13 July 09:00–10:00, is the
-largest of the 662 hours that have a request; the mean hour has 2858. That
+largest of the 662 hours that have a request; the mean hour has 2858. The
+fair comparison is the same hour on the other 19 weekdays of the file: 2275
+to 5406 requests, 3860 on average, so 13 July has 3.9 times as many. That
 morning, at 09:41:55 (NASA's mission page for STS-70), Space Shuttle
-Discovery lifted off from the Kennedy Space Center. The eight steps of
+Discovery lifted off from the Kennedy Space Center. The slide gives the two
+numbers only; the lift-off comes with the chart of slide 59. The eight steps of
 slide 6 are the plan of the lecture; the notes name each step where it is
 done.
 
@@ -213,6 +216,8 @@ hour 13 July 09:00 is the text `13/Jul/1995:09`: 14 926 lines. A pattern
 matches wherever its text stands: `grep -c 404` counts 16 045 lines, of
 which 10 845 have the status 404 (`grep -c '" 404 '`, the quote and the
 spaces around the status) and the rest hold `404` inside a size or a path.
+In the same way `13/Jul/1995:1` is the start of ten hours, 10:00 to 19:59,
+and `grep -c` counts 68 153 lines for it.
 `grep -c -v GET` counts the lines without `GET`: 4069 (3952 `HEAD`, 111
 `POST`, 5 requests with no method, all status 400, and the broken last line). Ugrep,
 another `grep`, counts 4068 on the same file; the numbers on the slides are
@@ -577,7 +582,11 @@ hour, one row at a time under the cursor, and the same file counted by day
 the broken last line, and its counts add up to 1 891 715. By day and hour:
 day and night; the weekends of 8–9, 15–16 and 22–23 July lowest, 35 267 to
 47 854 requests a day; 13 July, a Thursday, the busiest day (134 203), its
-09:00 hour 5.2 times the mean hour. The answer: 14 926 of 1 891 714
+09:00 hour 5.2 times the mean hour. Against the same hour on the other 19
+weekdays, 13 July has 2.8 times the requests at 07:00, 3.5 at 08:00, 3.9 at
+09:00 and 2.4 at 10:00: the rise starts before the lift-off of 09:41:55,
+which the button "lift-off" marks. The log shows when people came, not why;
+the time of the launch is NASA's. The answer: 14 926 of 1 891 714
 requests, 13 July 1995, 09:00–10:00 on the server's clock (`-0400`),
 13:00–14:00 UTC, found among 1 891 715 lines read, and made again by
 `bash rebuild.sh`.

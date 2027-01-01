@@ -497,6 +497,17 @@ def main() -> int:
     top6 = sorted(dh.items(), key=lambda kv: (-kv[1], kv[0]))[:6]
     put("hours_top6", [[n, s(k)] for k, n in top6], "[count, key]", "six largest hours of the file")
     put("busiest_hour_over_mean", r(top6[0][1] / (sum(counts) / len(counts)), 1), "", "14 926 / mean hour")
+    other = [n for k, n in dh.items()                # 09:00-10:00 on the other weekdays, Monday to Friday
+             if k.endswith(b":09") and k != b"13/Jul/1995:09"
+             and dt.datetime.strptime(s(k), "%d/%b/%Y:%H").weekday() < 5]
+    put("hour09_other_weekdays", {"days": len(other), "min": min(other), "max": max(other), "mean": r(statistics.mean(other), 1)},
+        "requests", "09:00-10:00 on the other weekdays of 1-28 July")
+    put("hour09_13jul_over_other_weekdays", r(dh[b"13/Jul/1995:09"] / statistics.mean(other), 1), "", "14 926 / mean of the other weekdays")
+    put("hours07_10_13jul_over_other_weekdays", {f"{h:02d}": r(dh[b"13/Jul/1995:%02d" % h] / statistics.mean(
+            n for k, n in dh.items() if k.endswith(b":%02d" % h) and k != b"13/Jul/1995:%02d" % h
+            and dt.datetime.strptime(s(k), "%d/%b/%Y:%H").weekday() < 5), 1) for h in range(7, 11)},
+        "", "13 July / mean of the same hour on the other weekdays")
+    put("grep_c_13Jul_1", sum(1 for l in read if b"13/Jul/1995:1" in l), "lines", "grep -c '13/Jul/1995:1': the hours 10 to 19")
     put("grep_c_13Jul_09", sum(1 for l in read if b"13/Jul/1995:09" in l), "lines", "grep -c '13/Jul/1995:09'")
 
     # days
