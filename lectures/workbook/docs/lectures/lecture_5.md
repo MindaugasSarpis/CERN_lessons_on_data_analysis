@@ -42,7 +42,7 @@ agent's diff.
 3. **Undoing** (slides 27–34): `restore`; the commit to take back found in
    the history, then `revert`; the machine check: an
    agent asked to "clean the data and update the README" (demo), the
-   check under `data/raw`, and the restore of the script it changed unasked.
+   check under `data/raw`, and the session discarded with `restore` and `clean`.
 4. **Working together** (slides 35–51): two ways to work together; two
    edits of one printed page merged by hand (with the room); clone, push,
    pull; the refused push, in both orders (demo); which edit of the README
@@ -248,9 +248,7 @@ counts lines only in files Git already has, and a new file appears only in
 The check: `git status --short -- data/raw` must print nothing; it lists
 changed and new files alike (`git diff --stat -- data/raw` would pass a
 run that wrote a new file there). Then every other line of the status is
-read against what was asked. In session 3, `git restore
-scripts/mean_co2.py` brought the committed script back, and it printed
-`12 424.6`. A script that still prints the mean does not show that the
+read against what was asked. Session 3 is discarded: `git restore README.md scripts/mean_co2.py` brings the two committed files back, `git clean -n -d` lists the two new ones and `git clean -f -d` deletes them; the status is then empty and the script prints `12 424.6`. A script that still prints the mean does not show that the
 table is unchanged; the empty status does. A new file Git never had is
 not touched by `git restore`: `git clean -n` lists it, `git clean -f`
 deletes it, or it is moved by hand. The request as a specification:
@@ -572,7 +570,7 @@ answers none of these questions.
     **Skip list, in this order (5 min):** slide 51 (1 min), 12 (2 min; its
     caption is then said on slide 14), 13 (2 min). The machine check, the live slides and the CERN slide stay.
 
-    **Two parts.** Alone is slides 1–34 (76 min) and stands by itself.
+    **Two parts.** Alone is slides 1–34 (76.5 min) and stands by itself.
     Together (slides 35–57, 52 min) uses add, commit and push, parent and
     branch, and the practice repository; a block that starts there opens
     with slides 8, 9, 22 and 25 as a recall of about 7.5 min.

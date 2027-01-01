@@ -15,8 +15,9 @@
                own; under it Git's summary line. The four header lines and
                the @@ line are not drawn.
   mode="stat"  the entries of a recorded `git status --short` with the bars
-               and counts of `git diff --stat`, each tagged against the files
-               that were asked for; a click on a file opens its changed lines
+               and counts of `git diff --stat`; the button "against the request"
+               tags each against the files that were asked for and fills
+               the readout, so the room can judge first; a click on a file opens its changed lines
                (no context lines), each whole: a line longer than `cols`
                characters goes on in a second row, indented, so the end of a
                line, where an edit often is, is on screen. As many lines as
@@ -86,7 +87,7 @@ const props = defineProps({
 const isStat = props.mode === 'stat'
 const data = useData(() => props.src)
 const ready = computed(() => (isStat ? Array.isArray(data.value?.runs) : typeof data.value?.before === 'string'))
-const state = useDemoSync(`DiffHunks${props.syncId}`, isStat ? { run: null, open: null } : { view: 'two' })
+const state = useDemoSync(`DiffHunks${props.syncId}`, isStat ? { run: null, open: null, judged: 0 } : { view: 'two' })
 
 // ---- pair: two versions, then Git's diff of them ----
 const enc = new TextEncoder()
@@ -183,11 +184,12 @@ const statRows = computed(() => {
   if (!cur.value) return []
   const stray = changedEntries.value.filter((e) => !e.asked).length
   const guarded = entries.value.filter((e) => e.guarded).length
+  const hidden = '–'
   const rows = [
-    { label: 'changed, not asked for', value: fmt(stray), tone: stray ? 'gd-c2' : '' },
+    { label: 'changed, not asked for', value: state.judged ? fmt(stray) : hidden, tone: state.judged && stray ? 'gd-c2' : '' },
     { label: 'new', value: fmt(newEntries.value.length) },
   ]
-  if (props.guard) rows.push({ label: `under ${props.guard}`, value: fmt(guarded), tone: guarded ? 'demo-tone-warn' : 'demo-tone-ok' })
+  if (props.guard) rows.push({ label: `under ${props.guard}`, value: state.judged ? fmt(guarded) : hidden, tone: !state.judged ? '' : guarded ? 'demo-tone-warn' : 'demo-tone-ok' })
   rows.push({ label: 'the script prints', value: cur.value.python, mono: true })
   return rows
 })
@@ -195,7 +197,7 @@ const runButtons = computed(() => runs.value.map((r) => ({ id: r.run, label: Str
 
 const rows = computed(() => (isStat ? statRows.value : pairRows.value))
 const instruction = isStat
-  ? 'Open a file. Compare the list with what was asked for.'
+  ? 'Compare the list with what was asked for, then press the button. Open a file.'
   : 'Find the line that differs, then press the buttons in turn.'
 </script>
 
@@ -256,7 +258,7 @@ const instruction = isStat
                 <i class="dh-plus" :style="{ width: `${e.file.plus * BAR}px` }" /><i class="dh-minus" :style="{ width: `${e.file.minus * BAR}px` }" />
               </span>
               <span v-if="e.file" class="dh-counts">{{ counts(e.file) }}</span>
-              <span class="dh-tag" :class="{ 'dh-tag-stray': !e.asked }">{{ e.tag }}</span>
+              <span class="dh-tag" :class="{ 'dh-tag-stray': !e.asked }">{{ state.judged ? e.tag : '' }}</span>
             </button>
             <button
               v-if="newEntries.length"
@@ -306,7 +308,8 @@ const instruction = isStat
     </template>
     <template #controls>
       <DemoButtons v-if="!isStat" :buttons="viewButtons" :active="state.view" reset @press="(v) => (state.view = v)" @reset="state.$reset()" />
-      <DemoButtons v-else label="session" :buttons="runButtons" :active="runNo" reset @press="setRun" @reset="state.$reset()" />
+      <DemoButtons v-if="isStat" :buttons="[{ id: 'judged', label: 'against the request' }]" :active="state.judged ? 'judged' : ''" @press="state.judged = state.judged ? 0 : 1" />
+      <DemoButtons v-if="isStat" label="session" :buttons="runButtons" :active="runNo" reset @press="setRun" @reset="state.$reset()" />
     </template>
     <template #readout>
       <DemoReadout>

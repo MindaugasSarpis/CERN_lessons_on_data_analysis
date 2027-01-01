@@ -89,7 +89,7 @@ $ git show --stat cc20cb7
 
 </div>
 
-<div class="note-text mt-md">A <strong>commit</strong> is one recorded state of the project: who, when and why. Git counts its lines against the commit before.</div>
+<div v-click="3" class="note-text mt-md">A <strong>commit</strong> is one recorded state of the project: who, when and why. Git counts its lines against the commit before.</div>
 
 <!--
 **Ask:** after the three steps, before the last click: what does this record tell about the change? Who, when, why and which lines.
@@ -597,7 +597,7 @@ class: demo
 
 <!--
 **Say:** each line joins a commit to its parent. One repository, three moments: 10:00, 10:10, 10:20. `git commit` adds one commit whose parent is the commit `main` stood on, and moves `main` to it. The dots already there keep their ids.
-**Ask:** before each press, the parent of the next commit? `f89c96f`'s is `aad8806`, `2e63716`'s is `f89c96f`; and of `aad8806`? None.
+**Ask:** before each press, the parent of the next commit? `f89c96f`'s is `aad8806`, `2e63716`'s is `f89c96f`. The first, `aad8806`, has none: the readout.
 **Do:** "commit": `f89c96f`; `main` moves to it.
 **Do:** "commit": `2e63716`; `git log --oneline` has 3 lines.
 **If asked:** the same with a revert: "The History as a Line of Commits", For the Curious.
@@ -887,6 +887,7 @@ class: demo
 
 <!--
 **Ask:** before opening anything: four entries for one file asked for. Which would you accept unread?
+**Do:** "against the request": one entry was asked for, one was changed unasked, two are new; nothing under `data/raw`.
 **Do:** open `README.md`: asked for, +11 −2.
 **Do:** open `scripts/mean_co2.py`: not asked for, +12 −7; it now reads `data/clean`.
 **Do:** open "new files": 2, a cleaned table and the script that made it.
@@ -923,7 +924,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Restore the Script the Agent Changed **Unasked**
+# Discard What the Agent **Changed**
 
 <div class="card card-primary pad-compact mt-md">
 
@@ -931,26 +932,37 @@ hideInToc: true
 
 ````md magic-move
 ```text
-$ git status --short -- data/raw
-$ git restore scripts/mean_co2.py
+$ git restore README.md scripts/mean_co2.py
+$ git status --short
+?? data/clean/
+?? scripts/clean_co2.py
 ```
 ```text
-$ git status --short -- data/raw
-$ git restore scripts/mean_co2.py
+$ git clean -n -d
+Would remove data/clean/
+Would remove scripts/clean_co2.py
+```
+```text
+$ git clean -f -d
+Removing data/clean/
+Removing scripts/clean_co2.py
+$ git status --short
 $ python scripts/mean_co2.py
-12 424.6
+12 424.6
 ```
 ````
 
 </div>
 
-<div class="note-text mt-md"><code>git restore</code> brings back the committed script.</div>
+<div class="note-text mt-md"><code>restore</code> brings back files Git has; <code>clean</code> deletes files it never had.</div>
 
 <!--
-**Say:** `git restore` brings the committed script back; it prints the count, 12, and the mean, 424.6 ppm, again. The README of session 3 still names the cleaned copy, so here the whole session is discarded: `git restore README.md`, and the two new files are deleted. The story goes on from `007e2ba`.
-**Say:** The request, written out in full: nothing under `data/raw` changes, and cleaned copies go to `data/processed`.
-**If asked:** a new file Git never had is listed by `git clean -n` and deleted by `git clean -f`; a cleaned copy worth keeping is moved to `data/processed`.
-(~1.5 min)
+**Say:** the README of session 3 names the cleaned copy and the script reads it, so the whole session goes.
+**Ask:** after the restore, which entries are still in the list, and why? The two new files: Git has no version of them to bring back.
+**Do:** click: `-n` only lists what would be deleted. Click: `-f` deletes it for good; the status is empty, the script prints 424.6 again. The story goes on from `007e2ba`.
+**Say:** the request, written out in full: nothing under `data/raw` changes, and cleaned copies go to `data/processed`.
+**If asked:** a cleaned copy worth keeping is moved to `data/processed` before the clean.
+(~2 min)
 -->
 
 ---
@@ -1028,14 +1040,14 @@ class: room
 
 </div>
 
-<div class="note-text mt-sm">A <strong>merge</strong> joins two edited copies into one, line by line, against the page both started from.</div>
+<div v-click class="note-text mt-sm">A <strong>merge</strong> joins two edited copies into one, line by line, against the page both started from.</div>
 
 <!--
 **Props:** two rounds of three A4 sheets with the three printed lines, two pens of different colours, a blank sheet for the merger.
 **Do:** three volunteers; the sheets of the lecture page, one sheet copied twice; each of two volunteers edits a copy alone, the third copies both edits onto one sheet. Round 1: A gives the unit, ppm, in line 1, B what the script prints in line 3; the third copies both onto the blank sheet: 2 lines, 0 questions. Round 2: both say where Mauna Loa is, in line 2: two versions of one line, 1 question, and the room decides.
 **Ask:** before each round: how many questions will the third volunteer have to ask?
 **Do:** click: the rule the third volunteer followed.
-**Ask:** could the two edited sheets be merged without the printed page? No: where they differ, nothing says which of the two was edited.
+**Ask:** could the two edited sheets be merged without the printed page? No: where they differ, nothing says which of the two was edited. Click.
 **Say:** Git does the same: a line edited in one copy is taken from that copy; a line edited in both is left to a person. Edits on neighbouring lines it leaves to a person too. Its printed page is the newest commit both copies hold.
 (~7 min)
 -->
@@ -1076,7 +1088,7 @@ Fast-forward
 
 <img v-click="2" class="fig mt-sm" src="/figures/viz_p05_remote_clone.svg">
 
-<div class="note-text mt-sm">A <strong>clone</strong> is a copy with every commit. A <strong>pull</strong> brings in the commits this copy lacks.</div>
+<div class="note-text mt-sm">A <strong>clone</strong> is a copy with every commit. A <strong>pull</strong> fetches the commits this copy lacks and merges them.</div>
 
 <!--
 **Say:** the clone and the first click are Tomas's laptop, the second click Smiltė's. Three copies, the same ids in each. Tomas's commit is the change of the two copies: line 7, one `-`, one `+`. "Fast-forward": her copy had nothing new of its own.
@@ -1159,7 +1171,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 
 <!--
 **Do:** click: the five lines Git wrote into `README.md`.
-**Say:** above `=======` her line, below his, named by his commit's id; a conflict is no error. `git status --short` now prints `UU README.md`. `--no-rebase` tells the pull to join the two histories with a merge; without it Git stops with "Need to specify how to reconcile divergent branches".
+**Say:** above `=======` her line, below his, named by his commit's id; a conflict is no error. `git status --short` now prints `UU README.md`. A pull is two steps, a fetch of his commits and a merge with hers; the fetch went well, the merge stopped. `--no-rebase` tells the pull to join the two histories with a merge; without it Git stops with "Need to specify how to reconcile divergent branches".
 **If asked:** `git config --global pull.rebase false` makes the merge the default, so a plain `git pull` does the same. `git merge --abort` puts everything back as it was before the pull.
 (~2 min)
 -->
@@ -1245,7 +1257,7 @@ hideInToc: true
 class: fill
 ---
 
-# A Second Branch on the Fork Leaves `master` **Unmoved**
+# A Second Branch, Made on the **Fork**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p05_fork_branch.svg">
 
@@ -1567,14 +1579,20 @@ hideInToc: true
 
 ## 💻 **zsh · Git Bash**
 
+````md magic-move
+```text
+$ head -55 core/base/inc/TTimeStamp.h | tail -1
+   Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
+```
 ```text
 $ git blame -L 55,55 core/base/inc/TTimeStamp.h
 cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec; …
 ```
+````
 
 </div>
 
-<div class="card card-primary pad-compact table-compact mt-sm">
+<div v-click class="card card-primary pad-compact table-compact mt-sm">
 
 | | |
 |--|--|
@@ -1587,6 +1605,8 @@ cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec; …
 </div>
 
 <!--
+**Ask:** line 55 again, as at the start. Which command names its commit? The one used on line 7 of the table: `git blame`, now with `-L 55,55`.
+**Do:** click: the commit. Click: the rest, from the commit and its pull request.
 **Say:** the question of the start: one a minute, the 99 890 commits are 1665 hours of reading; one command names the commit, and the page of one pull request gives the rest; a folder of copies answers none of the rows. Line 55 of `core/base/inc/TTimeStamp.h`, written 11–14 December, 3869 tests, 0 failed; 99 890 commits searched, counted on 21 December 2026.
 **Say:** the history is a list of 99 890 rows, one per change, and one command found the row that last changed line 55. What a table of that length holds as a whole is read by counting its rows and drawing the counts.
 **If asked:** a commit can also be found by what it broke, not by a line: `git bisect`, For the Curious.
@@ -1603,10 +1623,10 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| History | say where `add`, `commit` and `push` put a change; read a diff and a log (June: 424.60 → 424.83 ppm) |
+| History | say where `add`, `commit` and `push` put a change; read a diff and a log (one `-`, one `+`) |
 | Undoing | take back an edit (`restore`) or a commit (`ad42fb5`, by `007e2ba`); check an agent's changes |
 | Together | settle a conflict (`027d3e9`, 2 parents); propose a change by fork and pull request |
-| Answers | find who changed a line, when and why (line 55: `cc20cb7`, 15 December 2026); keep keys out |
+| Answers | find who changed a line, when and why (June: `2bf681e`, reverted, 424.60 ppm; line 55: `cc20cb7`); keep keys out |
 
 </div>
 
