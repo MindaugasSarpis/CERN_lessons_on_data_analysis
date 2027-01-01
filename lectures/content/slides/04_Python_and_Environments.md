@@ -53,7 +53,7 @@ class: fill
 <div class="note-text">8.6 ppm in the first ten years, 26.3 ppm in the last ten.</div>
 
 <!--
-**Ask:** why a script and not a spreadsheet? Left open; the answer comes on slide 53: a script writes each step down.
+**Ask:** how would another person get these two numbers from the file, in a spreadsheet and in a script? Left open; slide 53 answers it, file by file.
 **Say:** a script is a text file of steps the computer runs. The zigzag is the year: plants take CO₂ up in the northern summer. The four points are yearly means, 315.98 ppm (1959) and 427.35 ppm (2025).
 (~3 min)
 -->
@@ -82,13 +82,18 @@ class: demo
 
 <AverageWithMark src="p4_co2" :script="false" class="fig-fill mt-sm" />
 
+<div v-click class="note-text mt-sm">1974: (4 × (−9.99) + 2.64) ÷ 12 = −3.11. The eight measured months: 2.64 ÷ 8 = 0.33.</div>
+
 <!--
 **Say:** the opening's column, `average`, has no marks. `sdev` has 196 in the whole file, so it shows what a formula does with them.
+**Ask:** the measured cells lie between 0.22 and 0.47. Between which two numbers must their mean lie? The same two.
 **Do:** AVERAGE: −3.11.
+**Ask:** can days differ by less than nothing? No; so which cells did the formula use? All twelve.
 **Do:** AVERAGEIF, which averages only the cells above 0: 0.33.
 **Do:** the switch "whole column": −1.99 and 0.51.
 **Say:** a spread cannot be negative; the sheet gave −1.99 with no warning. Below 0 means no information (Scripps, to April 1974) or a month NOAA interpolated, filled in from other months.
-**Say:** by hand for 1974: 4 × (−9.99) = −39.96, the eight measured cells add 2.64, and −37.32 ÷ 12 = −3.11; 2.64 ÷ 8 = 0.33. The whole column: −1638.20 ÷ 825 = −1.99.
+**Do:** click for the arithmetic: −39.96 + 2.64 = −37.32, over 12.
+**Say:** the whole column: 196 marks add −1958.04, the 629 measured months +319.84; −1638.20 ÷ 825 = −1.99.
 **If asked:** rows 233 to 244 are the months of 1974. Some spreadsheets write `,` between arguments; a Lithuanian system may not read `315.71` as a number.
 (~4 min)
 -->
@@ -258,7 +263,7 @@ print(year_1959[0])       # 315.58
 year_1959 = [315.58, 316.49, 316.65, 317.72, 318.29, 318.15,
              316.54, 314.80, 313.84, 313.33, 314.81, 315.58]
 print(year_1959[0])       # 315.58
-print(year_1959[4])       # 318.29
+print(year_1959[4])
 ```
 ```py
 year_1959 = [315.58, 316.49, 316.65, 317.72, 318.29, 318.15,
@@ -273,7 +278,7 @@ print(len(year_1959))     # 12
 
 <!--
 **Say:** the twelve monthly means of 1959 in ppm, January first.
-**Ask:** which month is position 4? May, the highest of the year.
+**Ask:** on the first click: which number will position 4 print? Counted from 0 it is the fifth, on the next click: 318.29, May, the highest of the year.
 **Say:** `len(year_1959)` stands for the number it gives back, 12; `print` then shows it. The inner brackets are worked out first.
 (~2.5 min)
 -->
@@ -301,6 +306,13 @@ line = "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99"
 parts = line.split(",")
 print(len(parts))         # 8
 print(parts[3])           # 315.71
+print(parts[3] + "1")
+```
+```py
+line = "1958,3,1958.2027,315.71,314.44,-1,-9.99,-0.99"
+parts = line.split(",")
+print(len(parts))         # 8
+print(parts[3])           # 315.71
 print(parts[3] + "1")     # 315.711
 ```
 ````
@@ -316,7 +328,8 @@ print(parts[3] + "1")     # 315.711
 <div class="note-text mt-sm"><code>line.split(",")</code> is a method, a function of the text written after a dot.</div>
 
 <!--
-**Say:** a file holds bytes, groups of eight bits; each character here is one byte, and `3` is the byte 33 in hexadecimal, base 16. Read as text they are six characters, not yet a number. `split` cuts the line at each comma into a list of 8 texts.
+**Say:** a file holds bytes, groups of eight bits; each character here is one byte, and `3` is the byte 33 in hexadecimal, base 16. `split` cuts the line at each comma into a list of 8 texts.
+**Ask:** on the second click: what does the last line print? The next click shows `315.711`: six characters and one more, not yet a number.
 (~2.5 min)
 -->
 
@@ -375,6 +388,13 @@ hideInToc: true
 count = 0
 count = count + 1
 print(count)   # 1
+```
+```py
+count = 0
+count = count + 1
+count = count + 1
+count = count + 1
+print(count)
 ```
 ```py
 count = 0
@@ -503,6 +523,7 @@ class: demo
 <!--
 **Do:** "step": 315.58.
 **Do:** "step": 632.07; the room says it first.
+**Ask:** the lowest month is 313.33, the highest 318.29. What will the mean be near? About 316.
 **Do:** "run": printed `12 315.98`.
 **Say:** the two sheets of the room are two names; the lit lines are the ones this turn ran.
 **If asked:** unrounded, the second total prints 632.0699999999999: a float is rounded.
@@ -595,7 +616,9 @@ class: demo
 <TraceLoop src="p4_co2" values="sdev_1974" name="cells" unit="ppm" with-if class="fig-fill mt-sm" />
 
 <!--
+**Ask:** the same twelve cells, no `if`: what will it print? The sheet's −3.11.
 **Do:** "run", switch off: `12 -3.11`.
+**Ask:** with the `if`: where will `count` stop? At 8.
 **Do:** "with the if", then "step": the first item is a mark, `continue` lit, no row added.
 **Do:** "run": `8 0.33`.
 **Say:** the sheet's two formulas, with the rule visible. Python prints the minus as a hyphen.
@@ -617,7 +640,7 @@ for line in open("co2_mm_mlo.csv"):
 print(count)
 ```
 
-<div class="card card-primary pad-compact">
+<div v-click class="card card-primary pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -630,10 +653,11 @@ $ python count.py
 
 </div>
 
-<div class="note-text mt-sm">The file's first line is <code>#</code> and 68 dashes.</div>
+<div v-click="1" class="note-text mt-sm">41 notes + 1 header + 825 months = 867 lines</div>
 
 <!--
-**Say:** `open` hands the loop one line of text at a time. 867 lines: notes, the header, the months.
+**Say:** `open` hands the loop one line of text at a time.
+**Ask:** the file holds 825 months. What will the script print? The click shows 867: the notes and the header are lines too.
 **If asked:** the browser's Python cannot read a file on this laptop, so the output is recorded.
 (~3 min)
 -->
@@ -662,6 +686,16 @@ for line in open("co2_mm_mlo.csv"):
     year = int(parts[0])
     count = count + 1
 print(count)
+```
+```py
+count = 0
+for line in open("co2_mm_mlo.csv"):
+    if line.startswith("#"):
+        continue
+    parts = line.split(",")
+    year = int(parts[0])
+    count = count + 1
+print(count)
 # ValueError: invalid literal for int()
 # with base 10: 'year'
 ```
@@ -679,10 +713,11 @@ print(count)    # 825
 ```
 ````
 
-<div v-click="1" class="note-text mt-sm">A traceback shows where Python stopped. Its last line says why.</div>
+<div v-click="2" class="note-text mt-sm">A traceback shows where Python stopped. Its last line says why.</div>
 
 <!--
-**Ask:** before the second step: which line is left that is not data? The header.
+**Ask:** 826 is one more than 825: which line is left? The header.
+**Ask:** on the first click: what will `int` do with the header? It stops, on the next click.
 **Say:** the last line: `int` cannot make a whole number of the text `year`; base 10 is decimal. `startswith` is a method of the text, like `split`.
 (~3 min)
 -->
@@ -867,8 +902,9 @@ class: demo
 <RiseStep src="p4_co2" :from="1959" :years="10" unit="ppm" y-label="yearly mean CO₂ (ppm)" class="fig-fill mt-sm" />
 
 <!--
+**Ask:** from 1959 the step is 8.64 ppm. Will a later start give more, less or the same?
 **Do:** drag "from" to 1987: +14.57 ppm.
-**Do:** drag on to 2015: +26.34 ppm, the largest of the 57 start years.
+**Do:** drag on to 2015: +26.34 ppm, the largest of the 57 start years; 1959 gives the smallest.
 **Do:** "1959", then "years" to 20: +20.86 ppm.
 **Ask:** +20.86 ppm in 20 years, or +26.34 ppm in 10: which climbs faster? The second: 2.63 ppm a year against 1.04.
 **Say:** a wider step rises more, so two steps are compared by rise over time.
@@ -921,9 +957,10 @@ hideInToc: true
 (yearly_mean(rows, 1969) - yearly_mean(rows, 1959)) / 10
 ```
 
+<div v-click class="note-text mt-sm">26.34 ÷ 8.64 = 3.05: the last ten years rose three times as fast as the first ten.</div>
 
 <!--
-**Say:** 26.34 ÷ 8.64 = 3.05: three times as fast. Per decade: 8.6 and 26.3 ppm, the numbers of the opening.
+**Say:** per decade 8.6 and 26.3 ppm, the numbers of the opening. Both rises took ten years, so their ratio is the ratio of the rates.
 **If asked:** NOAA gives ± 0.12 ppm on a yearly mean (its file `co2_annmean_mlo.csv`). With the two errors independent, a rise has ± 0.17 ppm, a rate ± 0.02 ppm per year, and 3.05 is ± 0.06.
 (~2.5 min)
 -->
@@ -976,13 +1013,14 @@ hideInToc: true
 
 ---
 hideInToc: true
+clicks: 1
 ---
 
 # Three Checks of the Machine's **Script**
 
 <MachineCheck part="check"
-  verify="All 825 rows are read. The mean of 1959 by hand is 315.98 ppm."
-  validate="A decade is 120 months. Two runs give the first 22, and all three give the last 83.">
+  :verify="$clicks < 1 ? '' : 'All 825 rows are read. The mean of 1959 by hand is 315.98 ppm.'"
+  :validate="$clicks < 1 ? '' : 'A decade is 120 months. Two runs give the first 22, and all three give the last 83.'">
 
 | Check | By hand | Run 1 | Run 2 | Run 3 |
 |--|--|--|--|--|
@@ -994,7 +1032,7 @@ hideInToc: true
 
 
 <!--
-**Ask:** which of the checks fails? The months per group: 22 and 83, not 120.
+**Ask:** which row fails? The months per group: 22 and 83, not 120. The click writes it down.
 **Say:** count the rows, then the months in each group, then one year by hand.
 **If asked:** runs 2 and 3 print the 2025 mean, 5128.19 ÷ 12 = 427.35; run 1's 26.34 from 2015 agrees.
 (~3 min)
@@ -1027,12 +1065,13 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
 
-<div class="note-text mt-sm">Runs 1 and 2 report 4.64 and 4.6 ppm. By hand, 1959 to 1969 gives 8.64 ppm.</div>
+<div class="note-text mt-sm">Runs 1 and 2: 4.64 and 4.6 ppm, between means 11 + 60 = 71 months apart. For 120 months: 4.64 ÷ 71 × 120 = 7.8 ppm.</div>
 
 <!--
 **Say:** `//` divides and keeps the whole number: `1958 // 10` is 195; times 10, 1950, the group's name. The clicks: 10 + 12 = 22 months, and 6 × 12 + 11 = 83.
 **Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months, 11 + 60 = 71 months apart.
-**If asked:** 4.64 ÷ 71 × 120 = 7.8 ppm in 120 months, near the 8.64 by hand. The machine's line: `d["decade"] = (d["year"] // 10) * 10`.
+**Say:** scaled to 120 months it is 7.8 ppm, near the 8.64 by hand.
+**If asked:** the machine's line: `d["decade"] = (d["year"] // 10) * 10`.
 **If asked:** the 7.8 takes the rise as a straight line; the climb is getting steeper, and the 22 months are not whole years.
 (~2 min)
 -->
@@ -1157,7 +1196,7 @@ print(count, round(total / count, 2))
 ```
 ````
 
-<div class="card card-primary pad-compact">
+<div v-click="2" class="card card-primary pad-compact">
 
 ## 💻 **zsh · Git Bash**
 
@@ -1170,13 +1209,14 @@ $ python sdev_mean.py
 
 </div>
 
-<div class="note-text mt-sm">
+<div v-click="2" class="note-text mt-sm">
 
 Without the `if`, the script prints `825 -1.99`, the sheet's `AVERAGE`.
 
 </div>
 
 <!--
+**Ask:** 825 rows, 196 marks: what will `count` be? 825 − 196 = 629.
 **Say:** the sheet's −1.99 and the 0.51, now from the whole file. The rule for the mark is one line of this script; the module reads the file for both scripts.
 **If asked:** 0.51 is the mean of 629 monthly spreads. To join spreads into one, their squares are averaged: the root of that mean is 0.55 ppm.
 (~1.5 min)
@@ -1213,6 +1253,7 @@ class: demo
 <!--
 **Do:** `import co2`: place 1, `co2.py`.
 **Do:** `import math`: place 2.
+**Ask:** `import numpy`: in which place? Nowhere yet.
 **Do:** `import numpy`: all three passed, `ModuleNotFoundError`.
 **Do:** "after the install": place 3, `numpy`.
 **Say:** the script's folder, the standard library (the modules that come with Python), the installed packages, in that order. pip is Python's own installer; an environment is one Python with the packages installed for it.
@@ -1230,8 +1271,8 @@ hideInToc: true
 | uproot, on conda-forge | |
 |--|--|
 | Name and version | `uproot` 5.7.9 |
-| Needs | `awkward`, `cramjam`, `numpy`, `fsspec`, `packaging`, `xxhash`, `typing_extensions` |
-| Added to a Python-only environment | 21 packages, 29.5 MB (Linux) |
+| Needs | `awkward` 2.4.6 or later, `numpy`, and five more |
+| Added to a Python-only environment | <span v-click>21 packages, 29.5 MB (Linux)</span> |
 
 </div>
 
@@ -1248,7 +1289,8 @@ $ conda install uproot
 <div class="note-text mt-sm"><code>conda</code>, a package manager, installs from a channel, an online collection: here conda-forge.</div>
 
 <!--
-**Say:** a package is files with a name, a version and a list of what it needs. uproot reads the files of ROOT, the analysis program of CERN. One package asked for, 21 installed: conda reads what each needs.
+**Say:** a package is files with a name, a version and a list of what it needs. uproot reads the files of ROOT, the analysis program of CERN. The other five: `cramjam`, `fsspec`, `packaging`, `xxhash`, `typing_extensions`.
+**Ask:** one package asked for, seven needed: how many are installed? 21, because each of the seven has its own list, and conda reads them all.
 **If asked:** conda comes with Miniforge, an installer set to conda-forge. The count differs on macOS and Windows.
 (~2 min)
 -->
@@ -1270,6 +1312,7 @@ class: demo
 **Do:** "analysis": folder 1 is `…/envs/analysis/bin`, the same error.
 **Do:** "analysis + install": place 3, `numpy`.
 **Say:** Miniforge is the installer of Python and conda; `PATH` is the list of folders the shell searches for a program. A project gets its own Python and packages, so an upgrade for one cannot break another.
+**Say:** an example: uproot 5.7.9 needs awkward 2.4.6 or later, uproot 4.3.7 needs awkward below 2. Place 3 is one folder and holds one `awkward`, so an old and a new analysis need two folders.
 (~2.5 min)
 -->
 
@@ -1452,22 +1495,20 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| | |
+| File | What it writes down |
 |--|--|
-| Rise per decade | 8.64 and 26.34 ppm |
-| Rise per year | 0.86 and 2.63 ppm |
-| Last decade ÷ first | 3.05 |
-| Mean of `sdev` | sheet −1.99; script 0.51 from 629 rows |
+| `co2.py` | which lines are read: no `#` lines, no header |
+| `sdev_mean.py` | which months count: `sdev` not below 0 |
+| `rise.py` | which years are compared: 1959, 1969, 2015, 2025 |
+| `environment.yml` | the Python it ran on: 3.14 |
 
 </div>
 
-<div class="card card-primary pad-compact mt-sm">
+<div v-click class="card card-primary pad-compact mt-sm">
 
 ## 💻 **zsh · Git Bash**
 
 ```text
-$ ls
-co2.py  co2_mm_mlo.csv  environment.yml  rise.py  sdev_mean.py
 $ python rise.py
 825 8.64 26.34
 $ python sdev_mean.py
@@ -1477,8 +1518,10 @@ $ python sdev_mean.py
 </div>
 
 <!--
-**Say:** the answer to the opening question. A sheet can work out the rise too. What the folder adds is written down: `co2.py` says which lines are read (the `#` lines and the header are skipped), `sdev_mean.py` has the rule for the mark, `environment.yml` the Python they ran on; one command rebuilds each number.
-**Say:** a folder of text files gives both numbers. The changes to each of these files can also be recorded, as a history.
+**Ask:** back to the opening: what does another person need to get 8.6 and 26.3? The data file `co2_mm_mlo.csv` and these four.
+**Say:** a sheet can work out the rise too, and its `AVERAGE` gave −1.99 for `sdev` without a word about the marks. In the folder each choice is a line someone can read.
+**Do:** click: one command rebuilds each number. The rise is 0.86 and 2.63 ppm a year, a factor 3.05.
+**Say:** the changes to each of these files can also be recorded, as a history.
 (~2 min)
 -->
 
@@ -1492,8 +1535,9 @@ hideInToc: true
 
 | Part | You can now |
 |--|--|
-| Script | say what `AVERAGE` does with a mark |
-| Program | follow a loop's total and count, skip a mark with `if`, read a traceback |
+| Spreadsheet | say why `AVERAGE` gave −1.99 ppm for a spread |
+| Program | follow a loop's total and count, skip a mark with `if`: 0.51 ppm from 629 months |
+| Rate | divide a rise by its time: 0.86 and 2.63 ppm per year |
 | Environments | say where `import` looks, and write an environment down |
 
 </div>

@@ -102,7 +102,8 @@ is the year: plants of the northern hemisphere take CO₂ up in summer.
 Opened in a spreadsheet, each line of the file takes one row: the notes
 rows 1–41, the header row 42, the months rows 43–867, `sdev` in column G.
 `=AVERAGE(G43:G867)` adds all 825 cells, the 196 marks too, and gives
-−1638.20 ÷ 825 = −1.99 ppm: a spread below zero, with no warning.
+−1638.20 ÷ 825 = −1.99 ppm: a spread below zero, with no warning. The marks
+add 196 × (−9.99) = −1958.04, the 629 measured months +319.84.
 `AVERAGEIF` over the cells above zero gives 0.51 ppm from 629. For the
 twelve months of 1974 (rows 233–244): −37.32 ÷ 12 = −3.11 with the marks,
 2.64 ÷ 8 = 0.33 without. A spreadsheet keeps a formula and its number; it
@@ -316,6 +317,13 @@ writes ROOT files without ROOT, is version 5.7.9 on conda-forge and needs
 21 packages, 29.5 MB to download. conda, the package manager, installs
 packages from a channel; Miniforge is an installer for Python and conda,
 set to the channel conda-forge.
+
+One folder of packages can hold one version of each. uproot 5.7.9 needs
+`awkward` 2.4.6 or later, uproot 4.3.7 needs `awkward` from 1 to below 2
+(their records on conda-forge, 1 January 2027), so an old analysis written
+for the one and a new one written for the other cannot share a folder.
+Asked for uproot 5.7.9 together with `awkward` 1.10, the installer answers
+that the two packages are incompatible. Each analysis needs its own folder.
 
 An environment is a folder with its own Python and its own packages. `PATH`
 is the list of folders the shell searches for a program, the first one
