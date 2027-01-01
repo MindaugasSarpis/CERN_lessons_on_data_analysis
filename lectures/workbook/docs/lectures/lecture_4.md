@@ -385,6 +385,13 @@ The answer: a folder of five text files, `co2.py`, `rise.py`,
 one command each. A sheet can work out the rise too; the folder adds which
 lines are read, the rule for the mark and the Python they ran on.
 
+The card on slide 53 was recorded on 1 January 2027 on Linux: a new install
+of conda 26.11.1 and a folder with only these five files. `conda env create
+-f environment.yml` installed 138 packages, among them Python 3.14.11, NumPy
+2.5.5, pandas 3.1.2 and Matplotlib 3.11.2; after `conda activate analysis`
+the two scripts printed `825 8.64 26.34` and `629 0.51`. The scripts need
+only Python; the three packages are there for the machine's script.
+
 ??? info "For the lecturer"
 
     **Props for slide 20:** five cards with 0.31, 0.37, 0.24, 0.31, 0.47;

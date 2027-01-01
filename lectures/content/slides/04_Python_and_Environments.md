@@ -917,7 +917,7 @@ class: demo
 <RiseStep src="p4_co2" :from="1959" :years="10" unit="ppm" y-label="yearly mean CO₂ (ppm)" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** the first step is the smaller of the opening's two. Does each later start give more than the one before it? Drag and watch for a step that gets shorter: 1989 gives 15.33, less than the 16.37 of 1979.
+**Ask:** the first step is the smaller of the opening's two. Does each later start give more than the one before it? Drag and watch for a step that gets shorter: 1961 gives 8.68, less than the 8.77 of 1960.
 **Do:** drag "from" to 1987: +14.57 ppm.
 **Do:** drag on to 2015: +26.34 ppm, the largest of the 57 start years; 1959 gives the smallest.
 **Do:** "1959", then "years" to 20: +20.86 ppm.
@@ -1015,7 +1015,7 @@ hideInToc: true
   date="21 December 2026"
   ran="yes, in all three"
   hand="8.64 ppm (1959 to 1969) and 26.34 ppm (2015 to 2025), from 825 rows"
-  machine="Runs 1 and 2: 8.1 and 26.2 ppm per decade, lines fitted inside 1960–1969 and 2020–2026, and 4.64 ppm, the change of the decade means from the 1950s to the 1960s. Run 3: 17, one line through all months."
+  machine="Runs 1 and 2: 8.1 and 26.2 ppm per decade, lines fitted inside 1960–1969 and 2020–2026, and 4.64 and 4.6 ppm, the change of the decade means from the 1950s to the 1960s. Run 3: 17, one line through all months."
 />
 
 <div class="note-text mt-sm">The fitted line lies closest to the points of <code>deseasonalized</code>: 8.1 ppm is its climb in ten years. 8.64 ppm is 1969 minus 1959.</div>
@@ -1092,7 +1092,7 @@ class: fill
 
 <!--
 **Say:** `//` divides and keeps the whole number: `1958 // 10` is 195; times 10, 1950, the group's name. The clicks: 10 + 12 = 22 months, and 6 × 12 + 11 = 83.
-**Ask:** the two means differ by 4.64 ppm. Is that the rise of ten years? Read the distance between them off the figure: a mean stands in the middle of its months, and the middles are 71 months apart, not 120.
+**Say:** the two means differ by 4.64 ppm, and that is not the rise of ten years: a mean stands in the middle of its months, and the figure shows the middles 71 months apart, not 120.
 **Do:** the last click scales it to 120 months.
 **Say:** 7.8 ppm is near the 8.64 by hand.
 **If asked:** the machine's line: `d["decade"] = (d["year"] // 10) * 10`.
@@ -1331,7 +1331,6 @@ class: demo
 <SearchOrder src="p4_search" mode="python" place="place" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** which folder will answer to `python`, and will `import numpy` work? Press and see.
 **Do:** "base", `python`: folder 1 of `PATH`, `…/bin`.
 **Do:** `import numpy`: `ModuleNotFoundError`.
 **Do:** "analysis": folder 1 is `…/envs/analysis/bin`, the same error.
@@ -1390,7 +1389,7 @@ python is …/envs/analysis/bin/python
 **Prepared:** a terminal in `base`, with `analysis` made.
 **Live:** `echo $PATH | tr ':' '\n'` and `type python`; then `conda activate analysis` and the same two lines. The cards on the clicks are the fallback.
 **Say:** `tr ':' '\n'` puts each folder on its own line; `type python` prints which file the shell would run.
-**Ask:** which line of the list changed? The first; so another `python` is found.
+**Ask:** the same word, `python`, typed twice: why does another program answer? The first folder of the list changed, and the shell takes the first `python` it finds.
 **If asked:** the cards were recorded on Linux with zsh. On a Mac `…` is `/Users/<you>/miniforge3`; in Git Bash `/c/Users/<you>/miniforge3/envs/analysis/python`, without `bin`.
 (~3.5 min)
 -->
@@ -1519,23 +1518,28 @@ hideInToc: true
 
 # The Rise and the Mean of `sdev`, Rebuilt from a Folder of Text **Files**
 
-<div v-click class="card card-primary pad-compact table-compact mt-md">
+<div class="grid-2 gap-md mt-md">
+
+<div v-click class="card card-primary pad-compact table-compact">
 
 | File | What it writes down |
 |--|--|
 | `co2_mm_mlo.csv` | the data, as fetched on 21 December 2026 |
 | `co2.py` | which lines are read: no `#` lines, no header |
 | `sdev_mean.py` | which months count: `sdev` not below 0 |
-| `rise.py` | which years are compared: 1959, 1969, 2015, 2025 |
+| `rise.py` | which years are compared |
 | `environment.yml` | the Python it ran on: 3.14 |
 
 </div>
 
-<div v-click class="card card-primary pad-compact mt-sm">
+<div v-click class="card card-primary pad-compact">
 
-## 💻 **zsh · Git Bash**
+## **A new environment, made from the file**
 
 ```text
+$ conda env create -f environment.yml
+...
+$ conda activate analysis
 $ python rise.py
 825 8.64 26.34
 $ python sdev_mean.py
@@ -1544,11 +1548,14 @@ $ python sdev_mean.py
 
 </div>
 
+</div>
+
 <!--
-**Ask:** back to the opening: what does another person need to get 8.6 and 26.3? The click: the data file, because NOAA adds a row a month and revises recent ones, and four files of text.
+**Ask:** back to the opening: which files does another person need to get 8.6 and 26.3, and what does each one settle? The click: the data file, because NOAA adds a row a month and revises recent ones, and four files of text.
 **Say:** a sheet can work out the rise too, and its `AVERAGE` gave −1.99 for `sdev` without a word about the marks. In the folder each choice is a line someone can read.
-**Do:** the second click: one command rebuilds each number. The rise is 0.86 and 2.63 ppm a year, a factor 3.05.
+**Do:** the second click: recorded on 1 January 2027 with a new install of conda and only these five files. The environment is made from its file, then one command rebuilds each number. The rise is 0.86 and 2.63 ppm a year, a factor 3.05.
 **Say:** the changes to each of these files can also be recorded, as a history.
+**If asked:** the two scripts need only Python; pandas, NumPy and Matplotlib are in the file for the machine's script. 138 packages were installed, on Linux.
 (~2 min)
 -->
 
