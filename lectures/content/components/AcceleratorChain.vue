@@ -12,7 +12,8 @@
     src      the data file (data2027/<src>.json, written by
              figures/src/data2027/p1_01_information_and_data.py, cern_part0):
              c_m_s, stages [{ id, kind ('source', 'linear', 'ring'), name,
-             short, what, particle, kinetic_eV, energy_text, beta,
+             short, what, particle, kinetic_eV, given ('kinetic', 'momentum'),
+             energy_text, beta,
              beta_pct_text, slower_by_m_s, size_m, size_text }]
     syncId   a suffix for a second copy on one demo slide
 
@@ -48,11 +49,12 @@
     Hydrogen bottle   45 keV    0.979%          297 000 km/s   H⁻ ion
     Linac4            160 MeV   52%             144 000 km/s   H⁻ ion   86 m long
     PSB               2 GeV     94.8%           15 700 km/s    proton   157 m around
-    PS                26 GeV    99.939%         182 km/s       proton   628 m around
-    SPS               450 GeV   99.99978%       649 m/s        proton   nearly 7 km around
+    PS                26 GeV/c  99.935%         195 km/s       proton   628 m around
+    SPS               450 GeV/c 99.99978%       652 m/s        proton   nearly 7 km around
+    (the PS's and the SPS's figures are momenta; the others kinetic energies)
     LHC               6.8 TeV   99.99999905%    2.85 m/s       proton   26.7 km around
-    (slower_by_m_s in the file: 296 858 016, 144 041 203, 15 695 843, 181 903,
-    648.95 and 2.853 m/s; size_m 86, 157, 628, 6900, 26 659)
+    (slower_by_m_s in the file: 296 858 016, 144 041 203, 15 695 843, 195 019,
+    651.66 and 2.853 m/s; size_m 86, 157, 628, 6900, 26 659)
     light: 299 792 458 m/s
     on the axes: 45 keV at 4.65 of the 13 powers of ten from 1 eV to 10 TeV,
     6.8 TeV at 12.83; 0.979% and 52% of the way to c, the four rings from
@@ -369,7 +371,7 @@ const rows = computed(() => {
   if (!s) return []
   return [
     { wide: s.name, tone: 'accent' },
-    { label: 'energy', value: s.energy_text },
+    { label: s.given === 'momentum' ? 'momentum' : 'energy', value: s.energy_text },
     { label: 'speed, share of c', value: pct(s) },
     { label: 'slower than light by', value: slower(s.slower_by_m_s), note: `light: ${fmt(data.value.c_m_s, { unit: 'm/s' })}` },
     { label: 'particle', value: s.particle },

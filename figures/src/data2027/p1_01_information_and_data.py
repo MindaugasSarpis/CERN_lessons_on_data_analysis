@@ -795,8 +795,11 @@ C_M_S = 299_792_458                    # the speed of light, m/s (exact by defin
 M_PROTON_EV = Decimal("938272088.16")  # proton mass, eV (CODATA 2018)
 M_HMINUS_EV = M_PROTON_EV + 2 * Decimal("510998.95") - Decimal("14.36")  # H−: a proton, two electrons, bound
 
-# Each stage: what the beam has when it leaves it. Kinetic energies and sizes as
-# CERN's pages give them (checked in published(): CERN_PAGES).
+# Each stage: what the beam has when it leaves it, and the sizes, as CERN's pages give them
+# (checked in published(): CERN_PAGES). The source's, Linac4's, the Booster's and the LHC's
+# figures are kinetic energies; the PS's 26 GeV and the SPS's 450 GeV are momenta (26 GeV/c,
+# 450 GeV/c: `momentum_eV`), as the toolkit's accel-chain reads them (1 Jan 2027). Only the PS's
+# share of c differs in the digits written: 99.935%, not the 99.939% of 26 GeV kinetic.
 STAGES = [
     {"id": "source", "name": "Hydrogen bottle", "short": "H₂", "kind": "source", "particle": "H⁻ ion",
      "kinetic_eV": Decimal("45e3"), "energy_text": "45 keV", "size_m": None, "size_text": "",
@@ -808,15 +811,22 @@ STAGES = [
      "kinetic_eV": Decimal("2e9"), "energy_text": "2 GeV", "size_m": 157, "size_text": "157 m around",
      "what": "four stacked rings; a foil strips the two electrons: protons"},
     {"id": "ps", "name": "Proton Synchrotron", "short": "PS", "kind": "ring", "particle": "proton",
-     "kinetic_eV": Decimal("26e9"), "energy_text": "26 GeV", "size_m": 628, "size_text": "628 m around",
+     "momentum_eV": Decimal("26e9"), "energy_text": "26 GeV/c", "size_m": 628, "size_text": "628 m around",
      "what": "CERN's oldest working ring, 1959"},
     {"id": "sps", "name": "Super Proton Synchrotron", "short": "SPS", "kind": "ring", "particle": "proton",
-     "kinetic_eV": Decimal("450e9"), "energy_text": "450 GeV", "size_m": 6900, "size_text": "nearly 7 km around",
+     "momentum_eV": Decimal("450e9"), "energy_text": "450 GeV/c", "size_m": 6900, "size_text": "nearly 7 km around",
      "what": "the last ring before the LHC"},
     {"id": "lhc", "name": "Large Hadron Collider", "short": "LHC", "kind": "ring", "particle": "proton",
      "kinetic_eV": Decimal("6.8e12"), "energy_text": "6.8 TeV", "size_m": 26659, "size_text": "26.7 km around",
      "what": "two beams in opposite directions, crossing at four experiments"},
 ]
+
+
+def kinetic_of(momentum_eV: Decimal, mass_eV: Decimal) -> Decimal:
+    """T = sqrt(p^2 c^2 + m^2 c^4) - m c^2, the kinetic energy of a momentum."""
+    from decimal import getcontext
+    getcontext().prec = 40
+    return (momentum_eV * momentum_eV + mass_eV * mass_eV).sqrt() - mass_eV
 
 
 def speed(kinetic_eV: Decimal, mass_eV: Decimal) -> dict:
@@ -900,16 +910,22 @@ def cern_part0() -> None:
     stages = []
     for st in STAGES:
         m = M_HMINUS_EV if st["particle"] == "H⁻ ion" else M_PROTON_EV
-        v = speed(st["kinetic_eV"], m)
+        given = "momentum" if "momentum_eV" in st else "kinetic"
+        t = kinetic_of(st["momentum_eV"], m) if given == "momentum" else st["kinetic_eV"]
+        v = speed(t, m)
         e = {k: (float(x) if isinstance(x, Decimal) else x) for k, x in st.items()}
         e.update(v)
+        e["given"] = given
+        e["kinetic_eV"] = float(t)
         e["beta_pct_text"] = pct_text(v["beta"])
         stages.append(e)
-        put(f"cern.chain.{st['id']}.beta", v["beta"], "", f"from {st['energy_text']} kinetic, m = {m} eV", src)
+        put(f"cern.chain.{st['id']}.beta", v["beta"], "", f"from {st['energy_text']} ({given}), m = {m} eV", src)
         put(f"cern.chain.{st['id']}.slower_by", v["slower_by_m_s"], "m/s", "(1 − β) × c", src)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "p01_accelerators.json").write_text(json.dumps(
-        {"how": "beta = sqrt(1 - 1/gamma^2), gamma = 1 + T/(m c^2); T the kinetic energy at the stage's exit; "
+        {"how": "beta = sqrt(1 - 1/gamma^2), gamma = 1 + T/(m c^2); T the kinetic energy at the stage's exit "
+                "(`given`: kinetic), or that of the momentum p CERN gives (`given`: momentum, the PS and the SPS): "
+                "T = sqrt(p^2 c^2 + m^2 c^4) - m c^2; "
                 "m the proton mass (CODATA 2018), or the H⁻ ion's for the source and Linac4",
          "c_m_s": C_M_S, "stages": stages,
          "sources": {"energies": "https://home.cern/science/accelerators/accelerator-complex",

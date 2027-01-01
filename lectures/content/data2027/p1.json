@@ -400,7 +400,7 @@
   },
   "cern.chain.lhc.beta": {
    "from": "computed",
-   "how": "from 6.8 TeV kinetic, m = 938272088.16 eV",
+   "how": "from 6.8 TeV (kinetic), m = 938272088.16 eV",
    "unit": "",
    "value": 0.9999999904832221
   },
@@ -412,7 +412,7 @@
   },
   "cern.chain.linac4.beta": {
    "from": "computed",
-   "how": "from 160 MeV kinetic, m = 939294071.70 eV",
+   "how": "from 160 MeV (kinetic), m = 939294071.70 eV",
    "unit": "",
    "value": 0.5195302651948716
   },
@@ -424,19 +424,19 @@
   },
   "cern.chain.ps.beta": {
    "from": "computed",
-   "how": "from 26 GeV kinetic, m = 938272088.16 eV",
+   "how": "from 26 GeV/c (momentum), m = 938272088.16 eV",
    "unit": "",
-   "value": 0.9993932358608418
+   "value": 0.9993494855180867
   },
   "cern.chain.ps.slower_by": {
    "from": "computed",
    "how": "(1 − β) × c",
    "unit": "m/s",
-   "value": 181903.3127044936
+   "value": 195019.33549738646
   },
   "cern.chain.psb.beta": {
    "from": "computed",
-   "how": "from 2 GeV kinetic, m = 938272088.16 eV",
+   "how": "from 2 GeV (kinetic), m = 938272088.16 eV",
    "unit": "",
    "value": 0.9476443049283133
   },
@@ -448,7 +448,7 @@
   },
   "cern.chain.source.beta": {
    "from": "computed",
-   "how": "from 45 keV kinetic, m = 939294071.70 eV",
+   "how": "from 45 keV (kinetic), m = 939294071.70 eV",
    "unit": "",
    "value": 0.009788245643233816
   },
@@ -460,15 +460,15 @@
   },
   "cern.chain.sps.beta": {
    "from": "computed",
-   "how": "from 450 GeV kinetic, m = 938272088.16 eV",
+   "how": "from 450 GeV/c (momentum), m = 938272088.16 eV",
    "unit": "",
-   "value": 0.9999978353191468
+   "value": 0.9999978262922445
   },
   "cern.chain.sps.slower_by": {
    "from": "computed",
    "how": "(1 − β) × c",
    "unit": "m/s",
-   "value": 648.9549937822347
+   "value": 651.6611909902136
   },
   "cern328.column_names": {
    "from": "atlas-higgs-328",
