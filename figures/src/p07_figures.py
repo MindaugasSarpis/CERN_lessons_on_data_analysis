@@ -186,6 +186,36 @@ def _hist_1c_mean():
     style.save(fig, "viz_p07_hist_1c_mean")
 
 
+MONTHS = _load("p07_month_hist.json")
+
+
+def _hist_seasons():
+    """The histogram of slide 4 split by month: November to March, May to
+    September, and April with October, each from zero, under the outline of
+    all days. The colour carries the month (slides 37 and 63)."""
+    left = np.arange(-30, -30 + len(MONTHS["counts"][0]))
+    by = np.array(MONTHS["counts"])
+    keep = (left >= EDGES[0]) & (left < EDGES[-1])
+    assert by.sum() == by[:, keep].sum() == N and (by.sum(axis=0)[keep] == RECORD).all()
+    groups = [("November to March", [11, 12, 1, 2, 3], style.C1, (-5.2, 1500), "right"),
+              ("May to September", [5, 6, 7, 8, 9], style.C2, (26.2, 1300), "left"),
+              ("April and October", [4, 10], style.C3, (10.5, 640), "center")]
+    fig, ax = plt.subplots(figsize=(9.4, 3.3))
+    share = {}
+    for name, months, colour, (x, y), ha in groups:
+        c = by[[m - 1 for m in months]].sum(axis=0)[keep]
+        share[name] = c
+        _hist(ax, EDGES, c, colour=colour, lw=1.3)
+        ax.text(x, y, name, color=colour, fontsize=ex.TEXT_PT, ha=ha, va="bottom")
+    ax.stairs(RECORD, EDGES, color=FG2, lw=0.9, zorder=5)
+    cold, warm = share["November to March"][bin_of(1)], share["May to September"][bin_of(20)]
+    assert (cold, warm, share["April and October"][bin_of(10)]) == (1889, 1369, 576)
+    assert n(100 * cold / 2016) == "94" and n(100 * warm / 1490) == "92"
+    _t_axis(ax)
+    ax.set(ylabel=PER_1, ylim=(0, 2400))
+    style.save(fig, "viz_p07_hist_seasons")
+
+
 # ---- slide 5 -------------------------------------------------------------------------
 
 def _series():
@@ -351,12 +381,13 @@ def _counts_of(left):
     return np.array([d[bin_of(left)] for d in DRAWS["draws"]])
 
 
-def _spread(with_root=True):
+def _spread(with_root=True, with_half=True):
     """Four bins, the 200 counts of each as dots on one count axis (a dot a
     draw, spread upwards by a fixed pattern), the expected count as a stroke
     in the accent, the middle 136 of the 200 as a bracket under the dots;
     beside each row its numbers. with_root: the last column, the square root
-    of the expected count (it comes when the slide has named the root)."""
+    of the expected count (it comes when the slide has named the root);
+    with_half=False: without the scatter as well, before the room has guessed it."""
     fig = plt.figure(figsize=STEPS, layout="none")
     fig._course_diagram = True
     ax = fig.add_axes([0.095, 0.17, 0.475, 0.70])
@@ -373,6 +404,8 @@ def _spread(with_root=True):
 
     if not with_root:
         cols = cols[:-1]
+    if not with_half:
+        cols = cols[:2]
     for x, name in cols:
         fig.text(x, 0.935, name, color=FG2, fontsize=ex.TEXT_PT, ha="center", va="center", linespacing=1.05)
     for row, left in enumerate(SPREAD_ORDER):
@@ -396,11 +429,16 @@ def _spread(with_root=True):
                     clip_on=False)
     grow = num("spread4_growth")
     assert n(grow[0], 0) == "18" and n(grow[1], 2) == "4.25" and abs(grow[1] ** 2 - grow[0]) < 0.1
-    style.save(fig, "viz_p07_spread" if with_root else "viz_p07_spread_counts")
+    style.save(fig, "viz_p07_spread" if with_root else "viz_p07_spread_counts" if with_half
+               else "viz_p07_spread_open")
 
 
 def _spread_counts():
     _spread(with_root=False)
+
+
+def _spread_open():
+    _spread(with_root=False, with_half=False)
 
 
 def _repeats():
@@ -534,19 +572,20 @@ def _names(ax):
                 textcoords="offset points", color=PICK, fontsize=ex.TEXT_PT, ha="left", va="top", linespacing=1.25)
 
 
-def _expected():
+def _expected(read=True):
     """Draw 1 as points without their bars (the bar comes after it), the
-    expected counts as a step line; the bin 1-2 °C read out."""
+    expected counts as a step line; the bin 1-2 °C read out. read=False: its
+    expected count is not yet written, the slide works it out first."""
     fig, ax = plt.subplots(figsize=(9.4, 3.05))
     _step(ax)
     k = bin_of(1)
     _points(ax, bars=False, marked=k)
     _names(ax)
-    ax.annotate(f"1–2 °C: {DRAW1[k]} counted, {n(EXPECTED[k], 1)} expected", xy=(MID[k], EXPECTED[k]),
+    ax.annotate(f"1–2 °C: {DRAW1[k]} counted" + (f", {n(EXPECTED[k], 1)} expected" if read else ""), xy=(MID[k], EXPECTED[k]),
                 xytext=(0, 6), textcoords="offset points", color=MARK, fontsize=ex.TEXT_PT, ha="center", va="bottom")
     _t_axis(ax)
     ax.set(ylabel=PER_1, ylim=(0, 88))
-    style.save(fig, "viz_p07_expected")
+    style.save(fig, "viz_p07_expected" if read else "viz_p07_expected_open")
 
 
 def _pull_panel(low, *, marked=None, label=True):
@@ -866,6 +905,7 @@ def _machine():
 FIGURES = {
     "viz_p07_hist_1c": _hist_1c,
     "viz_p07_hist_1c_mean": _hist_1c_mean,
+    "viz_p07_hist_seasons": _hist_seasons,
     "viz_p07_hist_1c_side": lambda: _hist_1c(side=True),
     "viz_p07_series": _series,
     "viz_p07_bin": _bin,
@@ -875,7 +915,9 @@ FIGURES = {
     "viz_p07_density": _density,
     "viz_p07_sample": _sample,
     "viz_p07_expected": _expected,
+    "viz_p07_expected_open": lambda: _expected(read=False),
     "viz_p07_spread_counts": _spread_counts,
+    "viz_p07_spread_open": _spread_open,
     "viz_p07_spread": _spread,
     "viz_p07_repeats": _repeats,
     "viz_p07_widths": _widths,

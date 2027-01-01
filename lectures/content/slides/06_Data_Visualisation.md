@@ -7,7 +7,7 @@ aims: [tool-agnosticism, data-and-files, reproducibility]
 <!--
 **Say:** this lecture draws one column of one file, the daily maximum temperature, and checks each figure against the numbers.
 **Before the lecture:** press ▶ once on slide 9, so that the browser's Python is loaded; if there is time, run the student's prompt of slide 34 on the room's own chat tool.
-**If late, skip in this order:** slide 44 (Maunga Whau), 30 (label size), 61 (the line through the gap): 125 min without them.
+**If late, skip in this order:** slide 44 (Maunga Whau), 30 (label size), 61 (the line through the gap): 127 min without them.
 (~1 min)
 -->
 
@@ -359,7 +359,8 @@ class: fill
 
 # The Expected Count in 1500 **Days**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_expected.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_expected_open.svg">
+<img v-if="1 <= $clicks" class="fig fig-fill mt-sm" src="/figures/viz_p07_expected.svg">
 
 <FormulaSteps mode="morph" class="mt-sm" steps="
   2016 \div 42\,439 = 0.0475
@@ -401,7 +402,8 @@ class: fill
 
 # The Scatter of 200 Counts in Four **Bins**
 
-<img v-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread_counts.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread_open.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread_counts.svg">
 <img v-if="2 <= $clicks" class="fig fig-fill mt-sm" src="/figures/viz_p07_spread.svg">
 
 <FormulaSteps mode="morph" class="mt-sm" steps="
@@ -416,7 +418,7 @@ class: fill
 <!--
 **Say:** the 200 counts of each of the four bins, as in the demo. The scatter leaves out the 32 lowest and the 32 highest counts.
 **If asked:** why 136? 136 of 200 is 68%, about two in three: the share an error bar is meant to cover.
-**Ask:** before the second step: the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its scatter 18 times as wide?
+**Ask:** before the second step: the bin 1–2 °C expects 18 times the days of 31–32 °C. Is its scatter 18 times as wide? The second step adds the column: 2.0 and 8.5.
 **Say:** the bin with 18 times as many days has a scatter only 4.25 times as wide. 4.25 is √18. From the third step the last column appears: the root of each expected count, 2.0, 5.9, 7.3, 8.4, beside the half-widths 2.0, 5.5, 6.5, 8.5.
 **Ask:** would "10% of the count" or "8.4 days for every bin" do as well? No.
 **If asked:** of the 200 draws, within 10% of the expected count: 39, 94, 106, 115 (from 31–32 to 1–2 °C); within 8.4 days: 200, 170, 157, 136; within the root: 142, 136, 142, 136.
@@ -442,8 +444,8 @@ class: fill
 <div v-click="3" class="note-text mt-sm">133 of the 200 bars reach 71.3, about two in three.</div>
 
 <!--
-**Say:** a measurement has one draw and no expected count to take the root of. The root of the count itself stands in for it: 8.3 for 8.4. The bar runs from count − bar to count + bar. It says how far away the expected count may well be.
-**Ask:** before the last click: 6 of these 10 bars reach 71.3; how many of all 200? 133, about two in three; one in three does not.
+**Say:** a measurement has one draw and no expected count to take the root of. The root of the count itself stands in for it: 8.3 for 8.4. The bar runs from count − bar to count + bar. 
+**Ask:** before the last click: 6 of these 10 bars reach the expected count, 71.3; how many of all 200? 133: about two bars in three reach it, one in three does not.
 **Do:** optional: back to the demo, "bars" on: draws 1 to 6, 5 of 6 bars reach 71.3; "200 draws": 133 of 200.
 **If asked:** in the four bins: 132 to 149 of 200. Draw 7 just misses: 63 + 7.9 = 70.9, under 71.3. Over the 39 bins with an expected count of 10 or more, 60% to 79% of the bars reach it, 70% on average.
 **If asked:** the root needs separate draws. Days in a row are alike: over the 86 complete years, the days of 20 °C or more are 84 on average and scatter by 16, where the root gives 9.
@@ -508,17 +510,17 @@ class: demo
 <PullPanel src="p07_draws" class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on draw 1 against the whole record: 37 bins of 10 days or more, 26 within one bar, all 37 within two; the farthest is 20–21 °C, (67 − 52.66) ÷ 8.19 = +1.75 bars.
-**Say:** the bar is the count's own, as on "An Error Bar on a Count": 8.19 is the root of 67. The root of the expected count, 7.26, is how far the counts of many draws land; one draw has only its count.
+**Do:** it opens on draw 1 against the whole record: 37 bins of 10 days or more, all within two bars; the farthest is 20–21 °C, (67 − 52.66) ÷ 8.19 = +1.75 bars. The bar is the count's own, the root of 67.
 **Ask:** will every bin of the next draw stay within two bars?
-**Do:** "draw again": draw 2, 36 of its 38 bins within two bars; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars.
-**Say:** draw 2 is 2.7 bars low at 7–8 °C by chance alone: with the right prediction, 157 of 200 draws have some bin beyond two bars.
-**Say:** the count behind it: a bin stays within two bars with chance 0.96, all 38.5 bins of a draw with 0.96 to the power 38.5 = 0.21, so about 158 of 200 draws have one beyond.
-**Do:** "200 draws": 309 of the 7701 bins lie beyond two bars, 1 in 25; 157 of the 200 draws have at least one.
-**Do:** "1900–1915 only": a different prediction, the expected counts from those 16 years (mean 9.0 °C against 10.4 °C). Now 1454 bins lie beyond two bars, in every one of the 200 draws. Optional, "1 °C warmer" (the record moved up by 1 °C): 966 bins, in 197 draws.
-**Say:** with a wrong prediction the pulls leave the bands in bin after bin, on one side.
+**Do:** "draw again": draw 2, 36 of its 38 bins do; tap 7–8 °C: (24 − 37.04) ÷ 4.90 = −2.66 bars, by chance alone.
+**Ask:** in how many of the 200 draws is some bin beyond two bars?
+**Do:** "200 draws": in 157. Of the 7701 bins 309 lie beyond two bars, 1 in 25.
+**Say:** one bin stays within two bars with a chance of 0.96. A draw has 38.5 such bins on average, and 0.96 to the power 38.5 is 0.21: about 158 of 200 draws have one beyond.
+**Do:** "1900–1915 only": the expected counts from those 16 years (mean 9.0 °C against 10.4 °C). Now 1454 bins lie beyond two bars, in every one of the 200 draws.
+**Say:** with a wrong prediction neighbouring bins miss to the same side: draw 1 is low in every bin from −1 to 3 °C and high around 20 °C.
+**If asked:** "1 °C warmer", the record moved up by 1 °C: 966 bins, in 197 draws.
 **If asked:** why bars and not days? 14 days is much for a bin of 36 and little for a bin of 2016; counted in bars the bins can be compared.
-**If asked:** ten bars away: the prediction, the bar or the value is wrong. 26 of 37 is 70%, as for the bars that reach the expected count. Three bins of draw 1 just miss one bar: 16–17, 24–25 and 18–19 °C, at 1.001, 1.02 and 1.03 bars. 1900–1915: 5304 days. A triangle at the edge of the lower panel: a pull beyond five bars.
+**If asked:** ten bars away: the prediction, the bar or the value is wrong. In draw 1, 26 of the 37 bins lie within one bar, 70%, as for the bars that reach the expected count. A triangle at the edge of the lower panel: a pull beyond five bars.
 **If asked:** the count's own root tilts the pulls: a low count gets a short bar. Of the 309 bins, 234 are low and 75 high. With the root of the expected count, 7–8 °C in draw 2 is −2.1, not −2.7.
 (~4 min)
 -->
@@ -738,7 +740,9 @@ hideInToc: true
 </MachineCheck>
 
 <!--
-**Say:** the checks do not need the machine's code. They need the range of the values kept, the flag column, and the bin width compared with 0.1 °C. All four kept −27.0 to 35.4 °C. Run 3 did not read the flag column: its own rules left out 47 flagged values and 11 unflagged ones. Run 1 dropped only the two values flagged `X`, 168.0 and 198.0 °C; run 3 made its own rules (a maximum below the day's minimum, a range of −40 to 40 °C) and kept 233 flagged values. Only run 2 used the file's own flags. Runs 1 and 2 are one model, so the choice differs without a change of model; run 3 is a smaller one.
+**Say:** the checks do not need the machine's code. They need the range of the values kept, the flag column, and the bin width compared with 0.1 °C. All four kept −27.0 to 35.4 °C, so the range alone does not tell them apart.
+**Say:** run 1 dropped only the two values flagged `X`, 168.0 and 198.0 °C. Run 2 used the file's own flags. Run 3 did not read them: its own rules (a maximum below the day's minimum, a range of −40 to 40 °C) left out 47 flagged values and 11 unflagged ones, and kept 233 flagged values.
+**Say:** runs 1 and 2 are one model, so the choice differs without a change of model; run 3 is a smaller one.
 **If asked:** run 3 also found 40 days of 1999 with a maximum of exactly 0 °C; 23 of them carry a flag.
 (~4 min)
 -->
@@ -759,18 +763,22 @@ How a mark shows a number, and which chart suits a comparison.
 ---
 hideInToc: true
 class: fill
+clicks: 1
 ---
 
 # The Visual **Channels**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_channels.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_channels.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_seasons.svg">
 
-<div class="note-text mt-sm">In the histogram, temperature is a position on x and days are the length of a bar.</div>
+<div v-if="$clicks === 0" class="note-text mt-sm">In the histogram, temperature is a position on x and days are the length of a bar.</div>
+<div v-if="$clicks === 1" class="note-text mt-sm">Colour adds the month.</div>
 
 <!--
 **Say:** a visual channel is a property of a mark that shows a value: position, length, angle, area, colour, shape, line width.
-**Ask:** which channel could add the month to the histogram? Colour.
-(~1.5 min)
+**Ask:** which channel could add the month to the histogram, and where would April lie? Colour; take a guess for April.
+**Do:** click: the same days, coloured by month. November to March make the cold peak, May to September the warm one. April and October lie under the dip, where they give 576 of the 997 days at 10–11 °C. The thin outline is all days.
+(~2.5 min)
 -->
 
 ---
@@ -833,7 +841,8 @@ class: demo
 
 <!--
 **Do:** "play": 1952 to 2007 in about 20 s.
-**Do:** "linear": most countries pile up at the left edge.
+**Ask:** before "linear": where on an axis from 0 to 50 000 US$ will most countries lie?
+**Do:** "linear": they pile up at the left edge.
 **Do:** "log": they spread; each mark ten times the one before.
 **Say:** income on x, life expectancy on y, population as the area, continent as the colour, year as the motion: two positions, an area, a colour and motion; the logarithmic axis again, now across.
 **If asked:** slide to 1992 and tap Rwanda: 23.6 years, 737 US$, 7.3 million people.
@@ -892,9 +901,10 @@ class: demo
 <PaletteHeatmap palette="jet" src="p07_weekgrid" question class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on the rainbow: one week outlined, its colour enlarged beside it, its value "?". Take three or four readings against the colour bar.
-**Do:** "viridis": another week is outlined; take readings again.
+**Do:** it opens on the rainbow: one week outlined, its colour enlarged beside it, its value "?". Take three or four readings against the colour bar and write them on the board.
+**Do:** "viridis": another week is outlined; take readings again and write them beside the first.
 **Do:** "show the value": the viridis week, 10.5 °C (14 October 1960). "rainbow": its own week, 5.6 °C (19 November 1963). "diverging" and "greys" keep the viridis week of 1960.
+**Ask:** in which palette did the readings miss by more? Compare the two rows on the board. Expected: the rainbow.
 **Say:** from about 1 to 16 °C the rainbow keeps one lightness and changes only its hue: nothing in a green says which is the warmer, and its sharp edges are in the palette, not in the weeks. In viridis and greys the lighter colour is the warmer at every value; the diverging palette marks 0 °C.
 **If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap picks any week; "show the value" reads it. The hatched weeks are empty: 12 in 1941, 30 in 1944, the last 4 of 2002.
 (~3 min)
@@ -1124,7 +1134,7 @@ clicks: 1
 <div v-if="$clicks === 1" class="note-text mt-sm">r is +1 on a rising line, −1 on a falling one, near 0 with no line.</div>
 
 <!--
-**Say:** a scatter plot gives two columns a position each; the dashed lines mark the two means. First count: 1356 of 1449 days lie on the same side of both means (above both or below both), warm after warm or cold after cold; 93 do not. The minimum: 1247 against 120; the precipitation: 683 against 614, almost even; snow depth in winter: 916 against 1483, more on opposite sides.
+**Say:** a scatter plot gives two columns a position each; the dashed lines mark the two means. Today's maximum against yesterday's: 1356 of 1449 days lie on the same side of both means, warm after warm or cold after cold; 93 do not. Snow depth against the maximum, in winter: 1483 of 2399 days lie on opposite sides.
 **Do:** click: r. It is one number for how near the points lie to a straight line: 0.96, 0.92, 0.09, −0.26. Mostly same side, near +1; even, near 0; mostly opposite, below 0.
 **Ask:** which panel would let you predict tomorrow? The first: yesterday's maximum against today's, r = 0.96.
 **If asked:** r is more than this count: it also weighs how far each point lies from the two means. Panels 1–3: the days of the 1500 drawn that have both values; panel 4: 2399 days of December to February with a snow depth.
@@ -1163,12 +1173,11 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p07_yearly.svg">
 
-<div v-click class="note-text mt-sm">The coldest of 86 complete years was 1980 at 8.0 °C, the warmest 1934 at 12.5 °C.</div>
+<div class="note-text mt-sm">The coldest of 86 complete years was 1980 at 8.0 °C, the warmest 1934 at 12.5 °C.</div>
 
 <!--
-**Ask:** before the click: from the coldest year to the warmest, how many degrees? From 8.0 to 12.5 °C, 4.5.
+**Ask:** do these years get warmer? Hands for yes, for no. The eye cannot settle it: it takes a fit with an uncertainty.
 **Say:** a complete year here: 360 or more measured days; their mean is 10.3 °C. A time series: each value at its date, a line between neighbours, so a change is read as a slope. The line stops where a year is incomplete.
-**If asked:** whether these years rise cannot be settled by eye; it takes a fit with an uncertainty.
 (~1.5 min)
 -->
 
@@ -1222,11 +1231,11 @@ class: "fill room"
 clicks: 2
 ---
 
-# Days of 20 °C or More: Axis from 88, Then **Zero**
+# Days of 20 °C or More, 2005–**2009**
 
 <AxisStartBars src="p07_warm_days" :start="88" :max="88" :top="100" :stage="$clicks + 1" question="How many times more warm days had 2006 than 2008?" ylabel="days of 20 °C or more" source="NOAA NCEI, GHCN-Daily, Vilnius" class="fig-fill mt-sm" />
 
-<div v-click class="note-text mt-sm">From 88 the bars of 2006 and 2008 are 4.5 times apart, from 0 only 1.08 times.</div>
+<div v-click="2" class="note-text mt-sm">From 88 the bars of 2006 and 2008 are 4.5 times apart, from 0 only 1.08 times.</div>
 
 <!--
 **Props:** none; the room answers with hands.
@@ -1271,15 +1280,16 @@ class: fill
 
 <div>
 
-## Misleading: radius follows the days
+## Radius follows the days
 
-<img class="fig fig-fill" src="/figures/viz_p07_ice_circles.svg">
+<img v-if="$clicks === 0" class="fig fig-fill" src="/figures/viz_p07_ice_circles_open.svg">
+<img v-if="1 <= $clicks" class="fig fig-fill" src="/figures/viz_p07_ice_circles.svg">
 
 </div>
 
 <div v-click="1">
 
-## Honest: bars from zero
+## Bars from zero
 
 <img class="fig fig-fill" src="/figures/viz_p07_ice_bars.svg">
 
@@ -1428,20 +1438,25 @@ Shown 1, data 0.04: 1 ÷ 0.04 = 25.
 ---
 hideInToc: true
 class: fill
+clicks: 1
 ---
 
 # The Mean of 10.4 °C on the Two-Peaked **Histogram**
 
-<img class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c.svg">
+<img v-if="$clicks === 0" class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_1c.svg">
+<img v-if="$clicks === 1" class="fig fig-fill mt-sm" src="/figures/viz_p07_hist_seasons.svg">
 
-<div class="note-text mt-sm">The mean lies in the dip between two kinds of day, cold and warm: 997 days, against 2016 and 1490 at the peaks.</div>
+<div v-if="$clicks === 0" class="note-text mt-sm">997 days at the mean, 2016 and 1490 at the peaks.</div>
+<div v-if="$clicks === 1" class="note-text mt-sm">November to March: 94% at 1–2 °C. May to September: 92% at 20–21 °C.</div>
 
 <!--
-**Say:** the answer to the opening question: the mean leaves out that there are two kinds of day, and few between them; the figure shows it because each choice was made on a number: the 42 439 values with the flagged left out, bins of 1 °C (ten steps of the file), the axis from zero.
+**Say:** the opening asked why so few days lie at the mean. The mean leaves out that there are two kinds of day, with about half as many days per degree between them.
+**Do:** click: the months. The cold peak is November to March, the warm one May to September.
+**Say:** why the dip lies at the mean: the temperature swings once a year about its mean, like a pendulum, and passes the middle fastest. A cosine with a swing of 13.35 °C each way, and the days scattered by 4.6 °C about it, gives about 1100 days at 10–11 °C and 1350 at each peak. Counted: 997, 2016 and 1490.
+**Say:** the figure shows it because each choice was made on a number: the 42 439 values with the flagged left out, bins of 1 °C, ten steps of the file, and the axis from zero.
+**If asked:** the cosine alone spends 1 ÷ (π × 13.35) = 2.4% of the year in the degree at its middle, 1012 days of 42 439, and 12% in the degree at each turning point; the scatter spreads those into two broad peaks. The record has more days at 1–2 °C than the model, probably because melting snow and ice hold the air near 0 °C.
 **Say:** the next lecture describes such a histogram, two peaks with a mean between them, by numbers.
-**Ask:** which slide gave each choice? The flags: the data card and the machine check; 1 °C: the bin-width demo and the comb; the zero: the warm-days bars.
-**If asked:** why a dip at the mean? The temperature swings once a year about its mean, like a pendulum, and passes the middle fastest. A cosine through the record has an amplitude of 13.35 °C and spends 1 ÷ (π × 13.35) = 2.4% of the year in the degree at its middle: 1012 days of 42 439, where 997 were counted. At its turning points it spends 12% in one degree; the daily scatter of 4.6 °C about the cosine spreads that into two broad peaks.
-(~2 min)
+(~3 min)
 -->
 
 ---

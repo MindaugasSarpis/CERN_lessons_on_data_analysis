@@ -766,8 +766,9 @@ days); a line joined across the gap shows about 22 °C on 15 September,
 which nobody measured.
 
 The answer (slide 63): the mean, 10.4 °C, leaves out that there are two
-kinds of day, winter near 1–2 °C and summer near 20–21 °C, and fewer
-between them (997 days at 10–11 °C). The histogram shows it because each
+kinds of day, winter near 1–2 °C and summer near 20–21 °C, and about half
+as many days per degree between them (997 at 10–11 °C, of which April and
+October give 576). The histogram shows it because each
 choice was made on a number: the 42 439 unflagged values of 42 719; bins
 of 1 °C, ten steps of the file; days per 1 °C on an axis from zero.
 
@@ -810,10 +811,10 @@ hold the air there.
     is near 10 °C" and two or three guesses of the number of days in the
     bin of the mean (997, 1 in 43). Then click.
 
-    **Time:** the main path is 131 minutes by the notes.
+    **Time:** the main path is 132.5 minutes by the notes.
 
     **Skip list, in this order:** slide 44 (Maunga Whau, 3 min), slide 30
-    (label size, 1), slide 61 (the line through the gap, 1.5): 125 min
+    (label size, 1), slide 61 (the line through the gap, 1.5): 127 min
     without them. Slide 25 stays: it shows that the dip is not chance. Anscombe's tables
     (slide 52) stay: they are the check of r. Slide 48 stays: it defines
     the median and the quartiles.

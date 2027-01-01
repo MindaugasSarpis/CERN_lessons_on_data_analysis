@@ -624,7 +624,8 @@ Y0309 = list(range(2003, 2010))
 ICE_LABEL = "ice days (maximum below 0 °C)"
 
 
-def _ice_circles():
+def _ice_circles(counts=True):
+    """counts=False: the circles alone, while the room compares two by eye."""
     ice = num("ice_days_2003_2009")
     i05, i07 = Y0309.index(2005), Y0309.index(2007)
     assert (ice[i07], ice[i05]) == (46, 65)
@@ -642,12 +643,13 @@ def _ice_circles():
         r = k * v
         cx = x + r
         ax.add_patch(Circle((cx, cy), r, fc=to_rgba(MAIN, 0.22), ec=MAIN, lw=1.5))
-        ax.text(cx, cy, str(v), color=FG, fontsize=11, ha="center", va="center")
+        if counts:
+            ax.text(cx, cy, str(v), color=FG, fontsize=11, ha="center", va="center")
         ax.text(cx, cy - 0.47, str(year), color=FG, fontsize=11, ha="center", va="top")
         x += 2 * r + gap
     ax.text(PAIR[0] / 2, 0.86, "year", color=FG, fontsize=12.5, ha="center", va="top")
     ax.text(PAIR[0] / 2, 2.5, "radius: " + ICE_LABEL, color=FG, fontsize=12.5, ha="center", va="bottom")
-    style.save(fig, "viz_p07_ice_circles", tight=False)
+    style.save(fig, "viz_p07_ice_circles" if counts else "viz_p07_ice_circles_open", tight=False)
 
 
 def _ice_bars():
@@ -1465,6 +1467,7 @@ FIGURES = {
     "viz_p07_anscombe": _anscombe,
     "viz_p07_yearly": _yearly,
     "viz_p07_ice_circles": _ice_circles,
+    "viz_p07_ice_circles_open": lambda: _ice_circles(counts=False),
     "viz_p07_ice_bars": _ice_bars,
     "viz_p07_running_total": _running_total,
     "viz_p07_summer_days": _summer_days,
