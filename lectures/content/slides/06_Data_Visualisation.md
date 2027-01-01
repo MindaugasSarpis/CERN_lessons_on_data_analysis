@@ -342,6 +342,7 @@ class: fill
 <div class="note-text mt-sm">The draw holds 69 days at 1–2 °C, 67 at 20–21 °C and 35 at 10–11 °C.</div>
 
 <!--
+**Say:** the next question is how far a count can be trusted.
 **Say:** 1500 of the 42 439 days. A measurement is usually a sample; here the whole record is known, so the sample can be compared with it. The two peaks are still there, with a ragged edge.
 (~1.5 min)
 -->
@@ -693,6 +694,7 @@ clicks: 1
 <img v-if="$clicks === 1" class="fig fig-fill" src="/figures/viz_p07_machine.svg">
 
 <!--
+**Say:** back to the Vilnius file: the histogram of its daily maxima, now asked of a machine.
 **Prepared:** the three runs of 21 December 2026 are on the slide; a fresh run on the room's tool, if made before the lecture, replaces the machine row.
 **Say:** the sentence as a student types it, the file given, three new sessions. All three divided by 10, found two peaks and drew the mean or the median in the dip.
 **Do:** click: the first run's figure, as its code drew it: bins of 2 °C, 42 717 values.

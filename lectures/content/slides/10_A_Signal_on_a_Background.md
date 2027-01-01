@@ -1120,7 +1120,7 @@ class: demo
 clicks: 1
 ---
 
-# Cross-Checks with Another Range, Bins or **Shape**
+# Cross-Check: Another Range, Bins or **Shape**
 
 <PeakFit src="p11_peak" variants class="fig-fill mt-sm" />
 
