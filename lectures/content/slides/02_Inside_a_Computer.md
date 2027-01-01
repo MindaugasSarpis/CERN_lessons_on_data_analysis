@@ -429,7 +429,7 @@ hideInToc: true
 
 <div class="note-text mt-md">No error is raised.</div>
 
-<div v-click class="note-text mt-md">Boeing 787, 2015: a counter in the generators' control units overflows after 248 days. A signed 32-bit counter of hundredths of a second would: 2³¹ × 0.01 s = 248.6 days.</div>
+<div v-click class="note-text mt-md">Boeing 787, 2015: a generator counter overflows after 248 days. Hundredths of a second in 32 signed bits: 2³¹ × 0.01 s = 248.6 days.</div>
 
 <!--
 **Say:** the adder has eight columns, and both readings are of the same eight bits. The program sets which one applies, unsigned or signed.
@@ -1518,7 +1518,7 @@ class: live
 **Live:** open Activity Monitor (Task Manager, Details tab, on Windows). On the CPU tab read "Processes" at the bottom; on the Memory tab sort by Memory and read the five largest. In a terminal in the data folder start `python`, find it in the list and write its memory on the board; then type `masses = [float(r.split(",")[0]) for r in open("D0_KPi.csv").readlines()[1:]]` and read its memory again.
 **Say:** then what it does with programs. A terminal is the window where commands are typed; the line typed there keeps the first number of every row in a list. A program is a file; a process is that program running, with a number, its own memory and a share of the cores. Hundreds of processes take turns on twelve cores, a few milliseconds each.
 **Ask:** before the line is run: by how much will the memory of `python` grow? (At least by the list, 3.0 MB.)
-**If asked:** measured on Linux, Python 3.14: from 9 to 15 MB. The list is 3.0 MB of the growth; most of the rest is left from reading the text. Another system prints other numbers.
+**If asked:** measured on Linux, Python 3.14: from 9 to 15 MB. The list is 3.0 MB of the growth; the whole text was in memory too while it was read. Another system prints other numbers.
 **Ask:** which process on your laptop holds the most memory now?
 (~2.5 min)
 -->
