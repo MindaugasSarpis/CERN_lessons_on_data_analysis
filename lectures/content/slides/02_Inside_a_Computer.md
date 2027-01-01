@@ -429,7 +429,7 @@ hideInToc: true
 
 <div class="note-text mt-md">No error is raised.</div>
 
-<div v-click class="note-text mt-md">Boeing 787, 2015: a generator counter overflows after 248 days. Hundredths of a second in 32 signed bits: 2³¹ × 0.01 s = 248.6 days.</div>
+<div v-click class="note-text mt-md">Boeing 787, 2015: a generator counter overflows after 248 days. 2³¹ × 0.01 s = 248.6 days.</div>
 
 <!--
 **Say:** the adder has eight columns, and both readings are of the same eight bits. The program sets which one applies, unsigned or signed.
