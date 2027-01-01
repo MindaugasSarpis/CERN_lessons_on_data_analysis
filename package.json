@@ -45,9 +45,9 @@
     "mermaid": "^12.1.0",
     "playwright-chromium": "^1.63.0",
     "slidev-addon-seminar01": "link:lectures/content/seminar01",
-    "slidev-addon-stage": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.11&path:/packages/stage",
-    "slidev-addon-videos": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.11",
-    "slidev-addon-visuals": "github:MindaugasSarpis/slidev-videos#visuals-v0.13.0&path:/packages/visuals",
+    "slidev-addon-stage": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.12&path:/packages/stage",
+    "slidev-addon-videos": "github:MindaugasSarpis/slidev-videos#v1.0.0-rc.12",
+    "slidev-addon-visuals": "github:MindaugasSarpis/slidev-videos#visuals-v0.14.0&path:/packages/visuals",
     "three": "^0.186.1",
     "vite": "^8.3.2"
   },
