@@ -51,7 +51,7 @@ hideInToc: true
 | 09:00–10:00 on the server's clock | Requests |
 |--|--|
 | Thursday, 13 July 1995 | 14 926 |
-| The other 19 weekdays, on average | 3860 |
+| The other 19 weekdays of 1–28 July, on average | 3860 |
 
 </div>
 
@@ -526,7 +526,7 @@ hideInToc: true
 
 <div class="card card-primary pad-compact">
 
-## 💻 **zsh · Git Bash**
+## 🪟 **Windows · Git Bash**
 
 ```text
 $ head -n 1 data/raw/jul95.log > results/first.txt
@@ -548,7 +548,7 @@ $ wc -c results/none.txt
 <div class="note-text mt-md"><code>&gt;</code> writes standard output into a file. Standard error stays on the screen.</div>
 
 <!--
-**Say:** standard output is what a program prints; standard error, its messages. `>` empties the file first, then writes. The error went to the screen and the file stayed empty. The third way, in, is standard input.
+**Say:** standard output is what a program prints; standard error, its messages. `>` empties the file first, then writes. The error went to the screen and the file stayed empty. The third way, in, is standard input. In zsh on macOS the commands and the sizes are the same; only the wording of the message differs, as on slide 15.
 **If asked:** `2>` leads standard error into a file; `>>` adds at the end.
 (~2 min)
 -->
@@ -1177,8 +1177,8 @@ $ ... | uniq -c | sort -n | tail -n 3
 </div>
 
 <FormulaSteps at="1" steps="
-  \text{rows} = \text{hours} + \text{broken last line}
-  = (27 \times 24 + 14) + 1
+  \text{rows} = \text{hours} + 1
+  = 27 \times 24 + 14 + 1
   = 663
 " />
 
@@ -1189,7 +1189,7 @@ $ ... | uniq -c | sort -n | tail -n 3
 <!--
 **Say:** `...` is `cut -d' ' -f4 data/raw/jul95.log`.
 **Say:** one stage changed: `-c2-15` keeps characters 2 to 15, the day and the hour.
-**Ask:** how many rows will it print? The file runs from 1 July 00:00 to 28 July 13:32. (Clicks 1 and 2: 27 whole days and 14 hours, 662, and the broken last line: 663.)
+**Ask:** how many rows will it print? The file runs from 1 July 00:00 to 28 July 13:32. (The 1 is the row of the broken last line. Clicks 1 and 2: 27 whole days and 14 hours are 662 hours, so 663 rows.)
 **Ask:** before the last click: will 13 July 09:00 be the largest row? (Yes, and the two next are its neighbours.)
 **Say:** step 6 of the eight. The command gives the 663 that was worked out, so every hour has a row; two ways of counting give 14 926. A mean hour has 2858.
 (~3 min)
@@ -1484,6 +1484,7 @@ hideInToc: true
 | 200 sent | 83 | 1 701 534 |
 | 302 sent elsewhere | 8726 | 46 573 |
 | 404 no such page | 10 844 | 10 845 |
+| 304 not changed, 500 server error | 0 | 132 689 |
 
 </div>
 
@@ -1604,7 +1605,8 @@ data/raw/jul95.log.gz: OK
 <!--
 **Do:** run the two lines in the terminal, still open from the script.
 **Ask:** before the click: the folder is empty, so what will the last line print? (`14926 13/Jul/1995:09`.)
-**Say:** `rm -r` deletes the two folders and all files in them, with no question and no way back: read the line before Enter. It is safe here because the script makes both again. From the address to the number, with nothing left from before.
+**Say:** from the address to the number, with nothing left from before. `rm -r` deletes the two folders and all files in them, with no question and no way back: read the line before Enter. Here the script makes both folders and the count again; `first.txt` and `none.txt` of slide 19 are gone for good.
+**If asked:** with no network, show this slide as it is: `curl` needs the archive, 20.7 MB.
 (~1 min)
 -->
 
@@ -1783,14 +1785,14 @@ class: demo
 <!--
 **Do:** opening: row 298, `13/Jul/1995:09`, 14 926.
 **Do:** "smallest": `18/Jul/1995:04`, 316.
-**Do:** "lift-off": a mark at 13 July, 09:41:55.
 **Do:** "day": 29 rows, `13`, 134 203.
 **Do:** "hour of the day": 25 rows, `14`, 122 479.
+**Do:** "lift-off", last: the hours again, row 298, with a mark at 13 July, 09:41:55.
 **Say:** back to the log: the tally that `rebuild.sh` writes, drawn.
-**Ask:** before "lift-off": the requests rise from 07:00 and fall after 10:00. Back to the board: what happened that morning? (Space Shuttle Discovery lifted off from Kennedy Space Center, 09:41:55 by NASA's page.)
-**Say:** against the mean of the same hour on the other 19 weekdays: 2.8 times at 07:00, 3.5 at 08:00, 3.9 at 09:00, 2.4 at 10:00. People came before the lift-off too. The log shows when they came, not why; the time of the launch comes from NASA.
 **Ask:** before "hour of the day": which bar will be the tallest? (The hour 14, 122 479.)
 **Say:** the same 1 891 715 lines, the requests and the broken last line, counted by three keys; the counts add up to it each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
+**Ask:** before "lift-off": the requests rise from 07:00 and fall after 10:00. Back to the board: what happened that morning? (Space Shuttle Discovery lifted off from Kennedy Space Center, 09:41:55 by NASA's page.)
+**Say:** against the mean of the same hour on the other 19 weekdays: 2.8 times at 07:00, 3.5 at 08:00, 3.9 at 09:00, 2.4 at 10:00. People came before the lift-off too. The log shows when they came, not why; the time of the launch comes from NASA.
 **If asked:** 14 926 is 5.2 times the mean hour of 2858; 663 rows, counts added 1 891 715; the shaded bars are the weekends. 1 and 2 July, also a Saturday and a Sunday, have 64 714 and 60 265, more than some weekdays; the log does not say why. 28 July is low because the file ends at 13:32.
 (~3 min)
 -->
