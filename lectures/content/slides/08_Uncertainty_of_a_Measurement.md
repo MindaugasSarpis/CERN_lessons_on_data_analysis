@@ -206,6 +206,7 @@ The doubles.
 **Do:** click: the expected tallies of 30 students, 4.8, 9.7, 8.7, 4.7, 2.1.
 **Say:** everyone did the same experiment; the counts differ by about one.
 **If asked:** the shares are 16.2, 32.3, 29.1, 15.5 and 7.0%. One student's count scatters by 1.18 = √(10 × (1 ÷ 6) × (5 ÷ 6)), a little under √1.67 = 1.29: the 5 ÷ 6 is the reason. With a chance per roll much smaller than one in six the two agree.
+**If asked:** no double in ten rolls: (5 ÷ 6)¹⁰ = 0.162, times 30 students 4.8. One double: 10 × (1 ÷ 6) × (5 ÷ 6)⁹ = 0.323, where the 10 counts which roll it is.
 (~6 min)
 -->
 
@@ -254,7 +255,8 @@ hideInToc: true
 
 <!--
 **Props:** the five tallies from the board; a pocket calculator.
-**Say:** nothing was assumed about polonium or dice, only that the events come independently and each try has a small chance. For the dice the chance is 1 in 6, so 1.18 lies a little under 1.29 (For the Curious: The Scatter of the Doubles in Ten Rolls).
+**Say:** nothing was assumed about polonium or dice, only that the events come independently, at a steady rate, and each try has a small chance. For the dice the chance is 1 in 6, so 1.18 lies a little under 1.29 (For the Curious: The Scatter of the Doubles in Ten Rolls).
+**If asked:** 1.92 against 1.97? In simulated sets s² ÷ mean is 1 give or take 0.03; the table has 3.696 ÷ 3.872 = 0.95, 1.6 of these below.
 **Do:** s of the board's tallies, by the steps of the 2608 counts (tally × (doubles − 1.67)², added, ÷ (students − 1), root), written beside 1.18. With "4 or more" taken as 4 a room of 30 gives 1.15 give or take 0.15.
 (~3 min)
 -->
@@ -315,6 +317,7 @@ n: a count. <span v-click="1">Written n ± √n: the ± is its uncertainty.</spa
 <!--
 **Say:** n counts particles in an interval, or intervals in a bin. The bar at 4: the two simulated sets gave 537 and 512, the average 508.4: 532 ± 23 covers them. The number of intervals in a bin is a count too, so the same rule gives its ±. One count is the only estimate of its own mean, so its root stands in for its scatter.
 **If asked:** N is how many rows; n is a count of events; the two letters are kept apart. With the 2608 fixed, a bar scatters by √(n × (1 − its share)): 20 at 4, a little under √508 = 22.5.
+**If asked:** ± √n is rough for a small count. Added up from Poisson's expression, n ± √n holds the true mean in 68% of cases for a mean of 100, in 64% for 3.87, in 55% for 1.
 (~2.5 min)
 -->
 
@@ -332,6 +335,7 @@ class: fill
 <!--
 **Say:** a bar says how far the count could have come out otherwise. The stepped line is the average of 100 000 simulated sets. Eight of twelve bars reach it, two in three. The count at 8 particles is the far one: (45 − 68.0) ÷ 6.7 = −3.4.
 **If asked:** the counts at 12, 13 and 14 particles (0, 1, 1) have no number below: √0 = 0 is a bar of no length, and only 1.3, 0.4 and 0.1 intervals are expected there; together 2 counted against 1.8 expected. In roots of the expected 68.0 the count at 8 is 2.8 away.
+**If asked:** what does a count of 0 say? A mean m gives 0 with chance e^(−m), which is 0.05 at m = 3.0; a larger mean would give 0 in fewer than 5% of cases.
 (~2.5 min)
 -->
 
@@ -574,7 +578,8 @@ $$
 <!--
 **Say:** the factor in front makes the whole area 1, so an area under the curve is a share of the values. A bin's number is a count, so it scatters about the curve by its root.
 **If asked:** one width out the file has 12 and 10, against 15.3 ± √15.3 = 15.3 ± 3.9: 0.8 and 1.4 roots away. The other bins: 28 against 25.2 at the centre, 1 and 3 against 3.4 two widths out, 1 and 1 against 0.28 three out.
-**If asked:** √(2π) = 2.507; π as in a circle.
+**If asked:** √(2π) = 2.507.
+**If asked:** why π: the area under e^(−x²/2), squared, is the volume under e^(−r²/2) over a plane. Added in rings of length 2πr it is 2π × 1, so the area is √(2π).
 (~2.5 min)
 -->
 
@@ -592,8 +597,9 @@ class: demo
 **Do:** 2 under the z slider: 95.4%, 97 inside.
 **Do:** 3: 99.7%, all 100 inside.
 **Do:** 1, then 150 under the σ slider: the curve widens, the share stays 68.3%.
-**Say:** the areas belong to z, not to km/s: the same for every Gaussian.
+**Say:** the areas depend only on z, so they are the same for every Gaussian.
 **If asked:** z = 1 spans 773.4 to 931.4 km/s; with σ = 150, 97 of the 100 lie inside. z = 1.96 holds 95.0% (drag the z slider); the count of values inside follows the file, not the curve.
+**If asked:** 68.3% has no closed formula; it is strips added up. Four strips 0.5 wide from −1 to +1: 2 × 0.5 × (0.969 + 0.755) ÷ 2.507 = 0.688; twenty strips give 0.683.
 (~3 min)
 -->
 
@@ -745,6 +751,7 @@ hideInToc: true
 <!--
 **Say:** read "sigma one", "sigma two". σ is an uncertainty here, as for the rate; on the curve it was the width. Both measure scatter. The squares add, not the uncertainties themselves. The same holds for a difference: a deviation has no preferred sign.
 **If asked:** the middle term, 2 × first × second, averages to zero (For the Curious).
+**If asked:** for deviations that are not independent the term stays: σ² = σ₁² + σ₂² + 2 r σ₁ σ₂, with r their correlation; r = +1 gives σ₁ + σ₂. Michelson's neighbouring runs have r = 0.54.
 (~2.5 min)
 -->
 
@@ -877,6 +884,8 @@ class: demo
 **Do:** 100: 7.90 beside 7.90.
 **Do:** "zoom in": a bell from 813 to 892.
 **Say:** putting each value back is called drawing with replacement; doing it to the measured values to find a ± is called the bootstrap. The rule holds at every N, and the means come out Gaussian. The bootstrap needs no formula, so it also gives the ± of a median.
+**If asked:** sums and means of many independent values come out nearly Gaussian whatever the shape of one value: the central limit theorem. The 100 speeds are near Gaussian already; a count with a large mean is a second case (For the Curious).
+**If asked:** drawing at random also removes the order, so the bootstrap gives 7.9 as the formula does and misses what neighbouring runs share. The median, redrawn in the same way: 850 ± 8.
 (~4 min)
 -->
 
@@ -899,6 +908,7 @@ class: demo
 **Do:** "± 2": 1923 of 2000, 96.2%.
 **Say:** the 20 draws come from the 100 values, so their long-run mean is 852.4 exactly. ± one standard error: an interval that holds the long-run mean in about two repetitions of three; ± two, in 19 of 20. A bare ± is one standard error. It covers scatter only.
 **If asked:** the 40 sets of 50 hold it 27 to 42 times. 96.2% against the Gaussian's 95.4%: the 2000 means scatter by 17.2 km/s, a little less than the 17.7 used for the ±.
+**If asked:** the ± here uses the s of all 100 runs. With each set's own s, which also scatters, they are 68% and 95%: at 50 values the difference is small.
 (~3 min)
 -->
 
@@ -984,6 +994,7 @@ hideInToc: true
 <!--
 **Say:** twice the expected scatter, as the shuffle showed, with the file's blocks and with any 20 neighbours: runs close in time share something, so 20 of them are not 20 independent values. Taking the five block means as five values gives ± 15, not 7.9. The mean is still 7.7 of those from the reference.
 **If asked:** 15.4 is also 7.9 × 1.95. The Particle Data Group enlarges the ± of an average in this way when its inputs scatter more than their own ± allow, and calls the factor S.
+**If asked:** five values give a rough ±: s from five is known to 1 ÷ √(2 × 4) = 35%, so 15 ± 5, and 95% then takes ± 2.78 standard errors, not 1.96. The 18 day means, taken as 18 values, give ± 13.8; ten blocks of ten give ± 12.9.
 (~2.5 min)
 -->
 
@@ -1030,7 +1041,8 @@ hideInToc: true
 <div class="note-text mt-md">Give the ± two significant digits and the value the same last place.</div>
 
 <!--
-**Say:** also give the unit and how the ± was found. The digits after the last place of the ± are not known. With the blocks' ±: 299 852 ± 15 km/s. The steps of a calculation keep one digit more than the result.
+**Say:** significant digits are counted from the first digit that is not zero. Also give the unit and how the ± was found. The digits after the last place of the ± are not known. With the blocks' ±: 299 852 ± 15 km/s. The steps of a calculation keep one digit more than the result.
+**If asked:** why two digits? s from N values is itself known to about 1 ÷ √(2 (N − 1)): 7% for 100 runs, so 7.9 is 7.9 ± 0.6.
 (~2 min)
 -->
 
@@ -1078,7 +1090,7 @@ class: demo
 
 # The ± and the Offset as Runs Are **Added**
 
-<div class="note-text">Suppose the same mean and spread held for N runs.</div>
+<div class="note-text">Suppose the same mean and spread held for N independent runs.</div>
 
 <MeanSpread src="p9_michelson" field="speed" mode="band" :n="100" :chips="[20, 100, 400, 10000]" :reference="734.5" unit="km/s" x-label="speed − 299 000 (km/s)" :x-min="600" :x-max="1100" instruction="Add runs: watch the band and the distance to the line." class="fig-fill mt-sm" />
 
@@ -1193,7 +1205,7 @@ class: cern
 <div class="note-text mt-md">Both in Physics Letters B 716 (2012): arxiv.org/abs/1207.7214 and arxiv.org/abs/1207.7235.</div>
 
 <!--
-**Say:** ATLAS and CMS, two separate detectors at CERN, each measured the mass of the Higgs boson; these are the two papers of its discovery. GeV is the unit of mass used for particles. Each paper keeps the two parts apart, because only the statistical one narrows with data; for a comparison they add in squares, since scatter and offset are independent. The two masses differ by 0.8 of their combined uncertainty: they agree.
+**Say:** ATLAS and CMS, two separate detectors at CERN, each measured the mass of the Higgs boson; these are the two papers of its discovery. Each paper keeps the two parts apart, because only the statistical one narrows with data; for a comparison they add in squares, since scatter and offset are independent. The two masses differ by 0.8 of their combined uncertainty: they agree.
 (~2 min)
 -->
 
@@ -1216,6 +1228,8 @@ class: demo
 **Do:** drag CMS's mass to 125.3: z, ATLAS − CMS, +0.8.
 **Say:** the mean of N runs has σ = s ÷ √N, so N = s² ÷ σ²; turned round, σ tells how many runs a measurement is worth. Think of both as made of runs with the same s; then 1 ÷ σ² counts the runs, and joining two sets adds their N, so the weights add.
 **If asked:** weights 3.125 and 2.439, shares 56% and 44%; 0.40 = 0.566 ÷ √2. It takes the two systematic parts as independent, as two different detectors nearly are. With all the data of 2011 and 2012 the experiments combined to 125.09 ± 0.21 ± 0.11 GeV in 2015 (Particle Data Group, pdglive.lbl.gov, H, mass).
+**If asked:** why these weights? With weights w and 1 − w, σ² = w² × 0.566² + (1 − w)² × 0.640². It is smallest at w = 0.56: 0.424; w = 0.5 gives 0.427, w = 1 gives 0.566.
+**If asked:** were the two systematic parts one shared offset, the combined ± would be 0.53 GeV, not 0.42.
 (~3.5 min)
 -->
 
@@ -1266,6 +1280,7 @@ Higgs mass, 2015: 125.09 ± 0.21 (stat.) ± 0.11 (syst.) GeV. The total ± with 
 
 <!--
 **Say:** ATLAS and CMS combined, 2015, from all the data of 2011 and 2012. The two parts add in squares: √(0.21² + 0.11²) = 0.24; with four times the data √(0.105² + 0.11²) = 0.15.
+**If asked:** "0.11 stays" is the simple case. A part of a systematic uncertainty that is itself measured with data, such as an energy scale, narrows with more data too.
 (~1 min)
 -->
 
@@ -1288,6 +1303,7 @@ hideInToc: true
 
 <!--
 **Say:** ± 7.9 km/s if the 100 runs were independent; ± 15 from the five block means; 118 to 152 km/s above light in air, an offset shared by all runs. This ± is how far the mean would typically move if the same experiment were repeated. An offset shared by all repetitions is not in it.
+**If asked:** with Michelson's own 45 km/s for a shared offset added in squares the ± is √(15.4² + 45²) = 48 km/s, and 118 to 152 km/s is 2.5 to 3.2 of these. His 45 was a limit, not a standard error.
 **Say:** a value with its ± is what a fit takes in: each point of a line can carry one, and then the slope gets its own.
 (~2 min)
 -->
@@ -1348,6 +1364,10 @@ hideInToc: true
 
 <div class="note-text mt-sm">Poisson's expression is the shortcut that gives what the simulation averages to. For n = 0 the product below the line is 1.</div>
 
+<!--
+**If asked:** where it comes from: no particle in any of 100 000 moments has the chance (1 − 3.8715 ÷ 100 000)^100 000 = 0.0208 = e^(−3.8715). The chance of n is that of n − 1 times 3.8715 ÷ n, so 54.3 × 3.8715 = 210.3, 210.3 × 3.8715 ÷ 2 = 407.1, and on to 525.3 and 508.4.
+-->
+
 ---
 hideInToc: true
 class: demo
@@ -1363,6 +1383,7 @@ class: demo
 **Do:** the opening state: mean 100, set 1 under the Gaussian with centre 100 and width 10; s 10.05; set 1 holds 1822 of its 2608 intervals from 90 to 110, 69.9%. Press "simulate 2608 intervals": set 2, 1856, 71.2%. Press "average of 100 000 simulations": the stepped line lies on the curve; the average holds 70.7% from 90 to 110, the caption's 70.65% to one decimal.
 **Say:** one set scatters about the expected share, as its bars scatter about the curve. The Gaussian needs the half steps, 89.5 to 110.5, because a count is a whole number.
 **If asked:** press 3.87: the curve with centre 3.87 and width 1.97 does not stop at 0 particles, and the bars are not alike on both sides; from 2 to 5 the table holds 1848, 70.9%.
+**If asked:** why Gaussian: one more count multiplies the chance by 100 ÷ (n + 1). At d above the mean that is about 1 − d ÷ 100; d such factors multiply to about e^(−d² ÷ 200), which is e^(−z²/2) with z = d ÷ 10. At 110 the chance is 0.59 of the top, at 90 0.63, the curve 0.61.
 -->
 
 ---
@@ -1397,6 +1418,10 @@ hideInToc: true
 
 <div class="note-text mt-md">0.67 ± 0.047, which holds 0.683. For 57 of 2608 the last factor is 0.99: for a small share it is 1, and the ± is √n ÷ N.</div>
 
+<!--
+**If asked:** from the doubles in ten rolls: N independent rows scatter by √(N × share × (1 − share)) = √(100 × 0.67 × 0.33) = 4.7 rows; divided by the 100 rows, 0.047.
+-->
+
 ---
 hideInToc: true
 ---
@@ -1417,6 +1442,10 @@ h: a small nudge of the input.
 
 <div class="note-text mt-md">The ± of an output: the slope of the curve times the ± of the input, for a small ±.</div>
 
+<!--
+**If asked:** the slope these h approach is the derivative of 1 ÷ rate, −1 ÷ rate² = −1 ÷ 0.5162² = −3.75 s².
+-->
+
 ---
 hideInToc: true
 ---
@@ -1425,11 +1454,15 @@ hideInToc: true
 
 <div class="card card-primary pad-compact mt-md">
 
-Relative uncertainties add in squares: a count known to 1.0% and a clock known to 0.5% give a rate known to √(1.0² + 0.5²) = 1.1%.
+Independent relative uncertainties add in squares: a count known to 1.0% and a clock to 0.5% give a rate known to √(1.0² + 0.5²) = 1.1%.
 
 </div>
 
 <div class="note-text mt-md">1 ÷ rate keeps the 1.0% of the rate: 0.019 ÷ 1.937 = 1.0%.</div>
+
+<!--
+**If asked:** nudge one input at a time: the count up by 1.0% moves the rate by +1.0%, the clock up by 0.5% moves it by −0.5%. The two independent changes add in squares: √(1.0² + 0.5²) = 1.1%.
+-->
 
 ---
 hideInToc: true
