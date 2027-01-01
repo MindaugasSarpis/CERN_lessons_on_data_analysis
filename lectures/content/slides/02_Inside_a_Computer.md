@@ -932,7 +932,7 @@ class: demo
 
 # Memory Is a Row of Numbered **Cells**
 
-<div class="note-text">An address is the number of a memory cell. Each mass takes 4 cells.</div>
+<div class="note-text">An address is the number of a memory cell. Here one cell holds one mass, 4 bytes.</div>
 
 <SeekRow src="p02_seek" class="fig-fill mt-sm" />
 
@@ -1596,7 +1596,7 @@ hideInToc: true
 
 </div>
 
-<div v-click="2" class="note-text mt-md">As float32, 91 582 of the 91 583 masses begin with the same byte, <code>44</code>.</div>
+<div v-click="2" class="note-text mt-md">91 582 of 91 583 masses begin with the byte <code>44</code>.</div>
 
 <div v-click="3" class="note-text mt-sm">In ROOT: <code>M</code> 3.16 bytes a value, <code>PT</code> 3.43, <code>TAU</code> 3.57, <code>IPCHI2</code> 3.74.</div>
 
