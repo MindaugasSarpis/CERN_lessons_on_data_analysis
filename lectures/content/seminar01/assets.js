@@ -15,6 +15,11 @@ export const ASSETS = [
   'figures/s01/stills/08.jpg',
   'figures/s01/stills/09.jpg',
   'figures/s01/stills/10.jpg',
+  'figures/s01/stills/100.jpg',
+  'figures/s01/stills/101.jpg',
+  'figures/s01/stills/102.jpg',
+  'figures/s01/stills/103.jpg',
+  'figures/s01/stills/104.jpg',
   'figures/s01/stills/11.jpg',
   'figures/s01/stills/12.jpg',
   'figures/s01/stills/13.jpg',
@@ -35,11 +40,6 @@ export const ASSETS = [
   'figures/s01/stills/28.jpg',
   'figures/s01/stills/29.jpg',
   'figures/s01/stills/30.jpg',
-  'figures/s01/stills/31.jpg',
-  'figures/s01/stills/32.jpg',
-  'figures/s01/stills/33.jpg',
-  'figures/s01/stills/34.jpg',
-  'figures/s01/stills/35.jpg',
   'figures/s01/zoom_first.jpg',
 ]
 if (typeof window !== 'undefined') window.__seminar01Assets = ASSETS

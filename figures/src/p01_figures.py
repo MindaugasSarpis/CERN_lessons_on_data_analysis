@@ -520,8 +520,27 @@ def _two_masses():
     style.save(fig, "viz_p01_two_masses")
 
 
+def _two_peaks():
+    """Slide 24: the counts LHCb published in 2019, the two peaks at 4440 and
+    4457 MeV named. The slide's canvas, its lower part free for the number."""
+    d = json.loads((DATA / "p01_pentaquark_counts.json").read_text())
+    counts = np.array(d["counts"])
+    edges = np.arange(d["low"], d["high"] + d["bin"], d["bin"])
+    assert len(edges) == len(counts) + 1 and counts.sum() == 27292      # the candidates named in the note
+    fig = plt.figure(figsize=(980 / 90, 551 / 90))
+    ax = fig.add_axes((0.10, 0.42, 0.85, 0.52))
+    ax.stairs(counts, edges, fill=True, color=style.C1, alpha=0.45, lw=0)
+    ax.stairs(counts, edges, color=style.C1, lw=1.4)
+    for mass, ha, dx in ((4440, "right", -3), (4457, "left", 3)):
+        ax.plot([mass, mass], [302, 335], color=style.FG, lw=1.4)
+        ax.text(mass + dx, 322, f"{mass} MeV", color=style.FG, fontsize=17, ha=ha, va="center")
+    ax.set(xlim=(4340, 4560), ylim=(0, 350), xlabel="mass of the J/ψ and the proton (MeV)", ylabel="candidates per 2 MeV")
+    style.save(fig, "viz_p01_two_peaks", tight=False, opaque=True)
+
+
 FIGURES = {
     "viz_p01_course_path": _course_path,
+    "viz_p01_two_peaks": _two_peaks,
     "viz_p01_switch": _switch,
     "viz_p01_patterns_1": lambda: _patterns(1),
     "viz_p01_patterns_2": lambda: _patterns(2),

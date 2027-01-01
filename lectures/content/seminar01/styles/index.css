@@ -70,7 +70,7 @@ html[data-stage] .slidev-layout.section.section-2027 h1 + p { font-size: 1.45rem
 
 /* The course part keeps the course theme's type and cards: the deck's headmatter says `stage: { kit: opt-in }`,
    and only the seminar slides (`class: s01 stage-kit`) take the stage kit's look. */
-/* The accelerator chain (slide 7): the package's labels are set for a close screen; a lecture room reads them
+/* The accelerator chain (slide 6): the package's labels are set for a close screen; a lecture room reads them
    a size larger. The line that says what eV and c are stands at the head, clear of the chain and the number. */
 html[data-stage] .slidev-layout.s01 .vl-label.vl-machine { font-size: 0.8rem !important; }
 /* With the whole chain in the frame the small rings stand close: the labels at the package's own size. */
@@ -94,3 +94,5 @@ html[data-stage] .slidev-layout.s01 .big::before {
 }
 html[data-stage] .slidev-layout.s01 .big.low::before { inset: -90px -260px; }
 html[data-stage] .slidev-layout.s01 .big.title::before { content: none; }
+/* Under a chart (slide 24) the number needs no dark ground: it would dim the chart's axis. */
+html[data-stage] .slidev-layout.s01 .big.on-chart::before { content: none; }
