@@ -312,7 +312,7 @@ and filter; arithmetic over a column is easier in a programming language.
 ### The machine check (slides 29, 43 and 44)
 
 By kind ([Course map of the checks](../checks.md)): verification, the
-tally's 663 rows, its counts added to 1 891 715 and `grep -c` giving
+tally's 663 rows (662 where the line drops the broken last one), its counts added to 1 891 715 and `grep -c` giving
 14 926 again, and the sentence "every line has a time", false in two of
 five answers; validation, which hour was meant and on which clock.
 
@@ -347,7 +347,11 @@ answered one hour of the month first and named the other reading. The
 check of slide 44 still applies, and it finds one false sentence: runs 1
 and 2 say every line has a timestamp, and `tail -n 1` shows the line that
 has none. Every one-liner of the five was run again on the unpacked file
-with `LC_ALL=C`, and each prints what its answer says. The line on slide 43
+with `LC_ALL=C`, and each prints what its answer says. The five tallies
+are not the same, though: the lines of runs 2 and 4 use `awk` and have 663
+rows, 1 891 715 lines counted; those of runs 1, 3 and 5 pick the time out
+with `grep -o`, which prints nothing for the broken last line, and have 662
+rows, 1 891 714 lines counted, with no message. The largest row is the same. The line on slide 43
 is run 4's: `awk '{print substr($4,2,14)}'` keeps characters 2 to 15 of
 field 4, as `cut -c2-15` does; its tally has 663 rows (662 hours and one
 empty key, from the broken last line) and its counts add up to 1 891 715. Three of the

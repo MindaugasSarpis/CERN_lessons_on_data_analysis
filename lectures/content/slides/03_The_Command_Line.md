@@ -36,9 +36,8 @@ hideInToc: true
 <!--
 **Say:** last week ended with processes and files: a running program is a process, a file is bytes under a path. Today one program, the shell, starts the others, and they read this file.
 **Say:** a web server is the program that sends a site's pages; its log keeps one line for each request. A byte is eight bits, here one character of text.
-**Do:** point at `-0400` and at the two `-` after the host.
 **If asked:** the archive asks for traffic patterns only, so nothing today is counted per host.
-(~3 min)
+(~2 min)
 -->
 
 ---
@@ -309,7 +308,7 @@ What to work on: the path.
 
 <!--
 **Ask:** what will it print, before the click? (The first line of the log.)
-**Say:** options come before the arguments. `-n` and `-N` are different options: case counts.
+**Say:** options come before the arguments. `-n` and `-N` are different options: case counts. Nobody knows them all: `head --help` in Git Bash and `man head` on macOS list them.
 (~2 min)
 -->
 
@@ -589,7 +588,7 @@ $ cat data/raw/jul95.log | wc -l
 
 <img class="fig mt-sm" src="/figures/viz_p03_pipe.svg">
 
-<div class="note-text mt-sm"><code>A | B</code> sends A's standard output to B's standard input. A filter passes some lines on.</div>
+<div class="note-text mt-sm"><code>A | B</code> sends A's standard output to B's standard input. A filter reads lines and passes lines on.</div>
 
 <!--
 **Ask:** before the second step: why does the name disappear? (`wc` reads standard input and is never given a name.)
@@ -746,7 +745,7 @@ class: demo
 **Do:** opening: line 1, 210, SHA-256 `fbd3fe67…8b053600`.
 **Do:** "6245 → 6246": 211; 61 of the 64 SHA-256 digits changed.
 **Do:** reset, then "6245 → 6254": 210 again; 63 of 64 digits changed.
-**Ask:** before the third press: the sum will stay 210; how many of the 64 digits change? (63.) Then: which other changes would the sum miss? (Any that keeps the sum: a swap, +1 here and −1 there.)
+**Ask:** before the third press, two digits swapped: does the sum change? And the SHA-256? (The sum stays 210; 63 of the 64 digits change.) Then: which other changes would the sum miss? (Any that keeps the sum: a swap, +1 here and −1 there.)
 **Say:** one byte has 256 values, so one changed file in 256 gets the old sum by chance. SHA-256 mixes in the order: a digit keeps its value by chance, one time in 16, and about half of the 256 bits change (128 and 139 here).
 **If asked:** if each digit and bit is a separate draw, 60 ± 2 of the 64 digits and 128 ± 8 of the 256 bits should change: 61, 63, 128 and 139 are what chance gives.
 (~3.5 min)
@@ -854,7 +853,7 @@ class: demo
 **Do:** `-v GET`: 3 of 12; `4069`.
 **If asked:** the lit lines: `404` lights 51 (status 404) and 281 (status 200, size 4045); `" 404 ` only 51; `-v GET` lights 1079 (a `HEAD` request), 1 421 675 (no method, status 400) and 1 891 715 (the broken last line `alyssa.p`).
 **Say:** each request is cut in the middle to fit the row; host, time, status and size are whole. On the whole file the three counts are 16 045, 10 845 and 4069.
-**If asked:** the button not pressed, `13/Jul/1995:09`: 3 of 12, `14926` on the file.
+**If asked:** the button not pressed, `13/Jul/1995:09`: 3 of 12, `14926` on the file. Two of the twelve paths, `launch-small.gif` and `liftoff.html`, hint at the answer to the opening question; if a student reads them out, write it on the board as a guess.
 (~3 min)
 -->
 
@@ -976,7 +975,7 @@ hideInToc: true
 
 <!--
 **Say:** the counts add up to the slips read. That sum is the check of a tally.
-(~2 min)
+(~1 min)
 -->
 
 ---
@@ -1109,7 +1108,6 @@ class: demo
 **Do:** "without sort": 663 rows.
 **Do:** "with sort": 25 rows again.
 **If asked:** the file holds 1 891 714 requests and a broken last line of 8 bytes; the last row is `122479 14`; without `sort` the first row is `3565 00` and the last after `sort -n` is `14926 09`.
-**Ask:** a day has 24 hours and the tally has 25 rows: name the 25th. (`1 alyssa.p`: the broken last line has no space, and `cut` passes such a line on whole.)
 **Say:** only one stage makes the file small; the others change each line or the order. `uniq -c` counts equal lines that are neighbours, and the log is in time order: every hour of every day is a run of its own, 662 of them and the broken last line.
 (~3 min)
 -->
@@ -1327,20 +1325,20 @@ hideInToc: true
 # The Check: Rows, Lines Read, the **Clock**
 
 <MachineCheck part="check"
-  verify="663 rows; the counts add up to 1 891 715; grep -c gives 14 926"
+  verify="663 rows, or 662 without the broken last line; grep -c gives 14 926"
   validate="which hour was asked, and on which clock">
 
-| Check | By hand | The machine's line, in 5 sessions |
+| Check | By hand | The machine's lines, in 5 sessions |
 |--|--|--|
-| Rows | 663 | 663 |
-| Counts added | 1 891 715 | 1 891 715 |
+| Rows | 663 | 663 in 2, 662 in 3 |
+| Counts added | 1 891 715 | 1 891 715 in 2, 1 891 714 in 3 |
 | `grep -c` | 14 926 | 14 926 |
 | The clock | `-0400`, as written | as written; `-0400` named in 4 of 5 |
 
 </MachineCheck>
 
 <!--
-**Say:** the five sessions of the machine-check slide. All five gave 13 July 09:00 first and also named the hour of the day; two said every line has a time, and `tail -n 1` shows one that has none. The question did not say which hour, on which clock, or what to do with the broken last line. At CERN every selection, the rule for which data are kept, is written in the analysis note, the document that describes an analysis.
+**Say:** the five sessions of the machine-check slide. All five gave 13 July 09:00 first and also named the hour of the day. Three of the five lines pick the time out with `grep -o`, which prints nothing for the broken last line: 662 rows, one line fewer, and no message. The largest row is the same. Two sessions said every line has a time, and `tail -n 1` shows one that has none. The question did not say which hour, on which clock, or what to do with the broken last line. At CERN every selection, the rule for which data are kept, is written in the analysis note, the document that describes an analysis.
 **Ask:** which question did the line answer, the hour of the day or one hour of the month? (One hour of the month, 13 July 09:00.)
 (~3 min)
 -->
@@ -1571,6 +1569,7 @@ tail -n 1 results/per_hour.txt
 **Prepared:** `rebuild.sh` in the home folder, with `set -e` as its second line.
 **Live:** copy the prepared `rebuild.sh` into the folder (`cp ~/rebuild.sh .`), open it in the editor and step through the six clicks; do not type it.
 **Say:** line 1 names the program that runs the file. `mkdir` makes the folders, `curl` fetches the file from its address, `gzip -dc` unpacks it; the last lines are the tally by day and hour. The `shasum` line compares the file that came with the checksum kept from the first download, before anything is counted. A line that ends in `|` goes on in the next one. Step 8 of the eight.
+**If asked:** `mkdir -p` does not complain when the folder is there; `curl -f` fails on an error page, `-sS` prints only errors, `-o` names the file; `gzip -dc` unpacks to standard output.
 **If asked:** `chmod +x rebuild.sh` lets it run as `./rebuild.sh`.
 **If asked:** line 2 in the editor, `set -e`, is not on the slide yet: it stops the script at the first program that fails.
 (~2.5 min)
@@ -1605,7 +1604,7 @@ data/raw/jul95.log.gz: OK
 <!--
 **Do:** run the two lines in the terminal, still open from the script.
 **Ask:** before the click: the folder is empty, so what will the last line print? (`14926 13/Jul/1995:09`.)
-**Say:** `rm -r` deletes the two folders and all files in them. From the address to the number, with nothing left from before.
+**Say:** `rm -r` deletes the two folders and all files in them, with no question and no way back: read the line before Enter. It is safe here because the script makes both again. From the address to the number, with nothing left from before.
 (~1 min)
 -->
 
@@ -1671,8 +1670,8 @@ $ echo $?
 
 <!--
 **Say:** `rebuild.sh` printed a number. Whether each of its lines worked is a second answer, which every program gives when it ends.
-**Say:** `$?` holds the last exit status. Each program says what its numbers mean. The program hands this number to the shell when it ends. Every program of today ended with such a number; the shell kept it and showed nothing.
-(~2 min)
+**Say:** `$?` holds the last exit status. Each program says what its numbers mean. The program hands this number to the shell when it ends. Every program of today ended with such a number: 0, 1 and 127 stood in the shell demo.
+(~1 min)
 -->
 
 ---
@@ -1706,7 +1705,7 @@ class: demo
 
 # Each Line of `rebuild.sh` and Its Exit **Status**
 
-<div class="note-text"><code>set -e</code> stops the script at the first program that fails.</div>
+<div class="note-text"><code>set -e</code> stops the script at the first line that fails. A pipe counts by its last program.</div>
 
 <ScriptRun src="p3_script" class="fig-fill mt-sm" />
 
@@ -1718,7 +1717,7 @@ class: demo
 **Do:** the `shasum` line on, "run": FAILED, `$?` 1.
 **Ask:** before each run: what will the last line print, and `$?`? (As in the four Do lines.)
 **Say:** run 1: the count came from the old file, a result this run did not make. Run 3: every program succeeds and the number is August's, in a file named `jul95`. `set -e` stops at a program that failed; `shasum -c` fails when the file is whole but not the one meant.
-**If asked:** the exit status of a pipe is that of its last program; `set -o pipefail` makes it that of the last stage that failed.
+**If asked:** `set -e` does not see a failure in the middle of a pipe, such as the tally's `cut`; `set -o pipefail` makes it that of the last stage that failed.
 (~5 min)
 -->
 
@@ -1811,7 +1810,7 @@ hideInToc: true
 | On the UTC clock | 13:00–14:00 |
 | Same hour, other weekdays | 3860, so 3.9 times |
 | Lift-off of Space Shuttle Discovery | 09:41:55 (NASA) |
-| Made again by | `bash rebuild.sh`, `$?` 0 |
+| Made again by | `rebuild.sh` with `set -e`, `$?` 0 |
 
 </div>
 
