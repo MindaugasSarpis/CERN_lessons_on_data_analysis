@@ -65,7 +65,7 @@ hideInToc: true
 <div class="note-text mt-sm">An <strong>anomaly</strong> is a temperature minus the mean of a reference period, here 1951–1980.</div>
 
 <!--
-**Say:** two teams, each with its own method and code, answer one question: how much warmer the Earth's surface is than it was. Every hand-in so far was one script and an environment file; today several scripts are put in a chain that one command runs. A signal is believed when a test with a known answer and a second analysis agree; here a second team is the second analysis. The first team: NASA's Goddard Institute.
+**Say:** two teams, each with its own method and code, answer one question: how much warmer the Earth's surface is than it was. Today several scripts are put in a chain that one command runs. A second team, working alone, checks the first. The first team: NASA's Goddard Institute.
 **Do:** point at the last row of the card: `***` in December and the year of 2026.
 **If asked:** `D-N` is the mean of December to November, `DJF` of December to February. GISTEMP starts in 1880. The link opens the data set's page; the file's own address is on the lecture page. GISTEMP's page states no licence; it asks to be cited with the date of access, with Lenssen et al. (2024).
 (~2 min)
@@ -227,6 +227,7 @@ hideInToc: true
 <!--
 **Say:** sha256 is the rule that computes it: 64 hexadecimal digits, which two different files practically never share. The README records each checksum with the date. A download is the one step the chain cannot repeat: both files grow every month, and the same address serves another file. So the two raw files are kept, never edited, with the day they were fetched.
 **If asked:** the download is one line, `curl -L -o data/raw/gistemp.csv https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv`. The version in an address names the method, not the month: HadCRUT 5.2.0.0 ends in September 2026, GISTEMP (v4) in November.
+**If asked:** how rare is a shared sha256? 64 hexadecimal digits are 256 bits, 2²⁵⁶ = 1.2 × 10⁷⁷ values. A billion files make 5 × 10¹⁷ pairs, so the chance that any two agree is about 4 × 10⁻⁶⁰.
 (~2 min)
 -->
 
@@ -411,6 +412,8 @@ class: fill
 <!--
 **Say:** the ± is one standard error; it comes from the scatter of the points about the line, 0.105 °C. A miss is a point minus the line; the fit picks the slope that makes the squared misses add up to the least. GISTEMP's line rises 0.2021 °C per decade for 5.5 decades: 1.11 °C from 1970 to 2025. Its largest misses: 2024, 0.26 °C above; 1993, 0.16 °C below. `trend.py` computes the slope and writes the text file; `plot.py` draws this figure from the table and that file.
 **If asked:** neighbouring years are not independent, so the published uncertainty of such a trend is larger than 0.0087. 1992 and 1993 followed the eruption of Pinatubo in June 1991, about 0.5 °C cooler (USGS).
+**If asked:** how much larger? A year's miss and the next year's correlate with r = 0.29 for GISTEMP; the rule in For the Curious turns ± 0.0087 into ± 0.012. HadCRUT5: r = 0.20, ± 0.0086 becomes ± 0.011.
+**If asked:** the scatter is √(sum of the squared misses ÷ (56 − 2)) = √(0.599 ÷ 54) = 0.105 °C; the 2 stands for the two fitted numbers, slope and constant.
 (~2.5 min)
 -->
 
@@ -528,6 +531,7 @@ class: demo
 **Do:** "seed 1": 0.0098.
 **Say:** a computer's random numbers come from a rule, each from the one before; the seed is where the rule starts. A seed makes the digits repeat; the ± is no more accurate for it. So the script names its seed, and a second seed is tried once: here the ± stays at 0.009 to 0.010.
 **If asked:** each run without a seed writes another checksum; seed 2027 draws 1976, 1995, 1970, … and writes `ba818f81bce68d1b` both times. These ± are a little above the 0.0087 of the trend's slide: the formula takes one scatter for all years, and the last 14 years scatter more about the line, 0.12 °C against 0.09 to 0.10. 1000 draws leave the ± itself uncertain by about 2%. Python keeps the sequence of `random()` for a seed from version to version; 3.11 and 3.14 give this checksum. The runs without a seed were recorded on 31 December 2026.
+**If asked:** single years are drawn, each independent of the others, so this ± leaves out the likeness of neighbouring years, as the formula does.
 (~3.5 min)
 -->
 
@@ -740,6 +744,7 @@ print(size, size <= 1e-9)  # 2.2...e-16 True
 **Do:** click through, then ▶.
 **Say:** 1.3967 is the mean that divides by N − 1: 4.19 ÷ 3.
 **Say:** the tolerance is chosen far above the rounding, 10⁻¹⁶, and far below the last digit written, 0.0001 °C.
+**If asked:** why 2.2 × 10⁻¹⁶? Between 1 and 2 neighbouring floats stand 2⁻⁵² = 2.2 × 10⁻¹⁶ apart: the miss is one such gap. The gap grows with the number, so for values near 10⁹ a fixed 10⁻⁹ is below the gap, and the tolerance is set as a share of the expected value.
 (~2 min)
 -->
 
@@ -816,6 +821,7 @@ class: demo
 **Do:** "No constant term": 2 of 4, GISTEMP 0.1556.
 **Do:** "Position used as the year": 3 of 4, GISTEMP still 0.2021.
 **If asked:** under "no constant term" the constant returns 0.135 and the shifted line 0.227. Under "position" only the missing year catches it (0.205): no year is missing in the real table.
+**If asked:** without a constant term the slope is Σ t·y ÷ Σ t², t the years since 1970. For the constant 0.5: 0.5 × 1540 ÷ 56 980 = 0.0135 per year, 0.135 per decade. The shift of 0.10 adds 0.1 × 0.270 = 0.027: 0.227.
 **Say:** each test catches some mistakes; the line alone lets two of the three through. The third mistake gives the right trend on the real table and shows only on a table with a gap.
 **Ask:** which of the three mistakes would you have noticed from the GISTEMP number alone? Per year (0.0202, ten times too small); perhaps the constant term (0.1556); never the position.
 (~3 min)
@@ -975,7 +981,7 @@ hideInToc: true
 
 <!--
 **Skip if late.**
-**Say:** the same numbers, the same line of code, another last digit: their `sum` is 4.19 on 3.11 and 4.1899999999999995 on 3.12; the trend 0.2067 stays 0.2067. The test of the mean with `==` failed here today and passes on a laptop with Python 3.11. After the upgrade an exact comparison of the table fails; the four digits written in `trends.txt` are the same. The version of Python is part of the result.
+**Say:** the same numbers, the same line of code, another last digit: their `sum` is 4.19 on 3.11 and 4.1899999999999995 on 3.12; the trend 0.2067 stays 0.2067. The test of the mean with `==` failed here today and passes on a laptop with Python 3.11. After the upgrade an exact comparison of the table fails; the four digits written in `trends.txt` are the same. So the version of Python is recorded with the result.
 **Ask:** which two things keep that test passing on both laptops? A tolerance, or the same Python on both.
 (~2 min)
 -->
@@ -1080,7 +1086,7 @@ $ bash rebuild.sh
 <div class="note-text mt-md">Matplotlib was installed by hand and never written into the file.</div>
 
 <!--
-**Say:** the laptop's own environment holds everything ever installed into it. A new one, made from the file and nothing else, is the colleague's laptop, tried on your own. Step 2: the line `- matplotlib-base=3.11.2` added, the environment made again.
+**Say:** the laptop's own environment holds everything ever installed into it. A new one, made from the file and nothing else, holds what a colleague would get. Step 2: the line `- matplotlib-base=3.11.2` added, the environment made again.
 (~2 min)
 -->
 
@@ -1122,7 +1128,7 @@ $ shasum -a 256 results/trends.txt
 **Live:** `git clone` in it; seconds, no network.
 **Do:** after `ls`, point at the missing `results`; if the terminal fails, click through the recorded steps.
 **Ask:** before `bash rebuild.sh`: will the checksum be the one of the earlier live slide, `63f5d02d…`? Yes: the clone holds all the chain needs.
-**Say:** cloning a folder on the same laptop is the stranger's copy without the network: only what is in Git arrives. Git keeps the recorded versions of a folder, each one a commit; the folder with its versions is a repository.
+**Say:** a clone made on the same laptop holds what a stranger would download: only what is in Git. Git keeps the recorded versions of a folder, each one a commit; the folder with its versions is a repository.
 (~3 min)
 -->
 
@@ -1170,8 +1176,9 @@ class: cern
 <div class="note-text mt-sm"><strong>Analysis preservation</strong> keeps the code, workflow and environment, so the analysis can run again.</div>
 
 <!--
-**Say:** ATLAS, one of the four large detectors of the LHC at CERN, searched for dark matter with a Higgs boson decaying to two b quarks (ATLAS-CONF-2018-039, 79.8 fb⁻¹), its own data and background kept. In 2019 the same analysis, kept with RECAST, was run on REANA on a model its authors had not looked at, a dark Higgs boson, and excluded mediator masses up to 3.2 TeV (ATL-PHYS-PUB-2019-032). The old search gave a new result without being written again.
+**Say:** ATLAS, one of the four large detectors of the LHC at CERN, searched for dark matter with a Higgs boson decaying to two b quarks (ATLAS-CONF-2018-039, 79.8 fb⁻¹), its own data and background kept. In 2019 the same analysis, kept with RECAST, a service for rerunning searches, was run on REANA, which runs workflows, on a model its authors had not looked at, a dark Higgs boson, and excluded masses of the mediator, the particle linking dark and ordinary matter, up to 3.2 TeV (ATL-PHYS-PUB-2019-032). The old search gave a new result without being written again.
 **If asked:** reana.io, analysispreservation.cern.ch, zenodo.org. CERN Analysis Preservation keeps the code, workflow and notes of the LHC collaborations; REANA runs CWL, Serial, Snakemake and Yadage workflows; Zenodo, launched by CERN in 2013, gives each version of a deposit its own identifier.
+**If asked:** the 3.2 TeV is a limit at 95% confidence for one choice of the model: dark matter of 200 GeV, couplings 0.25 to quarks and 1.0 to dark matter. Another choice gives another limit.
 (~2.5 min)
 -->
 
@@ -1236,7 +1243,7 @@ class: room
 
 <!--
 **Do:** read each row aloud; a show of hands before each click; say the count of hands aloud. Expected: rows 2 and 3 split the room.
-**Say:** GDPR is the EU's General Data Protection Regulation. The two temperature files have no person in them; a photo of a face, a voice or a GPS track can each identify one. Most data in most fields has people in it. Such a file does not go into a public repository as it is: grades with student numbers stay out even with the names removed. A row is personal as long as someone can link it back, with a key or with another table: row 3 needs no name for that.
+**Say:** GDPR is the EU's General Data Protection Regulation. The two temperature files have no person in them; a photo of a face, a voice or a GPS track can each identify one. A file about people does not go into a public repository as it is: grades with student numbers stay out even with the names removed. A row is personal as long as someone can link it back, with a key or with another table: row 3 needs no name for that.
 **If asked:** the university's data protection officer answers questions on a real project; this slide is not legal advice.
 (~4 min)
 -->
@@ -1282,8 +1289,10 @@ class: demo
 **Ask:** before 1990: will the sign stay? No.
 **Do:** press 1990: −0.0056 ± 0.0026.
 **Do:** press 2000: −0.0097 ± 0.0036.
-**Say:** the slope of this line is the difference of the two trends, and it has a ± of its own. From 1970 it is 2% of the trend, from 2000 4%, with the other sign: the differences do not follow one line, so no single number says how the two teams drift apart. The start year is named beside the slope.
+**Say:** the slope of this line is the difference of the two trends, and it has a ± of its own. From 1970 it is 2% of the trend, from 2000 4%, with the other sign: the slope depends on the start year, so no single number says how the two teams drift apart. The start year is named beside the slope.
 **If asked:** the largest difference is +0.15 °C, in 1937; about the line from 1970 the differences scatter by 0.020 °C; they lie inside the band in 128 of 146 years. The band is HadCRUT5's own 95% interval for each year, from its annual file: 0.12 °C each way in 1880, 0.10 in 1950, 0.04 in 2024. The close agreement does not show that the thermometers are right: the teams use mostly the same ones (GHCN v4 and ERSST v5; CRUTEM5 and HadSST4), and a systematic error of theirs is in both series. "own baselines" shows the offset again: below zero in 137 of 146 years, mean −0.083 °C.
+**If asked:** is the change of sign real? Two separate lines: 1970–1989 +0.0143 ± 0.0072, 1990–2025 −0.0056 ± 0.0026. They differ by 0.0199 ± 0.0077, 2.6 of its ±; with neighbouring years alike, 1.8: not settled.
+**If asked:** a 95% band should hold about 139 of 146 years; it holds 128. The band is the uncertainty of HadCRUT5 alone, without that of GISTEMP.
 (~3 min)
 -->
 
@@ -1327,6 +1336,8 @@ hideInToc: true
 **Say:** the two trends are not independent: a warm year is warm in both series. Subtract first, year by year, then fit. Most of each miss cancels in the subtraction. The ± of a slope is the scatter about the line over the root of the summed squares of the years' distances from their mean. Both fits use the same 56 years, so the root is the same, 121 years, and σ goes as the scatter. Now the ratio is 2.9.
 **Ask:** which of the two slides describes these data? This one: it uses that the years are the same.
 **If asked:** the check on GISTEMP: 0.1053 ÷ 121 = 0.00087 °C per year, 0.0087 per decade. Neighbouring years are alike too: a year's miss and the next year's correlate with r = 0.51, so the 56 years count as about 18; the σ becomes 0.0028 and the ratio 1.6 (For the Curious).
+**If asked:** where the formula comes from: the slope is Σ (x − x̄)·y ÷ Σ (x − x̄)², so a miss d in the year x moves it by (x − x̄)·d ÷ Σ (x − x̄)². Independent misses add in squares: σ² = scatter² × Σ (x − x̄)² ÷ (Σ (x − x̄)²)² = scatter² ÷ Σ (x − x̄)². For 56 years in a row Σ = 56 × (56² − 1) ÷ 12 = 14 630, and its root is 121.
+**If asked:** the ± of the difference with the shared part kept: σ² = σ₁² + σ₂² − 2 r σ₁ σ₂; the misses of the two series correlate with r = 0.983, which gives 0.0016 again.
 (~2 min)
 -->
 
@@ -1347,10 +1358,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">Misses of neighbouring years correlate, r = 0.51. With that, the ± from 1970 is 0.0028.</div>
+<div class="note-text mt-sm">Misses of neighbouring years correlate. With that, the two ± are 0.0028 and 0.0035.</div>
 
 <!--
-**Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990. The rebuild repeats the number; whether the two teams differ depends on its ± and the start year. For the Curious derives the 0.0028.
+**Say:** the answer to the opening question: the raw files with their date and checksum, the scripts and their order, the environment file with pins, the tests, all committed. The number the opening file gave without a ± has one now: +0.0046 ± 0.0016 from 1970, 1.6 to 2.9 of its ±, and the other sign from 1990, 1.6 to 2.2 of its ±. The rebuild repeats the number; whether the two teams differ depends on its ± and the start year. For the Curious derives the 0.0028.
 **Say:** this came from a fresh clone, with the same checksum, and 7 of 7 tests passing. The clone and the tests are verification; the second team, 0.04 °C apart on one baseline, is validation.
 **Say:** five of the seven tests were seen to fail today: the four known answers on slide 32, the count on slide 33.
 (~2 min)
@@ -1494,6 +1505,11 @@ hideInToc: true
 </div>
 
 <div class="note-text mt-md">The factor is on σ². Each year counts once for itself, r for each neighbour, before and after, r² for each year two away.</div>
+
+<!--
+**If asked:** r comes from 56 years and has a ± of about √((1 − r²) ÷ 56) = 0.11. From r = 0.40 to 0.62 the factor runs from 2.3 to 4.3 and σ from 0.0024 to 0.0033: the ratio lies between 1.4 and 1.9.
+**If asked:** the factor is exact for the mean of a long series; for a slope over 56 years it is an approximation, and the 4000 simulated series check it: 1.8 both ways.
+-->
 
 ---
 hideInToc: true

@@ -570,8 +570,10 @@ takes neighbouring years as alike:
 | 1990 | −0.0056 ± 0.0026 | −2% | ± 0.0035 |
 | 2000 | −0.0097 ± 0.0036 | −4% | ± 0.0040 |
 
-The sign changes with the start year: the differences do not follow one
-line, so no single slope says how the two teams drift apart. A ± is
+The sign changes with the start year, so no single slope says how the two
+teams drift apart. Separate lines through 1970–1989 and 1990–2025 have
+slopes that differ by 0.0199 ± 0.0077, 2.6 of its ±, or 1.8 with
+neighbouring years alike: whether the slope changed is not settled. A ± is
 computed for a line that is taken to be right; it does not say that it is.
 What can be said is that from each of these four start years the two trends
 agree within 4%.
