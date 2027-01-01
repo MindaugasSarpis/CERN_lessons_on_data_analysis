@@ -19,7 +19,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <!--
 **Before the lecture:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1 in large digits (slide 53); a board and a marker (slides 46, 53, 61); the room's sound on for the films and the music.
 **If late, skip in this order:** 18 (ATLAS film), 22 (data-centre film), 17 (decay film), 56 (Quick Check), 59 (Mariner 4 demo).
-**Say:** the first hour is about CERN: where it is, what its machines do, how much data they make and what is done with it. The second hour starts the course itself, with one file of a weather station.
+**Say:** the first part is about CERN and one question: nobody can see inside a proton, so how is it known what is in it? The answer goes through machines, collisions, bytes and counting. The second part starts the course, where the same work is done on one file of a weather station.
 (~1 min)
 -->
 
@@ -35,7 +35,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <StageVideoPlayer src="ff_zoom_master.mp4" hq />
 
 <!--
-**Say:** this building, Saulėtekis, Vilnius, the Earth, the Sun among its neighbours, and then the whole galaxy; it ends on the Milky Way, then black. Every step out is a larger length; the film takes about four and a half minutes.
+**Say:** this building, Saulėtekis, Vilnius, the Earth, the Sun among its neighbours, and then the whole galaxy; it ends on the Milky Way, then black. Every step out is a larger length; the film takes 4 min 42 s. The lecture comes back to this building.
 **If asked:** Earth imagery: Google Earth.
 (~5 min)
 -->
@@ -54,7 +54,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="big low"><b>100 000 light-years</b><span>across the Milky Way</span></div>
 
 <!--
-**Say:** our galaxy: about 100 000 light-years across, with 100 to 400 billion stars. Keep that number of stars in mind; it comes back inside the LHC.
+**Say:** our galaxy: light needs about 100 000 years to cross it. It has 100 to 400 billion stars. Keep that number of stars in mind; it comes back inside the LHC.
 **If asked:** source: NASA Science, "How big is our galaxy, the Milky Way?".
 (~2 min)
 -->
@@ -75,9 +75,9 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="by">CERN, OPEN-VIDEO-2018-007-003</div>
 
 <!--
-**Say:** now the other way: a person, skin, a carbon atom, its nucleus, one proton and its quarks. An atom is about 0.1 nm across; its nucleus is 10 000 to 100 000 times smaller.
+**Say:** now the other way: a person, skin, a carbon atom, its nucleus, one proton and its quarks. An atom is about 0.1 nm across; its nucleus is 10 000 to 100 000 times smaller. The film takes 2 min.
 **If asked:** CERN's animation "Voyage into the world of atoms" (2018, Daniel Dominguez), the version without labels.
-(~3 min)
+(~2.5 min)
 -->
 
 ---
@@ -91,11 +91,12 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b>0.84 fm</b><span>the radius of a proton</span></div>
+<div class="big"><b>0.84 fm</b><span>the radius of a proton, 60 000 times smaller than an atom</span></div>
 
 <!--
-**Say:** a femtometre is 10⁻¹⁵ m. Nothing built from lenses sees this; the instrument for this length is an accelerator and a detector. The laboratory that builds them is CERN.
-(~1 min)
+**Say:** a femtometre is 10⁻¹⁵ m. Enlarge an atom to the length of a football pitch, and the proton in it is 2 mm across. No microscope shows what is inside it. The instrument for this length is an accelerator and a detector, and the laboratory that builds them is CERN.
+**If asked:** an atom's radius is about 0.05 nm: 0.05 nm ÷ 0.84 fm ≈ 60 000. A pitch is 105 m long.
+(~1.5 min)
 -->
 
 ---
@@ -126,7 +127,7 @@ clicks: 5
 space: { at: chain-source, dim: 0, ambient: 0 }
 labelsPose: { at: [3.4, 0, 1.6], dist: 61, yaw: 0, pitch: 40 }
 shares: ['0.979%', '52%', '94.8%', '99.935%', '99.999 78%', '99.999 999 05%']
-machines: ['the source', 'Linac4', 'the PSB', 'the PS', 'the SPS', 'the LHC']
+places: ['leaving the source', 'leaving Linac4', 'leaving the PSB', 'leaving the PS', 'leaving the SPS', 'in the LHC']
 steps: { det: 0, pq: 0, globe: 0, crossing: 0 }
 ---
 
@@ -145,19 +146,19 @@ steps: { det: 0, pq: 0, globe: 0, crossing: 0 }
 <div class="big low">
 <b v-text="$frontmatter.shares[
 $clicks]"></b>
-<span>of c, leaving <span v-text="$frontmatter.machines[
+<span>of c, <span v-text="$frontmatter.places[
 $clicks]"></span></span>
 </div>
 
 <!--
-**Do:** opening state, the source, fed from a bottle of hydrogen: 0.979% of c.
+**Do:** opening state, the source, fed from a bottle of hydrogen: 0.979% of c, leaving the source.
 **Ask:** before each click, how close to c? The answer is the share that click shows.
-**Do:** click, Linac4: 52%.
-**Do:** click, PSB: 94.8%.
-**Do:** click, PS: 99.935%.
-**Do:** click, SPS: 99.999 78%.
-**Do:** click, LHC: 99.999 999 05%.
-**Say:** from the PS on, the energy grows 17 times and then 15 times while the speed changes in the fourth decimal and beyond: no energy brings a proton to c.
+**Do:** click, leaving Linac4: 52%.
+**Do:** click, leaving the PSB: 94.8%.
+**Do:** click, leaving the PS: 99.935%.
+**Do:** click, leaving the SPS: 99.999 78%.
+**Do:** click, in the LHC: 99.999 999 05%.
+**Say:** from the PS to the LHC the energy grows about 260 times and the speed by less than 0.07%: no energy brings a proton to c.
 **If asked:** the energies: 45 keV, 160 MeV, 2 GeV, 26 GeV/c, 450 GeV/c, 6.8 TeV; the PS's and the SPS's figures are momenta; at the LHC a proton is 2.85 m/s slower than light. Linac4 accelerates H⁻ ions, a proton with two electrons; a foil at the entrance of the PSB strips the electrons. Run 3 ran at 6.8 TeV; its last beam was on 27 June 2026, and the LHC is now being upgraded. The drawing is a schematic: the rings are not to scale. Source: CERN, home.cern, the pages of the accelerator complex and of each machine.
 (~3 min)
 -->
@@ -180,9 +181,9 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="by">CERN</div>
 
 <!--
-**Say:** CERN from above, the tunnel, one magnet cut open to its two beam pipes, and into one pipe, pumped out to a vacuum as empty as near the Moon. The ring is 27 km long, about 100 m down.
+**Say:** CERN from above, the tunnel, one magnet cut open to its two beam pipes, and into one pipe, pumped out to a vacuum as empty as near the Moon. The ring is 27 km long, about 100 m down: more than five hours on foot.
 **If asked:** footage: CERN-FOOTAGE-2022-013-001 and CERN-VIDEO-2019-050-008.
-(~2.5 min)
+(~2 min)
 -->
 
 ---
@@ -196,7 +197,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big low"><b>−271.3 °C</b><span>the magnets of the LHC</span></div>
+<div class="big low"><b>−271.3 °C</b><span>the LHC's magnets, colder than deep space</span></div>
 
 <!--
 **Say:** the ring as grains of light: two beams, one each way. The magnets that bend them work at −271.3 °C, 1.9 degrees above absolute zero; the space between galaxies is at −270.4 °C. The ring is now warm and open for its upgrade: the last beam was on 27 June 2026.
@@ -210,15 +211,15 @@ space: { at: ring-low, dim: 0 }
 steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
-# The Speed of a Proton at 6.8 **TeV**
+# Turns of a Proton Round the LHC in One **Second**
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big low"><b>99.999 999 05%</b><span>of the speed of light, at 6.8 TeV</span></div>
+<div class="big low"><b>11 245</b><span>times round the 27 km ring in one second</span></div>
 
 <!--
-**Say:** at 6.8 TeV, the energy of the run that ended in June 2026, a proton went round the 27 km 11 245 times a second, 3 m/s slower than light.
-**If asked:** Run 3 ran at 6.8 TeV a beam; the LHC stopped in June 2026 for its upgrade.
+**Say:** at the speed of the LHC, 3 m/s slower than light, a proton went round the 27 km 11 245 times a second. This number is used again two slides on, with the bunches.
+**If asked:** 11 245 × 26.659 km ≈ 299 780 km in a second. Run 3 ran at 6.8 TeV a beam; the LHC stopped in June 2026 for its upgrade.
 (~1 min)
 -->
 
@@ -258,9 +259,11 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0 }
 <div class="big low"><b>30 000 000</b><span>crossings a second in LHCb, 2022 to 2026</span></div>
 
 <!--
-**Say:** one crossing recorded by LHCb: two bunches run in, and the tracks LHCb measured fly out. Where the two beams met in LHCb, there were 30 million crossings a second, and in a crossing a few protons collided. Each collision made tens of new particles. A detector stands round each of the four meeting points. The numbers of this hour are those of the run of 2022 to 2026; beams come back after the upgrade.
+**Say:** one crossing recorded by LHCb: two bunches run in, and the tracks LHCb measured fly out. 11 245 turns a second with about 2 500 bunches give close to 30 million crossings a second. In one crossing there were about five collisions, and each made tens of new particles. A detector stands round each of the four meeting points.
+**Say:** the numbers of this part are those of the run of 2022 to 2026; beams come back after the upgrade.
+**If asked:** 11 245 × 2 500 ≈ 28 million; LHCb's papers give the rate as 30 million.
 **If asked:** the crossing is LHCb record 28040 of CERN's open data portal (CC0); the picture slows down at the crossing.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
@@ -307,16 +310,16 @@ space: { path: [[0, { at: [303, -300.8, 0], dist: 16, yaw: -28, pitch: 12 }], [9
 steps: { det: 1, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
-# LHCb, One of the Four Detectors, 100 m Under the **Ground**
+# LHCb, One of the Four Detectors, 21 m **Long**
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big low"><b>100 m</b><span>under the ground: LHCb</span></div>
+<div class="big low"><b>21 m</b><span>LHCb from end to end; a person for scale</span></div>
 
 <!--
-**Say:** LHCb: 21 m long, 10 m high, 5 600 tonnes, in a cavern 100 m down. The person at the right shows the scale. The collision happens at the left end; the particles fly to the right through its layers.
+**Say:** LHCb: 21 m long, 10 m high, 5 600 tonnes. The person stands at the right. The collision happens at the left end; the particles fly to the right through its layers.
 **If asked:** drawn from LHCb's own geometry description of Run 3.
-(~2 min)
+(~1.5 min)
 -->
 
 ---
@@ -360,8 +363,9 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <!--
 Skip if late.
-**Say:** CERN's film of one rare decay: a B meson turns into a kaon and two muons, followed through LHCb: where each particle leaves its signals, layer by layer. Two and a half minutes.
-(~4 min)
+**Say:** CERN's film of one rare decay in LHCb: a B meson turns into a K* meson and two muons, and each layer records what reaches it, as in the demo. The muons get furthest.
+**Do:** go on at 1:58, before the text on decay angles.
+(~3 min)
 -->
 
 ---
@@ -380,7 +384,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <!--
 Skip if late.
 **Say:** another of the four, ATLAS: 46 m long, 25 m high. The same idea in another shape: layers round the collision point, each recording one kind of signal.
-**Do:** let it run about a minute, then go on.
+**Do:** let it run to its end, 49 s.
 **If asked:** source: home.cern, the ATLAS experiment's page.
 (~1.5 min)
 -->
@@ -396,12 +400,12 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b>5 TB/s</b><span>read out of LHCb</span></div>
+<div class="big"><b>5 TB/s</b><span>read out of LHCb: five 1 TB disks a second</span></div>
 
 <!--
-**Say:** every crossing was read out: 5 terabytes a second, 5 million million bytes; what a byte is comes in the second hour. A laptop disk of 1 TB would be full in a fifth of a second. Nobody can store that, so most of it was thrown away within a moment, by programs.
-**If asked:** source: the LHCb Upgrade I paper, arXiv:2305.10515, and arXiv:2412.05041.
-(~1 min)
+**Say:** the particles are now bytes. About 170 kB a crossing, 30 million crossings a second: 5 terabytes a second, five laptop disks of 1 TB. What a byte is comes in the second part. Nobody can store that, so a program looks at each crossing and throws most of them away at once.
+**If asked:** 5 TB ÷ 30 million ≈ 167 kB. Source: the LHCb Upgrade I paper, arXiv:2305.10515, and arXiv:2412.05041.
+(~1.5 min)
 -->
 
 ---
@@ -418,14 +422,14 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Do:** opening state, LHCb: 30 MHz of crossings, 1 MHz after the first level.
-**Do:** drag to 1 in 10 000: 3 kHz.
-**Do:** press "ATLAS": 120 TB a second.
-**Do:** press "CMS": 64 TB a second. Reset.
-**Say:** what was kept was written as bytes, about 10 GB a second at LHCb.
-**If asked:** LHCb read out 5 TB a second; its first level, software on graphics cards (HLT1), kept 1 in 30: 167 GB a second, a 1 TB disk full in 6 s; at 1 in 10 000 it lasts 33 min. At ATLAS 100 kHz went on, about 6 GB a second stored.
+**Ask:** keep fewer: how long until a 1 TB disk is full?
+**Do:** drag to 1 in 10 000: 3 kHz, 33 min. Reset.
+**Say:** a crossing dropped here is gone, so the rule is written and tested before the data come.
+**If asked:** press "ATLAS": 120 TB a second; press "CMS": 64 TB a second.
+**If asked:** LHCb read out 5 TB a second; its first level, software on graphics cards (HLT1), kept 1 in 30: 167 GB a second, a 1 TB disk full in 6 s. These wait on a disk buffer of about 30 PB, and a second program makes the final choice hours to days later. At ATLAS 100 kHz went on, about 6 GB a second stored.
 **If asked:** 40 million is every 25 ns slot; at LHCb about 30 million of them a second hold two colliding bunches.
 **If asked:** 3.0 MB is the size of an ATLAS crossing before compression; the 120 TB a second is 40 million crossings times 3.0 MB, a product: only 100 000 crossings a second are read out in full. Source: ATLAS Collaboration, JINST 19 (2024) P06029, Fig. 1.
-(~3 min)
+(~2.5 min)
 -->
 
 ---
@@ -435,14 +439,14 @@ space: { at: open, dim: 0.15 }
 steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 ---
 
-# What LHCb Kept Every **Second**
+# The Data LHCb Stored Every **Second**
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b>10 GB/s</b><span>kept for analysis</span></div>
+<div class="big"><b>10 GB/s</b><span>kept for analysis, one part in 500</span></div>
 
 <!--
-**Say:** of 30 million crossings a second about one million passed the first selection, and what was kept in the end was about 10 GB a second: one part in 500 of what was read out.
+**Say:** after both choices about 10 GB a second was written for analysis: one part in 500 of what was read out. A 1 TB disk now lasts 100 seconds.
 (~1 min)
 -->
 
@@ -461,8 +465,8 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <!--
 Skip if late.
-**Say:** where it goes first: CERN's data centre, filmed by a drone flying between the racks. Disks for what is being worked on, tape for what is kept.
-(~3 min)
+**Say:** where it goes first: CERN's data centre, filmed by a drone that flies in from outside and between the racks. Disks for what is being worked on, tape for what is kept. The film takes 2 min 9 s.
+(~2.5 min)
 -->
 
 ---
@@ -476,10 +480,11 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b>1 EB</b><span>of LHC data stored, December 2025</span></div>
+<div class="big"><b>1 EB</b><span>of LHC data stored: a million 1 TB disks</span></div>
 
 <!--
-**Say:** an exabyte is 10¹⁸ bytes: a million disks of 1 TB. In December 2025 the stored data of the LHC experiments passed that, on about 60 000 tapes.
+**Say:** an exabyte is 10¹⁸ bytes. In December 2025 the stored data of the LHC experiments passed that, on about 60 000 tapes. At LHCb's 10 GB a second it takes three years without a stop to write as much.
+**If asked:** 10¹⁸ ÷ 10¹⁰ = 10⁸ s ≈ 3.2 years.
 **If asked:** source: home.cern, "CERN hits one exabyte of stored experimental data", 17 December 2025.
 (~1 min)
 -->
@@ -498,7 +503,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="big"><b>170 sites</b><span>in the Worldwide LHC Computing Grid</span></div>
 
 <!--
-**Say:** no single centre analyses this. The Worldwide LHC Computing Grid joins about 170 sites in more than 40 countries and runs about 2 million tasks a day. A physicist sends a job and does not choose where it runs.
+**Say:** no single centre analyses this. The Worldwide LHC Computing Grid joins about 170 sites in 42 countries. A physicist in Vilnius sends a program to the data and does not choose where it runs.
 **If asked:** source: wlcg.web.cern.ch.
 (~1.5 min)
 -->
@@ -517,7 +522,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="big"><b>800 TB</b><span>of LHCb data, open to everyone</span></div>
 
 <!--
-**Say:** and the data do not stay inside CERN. LHCb has released the data of its first run, about 800 TB, on opendata.cern.ch, for anyone. The LHCb decay candidates used in this course's later lectures come from that portal.
+**Say:** and the data do not stay inside CERN. LHCb has released the data of its first run, about 800 TB, on opendata.cern.ch, for anyone: 800 disks of 1 TB. The LHCb decay candidates used in this course's later lectures come from that portal.
 **If asked:** the portal as a whole holds more than 5 PB.
 (~1.5 min)
 -->
@@ -533,11 +538,11 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageVideoPlayer src="s01_peaks.mp4" />
 
-<AtClipEnd :lead="5"><div class="big low"><b>7.3 σ</b><span>the narrow peak at 4312 MeV</span></div></AtClipEnd>
+<AtClipEnd :lead="5"><div class="big low"><b>7.3 σ</b><span>the first peak; a discovery needs 5 σ</span></div></AtClipEnd>
 
 <!--
-**Say:** what such data are for. Decay candidates land one by one in a histogram of the mass of a J/ψ and a proton, from 246 000 decays of the Λb. Three narrow peaks stand above the smooth part; the first at 7.3 standard deviations. σ, a standard deviation, is the size of the random up-and-down of the counts; a peak 7.3 of them above the smooth part is very unlikely to be chance.
-**If asked:** LHCb, Phys. Rev. Lett. 122 (2019) 222001; bins from HEPData ins1728691.
+**Say:** what such data are for: counting. Decay candidates land one by one in a histogram, each placed by the mass of two of its products together, a J/ψ and a proton. Three narrow peaks stand above the smooth part. σ is the size of the random up-and-down of the counts; the first peak stands 7.3 of them above the smooth part, and physicists ask for 5 before they speak of a discovery.
+**If asked:** the first peak is at 4312 MeV. The picture holds 27 292 candidates between 4250 and 4600 MeV, the part of LHCb's 246 000 decays of the Λb with a K⁻p mass above 1.9 GeV. LHCb, Phys. Rev. Lett. 122 (2019) 222001; bins from HEPData ins1728691.
 (~2.5 min)
 -->
 
@@ -555,7 +560,7 @@ steps: { det: 0, pq: 1, globe: 0, chain: 0, crossing: 0 }
 <div class="big low"><b>5 quarks</b><span>in one particle: a pentaquark</span></div>
 
 <!--
-**Say:** each peak is read as a state of five quarks, four quarks and an antiquark; a proton has three. This is a drawing of the idea: nobody has a picture of one, and how tightly the five are bound is still argued. The quark model of 1964 allowed such states; LHCb reported the first in 2015, and the 2019 data showed it as narrow peaks.
+**Say:** the film from a person inwards ended on the three quarks of a proton. Each of these peaks is read as a particle of five, four quarks and an antiquark. It was not seen directly; it was found by counting. This is a drawing of the idea: how tightly the five are bound is still argued. The quark model of 1964 allowed such states; LHCb reported the first in 2015, and the 2019 data showed it as narrow peaks.
 (~2 min)
 -->
 
@@ -575,8 +580,8 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="by">Patrice Loïez/CERN, CC BY-SA 4.0</div>
 
 <!--
-**Say:** what CERN gave to everyone else, four examples. The web: proposed at CERN in 1989, the first browser, server and site running by Christmas 1990, on this computer. The internet is older; the web is what CERN added to it.
-**If asked:** source: home.cern, "The birth of the web".
+**Say:** four parts of this work are used outside physics. The first is sharing: the web was proposed at CERN in 1989 so that scientists in many institutes could share information, and by Christmas 1990 the first browser, server and site ran on this computer. The internet is older; the web is what CERN added to it.
+**If asked:** source: home.cern, "The birth of the web" and "A short history of the web".
 (~1.5 min)
 -->
 
@@ -596,7 +601,7 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="by">Sophia Elizabeth Bennett/CERN, CC BY 4.0</div>
 
 <!--
-**Say:** the control room of the SPS needed more buttons than its desks could hold. Bent Stumpe proposed a screen of programmable buttons in 1972; it worked in the consoles by 1976. Earlier touchscreens existed; this is an early capacitive one.
+**Say:** the second is the control room. The SPS, the last ring before the LHC on slide 7, needed more buttons than its control desks could hold. Bent Stumpe proposed a screen of programmable buttons in 1972; it worked in the consoles by 1976. Earlier touchscreens existed; this is an early capacitive one.
 **If asked:** source: CERN Courier; CERN Knowledge Transfer.
 (~1.25 min)
 -->
@@ -612,12 +617,12 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <img class="bleed under" src="/figures/s01/hero_hadron.jpg" alt="The synchrotron of the MedAustron treatment centre">
 
-<div class="big low"><b>10 000 patients</b><span>treated by 2020 at Europe's four ion-therapy centres; two built on a CERN design</span></div>
+<div class="big low"><b>10 000 patients</b><span>treated at four European centres by 2020</span></div>
 
 <div class="by">CERN, CERN-HOMEWEB-PHO-2021-020-1</div>
 
 <!--
-**Say:** the accelerator of a treatment centre, MedAustron, built on CERN's PIMMS design study. Europe's four ion-therapy centres had treated more than 10 000 patients by 2020. A beam of ions stops inside the tumour and spares what lies behind it.
+**Say:** the third is the accelerator. This ring, a source, a linac and a synchrotron as on slide 7, treats patients at MedAustron and is built on CERN's PIMMS design study. Europe's four ion-therapy centres had treated more than 10 000 patients by 2020. A beam of ions stops inside the tumour and spares what lies behind it.
 **If asked:** the four are CNAO (Pavia), MedAustron (Wiener Neustadt), HIT (Heidelberg) and MIT (Marburg); CNAO and MedAustron are built on PIMMS. Source: CERN Courier, "CERN takes next step for hadron therapy", 15 December 2020.
 (~1.25 min)
 -->
@@ -633,12 +638,12 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <img class="bleed under" src="/figures/s01/hero_pet.jpg" alt="A PET-CT scanner in a hospital room">
 
-<div class="big low"><b>1977</b><span>the first PET image at CERN. In the picture: a hospital scanner of today</span></div>
+<div class="big low"><b>1977</b><span>the first PET image at CERN</span></div>
 
-<div class="by">Romainbehar, CC0</div>
+<div class="by">A hospital scanner of today. Photo: Romainbehar, CC0</div>
 
 <!--
-**Say:** PET was invented elsewhere; CERN's detectors and reconstruction programs went into it. The first PET image at CERN, of a mouse, was made in 1977; the scanner in the picture is a hospital one of today. The same detector ideas now count radiation on spacecraft, in the Timepix chip of 2006.
+**Say:** the fourth is the detector. A PET scanner records photons, as the ECAL of slide 16 does, and a program finds where they came from. PET was invented elsewhere; CERN's detectors and reconstruction programs went into it. The first PET image at CERN, of a mouse, was made in 1977; the scanner in the picture is a hospital one of today. The same detector ideas now count radiation on spacecraft, in the Timepix chip of 2006.
 (~1.25 min)
 -->
 
@@ -653,10 +658,10 @@ steps: { det: 0, pq: 0, globe: 1, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big low"><b>1 891 members</b><span>of the LHCb collaboration</span></div>
+<div class="big low"><b>1 891 members</b><span>of the LHCb collaboration, in 28 countries</span></div>
 
 <!--
-**Say:** who does this. The institutes of LHCb light up from CERN outward: 1 891 members in September 2026. The last light to come on is Vilnius.
+**Say:** who does all this. The institutes of LHCb light up from CERN outward: 1 891 members in September 2026. The last light to come on is Vilnius.
 **If asked:** the scene lights the institutes from CERN outward, and Vilnius last, after all the others. Institutes from the CERN Greybook.
 **If asked:** source: T. Gershon, "Report on LHCb", 353rd meeting of CERN's Scientific Policy Committee, 22 September 2026: 1 891 members from 112 institutes in 28 countries.
 (~2 min)
@@ -676,8 +681,8 @@ steps: { det: 0, pq: 0, globe: 1, chain: 0, crossing: 0 }
 <div class="big low"><b>2024</b><span>LHCb Vilnius joins the collaboration</span></div>
 
 <!--
-**Say:** Vilnius University was accepted by the LHCb Collaboration Board on 2 September 2024 as an associate member institute. The data, the programs and the methods of this course are the ones that group works with. After the break: the course, and a much smaller file.
-**If asked:** the credits of the films and pictures of this hour are on the last slide of For the Curious. Source: Vilnius University Faculty of Physics news, September 2024; LHCb report to the Resources Review Board, 29 April 2025.
+**Say:** Vilnius University was accepted by the LHCb Collaboration Board on 2 September 2024 as an associate member institute. The data, the programs and the methods of this course are the ones that group works with. After the break: the course, and one file that fits on any laptop, with the same questions asked of it.
+**If asked:** the credits of the films and pictures of this part are on the last slide of For the Curious. Source: Vilnius University Faculty of Physics news, September 2024; LHCb report to the Resources Review Board, 29 April 2025.
 (~1.5 min)
 -->
 
@@ -696,7 +701,7 @@ How the sessions run, what is graded, what is handed in, what to bring.
 <div class="by">Google Earth</div>
 
 <!--
-**Say:** the course part: its four aims, its plan and its project, then one file of a weather station, down to the switches it is made of. Each lecture is followed by its seminar.
+**Say:** back at the building of slide 1. The course: its four aims, its plan and its project, then one file of a weather station, down to the switches it is made of. Each lecture is followed by its seminar.
 (~0.5 min)
 -->
 
@@ -709,7 +714,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <div class="big words">
   <b>ROOT files in Python</b>
-  <span>CERN's own file format, read by Uproot without the ROOT program</span>
+  <span>read by Uproot, without CERN's own ROOT program</span>
 </div>
 
 <!--
@@ -725,14 +730,14 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 # Reproducibility at **CERN**
 
-<div class="big">
-  <b>5 PB</b>
-  <span>of open data, opendata.cern.ch</span>
+<div class="big words">
+  <b>The 2019 peaks, drawn again</b>
+  <span>from the counts LHCb published on HEPData</span>
 </div>
 
 <!--
-**Say:** reproducibility: another person, with the same files and the same method, gets the same number. CERN's open data portal keeps the files of the experiments with their records: more than five petabytes, a petabyte being 10¹⁵ bytes.
-**If asked:** source: opendata.cern.ch ("more than five petabytes").
+**Say:** reproducibility: another person, with the same files and the same method, gets the same number. The peaks of slide 26 are an example: the film is the lecturer's drawing, made from the counts LHCb published beside its paper, bin by bin. With the open data of slide 25, such counts can be made again from the files themselves.
+**If asked:** HEPData, record ins1728691, table 2. The 800 TB are of 2011 and 2012; the 2019 paper also used data of 2015 to 2018.
 (~1 min)
 -->
 
@@ -745,11 +750,11 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <div class="big">
   <b>2 million</b>
-  <span>computing tasks a day, Worldwide LHC Computing Grid</span>
+  <span>tasks a day on the 170 sites of the Grid, about 23 a second</span>
 </div>
 
 <!--
-**Say:** automation: a result is made by a command, not by hand. The Worldwide LHC Computing Grid starts and checks its jobs without a person typing them.
+**Say:** automation: a result is made by a command, not by hand. The Grid of slide 24 runs about 23 new tasks every second, day and night; programs choose the site, start the task and check how it ended.
 **If asked:** source: home.cern/science/computing/grid (1.4 million cores, 170 sites in 42 countries, over 2 million tasks a day).
 (~1 min)
 -->
@@ -763,12 +768,12 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <div class="big">
   <b>7 billion</b>
-  <span>files in EOS, CERN's disk store, June 2022</span>
+  <span>files on CERN's disks, June 2022</span>
 </div>
 
 <!--
-**Say:** efficient work with data and files: the raw file is kept as it came, with its source and licence, and nothing made from it is mixed in. EOS, CERN's disk store, held more than seven billion files in June 2022.
-**If asked:** source: home.cern/science/computing/storage.
+**Say:** efficient work with data and files: the raw file is kept as it came, with its source and licence, and nothing made from it is mixed in. EOS, the disk store in the data centre of slide 22, held more than seven billion files in June 2022, almost one for each person on Earth.
+**If asked:** source: eos-docs.web.cern.ch, Introduction.
 (~1 min)
 -->
 
@@ -797,7 +802,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <div class="big">
   <b>1 project</b>
-  <span>your own question and data, judged on the four aims</span>
+  <span>on your own question and data</span>
 </div>
 
 <!--
@@ -877,14 +882,15 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <div class="big">
   <b>51 041 rows</b>
-  <span>one a day at the Vilnius weather station, 1881 to 2025; from NOAA's GHCN-Daily record</span>
+  <span>one a day, 1881 to 2025: the Vilnius weather station, from NOAA</span>
 </div>
 
 <!--
-**Say:** one weather station, Vilnius, one row a day from 1 January 1881 to 24 August 2025: 51 041 rows in one file of 6.1 MB, made by NOAA's National Centers for Environmental Information.
+**Say:** from CERN's data to one file on a laptop: the exabyte of slide 23 is 163 billion files of this size. The questions asked of it are the same: what was recorded, what was left out, by which rule is it read.
+**Say:** one weather station, Vilnius, one row a day from 1 January 1881 to 24 August 2025: 51 041 rows in one file of 6.1 MB, from GHCN-Daily, the daily record kept by NOAA's National Centers for Environmental Information.
 **Say:** this record comes back twice: all its daily maxima as one picture, and its yearly means with a line through them.
-**If asked:** 1790 calendar days have no row: 884 of them from 1915 to 1917, 378 in 1883 and 1884, 300 in 1941 and 1944. The file's card, with its address, licence and columns, is in For the Curious.
-(~1 min)
+**If asked:** 1790 calendar days have no row: 884 of them from 1915 to 1917, 378 in 1883 and 1884, 300 in 1941 and 1944. 10¹⁸ ÷ 6 119 696 ≈ 163 billion. The file's card, with its address, licence and columns, is in For the Curious.
+(~1.5 min)
 -->
 
 ---
@@ -925,7 +931,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Ask:** what must be known so that two people get the same number from one file? Write two answers on the board. The Recap closes it: the unit, the mark for "not measured", the file and its date.
 **Say:** five days of July 2025 have an empty `TMAX` field: an empty field is this file's mark for "not measured".
 **Say:** CERN's data centre keeps every file with its size in bytes and a checksum, a number computed from its bytes that shows whether a copy is the same file. Of a data file we ask one more thing: what is missing from it. This one: 6 119 696 bytes, as text; 5 days of July 2025 missing; no checksum given.
-**Say:** the rest of today is the first of these: the bytes a file is made of.
+**Say:** what follows is the first of these: the bytes a file is made of.
 (~2 min)
 -->
 
@@ -938,6 +944,11 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 # Information in **Bits**
 
 What a file is made of: switches, patterns, numbers, characters.
+
+<!--
+**Say:** LHCb's 5 TB a second and the Vilnius file are counted in the same unit, the byte. This section builds it from a switch.
+(~0.5 min)
+-->
 
 ---
 hideInToc: true
@@ -1236,8 +1247,10 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** about 6.1 MB, a megabyte being a million bytes. The file is plain ASCII, no byte above 7F, so each character is one byte: 51 041 rows, the line of column names, and 51 042 line ends, each the byte `0A`.
+**Say:** LHCb read out as many bytes in 1.2 millionths of a second; this file took 145 years of daily weather.
+**If asked:** 6 119 696 ÷ 5 TB a second ≈ 1.2 µs.
 **Say:** that answers the first of the three questions, the size. Whether a copy is the same file needs a checksum; what is missing needs the file's rule.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
@@ -1261,7 +1274,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** back to the board. Two people get the same 24.7 from this file only with its rule: `TMAX` is in tenths of a degree, the five days of July 2025 with an empty field are left out, and it is this file, 6 119 696 bytes, fetched 17 December 2026. None of that is in the bytes: it is kept beside the file, as Mariner 4's key was.
-**Say:** next week: how a machine holds a number such as 24.7 in its bits.
+**Say:** the next lecture: how a machine holds a number such as 24.7 in its bits.
 (~1.5 min)
 -->
 
@@ -2496,7 +2509,7 @@ hideInToc: true
 space: { at: open, dim: 1, ambient: 0, rest: true }
 ---
 
-# The Films, Pictures and Music of the First Hour: **Credits**
+# The Films, Pictures and Music of the CERN Part: **Credits**
 
 <div class="credits">
 <p>Zoom: the lecturer's edit; Earth imagery: Google Earth.</p>

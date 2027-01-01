@@ -1,13 +1,15 @@
 # 1: Information and Data
 
-The lecture has two parts. The first hour is a seminar about CERN for a
-general audience, made of films, 3D scenes, three interactive figures and
-one number per slide: from the Faculty of Physics out to the Milky Way and
-down to the quarks of a proton; the LHC and the way a proton reaches it;
-the detectors and which of their layers record each particle; the data,
-5 TB a second read out of LHCb, 10 GB a second kept, one exabyte stored;
-four things CERN gave to others; and LHCb Vilnius, a member since 2024.
-The second hour starts the course: its four aims, its plan and its one
+The lecture has two parts. The first is a seminar about CERN for a general
+audience, made of films, 3D scenes, three interactive figures and one
+number per slide. It follows one question: nobody can see inside a proton,
+so how is it known what is in it? From the Faculty of Physics out to the
+Milky Way and down to the quarks of a proton; the LHC and the way a proton
+reaches it; the detectors and which of their layers record each particle;
+the data, 5 TB a second read out of LHCb, 10 GB a second kept, one exabyte
+stored; the peaks of 2019, where counting showed particles of five quarks;
+four parts of this work used outside physics; and LHCb Vilnius, a member
+since 2024. The second part starts the course: its four aims, its plan and its one
 graded project; then one file, NOAA's daily record of the Vilnius weather
 station since 1881, whose mean daily maximum in July 2025 is 24.7 °C from
 26 of 31 days; then what the file is made of: bits, bytes, characters,
@@ -43,10 +45,10 @@ works; record 328).
 2. **CERN and the LHC** (slides 6–12): CERN and its 25 member states; a
    proton from a hydrogen bottle to the LHC, one machine a click, each with
    its energy and its speed as a share of c; a film into the LHC, its ring of 27 km; the magnets at
-   −271.3 °C; a proton at 99.999 999 05% of c; 160 000 000 000 protons in
+   −271.3 °C; the 11 245 turns of a proton in one second; 160 000 000 000 protons in
    one bunch; 30 000 000 crossings a second.
 3. **The detectors** (slides 13–18): a film down a shaft to LHCb; one
-   crossing slowed down (film); LHCb, 100 m under the ground; the layers of
+   crossing slowed down (film); LHCb, 21 m long; the layers of
    a detector and the particles each records (demo); a film of one decay
    through LHCb; a film of ATLAS.
 4. **The data** (slides 19–27): 5 TB a second read out of LHCb; what LHCb
@@ -59,7 +61,7 @@ works; record 328).
    10 000 patients; the first PET image at CERN, 1977; the LHCb
    collaboration, 1 891 members; LHCb Vilnius, a member since 2024.
 6. **The course and its project** (slides 34–43): the four aims at CERN,
-   one number each; the course plan; the grade, one project judged on the
+   one example each; the course plan; the grade, one project judged on the
    four aims; what is handed in and when; the course's rule for LLMs; what
    to bring to the seminar.
 7. **The data and the number** (slides 44–46): the Vilnius station's daily
@@ -81,9 +83,9 @@ For the Curious holds, off the main path: bits and characters (63–68),
 reading the file by its rule (69–80), language models (81–83), the
 machine check (84–87), the parts of a result (88–97), seven second examples
 (98–104), ten films to let run (105–114), the Vilnius record's data card
-(115) and the credits of the first hour (116).
+(115) and the credits of the CERN part (116).
 
-The first hour shows nine films (slides 2, 4, 8, 13, 14, 17, 18, 22, 26)
+The CERN part shows nine films (slides 2, 4, 8, 13, 14, 17, 18, 22, 26)
 and five photographs (6, 28–31). Six **demo** slides of the main path
 (16, 20, 50, 54, 57, 59) and five among For the Curious (67, 75, 78, 89,
 94) are worked by the lecturer; the room says each number before the
@@ -110,9 +112,11 @@ number from the file pushed through, and a check.
 ### The opening (slides 1–5)
 
 The cover is an aerial picture of the Faculty of Physics of Vilnius
-University (Google Earth). The first hour is about CERN: where it is, what
-its machines do, how much data they make and what is done with it. The
-second hour starts the course itself, with one file of a weather station.
+University (Google Earth). The first part is about CERN and one question:
+nobody can see inside a proton, so how is it known what is in it? The
+answer goes through machines, collisions, bytes and counting. The second
+part starts the course itself, where the same work is done on one file of a
+weather station.
 
 The film of slide 2, about four and a half minutes long, moves out in
 steps, each a larger length: the building, Saulėtekis, Vilnius, the Earth,
@@ -127,9 +131,11 @@ atoms" (2018, Daniel Dominguez, OPEN-VIDEO-2018-007-003, the version
 without labels): a person, skin, a carbon atom, its nucleus, one proton
 and its quarks. An atom is about 0.1 nm across; its nucleus is 10 000 to
 100 000 times smaller. Slide 5 gives the size at the end of that film: the radius
-of a proton, 0.84 fm, a femtometre being 10⁻¹⁵ m. No instrument built from
-lenses sees this length; the instrument for it is an accelerator and a
-detector, and the laboratory that builds them is CERN.
+of a proton, 0.84 fm, a femtometre being 10⁻¹⁵ m: about 60 000 times
+smaller than an atom, whose radius is about 0.05 nm. In an atom enlarged to
+the length of a football pitch (105 m) the proton is 2 mm across. No
+microscope shows what is inside it; the instrument for this length is an
+accelerator and a detector, and the laboratory that builds them is CERN.
 
 ### CERN and the LHC (slides 6–12)
 
@@ -145,13 +151,13 @@ ground. On 31 December 2025 CERN had 12 639 users, 34 of them Lithuanian
 proton reaches the LHC through five machines, drawn in light one a click
 (a schematic: the rings are not to scale). The slide opens at the source,
 fed from a bottle of hydrogen: 45 keV, 0.979% of c. Each click adds one
-machine with its beam: Linac4, 160 MeV, 52% of c; the Proton Synchrotron
-Booster (PSB), 2 GeV, 94.8%; the Proton Synchrotron (PS), 26 GeV/c,
-99.935%; the Super Proton Synchrotron (SPS), 450 GeV/c, 99.99978%; the
-LHC, 6.8 TeV, 99.999 999 05%, 2.85 m/s slower than light. The PS's and the
-SPS's figures are momenta, as CERN gives them. From the PS on, the energy
-grows 17 times and then 15 times while the speed changes in the fourth
-decimal and beyond: no energy brings a proton to c. Linac4 accelerates H⁻
+machine with its beam and the speed at which a proton leaves it: Linac4,
+160 MeV, 52% of c; the Proton Synchrotron Booster (PSB), 2 GeV, 94.8%; the Proton Synchrotron (PS), 26 GeV/c,
+99.935%; the Super Proton Synchrotron (SPS), 450 GeV/c, 99.99978%. In the
+LHC, at 6.8 TeV, it is 99.999 999 05%, 2.85 m/s slower than light. The PS's and the
+SPS's figures are momenta, as CERN gives them. From the PS to the LHC the
+energy grows about 260 times and the speed by less than 0.07%: no energy
+brings a proton to c. Linac4 accelerates H⁻
 ions, a proton with two electrons; a foil at the entrance of the PSB
 strips the electrons. Run 3 ran at 6.8 TeV a beam; its last beam was on
 27 June 2026, and the LHC stopped then for its upgrade.
@@ -159,16 +165,16 @@ strips the electrons. Run 3 ran at 6.8 TeV a beam; its last beam was on
 **The ring.** The film of slide 8 goes from CERN seen from above into the
 tunnel, to one magnet cut open to its two beam pipes, and into one pipe,
 pumped out to a vacuum as empty as near the Moon (CERN-FOOTAGE-2022-013-001
-and CERN-VIDEO-2019-050-008). The ring is 27 km long, about 100 m under
-the ground. Slide 9 draws it as grains of light, with two beams, one each
+and CERN-VIDEO-2019-050-008). The ring is 27 km long, more than five hours
+on foot, and about 100 m under the ground. Slide 9 draws it as grains of light, with two beams, one each
 way. The magnets that bend them work at −271.3 °C, 1.9 degrees above
 absolute zero; the space between galaxies is at −270.4 °C. In 2027 the
 ring is warm and open for its upgrade: the last beam was on 27 June 2026,
 and the numbers below are those of the run of 2022 to 2026.
 
-**The protons.** At 6.8 TeV a proton is 3 m/s slower than light (slide 10,
-99.999 999 05% of c; 2.85 m/s to three digits) and went round the 27 km
-11 245 times a second. A beam came in bunches, about 2 500 in each beam,
+**The protons.** At the speed of the LHC, 3 m/s slower than light, a
+proton went round the 27 km 11 245 times a second (slide 10; 11 245 ×
+26.659 km ≈ 299 780 km in a second). A beam came in bunches, about 2 500 in each beam,
 25 ns apart, and one bunch held up to 160 billion protons; the Milky Way
 has 100 to 400 billion stars (slide 11;
 home.cern, the LHC's facts and figures). The design value is 115 billion
@@ -178,7 +184,10 @@ A Marathon of Progress and Perseverance"; M. Solfaroli, Accelerator Report,
 home.cern, 15 April 2026). Where the two beams met in LHCb there were 30
 million crossings a second (slide 12, which plays one crossing recorded by
 LHCb, record 28040 of CERN's open data: two bunches run in, and the
-measured tracks fly out), and in a crossing a few protons collided. Each collision made tens of new particles. A detector
+measured tracks fly out): 11 245 turns a second with about 2 500 bunches
+give about 28 million, and LHCb's papers give the rate as 30 million. In one
+crossing there were about five collisions, and each made tens of new
+particles. A detector
 stands round each of the four meeting points.
 
 ### The detectors (slides 13–18)
@@ -213,8 +222,9 @@ one laid out like CMS, with the magnet outside the calorimeters; LHCb has
 the same kinds of layers, in a line and in another order.
 
 CERN's film of slide 17 (CERN-VIDEO-2025-029-001, two and a half minutes)
-follows one rare decay, a B meson turning into a kaon and two muons,
-through LHCb, layer by layer. Slide
+follows one rare decay, a B meson turning into a K* meson and two muons,
+through LHCb, layer by layer; from 1:58 on it is text on the decay's
+angles. Slide
 18 shows another of the four detectors, ATLAS (ATLAS-VIDEO-2021-001-001):
 46 m long, 25 m high, the largest of the four. It is the same idea in
 another shape: layers round the collision point, each recording one kind
@@ -223,14 +233,18 @@ of signal.
 ### The data (slides 19–27)
 
 **Read out, kept, written.** LHCb read out every crossing: 5 terabytes a
-second, 5 million million bytes (slide 19; a byte is on slide 52; the LHCb Upgrade I paper, arXiv:2305.10515, and
-arXiv:2412.05041). A laptop disk of 1 TB would be full in a fifth of a
-second. Nobody can store that, so most of it was thrown away within a
-moment, by programs. The demo of slide 20 shows how much is kept, on a
+second, about 170 kB for each of 30 million crossings (slide 19; a byte is
+on slide 52; the LHCb Upgrade I paper, arXiv:2305.10515, and
+arXiv:2412.05041). It would
+fill five laptop disks of 1 TB every second. Nobody can store that, so a
+program looked at each crossing and threw most of them away at once. The demo of slide 20 shows how much is kept, on a
 scale where each step up is ten times the one below (MHz: a million a
 second). It opens on LHCb: 30 MHz of crossings, 5 TB a second read out;
 the first level, software on graphics cards (HLT1), keeps 1 crossing in
-30: 1 MHz, 167 GB a second, which fills a 1 TB disk in 6 s. Dragged to 1 in
+30: 1 MHz, 167 GB a second, which fills a 1 TB disk in 6 s. These wait on a
+disk buffer of about 30 PB, and a second program makes the final choice
+hours to days later. A dropped crossing is gone, so the rule is written
+and tested before the data come. Dragged to 1 in
 10 000, the rate is 3 kHz and the disk lasts 33 min. ATLAS: 40 MHz ×
 3.0 MB = 120 TB a second, of which 100 kHz go on and about 6 GB a second
 are stored. The 3.0 MB is the size of an ATLAS crossing before
@@ -244,54 +258,61 @@ about one million passed the first selection, and the 10 GB a second are one
 part in 500 of what was read out.
 
 **Stored.** The film of slide 22 (CERN) flies a drone between the racks of
-the CERN Data Centre, where the data go first: disks for what is being
+the CERN Data Centre, from outside and back, where the data go first: disks for what is being
 worked on, tape for what is kept. An exabyte (EB) is 10¹⁸ bytes, a million
 disks of 1 TB; in December 2025 the stored data of the LHC experiments
 passed one exabyte, on about 60 000 tapes (slide 23; home.cern, "CERN hits
-one exabyte of stored experimental data", 17 December 2025).
+one exabyte of stored experimental data", 17 December 2025). At LHCb's
+10 GB a second it takes about three years without a stop to write as much.
 
 **Shared.** No single centre analyses this. The Worldwide LHC Computing
-Grid joins about 170 sites in more than 40 countries and runs about 2
-million tasks a day (slide 24; wlcg.web.cern.ch); a physicist sends a job
-and does not choose where it runs. The data do not stay inside CERN: LHCb
+Grid joins about 170 sites in 42 countries (slide 24; wlcg.web.cern.ch); a
+physicist in Vilnius sends a program to the data and does not choose where
+it runs. The data do not stay inside CERN: LHCb
 has released the data of its first run, about 800 TB, on opendata.cern.ch,
 for anyone (slide 25); the portal as a whole holds more than 5 PB. The
 LHCb decay candidates used in this course's later lectures come from that
 portal.
 
 **What such data are for.** In the film of slide 26, decay candidates land
-one by one in a histogram of the mass of a J/ψ and a proton, from 246 000
-decays of the Λb. Three narrow peaks stand above the smooth part; the
+one by one in a histogram of the mass of a J/ψ and a proton: 27 292 candidates
+between 4250 and 4600 MeV, the part of LHCb's 246 000 decays of the Λb with
+a K⁻p mass above 1.9 GeV. Three narrow peaks stand above the smooth part; the
 first, at 4312 MeV, stands out by 7.3 standard deviations (7.3 σ) (LHCb,
 Phys. Rev. Lett. 122 (2019) 222001; the bins from HEPData ins1728691). σ,
 a standard deviation, is the size of the random up-and-down of the counts;
-a peak 7.3 of them above the smooth part is very unlikely to be chance. Each
+physicists ask for 5 before they speak of a discovery. Each
 peak is read as a state of five quarks, a pentaquark: four quarks and an
-antiquark; a proton has three. Slide 27 is a drawing of the idea; how
+antiquark; a proton has three. It was not seen directly; it was found by
+counting. Slide 27 is a drawing of the idea; how
 tightly the five are bound is still argued. The quark model of 1964
 allowed such states; LHCb reported the first in 2015, and the 2019 data
 showed it as narrow peaks.
 
 ### What CERN gave, and who does the work (slides 28–33)
 
-Four examples of what CERN gave to everyone else. **The web** (slide 28):
-proposed at CERN in 1989, with the first browser, server and site running
+Four parts of this work are used outside physics: sharing, the control
+room, the accelerator and the detector. **The web** (slide 28): proposed at
+CERN in 1989 so that scientists in many institutes could share information,
+with the first browser, server and site running
 by Christmas 1990, on the computer in the photograph (Patrice Loïez/CERN,
 CC BY-SA 4.0), whose sticker reads "This machine is a server. DO NOT POWER
 IT DOWN!!". The internet is older; the web is what CERN added to it (home.cern, "The birth of
-the web"). **A touchscreen** (slide 29): the control room of the SPS needed
+the web" and "A short history of the web"). **A touchscreen** (slide 29): the control room of the SPS needed
 more buttons than its desks could hold; Bent Stumpe proposed a screen of
 programmable buttons in 1972, and it worked in the consoles by 1976. Earlier
 touchscreens existed; this is an early capacitive one (CERN Courier;
 CERN Knowledge Transfer; photo Sophia Elizabeth Bennett/CERN, CC BY 4.0).
-**Ion beams against cancer** (slide 30): Europe's four ion-therapy
+**Ion beams against cancer** (slide 30), made by a source, a linac and a
+synchrotron as on slide 7: Europe's four ion-therapy
 centres, CNAO (Pavia), MedAustron (Wiener Neustadt), HIT (Heidelberg) and
 MIT (Marburg), had treated more than 10 000 patients by 2020; two of them,
 CNAO and MedAustron, whose accelerator is in the photograph, are built on
 CERN's PIMMS design study (CERN Courier, "CERN takes next step for hadron
 therapy", 15 December 2020). A beam of ions stops inside the tumour and spares what
-lies behind it (photo CERN-HOMEWEB-PHO-2021-020-1). **PET** (slide 31) was
-invented elsewhere; CERN's detectors and reconstruction programs went
+lies behind it (photo CERN-HOMEWEB-PHO-2021-020-1). **PET** (slide 31)
+records photons, as the ECAL of slide 16 does, and a program finds where
+they came from. It was invented elsewhere; CERN's detectors and reconstruction programs went
 into it. The first PET image at CERN, of a mouse, was made in 1977; the
 photograph shows a hospital scanner of today. The same
 detector ideas now count radiation on spacecraft, in the Timepix chip of
@@ -307,28 +328,32 @@ LHCb Collaboration Board on 2 September 2024 as an associate member
 institute (slide 33; Vilnius University Faculty of Physics news, September
 2024; LHCb report to the Resources Review Board, 29 April 2025). The data,
 the programs and the methods of this course are the ones that group works
-with. The credits of the films, pictures and music of the first hour are
+with. The credits of the films, pictures and music of the CERN part are
 on slide 116.
 
 ### The course and its project (slides 34–43)
 
-The course is graded on four aims; slides 35–38 give each one with one
-number from CERN. **Tool-agnosticism**: a result does not depend on one
+The course is graded on four aims; slides 35–38 give each one with an
+example from CERN. **Tool-agnosticism**: a result does not depend on one
 program. ROOT is CERN's own file format and program; Uproot reads ROOT
 files in Python without it (<https://github.com/scikit-hep/uproot5>:
 "Uproot does not depend on C++ ROOT."). **Reproducibility**: another
 person, with the same files and the same method, gets the same number;
-the CERN Open Data portal keeps the files of the experiments with their
-records, more than five petabytes, a petabyte being 10¹⁵ bytes
-(<https://opendata.cern.ch/>). **Automation**: a result is made by a
-command, not by hand; the Worldwide LHC Computing Grid, about 1.4 million
-cores at 170 sites in 42 countries, starts and checks over 2 million tasks
-a day without a person typing them
+the film of slide 26 is the lecturer's drawing, made from the counts LHCb
+published beside its paper, bin by bin
+(<https://www.hepdata.net/record/ins1728691>, table 2), and with open data
+such counts can be made again from the files themselves. The 800 TB of
+slide 25 are of 2011 and 2012; the 2019 paper also used data of 2015 to
+2018. **Automation**: a result is made by a
+command, not by hand; the Grid of slide 24, about 1.4 million cores, runs
+over 2 million tasks a day, about 23 a second, and programs choose the
+site, start the task and check how it ended
 (<https://home.cern/science/computing/grid>). **Efficient work with data
 and files**: the raw file is kept as it came, with its source and licence,
-and nothing made from it is mixed in; CERN's disk store EOS held more than
-seven billion files in June 2022
-(<https://home.cern/science/computing/storage>).
+and nothing made from it is mixed in; EOS, the disk store in the data
+centre of slide 22, held more than seven billion files in June 2022, almost
+one for each person on Earth
+(<https://eos-docs.web.cern.ch/diopside/introduction/>).
 
 Fourteen lectures, each followed by its seminar, then the project
 presentations (slide 39). The Faculty of Physics gives one lecture and its
@@ -378,6 +403,10 @@ yourself, add to the project every week; avoid catching up at the end and
 taking "it ran once" for proof that it runs again.
 
 ### The data and the number (slides 44–46)
+
+The course starts from one file that fits on any laptop: CERN's exabyte
+(slide 23) is 163 billion files of this size. The questions asked of it are
+the same: what was recorded, what was left out, by which rule it is read.
 
 NOAA's National Centers for Environmental Information keep, in the Global
 Historical Climatology Network (GHCN-Daily), one file per station. The
@@ -521,7 +550,9 @@ Paint-by-Numbers"; Caltech magazine, "A Planet Painted by Hand".
 December 2026, is 6 119 696 bytes, about 6.1 MB, a megabyte being a
 million bytes. The file is plain ASCII, no byte above `7F`, so each
 character is one byte: 51 041 rows, the line of column names, and 51 042
-line ends, each the byte `0A`. That answers the first of the three
+line ends, each the byte `0A`. LHCb read out as many bytes in 1.2 millionths
+of a second (6 119 696 ÷ 5 TB a second); this file took 145 years of daily
+weather. That answers the first of the three
 questions of slide 46, the size. Whether a copy is the same file needs a
 checksum; what is missing needs the file's rule.
 
@@ -533,7 +564,7 @@ them. It closes the question of slide 46: two people get the same 24.7
 from this file only with its rule. `TMAX` is in tenths of a degree, the
 five days of July 2025 with an empty field are left out, and it is this
 file, 6 119 696 bytes, fetched 17 December 2026. None of that is in the
-bytes: it is kept beside the file, as Mariner 4's key was. Next week: how
+bytes: it is kept beside the file, as Mariner 4's key was. The next lecture: how
 a machine holds a number such as 24.7 in its bits.
 
 ### For the curious (slides 62–116)
@@ -1053,7 +1084,7 @@ Slide 115 is the Vilnius record's data card: what the file is, who made
 it, its address and licence, its columns and size, and how it marks what
 it does not know.
 
-Slide 116 lists the credits of the first hour: the zoom (the lecturer's
+Slide 116 lists the credits of the CERN part: the zoom (the lecturer's
 edit; Earth imagery: Google Earth); CERN's films (OPEN-VIDEO-2018-007-003,
 CERN-FOOTAGE-2022-013-001, CERN-VIDEO-2019-050-008,
 CERN-VIDEO-2025-029-001, ATLAS-VIDEO-2021-001-001, the cavern of LHCb and
