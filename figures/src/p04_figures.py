@@ -79,7 +79,7 @@ def yearly_means():
     first, last, n = num("co2.full_years")
     assert (min(means), max(means), len(means)) == (first, last, n)
     assert means == {int(k): v for k, v in CO2["yearly"].items()}, "p4_co2.json: yearly"
-    for year in (y for y in FOUR if y <= last):
+    for year in FOUR:
         _same(means[year], f"co2.yearly_mean.{year}")
     return means
 
@@ -130,12 +130,12 @@ def _co2_record(name="viz_p04_co2_record", last=2026):
                 f"{rise:.1f} ppm", color=style.C2, fontsize=13, ha="left", va="center")
     at = {1959: (-16, 0, "right", "center"), 1969: (-7, 9, "right", "bottom"),
           2015: (-7, 9, "right", "bottom"), 2025: (-7, 9, "right", "bottom")}
-    for year in FOUR:
+    for year in (y for y in FOUR if y <= last):
         ax.plot(year + 0.5, means[year], "o", ms=6.5, mfc=style.FG, mec=style.BG, mew=1.0, zorder=6)
         dx, dy, ha, va = at[year]
         ax.annotate(f"{year}: {means[year]:.2f}", xy=(year + 0.5, means[year]), xytext=(dx, dy),
                     textcoords="offset points", color=style.FG, fontsize=12, ha=ha, va=va)
-    ax.set(xlabel="year", ylabel=f"monthly mean {PPM}", xlim=(1946.5, 2033.5), ylim=(304, 441))
+    ax.set(xlabel="year", ylabel=f"monthly mean {PPM}", xlim=(1946.5, 2036), ylim=(304, 446))
     style.save(fig, name)
 
 
