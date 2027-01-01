@@ -6,7 +6,7 @@ slides:
   landing: landing
   config: config
   theme: ../../node_modules/presentation-style/slidev
-  look: course-2027                    # the colours and rules of decks, list page and workbook: presentation-style looks/, or lectures/content/looks/
+  look: blue-a                         # the colours and rules of decks, list page and workbook: presentation-style looks/, or lectures/content/looks/
   addons: [slidev-addon-course, slidev-addon-python-runner, slidev-addon-explain3d]
   headmatter: { courseData: data2027 }
   titleTemplate: '%s · Best Research and Data Analysis Practices from CERN'

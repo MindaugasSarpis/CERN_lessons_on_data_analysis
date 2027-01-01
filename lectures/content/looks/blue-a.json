@@ -1,0 +1,12 @@
+{
+  "about": "The darker blue the owner chose on 1 January 2027 (\"A + steel\"): 7.9 : 1 on the slide ground. The fourth series colour and the code colour of functions take the former accent; the fifth becomes a steel blue, because the old one was too close to the new accent.",
+  "extends": "course-2027",
+  "colours": {
+    "accent": "#59aaf8",
+    "c4": "#7dd3fc",
+    "c5": "#5578c1"
+  },
+  "code": {
+    "function": "#7dd3fc"
+  }
+}
