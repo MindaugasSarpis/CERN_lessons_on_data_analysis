@@ -18,10 +18,13 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <!--
 **Before the lecture:** eight A4 cards with 128, 64, 32, 16, 8, 4, 2, 1 in large digits (slide 51); a board and a marker (slides 41, 51, 58, 59); the room's sound on for the films and the music. A break fits after slide 29 or before slide 45, if the room wants one.
-**If late, skip in this order:** 17 (data-centre film), 53 (Quick Check), 56 (Mariner 4 demo).
+**If late, skip in this order:** 17 (data-centre film), 53 (Quick Check).
+**Ask:** one minute with your neighbour: name a number you rely on and have never checked. Why do you rely on it? Take two answers.
 **Ask:** how do thousands of people in many countries come to rely on one measurement?
-**Say:** thousands of people at CERN rely on one result because of how the work is done: the tools can be exchanged, programs do the routine steps, others can repeat the analysis, and the files are kept and described. These four practices are the aims of this course, and each part of CERN in the seminar shows one of them. After the seminar come the course and one file of a weather station.
-(~1 min)
+**Say:** thousands of people at CERN rely on one result because of how the work is done: the tools can be exchanged, programs do the routine steps, others can repeat the analysis, and the files are kept and described. These four practices are the aims of this course, and each part of CERN in the seminar shows one of them.
+**Do:** write four words on the board: tools, programs, others, files. One student puts a mark beside a word each time the seminar shows it; slide 31 reads the marks.
+**Say:** after the seminar come the course and one file of a weather station.
+(~2 min)
 -->
 
 ---
@@ -73,12 +76,14 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b>0.84 fm</b><span>the radius of a proton, 60 000 times smaller than an atom</span></div>
+<div class="big"><b v-click="1">0.84 fm</b><span>the radius of a proton<span v-click="1">, 60 000 times smaller than an atom</span></span></div>
 
 <!--
-**Say:** a femtometre is 10⁻¹⁵ m. Enlarge an atom to the length of a football pitch, and the proton in it is 2 mm across. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured. The instrument for this length is an accelerator and a detector, and the laboratory that builds them is CERN.
-**If asked:** an atom's radius is about 0.05 nm: 0.05 nm ÷ 0.84 fm ≈ 60 000. A pitch is 105 m long.
-(~1.5 min)
+**Ask:** an atom is enlarged to the length of a football pitch. How large is the proton in it? Take three guesses. 2 mm across.
+**Do:** click: 0.84 fm.
+**Say:** a femtometre is 10⁻¹⁵ m. No microscope reaches this length, so nobody can check the number by eye: people rely on it because of how it was measured. The instrument for this length is an accelerator and a detector, and the laboratory that builds them is CERN.
+**If asked:** an atom's radius is about 0.05 nm: 0.05 nm ÷ 0.84 fm ≈ 60 000. A pitch is 105 m long: 105 m ÷ 60 000 ≈ 1.8 mm.
+(~2 min)
 -->
 
 ---
@@ -201,14 +206,17 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0 }
 
 <CollisionRun name="crossing" start />
 
-<div class="big low"><b>30 000 000</b><span>crossings a second in LHCb, 2022 to 2026</span></div>
+<div v-click class="big low"><b>30 000 000</b><span>crossings a second in LHCb, 2022 to 2026</span></div>
 
 <!--
-**Say:** a beam came in bunches of protons, about 2 500 in each beam, and each bunch went round the ring 11 245 times a second: close to 30 million crossings a second in LHCb. Here is one crossing recorded by LHCb: two bunches run in, and the tracks LHCb measured fly out. In one crossing there were about five collisions, and each made tens of new particles. Nobody can look at each crossing: programs do it, on slide 15.
+**Say:** a beam came in bunches of protons, about 2 500 in each beam, and each bunch went round the ring 11 245 times a second.
+**Ask:** how many crossings a second is that, roughly? 11 000 × 2 500: close to 30 million.
+**Do:** click: 30 000 000.
+**Say:** here is one crossing recorded by LHCb: two bunches run in, and the tracks LHCb measured fly out. In one crossing there were about five collisions, and each made tens of new particles. Nobody can look at each crossing: programs do it, on slide 15.
 **Say:** the numbers of this part are those of the run of 2022 to 2026; beams come back after the upgrade.
 **If asked:** 11 245 × 2 500 ≈ 28 million; LHCb's papers give the rate as 30 million. The turns and the bunches have their own slides, 101 and 102.
 **If asked:** the crossing is LHCb record 28040 of CERN's open data portal (CC0); the picture slows down at the crossing.
-(~2 min)
+(~2.5 min)
 -->
 
 ---
@@ -286,15 +294,15 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageVideoPlayer src="ATLAS-VIDEO-2021-001-001-1080p.mp4" />
 
-<AtClipEnd :lead="8"><div class="big low"><b>126.0 and 125.3 GeV</b><span>the Higgs boson's mass from ATLAS and from CMS, 2012</span></div></AtClipEnd>
+<AtClipEnd :lead="8"><div class="big low"><b>126.0 and 125.3 GeV</b><span>the Higgs boson's mass from ATLAS and from CMS, 2012: 0.7 apart, each ± 0.6</span></div></AtClipEnd>
 
 <div class="by">CERN / ATLAS</div>
 
 <!--
 **Say:** another of the four, ATLAS: 46 m long, 25 m high. CMS, on the other side of the ring, is built to another design and studies the same kind of collisions.
 **Do:** let the film run to its end, 49 s; the two numbers come in its last seconds.
-**Say:** in July 2012 each of them gave the mass of a new particle, the Higgs boson: 126.0 GeV from ATLAS, 125.3 GeV from CMS. A GeV is a billion of the eV of slide 6. Two detectors, two teams, two sets of programs, and each number could be off by about half a GeV: the two do not disagree. Everything was exchanged, from the detector to the program, and the answer stayed.
-**If asked:** ATLAS 126.0 ± 0.4 ± 0.4 GeV, CMS 125.3 ± 0.4 ± 0.5 GeV, both in Phys. Lett. B 716 (2012); slide 91 draws them side by side. The film is of ATLAS: home.cern, the ATLAS experiment's page.
+**Say:** in July 2012 each of them gave the mass of a new particle, the Higgs boson: 126.0 GeV from ATLAS, 125.3 GeV from CMS. A GeV is a billion of the eV of slide 6. Two detectors, two teams, two sets of programs, and each number could be off by about 0.6 GeV. They are 0.7 apart, no more than two such numbers often differ by chance: the two do not disagree. Everything was exchanged, from the detector to the program, and the answer stayed.
+**If asked:** ATLAS 126.0 ± 0.4 ± 0.4 GeV, CMS 125.3 ± 0.4 ± 0.5 GeV, both in Phys. Lett. B 716 (2012). The two parts of each, combined as √(0.4² + 0.4²) and √(0.4² + 0.5²), give 0.57 and 0.64; for the difference √(0.57² + 0.64²) ≈ 0.85, more than the 0.7 between them. Slide 91 draws them side by side. The film is of ATLAS: home.cern, the ATLAS experiment's page.
 (~2.5 min)
 -->
 
@@ -309,12 +317,15 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b>5 TB/s</b><span>read out of LHCb: five 1 TB disks a second</span></div>
+<div class="big"><b v-click>5 TB/s</b><span>read out of LHCb: 30 million crossings a second × 170 kB</span></div>
 
 <!--
-**Say:** the particles are now bytes. About 170 kB a crossing, 30 million crossings a second: 5 terabytes a second, five laptop disks of 1 TB. What a byte is comes in the second part. Nobody can store that, so a program looks at each crossing and throws most of them away at once.
+**Say:** the particles are now bytes, about 170 kB a crossing.
+**Ask:** 30 million crossings a second: how many laptop disks of 1 TB fill in one second? Five.
+**Do:** click: 5 TB/s.
+**Say:** 30 million × 170 000 bytes ≈ 5 × 10¹² bytes, 5 terabytes. What a byte is comes in the second part. Nobody can store that, so a program looks at each crossing and throws most of them away at once.
 **If asked:** 5 TB ÷ 30 million ≈ 167 kB. Source: the LHCb Upgrade I paper, arXiv:2305.10515, and arXiv:2412.05041.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
@@ -352,10 +363,13 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <StageSoundtrack :src="$s01Music" :level="0.25" />
 
-<div class="big"><b>10 GB/s</b><span>kept for analysis, one part in 500</span></div>
+<div class="big"><b v-click>10 GB/s</b><span>kept for analysis: one part in 500 of 5 TB/s</span></div>
 
 <!--
-**Say:** after both choices about 10 GB a second was written for analysis: one part in 500 of what was read out. A 1 TB disk now lasts 100 seconds.
+**Say:** after both choices one part in 500 of what was read out was written for analysis.
+**Ask:** 5 TB ÷ 500: how much a second? 5000 GB ÷ 500 = 10 GB.
+**Do:** click: 10 GB/s.
+**Say:** a 1 TB disk now lasts 100 seconds.
 (~1 min)
 -->
 
@@ -392,7 +406,8 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 <div class="big"><b>1 EB</b><span>of LHC data stored: a million 1 TB disks</span></div>
 
 <!--
-**Say:** an exabyte is 10¹⁸ bytes. In December 2025 the stored data of the LHC experiments passed that, on about 60 000 tapes. At LHCb's 10 GB a second it takes three years without a stop to write as much.
+**Say:** an exabyte is 10¹⁸ bytes. In December 2025 the stored data of the LHC experiments passed that, on about 60 000 tapes.
+**Ask:** at LHCb's 10 GB a second, how long does it take to write an exabyte? Three years without a stop.
 **Say:** when a file goes to tape, a number computed from all its bytes is computed again and compared, so that a damaged copy is noticed. The files are kept so that a result can be looked at again years later. This is the practice of working with data and files.
 **If asked:** 10¹⁸ ÷ 10¹⁰ = 10⁸ s ≈ 3.2 years.
 **If asked:** source: home.cern, "CERN hits one exabyte of stored experimental data", 17 December 2025; for the compared number, the checksum, the CERN Tape Archive's report on Run 3.
@@ -511,12 +526,14 @@ steps: { det: 0, pq: 0, globe: 0, chain: 0, crossing: 0 }
 
 <img class="bleed" src="/figures/viz_p01_two_peaks.svg" alt="LHCb's published counts of 2019 against mass, with two peaks, at 4440 and 4457 MeV">
 
-<div class="big low on-chart"><b>2 peaks</b><span>where LHCb reported one in 2015</span></div>
+<div v-click class="big low on-chart"><b>2 peaks</b><span>where LHCb reported one in 2015</span></div>
 
 <!--
+**Ask:** how many narrow peaks are in this picture? In 2015 LHCb reported one here.
+**Do:** click: 2 peaks.
 **Say:** LHCb repeated its own analysis in 2019, with nine times more decays, those of 2015 among them. Where it had reported one narrow peak in 2015 there are two, and the one at 4312 MeV is new. The first data had been kept, so they could be analysed again together with the new ones. A result is relied on when it is repeated, also by those who found it.
 **If asked:** 4450 MeV in 2015; 4440 and 4457 MeV in 2019, two peaks preferred over one by 5.4 σ. LHCb, Phys. Rev. Lett. 115 (2015) 072001 and 122 (2019) 222001. The picture is drawn from the counts of slide 22, HEPData ins1728691, table 2.
-(~1.5 min)
+(~2 min)
 -->
 
 ---
@@ -660,6 +677,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 </div>
 
 <!--
+**Do:** read the marks on the board: where did the room see each of the four?
 **Say:** the course is graded on four aims, the four practices just seen at CERN.
 **Say:** tool-agnosticism: a result does not depend on one program, as with the two detectors of slide 13. ROOT is CERN's own file format and program; Uproot reads its files in Python without it.
 **Say:** reproducibility: another person, with the same files and the same method, gets the same number, as with the peaks of slide 22.
@@ -903,6 +921,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <div class="note-text mt-md">26 values, in tenths of °C. 6428 over 26 is 6428 ÷ 26. ≈ is read “is about”.</div>
 
 <!--
+**Ask:** after the sum: divide by 31 or by 26? 26, the days that have a value.
 **Say:** three steps: add the 26 values, divide by how many there are, divide by 10 for °C. Two of them are choices the file does not make for us: the 26 and the 10.
 **If asked:** four days of the same month, added by hand, are on slide 71. 6428 ÷ 26 = 247.23….
 (~2 min)
@@ -951,10 +970,10 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <img class="fig fig-fill" src="/figures/viz_p01_switch.svg">
 
-<div class="note-text">A bit (binary digit): one switch, 0 or 1.</div>
+<div class="note-text">A bit (binary digit): one switch, 0 or 1. It holds the answer to one yes-or-no question.</div>
 
 <!--
-**Say:** every file and every number in a computer is rows of such switches. Off is written 0, on is written 1.
+**Say:** every file and every number in a computer is rows of such switches. Off is written 0, on is written 1. One switch can hold one answer, yes or no: that much information is one bit.
 (~1 min)
 -->
 
@@ -1005,7 +1024,9 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 **Do:** drag to 16: 65 536, enough. Reset: 3 bits.
 **If asked:** 32 − 31 = 1 pattern unused; 65 536 − 51 041 = 14 495 unused.
 **Say:** to give each thing its own pattern, keep doubling until the count is reached.
-(~2.5 min)
+**Do:** one person thinks of a day of July. The room finds it with yes-or-no questions that halve the days left, the first one "after the 16th?": 31, 16, 8, 4, 2, 1.
+**Say:** five answers at most, and 5 bits: the information that picks one day out of 31.
+(~3.5 min)
 -->
 
 ---
@@ -1186,7 +1207,6 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 <MarinerKey src="p01_mariner4" class="fig-fill mt-sm" />
 
 <!--
-Skip if late.
 **Do:** opening state: 625 numbers, no key.
 **Ask:** what is in the picture? Nobody can tell from the numbers alone.
 **Do:** press "1965 key": six crayons; the bright edge of Mars and dark space.
@@ -1206,16 +1226,21 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 # The Size of the Vilnius File in **Bytes**
 
 <div class="big words">
-  <b>6 119 696 bytes</b>
+  <b v-click>6 119 696 bytes</b>
   <span>LH000026730.csv, fetched 17 December 2026</span>
 </div>
 
+<div class="note-text foot">From one row of 124 bytes: 51 041 × 124 ≈ 6.3 million.</div>
+
 <!--
+**Ask:** the line of slide 54 has 124 bytes, and the file has 51 041 rows. Is the whole file larger or smaller than 6.3 million bytes, and why?
+**Do:** click: 6 119 696.
+**Say:** smaller, by 3%: a row has 120 bytes on average, because many rows have more empty fields than that one.
 **Say:** about 6.1 MB, a megabyte being a million bytes. The file is plain ASCII, no byte above 7F, so each character is one byte: 51 041 rows, the line of column names, and 51 042 line ends, each the byte `0A`.
 **Say:** LHCb read out as many bytes in 1.2 millionths of a second; this file took 145 years of daily weather.
 **If asked:** 6 119 696 ÷ 5 TB a second ≈ 1.2 µs.
 **Say:** that answers the first of the three questions, the size. Whether a copy is the same file needs a checksum; what is missing was read by the file's rule, on slide 42.
-(~2 min)
+(~2.5 min)
 -->
 
 ---
@@ -1235,15 +1260,15 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 </div>
 
-<div class="card card-primary pad-compact">
+<div v-click class="card card-primary pad-compact">
 
 ## **How far off it could be**
 
-23.5 to 25.3 °C, as the blank days allow
+23.5 to 25.3 °C
 
 </div>
 
-<div class="card card-primary pad-compact">
+<div v-click class="card card-primary pad-compact">
 
 ## **How it was made**
 
@@ -1253,14 +1278,16 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 </div>
 
-<div class="note-text mt-md">A result: a number, and these two.</div>
+<div v-click="1" class="note-text mt-md">Five blank days at 17.0 °C: (6428 + 850) ÷ 310 ≈ 23.5. At 28.2 °C: (6428 + 1410) ÷ 310 ≈ 25.3.</div>
 
 <!--
-**Do:** back to the board's answers of slide 41: each goes into the third card. What is still missing from them?
-**Say:** with the third card another person gets 24.7 again; with the second they know how far to trust it.
+**Ask:** the five blank days had some temperature. How far could they move the mean? Guess before the click.
+**Do:** click, the second card and its two sums. 5 × 170 = 850 and 5 × 282 = 1410; 310 is 31 days × 10 for the tenths.
 **Say:** the file has no maximum for the five blank days. If none of them was colder than the coldest measured day of the month, 17.0 °C, or warmer than the warmest, 28.2 °C, the mean of all 31 days lies between 23.5 and 25.3 °C.
-**If asked:** slides 89 and 90 work out the two ends.
-(~2 min)
+**Do:** back to the board's answers of slide 41: each belongs in the third card. Click: what is still missing from them?
+**Say:** a result is a number with these two beside it: with the third card another person gets 24.7 again; with the second they know how far to trust it.
+**If asked:** it is an "if": a blank day may have been colder than 17.0 °C. Slides 89 and 90 work out the two ends.
+(~2.5 min)
 -->
 
 ---
@@ -1274,7 +1301,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 | Part | You can now |
 |--|--|
-| CERN | follow a crossing from LHCb to the Grid |
+| CERN | follow a crossing to a result that others can repeat |
 | Course | name the four aims and what is handed in |
 | File | read a CSV row; make a mean by its rule |
 | Bits | count patterns by doubling; read a byte |
@@ -1284,6 +1311,7 @@ space: { at: open, dim: 1, ambient: 0, rest: true }
 
 <!--
 **Say:** back to the board. Two people get the same 24.7 from this file only with its rule: `TMAX` is in tenths of a degree, the five days of July 2025 with an empty field are left out, and it is this file, 6 119 696 bytes, fetched 17 December 2026. None of that is in the bytes: it is kept beside the file, as Mariner 4's key was.
+**Say:** and the question of slide 1, how people come to rely on one measurement: another tool gives it again, a program makes it, another person gets it, and the files and their rule are kept. The peaks of slide 22 can be drawn again in this way, and 24.7 °C worked out again.
 **Say:** the next lecture: how a machine holds a number such as 24.7 in its bits.
 (~1.5 min)
 -->

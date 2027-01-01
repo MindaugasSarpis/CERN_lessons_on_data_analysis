@@ -137,7 +137,7 @@ quarks. An atom is about 0.1 nm across; its nucleus is 10 000 to 100 000 tim
 smaller. Slide 4 gives the size at the end of that film: the radius of a
 proton, 0.84 fm, a femtometre being 10⁻¹⁵ m: about 60 000 times smaller than
 an atom, whose radius is about 0.05 nm. In an atom enlarged to the length of a
-football pitch (105 m) the proton is 2 mm across. No microscope reaches this
+football pitch (105 m) the proton is 105 m ÷ 60 000 ≈ 1.8 mm across. No microscope reaches this
 length, so nobody can check the number by eye: people rely on it because of
 how it was measured. The instrument for this length is an accelerator and a
 detector, and the laboratory that builds them is CERN.
@@ -229,8 +229,10 @@ on the other side of the ring, is built to another design and studies the
 same kind of collisions. In July 2012 each of them gave the mass of a new
 particle, the Higgs boson: 126.0 GeV from ATLAS and 125.3 GeV from CMS (a
 GeV is a billion eV). Two detectors, two teams, two sets of programs, and
-each number could be off by about half a GeV: the two do not disagree
-(Phys. Lett. B 716 (2012) 1 and 30; slide 91 draws them side by side, with
+each number could be off by about 0.6 GeV: 0.57 for ATLAS, √(0.4² + 0.4²),
+and 0.64 for CMS, √(0.4² + 0.5²). For the difference the two combine to
+√(0.57² + 0.64²) ≈ 0.85 GeV, more than the 0.7 GeV between the numbers, so
+the two do not disagree (Phys. Lett. B 716 (2012) 1 and 30; slide 91 draws them side by side, with
 their uncertainties). Everything was exchanged, from the detector to the
 program, and the answer stayed.
 
@@ -239,7 +241,8 @@ program, and the answer stayed.
 **Read out, kept, written.** LHCb read out every crossing: 5 terabytes a
 second, about 170 kB for each of 30 million crossings (slide 14; a byte is on
 slide 50; the LHCb Upgrade I paper, arXiv:2305.10515, and arXiv:2412.05041).
-It would fill five laptop disks of 1 TB every second. Nobody can store that,
+It would fill five laptop disks of 1 TB every second: 30 million × 170 000 bytes ≈ 5 × 10¹²
+bytes. Nobody can store that,
 so a program looked at each crossing and threw most of them away at once. The
 demo of slide 15 shows how much is kept, on a scale where each step up is ten
 times the one below (MHz: a million a second). It opens on LHCb: 30 MHz of
@@ -258,7 +261,7 @@ P06029, Fig. 1). The 40 million is every 25 ns slot; at LHCb about 30 million
 of them a second hold two colliding bunches. CMS: 64 TB a second. What LHCb
 kept in the end was written as bytes, about 10 GB a second (slide 16): of 30
 million crossings a second about one million passed the first selection, and
-the 10 GB a second are one part in 500 of what was read out.
+the 10 GB a second are one part in 500 of what was read out: 5000 GB ÷ 500.
 
 **Stored.** The film of slide 17 (CERN) flies a drone between the racks of the
 CERN Data Centre, from outside and back, where the data go first: disks for
@@ -510,7 +513,8 @@ Nothing in the file says which of the four is right.
 ### Information in bits, and the recap (slides 45–59)
 
 A bit (a binary digit) is one switch: 0 or 1, off written 0 and on written
-1. Every file and every number in a computer is rows of such switches. One
+1. It can hold the answer to one yes-or-no question: that much information
+is one bit. Every file and every number in a computer is rows of such switches. One
 bulb has 2 patterns, two have 4, three 8: each added bit keeps every old
 pattern once with the new bit off and once with it on, so the count
 doubles.
@@ -520,6 +524,11 @@ reached; the number of doublings is the number of bits. The demo of slide
 48 starts at 3 bits, 2 × 2 × 2 = 8 patterns: 31 days need 5 bits (16 is too
 few, 32 enough, 1 pattern unused); the 51 041 rows of the file need 16
 bits (32 768 too few, 65 536 enough), and leave 14 495 patterns unused.
+
+The same count, as questions: one person thinks of a day of July, and the
+room asks yes-or-no questions that halve the days left. After the first at
+most 16 are left, then 8, 4, 2, 1. Five answers pick one day out of 31, so
+that choice holds at most 5 bits of information.
 
 **From patterns to numbers** (slide 49). Count, and give each pattern the
 next number. In decimal one place writes ten numbers, 0 to 9; then the
@@ -591,7 +600,10 @@ magazine, "A Planet Painted by Hand".
 
 **The size of the file** (slide 57): `LH000026730.csv`, fetched 17
 December 2026, is 6 119 696 bytes, about 6.1 MB, a megabyte being a
-million bytes. The file is plain ASCII, no byte above `7F`, so each
+million bytes. The line of slide 54 has 124 bytes; 51 041 rows of that length
+would be 51 041 × 124 = 6 329 084 bytes, about 6.3 million. The file is 3%
+smaller: a row has 120 bytes on average, because many rows have more empty
+fields than that one. The file is plain ASCII, no byte above `7F`, so each
 character is one byte: 51 041 rows, the line of column names, and 51 042
 line ends, each the byte `0A`. LHCb read out as many bytes in 1.2 millionths
 of a second (6 119 696 ÷ 5 TB a second); this file took 145 years of daily
@@ -607,18 +619,22 @@ from slide 41 go into the third card. With the third, another person gets
 24.7 again; with the second, they know how far to trust it. The file has no
 maximum for the five blank days. If none of them was colder than the coldest
 measured day of the month, 17.0 °C, or warmer than the warmest, 28.2 °C, the
-mean of all 31 days lies between 23.5 and 25.3 °C; slides 89–90 work out
-the two ends.
+mean of all 31 days lies between (6428 + 5 × 170) ÷ 31 ÷ 10 ≈ 23.5 °C and
+(6428 + 5 × 282) ÷ 31 ÷ 10 ≈ 25.3 °C; slides 89–90 take the two ends step by
+step. It is an "if": a blank day may have been colder than 17.0 °C.
 
 The Recap (slide 59) lists, part by part, what the room can now do:
-follow a crossing from LHCb to the Grid; name the four aims and what is
+follow a crossing to a result that others can repeat; name the four aims and what is
 handed in; read a CSV row and make a mean by its rule; count patterns by
 doubling and read a byte; read bytes as ASCII and find the rule beside
 them. It closes the question of slide 41: two people get the same 24.7
 from this file only with its rule. `TMAX` is in tenths of a degree, the
 five days of July 2025 with an empty field are left out, and it is this
 file, 6 119 696 bytes, fetched 17 December 2026. None of that is in the
-bytes: it is kept beside the file, as Mariner 4's key was. The next lecture: how
+bytes: it is kept beside the file, as Mariner 4's key was. It also
+comes back to the question of slide 1, how people come to rely on one
+measurement: another tool gives it again, a program makes it, another person
+gets it, and the files and their rule are kept. The next lecture: how
 a machine holds a number such as 24.7 in its bits.
 
 ### For the curious (slides 60–116)
@@ -1173,7 +1189,15 @@ named above; the music, Scott Buckley, "Age of Wonder"
     CERN part, or before slide 45, where the bits begin.
 
     **If late, skip in this order:** 17 (data-centre film), 53 (Quick
-    Check), 56 (Mariner 4 demo); nothing after them depends on them.
+    Check); nothing after them depends on them.
+
+    **The board.** At slide 1 write four words: tools, programs, others,
+    files. A student puts a mark beside a word each time the seminar shows
+    it; slide 31 reads the marks. The answers of slide 41 stand on the board
+    until slides 58 and 59.
+
+    **Numbers that wait for a click**, after the room has guessed or worked
+    them out: slides 4, 9, 14, 16, 24, 57 and 58.
 
     **The demos** (slides 6, 12, 15, 44, 48, 54, 56; among For the Curious
     62, 66, 74, 85, 90): each note's **Do:** line gives the presses and the
