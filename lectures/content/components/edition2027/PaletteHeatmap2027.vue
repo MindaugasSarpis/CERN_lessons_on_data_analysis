@@ -18,6 +18,7 @@
     question  a question for the room, "what is the value of this week?": one
               week is outlined, with its colour enlarged beside it, and its
               value is hidden ("?") until "show the value" is pressed (below)
+    pair      with `question`: a vote on the order of two colours (below)
     instruction, syncId
 
   The colour of a value is palette[floor((value − lo) ÷ (hi − lo) × 256)],
@@ -60,6 +61,17 @@
   viridis 2.3 at its own). What the rainbow lacks there is an order: its
   green band has one lightness, so nothing says which green is the warmer.
 
+  With `question pair`: that missing order is the question, "which week is
+  the warmer?". While no week is picked, two weeks stand as two large patches
+  of their colours, A and B, on a plate over the grid. The colour bar is
+  hidden and no week is outlined: the bar would give the order away, and so
+  would the season of a week. "show the value" brings the bar back, with a
+  mark for each, and the readout gives the two dates and values. A palette
+  press keeps the two weeks. Picking a week leaves the vote, "reset" returns
+  to it. The two weeks come from the data: 5 °C above (A) and below (B) the
+  value of the question's rainbow week, each of the year nearest the middle
+  of the record.
+
   Numbers checked (data2027/p07_weekgrid.json; p7.json weekgrid_*)
     89 years × 52 weeks = 4628 cells, 4582 with a value; the 46 empty ones
       lie in three years: 1941 (12 weeks), 1944 (30) and 2002 (the last 4)
@@ -72,6 +84,9 @@
     question, viridis: the week of 14 October 1960, 10.5 °C (the median of the
       4582 values; 8 weeks have it); L* changes by 13.4 within ± 5 °C, and
       rises from 14.9 at −20 °C to 90.9 at 35 °C, 1.4 per °C
+    question pair: A the week of 2 April 1966, 10.7 °C; B the week of
+      29 October 1966, 0.8 °C. L* of A and B: rainbow 92.0 and 90.4,
+      viridis 58.6 and 45.0, greys 59.0 and 40.7
 -->
 <script setup>
 import { computed } from 'vue'
@@ -91,6 +106,7 @@ const props = defineProps({
   palettes: { type: Array, default: () => ['jet', 'viridis', 'diverging', 'greys'] },
   unit: { type: String, default: '°C' },
   question: { type: Boolean, default: false },
+  pair: { type: Boolean, default: false },
   instruction: { type: String, default: 'Press a palette. Tap a week to read its mean.' },
   syncId: { type: String, default: '' },
 })
@@ -101,6 +117,8 @@ const N = 256
 const BAR = { gap: 14, w: 14 }
 const TAP = 'Press a palette. Tap a week to read its mean.'          // the instruction when none is given
 const ASK = 'Read the outlined week from its colour, then show the value.'
+const VOTE = 'Which week is the warmer, A or B? Press another palette.'
+const PLATE = { size: 84, gap: 26, pad: 18, name: 22 }               // pair: the two patches on their plate
 const FLAT = 5             // question: the lightness is compared over ± this much of the value (°C)
 const LENS = { size: 38, gap: 16 }                                   // question: the enlarged colour of the outlined week
 const HATCH = 4            // px between the grey lines of a cell without a value
@@ -211,7 +229,11 @@ const ask = computed(() => {
       const change = Math.max(...part) - Math.min(...part)
       if (!flattest || change < flattest.change) flattest = { i, change }
     }
-    if (flattest) out.jet = nearMiddle((v) => at(v) === flattest.i)
+    if (flattest) {
+      out.jet = nearMiddle((v) => at(v) === flattest.i)
+      out.a = nearMiddle((v) => at(v) === flattest.i + k)
+      out.b = nearMiddle((v) => at(v) === flattest.i - k)
+    }
   }
   if (data.value.palettes.viridis) {
     const values = cells.value.flat().filter((v) => v != null).sort((a, b) => a - b)
@@ -221,6 +243,7 @@ const ask = computed(() => {
   return out
 })
 const hidden = computed(() => props.question && !state.shown)
+const voting = computed(() => props.pair && props.question && !state.sel && !!ask.value.a && !!ask.value.b)
 
 // ---- the axes: weeks across (named by the months), years up ----
 const monthName = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' })
@@ -251,7 +274,26 @@ const bar = computed(() => {
   for (const t of ticks) if (t.y > A.box.t + 1 && t.y < A.box.b - 1) marks += `M${x + BAR.w} ${t.y.toFixed(1)}h${-TICK.major}`
   return { x, vy, ticks, marks }
 })
+const dateOf = ([row, week]) => dayName.format(new Date(Date.UTC(y0.value + row, 0, 1 + 7 * week)))
+// pair: the two patches, side by side in the middle of the plot
+const plate = computed(() => {
+  if (!voting.value || !ax.value.ready) return null
+  const b = ax.value.box
+  const w = 2 * PLATE.size + PLATE.gap + 2 * PLATE.pad
+  const h = PLATE.size + PLATE.name + 2 * PLATE.pad
+  const x = b.l + (b.w - w) / 2
+  const y = b.t + (b.h - h) / 2
+  return {
+    x, y, w, h,
+    items: ['a', 'b'].map((k, i) => {
+      const at = ask.value[k]
+      const v = cells.value[at[0]][at[1]]
+      return { name: k.toUpperCase(), v, at, fill: colours.value[indexOf(v)], x: x + PLATE.pad + i * (PLATE.size + PLATE.gap), y: y + PLATE.pad + PLATE.name, by: bar.value.vy(v) }
+    }),
+  }
+})
 const sel = computed(() => {
+  if (voting.value) return null
   const s = state.sel ?? ask.value[pal.value] ?? ask.value.viridis ?? ask.value.jet ?? null
   if (!s || s[0] < 0 || s[0] >= ny.value || s[1] < 0 || s[1] >= nw.value) return null
   const A = ax.value
@@ -311,6 +353,12 @@ const readout = computed(() => {
     { label: 'its range', value: `${fmt(range.value[0])} to ${fmt(range.value[1])}`, unit: props.unit, note: props.question || pal.value === 'diverging' ? `its middle at ${fmt((range.value[0] + range.value[1]) / 2)} ${props.unit}` : '' },
     { label: 'weeks with a value', value: `${fmt(filled.value)} of ${fmt(ny.value * nw.value)}` },
   ]
+  if (plate.value) {
+    for (const i of plate.value.items) {
+      rows.push({ wide: hidden.value ? `week ${i.name}` : `week ${i.name}, ${dateOf(i.at)}` })
+      rows.push(hidden.value ? { label: 'its mean maximum', value: '?', tone: 'accent' } : { label: 'its mean maximum', value: fmt(i.v, { digits: 1 }), unit: props.unit, tone: 'accent' })
+    }
+  }
   if (sel.value) {
     // question: the date across both columns (beside the widest label, "19 November 1963" has no room)
     rows.push(props.question ? { wide: `week of ${sel.value.date}` } : { label: 'the week of', value: sel.value.date })
@@ -326,7 +374,7 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
 </script>
 
 <template>
-  <DemoFrame class="phm7" :ready="ready" :instruction="question && instruction === TAP ? ASK : instruction">
+  <DemoFrame class="phm7" :ready="ready" :instruction="instruction !== TAP || !question ? instruction : voting ? VOTE : ASK">
     <template #plot>
       <DemoPlot :box="box" interactive :label="label" @press="pick" @drag="pick">
         <template v-if="ax.ready">
@@ -339,14 +387,16 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
             <path v-for="c in paths" :key="c.i" :d="c.d" :fill="c.fill" />
           </svg>
           <path v-if="empty" class="phm7-empty" :d="empty" :fill="`url(#${hatchId})`" />
-          <svg class="phm7-cells" :x="bar.x" :y="ax.box.t" :width="BAR.w" :height="ax.box.h" :viewBox="`0 0 1 ${N}`" preserveAspectRatio="none">
+          <svg v-if="!(voting && hidden)" class="phm7-cells" :x="bar.x" :y="ax.box.t" :width="BAR.w" :height="ax.box.h" :viewBox="`0 0 1 ${N}`" preserveAspectRatio="none">
             <path v-for="(c, i) in colours" :key="i" :d="`M0 ${N - 1 - i}h1v1h-1z`" :fill="c" />
           </svg>
           <DemoAxes :axis="ax" />
-          <rect class="ixf-frame" :x="bar.x" :y="ax.box.t" :width="BAR.w" :height="ax.box.h" />
-          <path class="ixf-ticks" :d="bar.marks" />
-          <text v-for="t in bar.ticks" :key="t.text" class="ixf-tl" :x="bar.x + BAR.w + 6" :y="t.y" dy="0.33em">{{ t.text }}</text>
-          <text class="ixf-tl" :x="bar.x + BAR.w / 2" :y="ax.box.t - 8" text-anchor="middle">{{ unit }}</text>
+          <template v-if="!(voting && hidden)">
+            <rect class="ixf-frame" :x="bar.x" :y="ax.box.t" :width="BAR.w" :height="ax.box.h" />
+            <path class="ixf-ticks" :d="bar.marks" />
+            <text v-for="t in bar.ticks" :key="t.text" class="ixf-tl" :x="bar.x + BAR.w + 6" :y="t.y" dy="0.33em">{{ t.text }}</text>
+            <text class="ixf-tl" :x="bar.x + BAR.w / 2" :y="ax.box.t - 8" text-anchor="middle">{{ unit }}</text>
+          </template>
           <template v-if="empty">
             <rect class="phm7-key" :x="bar.x" :y="ax.box.b + 11" :width="BAR.w" height="10" :fill="`url(#${hatchId})`" />
             <text class="ixf-tl" :x="bar.x + BAR.w + 6" :y="ax.box.b + 16" dy="0.33em">empty</text>
@@ -358,6 +408,18 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
               <path v-if="question" class="phm7-sel-back" :d="`M${bar.x} ${sel.by.toFixed(1)}h${BAR.w}`" />
               <path v-if="question" class="phm7-sel-front" :d="`M${bar.x} ${sel.by.toFixed(1)}h${BAR.w}`" />
               <path class="phm7-mark" :d="question ? `M${bar.x - 2} ${sel.by.toFixed(1)}l-10 -6.5v13z` : `M${bar.x - 2} ${sel.by.toFixed(1)}l-7 -4.5v9z`" />
+            </template>
+          </g>
+          <g v-if="plate">
+            <rect class="phm7-plate" :x="plate.x" :y="plate.y" :width="plate.w" :height="plate.h" rx="6" />
+            <template v-for="i in plate.items" :key="i.name">
+              <text class="phm7-name" :x="i.x + PLATE.size / 2" :y="i.y - 10" text-anchor="middle">{{ i.name }}</text>
+              <rect class="phm7-lens-colour" :x="i.x" :y="i.y" :width="PLATE.size" :height="PLATE.size" :fill="i.fill" />
+              <template v-if="!hidden">
+                <path class="phm7-sel-back" :d="`M${bar.x} ${i.by.toFixed(1)}h${BAR.w}`" />
+                <path class="phm7-sel-front" :d="`M${bar.x} ${i.by.toFixed(1)}h${BAR.w}`" />
+                <text class="phm7-tag" :x="bar.x - 3" :y="i.by" dy="0.35em" text-anchor="end">{{ i.name }}</text>
+              </template>
             </template>
           </g>
           <g v-if="lens" class="phm7-lens">
@@ -389,5 +451,8 @@ const label = computed(() => (ready.value ? `the mean daily maximum of each week
 .phm7-sel-back { fill: none; stroke: var(--bg); stroke-width: 4; }
 .phm7-sel-front { fill: none; stroke: var(--fg); stroke-width: 1.6; }
 .phm7-mark { fill: var(--fg); stroke: var(--bg); stroke-width: 1; }
+.phm7-plate { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
+.phm7-name { fill: var(--fg); font-size: 18px; }
+.phm7-tag { fill: var(--fg); stroke: var(--bg); stroke-width: 3; paint-order: stroke; font-size: 13px; }
 .phm7-lens-colour { stroke: var(--fg); stroke-width: 1.6; }
 </style>

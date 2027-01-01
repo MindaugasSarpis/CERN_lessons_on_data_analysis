@@ -474,7 +474,7 @@ A bin holds 36 days. Where does its error bar run?
 
 <!--
 **Say:** 6 × 6 = 36. Four times the days, twice the bar: 144 ± 12.
-**If asked:** for small counts the root fails. At 31–32 °C 4.0 days are expected, and 3 of the 200 draws hold none: the root of 0 is no bar at all. Pulls are therefore read in bins of 10 days or more.
+**If asked:** for small counts the root fails. At 31–32 °C 4.0 days are expected, and 3 of the 200 draws hold none: the root of 0 is no bar at all. So the root is used for bins of 10 days or more.
 (~1 min)
 -->
 
@@ -493,6 +493,7 @@ class: fill
 **Ask:** the mean lies in a dip. From 1500 days alone, could the dip be chance?
 **Say:** the bin width again, now with bars: 24 ± 4.9 at 0.2 °C, a fifth of the count, and neighbouring bins jump by about a bar; 480 ± 21.9 at 10 °C, a twentieth, and the dip is gone.
 **Do:** click. The two counts scatter separately, so their bars add in squares: 8.3² + 5.4² = 69 + 29 = 98, and √98 = 9.9. The dip at 1 °C is 40 ÷ 9.9 = 4.0 bars deep, at 0.2 °C 16 ÷ 5.7 = 2.8.
+**Say:** the dip is read at 11–12 °C, its lowest bin in this draw near the mean. In the bin of the mean itself, 10–11 °C with 35 days, it is 34 ± 10.2, 3.3 bars.
 **Say:** the 200 draws agree: the count at 1–2 °C minus the count at 11–12 °C runs from 13 to 64, above zero in every draw, and the middle 136 differences span ± 10.5. The dip is in the record, not in the draw.
 **If asked:** the fullest bin was picked after looking, which makes the peak a little too high: over the 200 draws the difference is 37 on average, not 40. In bins of 2 °C it is 68 ± 14.0, 4.9 bars; in bins of 5 °C 110 ± 21.6, 5.1.
 **Do:** optional: back to the bin-width demo, "a sample of 1500": the bars appear; at 0.5 °C the peak is 38 ± 6.2, at 10 °C 480, 441, 334.
@@ -736,7 +737,7 @@ hideInToc: true
 | By hand | 42 439 | 280 | 1 °C |
 | Run 1 | 42 717 | 2 | 2 °C |
 | Run 2 | 42 439 | 280 | 1 °C |
-| Run 3 | 42 661 | 47, by its own rules | 1 °C |
+| Run 3 | 42 661 | 47, and 11 unflagged | 1 °C |
 
 </MachineCheck>
 
@@ -779,7 +780,7 @@ clicks: 1
 **Say:** a visual channel is a property of a mark that shows a value: position, length, angle, area, colour, shape, line width.
 **Ask:** which channel could add the month to the histogram, and where would April lie? Colour; take a guess for April.
 **Do:** click: the same days, coloured by month. November to March make the cold peak, May to September the warm one. April and October lie under the dip, where they give 576 of the 997 days at 10–11 °C. The thin outline is all days.
-**Say:** so there are two kinds of day, and the mean lies between them. Why the days thin out there is still open.
+**Say:** the year has a cold half and a warm half, and the mean lies between them. Why the days thin out there is still open.
 (~2.5 min)
 -->
 
@@ -803,7 +804,10 @@ hideInToc: true
 <div class="note-text mt-sm">W. S. Cleveland, R. McGill, J. Am. Stat. Assoc. 79 (1984) 531</div>
 
 <!--
-**Say:** Cleveland and McGill had people judge values from position, length and angle; the rest of the order is their hypothesis, from reasoning and earlier experiments, and shading comes last in it. A scatter plot draws each row as a dot at its two values; a heatmap shows a value as the colour of a grid cell. The most important column goes on the best channel still free. A bar is read in two ways: its end as a position against the axis, and its length against the other bars. On an axis that starts above zero the position stays right and the length is wrong.
+**Say:** Cleveland and McGill had people judge values from position, length and angle. The rest of the order is their hypothesis; shading comes last in it.
+**Say:** the most important column goes on the best channel still free.
+**Say:** a bar is read in two ways: its end as a position against the axis, and its length against the other bars. On an axis that starts above zero the position stays right and the length is wrong.
+**If asked:** a scatter plot draws each row as a dot at its two values; a heatmap shows a value as the colour of a grid cell.
 **If asked:** their full order after angle: 4 area, 5 volume and curvature, 6 shading and colour saturation. Colour as hue (red, green, blue) is not in their list: it names groups and has no order. In their experiments position was judged 1.4 to 2.5 times as accurately as length, and 1.96 times as accurately as angle.
 (~2 min)
 -->
@@ -900,14 +904,15 @@ class: demo
 
 <div class="note-text">89 years of 52 weeks. A week with fewer than 4 measured days stays empty.</div>
 
-<PaletteHeatmap palette="jet" src="p07_weekgrid" question class="fig-fill mt-sm" />
+<PaletteHeatmap palette="jet" src="p07_weekgrid" question pair class="fig-fill mt-sm" />
 
 <!--
-**Do:** it opens on the rainbow: one week outlined, its colour enlarged beside it, its value "?". Take three or four readings against the colour bar and write them on the board.
-**Do:** "viridis": another week is outlined; take readings again and write them beside the first.
-**Do:** "show the value": the viridis week, 10.5 °C (14 October 1960). "rainbow": its own week, 5.6 °C (19 November 1963). "diverging" and "greys" keep the viridis week of 1960.
-**Ask:** in which palette did the readings miss by more? Compare the two rows on the board. Expected: the rainbow.
-**Say:** from about 1 to 16 °C the rainbow keeps one lightness and changes only its hue: nothing in a green says which is the warmer, and its sharp edges are in the palette, not in the weeks. In viridis and greys the lighter colour is the warmer at every value; the diverging palette marks 0 °C.
+**Do:** it opens on the rainbow with two weeks as patches, A (yellow-green) and B (turquoise), and no colour bar.
+**Ask:** which week is the warmer? Hands for A, for B, for "cannot say". Write the three numbers on the board.
+**Do:** "viridis": the same two weeks. **Ask:** again, lighter is warmer: A or B? Write the numbers beside the first.
+**Do:** "show the value": A 10.7 °C (the week of 2 April 1966), B 0.8 °C (29 October 1966). "greys": A is the lighter here too.
+**Say:** ten degrees apart, and in the rainbow the two patches are equally light, 92 and 90 on a scale from black 0 to white 100; who was right knew the order of the rainbow by heart, or worked it out from the months around the patches. In viridis they are 59 and 45. From about 1 to 16 °C the rainbow changes only its hue, and its sharp edges are in the palette, not in the weeks.
+**Say:** with the colour bar beside it a value can be read from either palette. The rainbow lacks an order that is seen without the bar. The diverging palette marks 0 °C.
 **If asked:** "coldest": the week of 8 January 1987, −16.8 °C; "warmest": the week of 30 July 1963, 32.0 °C. A tap picks any week; "show the value" reads it. The hatched weeks are empty: 12 in 1941, 30 in 1944, the last 4 of 2002.
 (~4 min)
 -->
@@ -924,7 +929,7 @@ class: fill
 <div class="note-text mt-sm">Deuteranopia is one red–green deficiency. About 8% of men of European descent have one (Birch 2012).</div>
 
 <!--
-**Say:** add a shape or a label. Among women of European descent the share is 0.4%. The figure simulates a strong form; most of the 8% tell some reds and greens apart poorly, not never. In a room of 40, half of them men, one or two people. A second channel, a marker shape or a name at the line, still tells the groups apart.
+**Say:** the two groups on the left differ by red and green alone; on the right they look the same. Among women of European descent the share is 0.4%. The figure simulates a strong form; most of the 8% tell some reds and greens apart poorly, not never. In a room of 40, half of them men, one or two people. A second channel, a marker shape or a name at the line, still tells the groups apart.
 **If asked:** J. Birch, J. Opt. Soc. Am. A 29 (2012) 313.
 (~1.5 min)
 -->
@@ -970,7 +975,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** what is compared decides the chart. The two peaks came from the second row, a histogram; would a box plot have shown them? Three slides on, all three are side by side. The last column is the record's own case of each. A box plot draws the median and the middle half of the values. A heatmap, not in the table, shows a value on a grid of two columns.
+**Say:** what is compared decides the chart. The two peaks were seen in a histogram, in the second row; whether a box plot of the same days shows them comes a little later. The last column is the record's own case of each. A box plot draws the median and the middle half of the values. A heatmap, not in the table, shows a value on a grid of two columns.
 (~1.5 min)
 -->
 
@@ -1083,7 +1088,7 @@ hideInToc: true
 class: fill
 ---
 
-# Box Plot, Mirrored Histogram and Strip of 1500 **Days**
+# Box Plot, Mirrored Histogram and **Strip**
 
 <div class="grid-3 gap-md mt-sm fig-fill">
 
@@ -1113,7 +1118,7 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The histogram is drawn to both sides. The strip shows each of the 1500 days as a point.</div>
+<div class="note-text mt-sm">The histogram is drawn to both sides. The strip shows 1500 of the days, each as a point.</div>
 
 <!--
 **Ask:** which of the three shows that the days are two seasons? The mirrored histogram, and the strip less clearly; the box cannot.
@@ -1137,7 +1142,8 @@ clicks: 1
 
 <!--
 **Say:** a scatter plot gives two columns a position each; the dashed lines mark the two means. Today's maximum against yesterday's: 1356 of 1449 days lie on the same side of both means, warm after warm or cold after cold; 93 do not. Snow depth against the maximum, in winter: 1483 of 2399 days lie on opposite sides.
-**Do:** click: r. It is one number for how near the points lie to a straight line: 0.96, 0.92, 0.09, −0.26. Where most points lie on the same side, r is near +1; where the two counts are about even, near 0; where most lie on opposite sides, below 0.
+**Say:** r is one number for how near the points lie to a straight line. Each point gives a product of its two distances from the means, positive on the same side, negative on opposite sides; r is their sum, scaled so that a perfect line gives 1 or −1. The next slide works it out.
+**Do:** click: r is 0.96, 0.92, 0.09 and −0.26.
 **Ask:** which panel would let you predict tomorrow? The first: yesterday's maximum against today's, r = 0.96.
 **If asked:** r is more than this count: it also weighs how far each point lies from the two means. Panels 1–3: the days of the 1500 drawn that have both values; panel 4: 2399 days of December to February with a snow depth.
 **If asked:** most of the 0.96 is the season. With the usual temperature of each calendar day taken off, r is 0.78 (41 246 pairs). A straight line from yesterday's maximum misses today's by about 3.0 °C; without it the scatter is 10.5 °C.
@@ -1224,6 +1230,7 @@ hideInToc: true
 Figures whose marks do not follow the numbers.
 
 <!--
+**Say:** the histogram could be trusted because its marks follow the numbers. Here are figures of the same record whose marks do not; the reason for the dip comes right after them.
 (~0.5 min)
 -->
 
@@ -1372,8 +1379,8 @@ class: fill
 <div v-click="1" class="note-text mt-sm">2015 shows 8 ice days, but only 239 of its 365 days were measured.</div>
 
 <!--
-**Ask:** before the click: did the ice days fall from 53 to 8 in six years? No: from 2010 many winter days are missing; only the filled bars compare.
-**Say:** of its January, February and December, 41 of 90 days were measured. From 2010 the file has an empty field on many winter days, and a day without a value cannot be an ice day. The honest figure shows which bars can be compared: the filled ones. The last bar is 2025, to 24 August.
+**Ask:** before the click: did the ice days fall from 53 to 8 in six years? These bars cannot tell: from 2010 many winter days are missing; only the filled bars compare.
+**Say:** of the January, February and December of 2015, 41 of 90 days were measured, and 6 of them were ice days, 15%; in 2009 it was 50 of 90, 56%. That winter may well have been milder, but by how much the bars do not say. From 2010 the file has an empty field on many winter days, and a day without a value cannot be an ice day. The honest figure shows which bars can be compared: the filled ones. The last bar is 2025, to 24 August.
 (~1.5 min)
 -->
 
@@ -1455,8 +1462,9 @@ clicks: 1
 **Say:** the opening left open why so few days lie at the mean. The dip is not made by the bins and not by chance; cold months and warm months make the peaks.
 **Ask:** before the click: where in its swing does a pendulum spend the least time? In the middle, where it is fastest; the most at its turning points.
 **Do:** click. Left: the temperature swings once a year about its mean, drawn as a cosine, 13.35 °C each way. It passes the degree at the middle twice, 9 days a year in all, and stays 45 days in the degree at the top. Right: each day scattered by 4.6 °C about the cosine gives two broad peaks with a dip at the mean: about 1100 days there and 1350 at each peak. Counted: 997, 2016 and 1490.
+**Say:** the model gives the two peaks and the dip. It misses the height of the cold peak, 2016 against 1350: near 0 °C something holds the temperature, probably melting snow and ice.
 **Say:** that is what the mean leaves out: it names the degree the year passes fastest. The figure shows it because each choice was made on a number: the 42 439 values with the flagged left out, bins of 1 °C, ten steps of the file, the axis from zero.
-**If asked:** the cosine alone spends 1 ÷ (π × 13.35) = 2.4% of the year in the degree at its middle, 1012 days of 42 439, and 12% in the degree at each turning point; the scatter spreads those into two broad peaks. The cosine is the best one of period a year through all values. The record has more days at 1–2 °C than the model, probably because melting snow and ice hold the air near 0 °C.
+**If asked:** the cosine alone spends 1 ÷ (π × 13.35) = 2.4% of the year in the degree at its middle, 1012 days of 42 439, and 12% in the degree at each turning point; the scatter spreads those into two broad peaks. The cosine is the best one of period a year through all values.
 **Say:** the next lecture describes such a histogram, two peaks with a mean between them, by numbers.
 (~4 min)
 -->

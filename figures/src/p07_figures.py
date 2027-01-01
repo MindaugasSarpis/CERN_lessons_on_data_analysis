@@ -199,7 +199,7 @@ def _hist_seasons():
     assert by.sum() == by[:, keep].sum() == N and (by.sum(axis=0)[keep] == RECORD).all()
     groups = [("November to March", [11, 12, 1, 2, 3], style.C1, (-5.2, 1500), "right"),
               ("May to September", [5, 6, 7, 8, 9], style.C2, (26.2, 1300), "left"),
-              ("April and October", [4, 10], style.C3, (10.5, 640), "center")]
+              ("April and October", [4, 10], style.C3, (10.5, 850), "center")]
     fig, ax = plt.subplots(figsize=(9.4, 3.3))
     share = {}
     for name, months, colour, (x, y), ha in groups:

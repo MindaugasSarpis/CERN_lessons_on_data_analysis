@@ -656,10 +656,15 @@ midpoint such as 0 °C. The weekly means of 1921–2009 (89 years × 52
 weeks, 4582 of 4628 cells with at least 4 measured days; coldest 8–14
 January 1987, −16.8 °C; warmest 30 July–5 August 1963, 32.0 °C) show that
 a rainbow puts sharp edges where the data have none: its lightness rises
-and falls along the scale. In the demo the room reads two weeks from
-the colour bar: under the rainbow the week of 19 November 1963, 5.6 °C,
-in the green band where the lightness hardly changes over many degrees;
-under viridis the week of 14 October 1960, 10.5 °C. About 8% of men and 0.4% of women of European
+and falls along the scale. In the demo the room sees two weeks as
+patches, without the colour bar, and says which is the warmer. A is the
+week of 2 April 1966, 10.7 °C; B is the week of 29 October 1966, 0.8 °C.
+The rainbow draws both almost equally light (CIE lightness 92 and 90 of
+100): the answer needs the order of its hues, known by heart or worked
+out from the months. Viridis gives 59
+and 45, the greys 59 and 41, and the lighter week is the warmer. With the
+colour bar beside it a value can be read from either palette; the rainbow
+lacks an order that is seen without the bar. About 8% of men and 0.4% of women of European
 descent have a red–green colour-vision deficiency (J. Birch, J. Opt. Soc.
 Am. A 29 (2012) 313); a second channel, a marker shape or a name at the
 line, still tells the groups apart. Maunga Whau's heights (R's `volcano`,
@@ -845,8 +850,10 @@ hold the air there.
       20 s), "linear" / "log". A tap on a bubble names the country and
       reads its three numbers; a tap on a continent's name dims the
       others.
-    - Slide 42: "rainbow", "viridis", "diverging", "greys"; "coldest",
-      "warmest"; a tap on the grid reads any week.
+    - Slide 42: "rainbow", "viridis", "diverging", "greys" for the two
+      patches; "show the value" brings the colour bar, the dates and the
+      values. "coldest", "warmest" or a tap on the grid leaves the
+      patches and reads a week; "reset" brings them back.
     - Slide 44: "surface", "map", "turn"; a drag turns it.
     - For the Curious: slide 67, the month and "play"; slide 68, the
       window in days; slide 79, the views "above", "front", "side", a
