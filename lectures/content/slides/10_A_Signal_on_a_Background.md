@@ -49,11 +49,11 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_opening.svg">
 
-<div class="note-text mt-sm">57 of the first 100 lie in the window, 40.8 expected. Of all rows, 55 112 against 33 377.</div>
+<div class="note-text mt-sm">Window: 57 of the first 100, 40.8 expected without a peak. All rows: 55 112 against 33 377.</div>
 
 <!--
 **Ask:** when is a bump a signal? Leave it open.
-**Say:** the left panel is the first 100 rows of the file on the right. Whether 57 against 40.8 is a peak is what the first part answers with a number.
+**Say:** the left panel is the first 100 rows of the file on the right. The signal window is the blue band around the mass of one particle, the D⁰. Whether 57 against 40.8 is a peak is what the first part answers with a number.
 (~2 min)
 -->
 
@@ -83,7 +83,8 @@ class: fill
 
 <!--
 **Say:** a D⁰ is a particle of a charm quark and an up antiquark; it lives 0.4 ps and is seen only through what it decays into. Its kaon and pion leave a few millimetres from the collision; a background pair comes from the collision itself.
-**If asked:** the expression with energies and momenta is in For the Curious; MeV/c² is the unit of mass, and 1865 MeV/c² is about twice a proton.
+**Say:** MeV/c² is the unit of mass, and 1865 MeV/c² is about twice a proton.
+**If asked:** the expression with energies and momenta is in For the Curious.
 (~1 min)
 -->
 
@@ -104,7 +105,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** from one row nobody can tell signal from background: only the counts can.
+**Say:** from one row nobody can tell signal from background; that takes the counts of many rows.
 (~1 min)
 -->
 
@@ -137,7 +138,7 @@ class: fill
 <div class="note-text mt-sm">Bin 1860–1862 MeV/c². The 61 blocks average 56.1, and √56.1 = 7.5.</div>
 
 <!--
-**Say:** a count repeats only within about its root. The file holds the same measurement 61 times, so the claim can be counted: the mean is 56.1, and 40 of the 61 counts, two in three, lie within one root of it. With one block alone, 64 ± 8 is what is known.
+**Say:** a count repeats only within about its root. Cut into blocks of 1500 rows, the file holds the same measurement 61 times, so the claim can be counted: the mean is 56.1, and 40 of the 61 counts, two in three, lie within one root of it. With one block alone, 64 ± 8 is what is known.
 **If asked:** the 61 counts scatter by 6.8; the first block's 64 lies just above the band, which ends at 63.6.
 (~2 min)
 -->
@@ -177,7 +178,7 @@ class: fill
 <div class="note-text mt-sm">The window is where a D⁰ can be. The sidebands hold background only; the gaps are not counted.</div>
 
 <!--
-**Say:** the idea of the whole first part: count where the signal can be, and estimate from both sides what would be there without it. The window is 1841–1889 MeV/c², 48 wide; the sidebands 1816–1836 and 1894–1914, 20 each. The gaps hold the peak's tails, so they belong to neither.
+**Say:** count where the signal can be, and estimate from both sides what would be there without it. The window is 1841–1889 MeV/c², 48 wide; the sidebands 1816–1836 and 1894–1914, 20 each. The gaps hold the peak's tails, so they belong to neither.
 **If asked:** the sidebands sit equally far from 1865 on both sides, so a background that falls along a straight line is averaged correctly.
 (~2 min)
 -->
@@ -201,7 +202,7 @@ hideInToc: true
 
 <!--
 **Say:** the small case first: 100 rows can be counted by hand.
-**Ask:** with no D⁰ at all, how many of the 57 would be there? Answer: 40.8, the next slide.
+**Ask:** with no D⁰ at all, how many of the 57 would be there? Answer: 40.8.
 (~1.5 min)
 -->
 
@@ -296,7 +297,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_bkg_only.svg">
 
 <!--
-**Say:** a region with no D⁰, 1894–1914 MeV/c², counted 305 times. The counts scatter by about their root, and their histogram follows the Gaussian, with centre μ and width σ.
+**Say:** whether an excess of 16.2 is large depends on how far a count of background alone scatters. Here a region with no D⁰, 1894–1914 MeV/c², is counted 305 times. The counts scatter by about their root, and their histogram follows the Gaussian, the bell curve with centre μ and width σ.
 **If asked:** why one sideband and blocks of 300: in blocks of a fixed number of rows, a region that holds a large share of them scatters by less than its root (both sidebands in blocks of 100: mean 30.4, scatter 4.8, √30.4 = 5.5); the upper sideband holds 15% of the rows.
 (~1 min)
 -->
@@ -407,7 +408,7 @@ clicks: 10
 **Do:** → 5000, 20 000 rows: z = 19.8, 38.8.
 **Do:** → all rows: z = 80, and the dashed curve.
 **Do:** → "window with no D⁰": z ends at 1.1.
-**Say:** by 100 rows it is back at 1.7: a doubt, not a peak. From 200 rows on it only climbs, as the root of the rows: 10.0 × √(91 583 ÷ 1500) = 78, against 80. Without a D⁰, z stays between −1.6 and +1.3.
+**Say:** by 100 rows it is back at 1.7, too low to call it a peak. From 200 rows on it only climbs, as the root of the rows: 10.0 × √(91 583 ÷ 1500) = 78, against 80. Without a D⁰, z stays between −1.6 and +1.3.
 **If asked:** the dashed level under the peak is the background expected from the sidebands; at all rows 55 112 against 33 376.8 ± 200.1. At 50 rows the sidebands hold 13 rows, a low count: the significance slide's z takes its ± from them alone and gives 3.1; with the ± from window and sidebands together it is 2.45. Of the 915 blocks of 100 rows, 353 reach 3 and 58 reach 5.
 (~3.5 min)
 -->
@@ -429,7 +430,7 @@ clicks: 3
 **Do:** → stretch 92: z climbs to 3.5 at row 70 and ends at 1.1.
 **Do:** → all 305: 34 reach 2 at some look, drawn in orange.
 **Do:** → "D⁰ window": 251 of 305 at 3 or more at row 300.
-**Say:** watched after every 10 rows, one empty window in nine reaches 2 at some moment: five times as many as at one look fixed in advance. A real signal keeps climbing; a fluctuation falls back.
+**Say:** watched after every 10 rows, one empty window in nine reaches 2 at some moment: five times as many as at one look fixed in advance. In the D⁰ window z climbs as rows are added; in an empty window a high z mostly falls back.
 **If asked:** at row 300, 6 are at 2 or more, where one look expects 6.9; 3 reach 3 at some look and 0 end there (0.4 expected). The window is 1899–1909 MeV/c². This z takes its ± from window and sidebands together; the significance slide's z takes it from the sidebands alone, which at row 30 hold about 2 rows, so it runs too large early: 29 of 305 reach 3 at some look, 4 end there. 2000 random files with no signal: 34.3 at some look and 6.8 at row 300 for z ≥ 2. With all 91 583 rows the two forms agree: 1.15 and 1.14.
 (~2.5 min)
 -->
@@ -443,7 +444,7 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_empty_window.svg">
 
-<div class="note-text mt-sm">With the significance slide's z, 4 of 305 end above 3. A Gaussian gives 0.4.</div>
+<div class="note-text mt-sm">With σ<sub>bkg</sub> in the root, 4 of 305 end above 3. A Gaussian gives 0.4.</div>
 
 <!--
 **Say:** the same 305 windows at row 300, now with the significance slide's z; the last slide's form gave 0 above 3, this one gives 4. Sidebands 1894–1899 and 1909–1914. A z that is a distance in uncertainties must scatter by 1. Divided by √N<sub>bkg</sub> alone it scatters by 1.41, and 10 empty windows stand above 3. With the ± of N<sub>bkg</sub> in the squares it scatters by 1.00, and 4 do, where a Gaussian gives 0.4: a small count has a longer upper tail.
@@ -482,7 +483,7 @@ hideInToc: true
 <div class="note-text mt-md">68.3%, 95.4% and 99.73% of a Gaussian lie within one, two and three widths of its centre.</div>
 
 <!--
-**Say:** the rest is split between two tails, and an excess asks about the upper one only.
+**Say:** the rest is split between two tails, and for an excess only the upper one counts.
 (~2 min)
 -->
 
@@ -525,7 +526,7 @@ hideInToc: true
 <div class="note-text mt-md">In this file z is 1.7 at 100 rows, 3.7 at 200 and 80 with all rows.</div>
 
 <!--
-**Say:** ≥ reads "at least", ≤ "at most". 3 and 5 are conventions of particle physics. Why 5 and not 3: many places are looked at, and not every effect is in the ±; both come in the second part.
+**Say:** ≥ reads "at least", ≤ "at most". 3 and 5 are conventions of particle physics. Why 5 and not 3: many places are looked at, and not every effect is in the ±.
 **If asked:** other fields use p < 0.05, about z = 1.6 on one side: the first 100 rows would pass it.
 (~1.5 min)
 -->
@@ -570,7 +571,7 @@ clicks: 2
 
 <!--
 **Do:** state 1, the 45 bins of 2 MeV/c² from 1820 to 1910, each ± √n; click: the background line; click: the Gaussian on top, the sum through the points.
-**Say:** counting gives a yield, not where the peak sits, how wide it is, or whether the shape is right. For those the histogram needs a model: a curve with a few numbers to set. The numbers on the next three slides are the ones the fit arrives at.
+**Say:** counting gives a yield, not where the peak sits, how wide it is, or whether the shape is right. For those the histogram needs a model: a curve with a few numbers to set. The numbers used for the line and the Gaussian are the ones the fit arrives at.
 (~2 min)
 -->
 
@@ -578,7 +579,7 @@ clicks: 2
 hideInToc: true
 ---
 
-# The Background Part: a Straight **Line**
+# The Straight Line of the **Background**
 
 <FormulaSteps steps="
   a \, (m − 1865) + b
@@ -587,7 +588,7 @@ hideInToc: true
   = 1417.1 \quad \text{candidates}
 " />
 
-<div class="note-text mt-md"><em>a</em> is the slope and <em>b</em> the level at 1865 MeV/c².</div>
+<div class="note-text mt-md"><em>a</em> is the slope and <em>b</em> the level at 1865 MeV/c², both from the fit.</div>
 
 <!--
 **Say:** the slope is in candidates per bin per MeV/c²: the background falls by 1.5 from one MeV/c² to the next. The line is measured from 1865 so that b is the level under the peak. The example is the bin at 1863 MeV/c².
@@ -598,7 +599,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Peak Part: a Gaussian Around **μ**
+# The Gaussian of the **Peak**
 
 <FormulaSteps steps="
   \frac{\text{height}}{\text{top}} = e^{−\frac{1}{2} \left(\frac{m − \mu}{\sigma}\right)^2}
@@ -658,7 +659,7 @@ hideInToc: true
 <div class="note-text mt-md">A trial with μ = 1855 and σ = 12 gives χ² = 11 589.</div>
 
 <!--
-**Say:** the five numbers are N<sub>sig</sub>, μ, σ, a and b. χ² is the squared pulls added over all bins. The fit looks for the five numbers with the smallest χ². No formula gives them: the model is not a straight line in μ and σ. So the minimum is found by walking downhill; first one pull by hand, on the next slide. (The trial keeps the other three numbers at their fitted values.)
+**Say:** the five numbers are N<sub>sig</sub>, μ, σ, a and b. χ² is the squared pulls added over all bins. The fit looks for the five numbers with the smallest χ². No formula gives them: the model is not a straight line in μ and σ. So the minimum is found by walking downhill. (The trial keeps the other three numbers at their fitted values.)
 (~2 min)
 -->
 
@@ -758,7 +759,7 @@ hideInToc: true
 <div class="note-text mt-md">± is the shift at which χ² rises by 1, with the other four numbers refitted.</div>
 
 <!--
-**Say:** the ± of a fitted number is read off the valley: the distance at which χ² has risen by 1, with the other numbers free to follow: μ + 0.096 takes χ² from 53.4 to 54.4. The line: b = 1414.1 ± 7.7, a = −1.51 ± 0.22. The count gave 21 735: the two yields are compared in the second part.
+**Say:** the ± of a fitted number is read off the valley: the distance at which χ² has risen by 1, with the other numbers free to follow: μ + 0.096 takes χ² from 53.4 to 54.4. The line: b = 1414.1 ± 7.7, a = −1.51 ± 0.22. The count gave 21 735.
 (~1.5 min)
 -->
 
@@ -778,7 +779,7 @@ hideInToc: true
 <div class="note-text mt-md">A momentum scale 0.023% low would move the peak by 0.37 MeV/c².</div>
 
 <!--
-**Say:** the world average is 1864.84 ± 0.04 MeV/c², from the Particle Data Group, 2026. The ± 0.096 is statistical only. | | is the size of a number, its sign dropped; σ₁ and σ₂ are two independent uncertainties, added in squares. The mass comes from measured momenta. If the detector reads every momentum 0.023% too low, two parts in ten thousand, the peak moves by the whole difference. Setting a scale against a known value is calibration; this file comes with no word on one, so the result reads value ± statistical, the systematic part unknown.
+**Say:** the world average is 1864.84 ± 0.04 MeV/c², from the Particle Data Group, 2026. The ± 0.096 is statistical only: it comes from the scatter of the counts. An offset of the whole measurement would be systematic. | | is the size of a number, its sign dropped; σ₁ and σ₂ are two independent uncertainties, added in squares. The mass comes from measured momenta. If the detector reads every momentum 0.023% too low, two parts in ten thousand, the peak moves by the whole difference. Setting a scale against a known value is calibration; this file comes with no word on one, so the result reads value ± statistical, the systematic part unknown.
 **If asked:** the file is for teaching. LHCb sets its scale with J/ψ → μ⁺μ⁻ and B⁺ → J/ψ K⁺ decays and gave it ± 0.03% for its own D⁰ mass, 1864.75 ± 0.15 ± 0.11 MeV/c² (JHEP 06 (2013) 065). 0.023% is for a D⁰ at rest with the kaon and pion masses kept; averaged over the directions of a fast one, 0.024%.
 (~2.5 min)
 -->
@@ -799,8 +800,8 @@ hideInToc: true
 />
 
 <!--
-**Say:** the question as a student types it, with the file, in three new sessions. All three ran code, cut the range near the file's edges and fitted a background: a line or an exponential. The mass agrees with ours to 0.01. The yields differ by 5500: two of the fits gave the peak a second, wider Gaussian, and in one it reached 30 MeV/c², the limit the machine had set, and took background as signal. Runs 1 and 2 came from the same machine; run 3 from a smaller one.
-**Say:** the answer comes with code and a plot. What is checked is on the next slide, and none of it needs the machine.
+**Say:** the question as a student types it, with the file, in three new sessions. All three ran code, cut the range near the file's edges and fitted a background: a line or an exponential. An unbinned fit uses each mass itself, without a histogram. The mass agrees with ours to 0.01. The yields differ by 5500: two of the fits gave the peak a second, wider Gaussian, and in one it reached 30 MeV/c², the limit the machine had set, and took background as signal. Runs 1 and 2 came from the same machine; run 3 from a smaller one.
+**Say:** the answer comes with code and a plot. Checking it does not need the machine.
 (~2.5 min)
 -->
 
@@ -824,7 +825,7 @@ hideInToc: true
 <div class="note-text mt-md">In all four fits the mass lies z = 3.4 to 3.6 below 1864.84 ± 0.04.</div>
 
 <!--
-**Say:** each check is one number that was on a slide today. χ² is near the degrees of freedom in three; run 3's 136.6 for 94 has a chance of 0.3%. The four agree on the mass, all about 3.5 standard errors below the world average: run 1 calls that agreement, runs 2 and 3 a possible calibration they did not check. The yield is where they part: it depends on the shape given to the peak's foot, which the cross-check of the second part measures. The same prompt written as a specification (range, bins, model, what to report) is on the lecture page; the seminar runs both.
+**Say:** each check is one number that was on a slide today. χ² is near the degrees of freedom in three; run 3's 136.6 for 94 has a chance of 0.3%. The four agree on the mass, all about 3.5 standard errors below the world average: run 1 calls that agreement, runs 2 and 3 a possible calibration they did not check. The yield is where they part: it depends on the shape given to the peak's foot, the rows far from its centre.
 (~1.5 min)
 -->
 
@@ -916,7 +917,7 @@ hideInToc: true
 
 <!--
 **Skip if late.**
-**Say:** both experiments saw more photon pairs than expected near the same mass (ATLAS in its 2015 collisions, CMS in 2012 and 2015), and both gave the global number with the local one. With the 2016 data the excess disappeared.
+**Say:** ATLAS and CMS are the two general-purpose detectors of the LHC; 750 GeV is 750 000 MeV. Both experiments saw more photon pairs than expected near the same mass (ATLAS in its 2015 collisions, CMS in 2012 and 2015), and both gave the global number with the local one. With the 2016 data the excess disappeared.
 **If asked:** the papers: JHEP 09 (2016) 001 (ATLAS), Phys. Rev. Lett. 117 (2016) 051802 (CMS). CMS went from 3.3 to 12.9 fb⁻¹ at 13 TeV (arXiv:1609.02507); ATLAS from 3.2 to 15.4 fb⁻¹ (ATLAS-CONF-2016-059), and saw no excess in 36.7 fb⁻¹ (arXiv:1707.04147). On 15 December 2015 the first showings gave local 3.6 (ATLAS) and 2.6 (CMS), as reported by Physics Today; the table's numbers are the published analyses.
 (~2 min)
 -->
@@ -941,7 +942,7 @@ ATLAS: local tail area 1 in 20 800, global 1 in 56. What does the ratio count?
 </QuickCheck>
 
 <!--
-**Say:** the tail areas are those of z = 3.9 local and 2.1 global. The search behaved like about 370 independent looks. For a small tail area, N looks multiply it by about N; so the ratio of the two counts the looks.
+**Say:** ATLAS, a general-purpose detector of the LHC, saw this excess of photon pairs near 750 GeV in 2015. The tail areas are those of z = 3.9 local and 2.1 global. The search behaved like about 370 independent looks. For a small tail area, N looks multiply it by about N; so the ratio of the two counts the looks.
 **If asked:** from 1 − (1 − p)^N, 375. CMS: 1 in 2970 and 1 in 18, about 165 looks.
 (~1.5 min)
 -->
@@ -1045,7 +1046,7 @@ Rows 1–45 791 and 45 792–91 583, on the cards.
 
 </div>
 
-<div class="note-text mt-md">A cross-check changes one choice.</div>
+<div class="note-text mt-md">A cross-check repeats a result with one choice changed.</div>
 
 <!--
 **Props:** an envelope with two cards, written before the lecture: card 1 holds the next slide's numbers, card 2 those of the slide after (For the lecturer on the lecture page).
@@ -1053,7 +1054,7 @@ Rows 1–45 791 and 45 792–91 583, on the cards.
 **Say:** shown so far: all rows together, N<sub>sig</sub> = 20 993 ± 276, μ = 1864.472 ± 0.096 MeV/c²; neither half alone.
 **Ask:** which mark does not carry over to the halves by `PT`? The yields: nothing makes D⁰ mesons as common at low `PT` as at high.
 **Say:** a cross-check is the result repeated with one choice changed; here the rows. The same procedure on two sets of rows that share none: a split-half check. The sum of the two yields is known from the fit of all rows; how the halves differ is on no slide, and the marks are on the differences. The ± of a difference, the first half's yield against the second's (the masses likewise): the two ± added in squares, √(194² + 195²) = 275. A pull is (count − model) ÷ √count.
-**If asked:** this is not blinding, the room has seen every row; blinding needs rows nobody has looked at, which the seminar's file is.
+**If asked:** this is not blinding, the room has seen every row; blinding needs rows nobody has looked at.
 (~7 min)
 -->
 
@@ -1062,7 +1063,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Two Halves **Opened**
+# Yield and Mass in the Two **Halves**
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p11_halves_2.svg">
 
@@ -1119,7 +1120,7 @@ class: demo
 clicks: 1
 ---
 
-# Cross-Check: Another Range, Bins or **Shape**
+# Cross-Checks with Another Range, Bins or **Shape**
 
 <PeakFit src="p11_peak" variants class="fig-fill mt-sm" />
 
@@ -1149,7 +1150,7 @@ class: fill
 <div class="note-text mt-sm">Hadrons taken for electrons moved R<sub>K</sub>. A badly connected clock fibre moved OPERA's timing.</div>
 
 <!--
-**Say:** R<sub>K</sub> is the rate of one B-meson decay with two muons divided by the same with two electrons; the Standard Model gives 1.00 ± 0.01. LHCb, my own collaboration, published 0.846 in 2021, 3.1 standard errors below 1. In 2022 the same data, 9 fb⁻¹, were analysed again with stricter electron identification and with the remaining hadrons that look like electrons put into the fit: 0.949, about one standard error from 1. The two shifts, 0.064 and 0.038, add to 0.102 of the whole change of 0.103. The ± of 2021 did not contain them: a background that was not in the model is not in the ±.
+**Say:** R<sub>K</sub> is the rate of one B-meson decay with two muons divided by the same with two electrons; the Standard Model gives 1.00 ± 0.01. LHCb, my own collaboration, published 0.846 in 2021, 3.1 standard errors below 1. In 2022 the same data, 9 fb⁻¹, were analysed again with stricter electron identification and with the remaining hadrons (particles made of quarks, such as pions) that look like electrons put into the fit: 0.949, about one standard error from 1. The two shifts, 0.064 and 0.038, add to 0.102 of the whole change of 0.103. The ± of 2021 did not contain them: a background that was not in the model is not in the ±.
 **Say:** OPERA timed neutrinos over 730 km and found them 60.7 ns early. The ± in the figure are the two parts added: 60.7 ± 6.9 ± 7.4, then 6.5 ± 7.4 (+8.3, −8.0). They made it public with a request for checks; in 2012 they found a badly connected optical fibre of the clock and an oscillator fault, and the final value is 6.5 ns, consistent with zero.
 **If asked:** the 2022 papers: Phys. Rev. Lett. 131 (2023) 051803 and Phys. Rev. D 108 (2023) 032002; the statistical part of the 2021–2022 difference alone scatters by 0.033. ICARUS, in the same hall, measured 7 neutrinos arriving with the speed of light (arXiv:1203.3433).
 (~3 min)
@@ -1160,7 +1161,7 @@ hideInToc: true
 class: demo
 ---
 
-# Closure Test: a Generated Peak of Known **Yield**
+# Closure Test on a Generated Peak of Known **Yield**
 
 <div class="note-text">Of 200 fits of 20 000 planted, 139 land within one ±. With two widths, 31 do.</div>
 
@@ -1257,7 +1258,7 @@ class: cern
 hideInToc: true
 ---
 
-# When a Bump Is a **Signal**
+# The D⁰ Signal in the First 100 Rows and in the Whole **File**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1272,7 +1273,7 @@ hideInToc: true
 
 <!--
 **Say:** 57 against 40.8 ± 7.0; 55 112 against 33 377 ± 200, in the one window whose mass was known before the file was opened. The closure test: 20 000 planted, 20 001 found on average, 19 442 with two widths. The second analysis: 21 735 ± 308 against 20 993 ± 276.
-**Say:** a test with a known answer and a second analysis are what a project needs built in, and one command can rebuild a result and run its tests.
+**Say:** a test with a known answer and a second analysis can be kept with a project, and one command can rebuild a result and run its tests.
 **Say:** by kind: the closure test with one width verifies the fit, a known answer returned; with two widths it measures what the model leaves out, which is validation, as are the cross-checks, the second method and the world average. The rows, the model and the pass marks are fixed before either kind is run.
 (~2.5 min)
 -->
@@ -1429,7 +1430,7 @@ class: fill
 hideInToc: true
 ---
 
-# One Gaussian Against **Two**
+# χ² with One and with Two **Gaussians**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 

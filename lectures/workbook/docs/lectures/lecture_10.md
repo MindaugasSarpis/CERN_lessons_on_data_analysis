@@ -508,8 +508,8 @@ z = 80; N<sub>sig</sub> = 21 000 ± 280 (stat) ± 900 (method); m =
 1864.472 ± 0.096 MeV/c² (stat), 0.37 below the world average; the closure
 test returns the planted yield for a peak of one width and 2.8% too few
 for a peak of two; the second analysis lies within the method's ±. A test
-with a known answer and a second analysis are what a project needs built
-in, and one command can rebuild a result and run its tests.
+with a known answer and a second analysis can be kept with a project, and
+one command can rebuild a result and run its tests.
 
 ??? info "For the lecturer"
 
