@@ -187,8 +187,8 @@ The sum grows with the text; to keep it in one byte (2⁸ = 256 values, 0 to
 taken out: 387 = 1 × 256 + 131, so 131. Line 1 with its line end adds to
 5330 = 20 × 256 + 210: its checksum is 210, `d2` in hexadecimal, the last
 byte of the sum. One digit changed, `6246`, gives 5331 and 211; two digits
-swapped, `6254`, give 5330 and 210 again: a sum does not see the order of
-the bytes, and one changed file in 256 keeps the old remainder by chance.
+swapped, `6254`, give 5330 and 210 again: a sum does not depend on the
+order of the bytes, and one changed file in 256 keeps the old remainder by chance.
 SHA-256 mixes every byte and their order into 256 bits, written as 64
 hexadecimal digits of 4 bits each. Line 1 with its line end gives
 `fbd3fe67…8b053600` (`head -n 1 data/raw/jul95.log | shasum -a 256`).
@@ -255,7 +255,7 @@ English and after it in `C`. The tally of the hours is the same in both,
 since its keys are digits and month names; with `C` it is about three times
 faster (0.37 s against 1.1 s for the tally by day and hour on Linux), and
 the 8 lines of the file that hold bytes above 127 are sorted like any
-other. One setting on every computer gives one order on every computer.
+other. With `C` set on every computer, the order is the same on all of them.
 
 The zone `-0400` says the server's clock is 4 hours
 behind UTC, the clock all zones are counted from: 09:41:55 as written is
@@ -301,9 +301,8 @@ request over all requests, 20 671 over those with a size. The first is
 bytes sent per request, if a page not sent is 0 bytes; the second is the
 mean size of a reply that has one. The file writes "nothing sent" in two
 ways: the 132 627 replies 304 (not changed) carry the size 0. Over the
-1 701 451 replies 200 with a size the mean is 22 741. Counting and filtering
-is what these programs do well; arithmetic over a column wants a
-programming language.
+1 701 451 replies 200 with a size the mean is 22 741. These programs count
+and filter; arithmetic over a column is easier in a programming language.
 
 ### The machine check (slides 29, 43 and 44)
 
@@ -552,7 +551,7 @@ file is no failure: with `Aug95` in the address, `set -e` as line 2 and no
 `jul95.log`. With the `shasum` line it prints
 `data/raw/jul95.log.gz: FAILED` and
 `shasum: WARNING: 1 computed checksum did NOT match`, ends with 1, and no
-count is printed. The two lines need each other: without `set -e` the same
+count is printed. Both lines are needed: without `set -e` the same
 script prints FAILED and then the August count, and ends with 0.
 `ScriptRun` shows the twelve ways of the script (three addresses, with and
 without `set -e`, with and without the `shasum` line), each line with its
@@ -570,8 +569,7 @@ its standard output and standard error into two files; `$(ClusterId)` and
 `$(ProcId)` are filled in by the batch system with the numbers of the job.
 A job is a script run with nobody watching; the batch system is a queue
 that runs the jobs on many computers as they become free.
-The job runs on a computer nobody sits at: its exit status and its two
-streams are all that comes back.
+What comes back is its exit status and its two streams.
 
 `TallyChart` on slide 59 draws the 662 hour rows of the tally by day and
 hour, one row at a time under the cursor, and the same file counted by day

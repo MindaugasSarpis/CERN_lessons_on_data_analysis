@@ -34,7 +34,8 @@ hideInToc: true
 <DataCard id="nasa-ksc-jul95" deck="p3" />
 
 <!--
-**Say:** a running program is a process, a file is bytes under a path. Today one program, the shell, starts the others, and they read this file.
+**Say:** last week ended with processes and files: a running program is a process, a file is bytes under a path. Today one program, the shell, starts the others, and they read this file.
+**Say:** a web server is the program that sends a site's pages; its log keeps one line for each request. A byte is eight bits, here one character of text.
 **Do:** point at `-0400` and at the two `-` after the host.
 **If asked:** the archive asks for traffic patterns only, so nothing today is counted per host.
 (~3 min)
@@ -106,7 +107,7 @@ hideInToc: true
 </div>
 
 <!--
-**Say:** eight steps: 1 name the file and its path; 2 read one line, field by field (done); 3 count the lines and read both ends; 4 check the copy against its source; 5 count that hour alone; 6 count every hour and take the largest; 7 read the clock the times are written on; 8 write one command that makes the count again. Each is one or two small programs; the four parts of today go through them in this order.
+**Say:** eight steps: 1 name the file and its path; 2 read one line, field by field (done); 3 count the lines and read both ends; 4 check the copy against its source; 5 count that hour alone; 6 count every hour and take the largest; 7 read the clock the times are written on; 8 write one command that makes the count again. Each is one or two small programs.
 (~1.5 min)
 -->
 
@@ -117,7 +118,7 @@ hideInToc: true
 
 # The **Shell**
 
-Step 1 finds the file and shows how a typed line starts a program.
+Step 1: find the file. A typed line starts a program.
 
 <!--
 (~1 min)
@@ -159,7 +160,7 @@ A file the computer runs: `head`, `wc`.
 
 <!--
 **Say:** the terminal is only the window; the shell inside it does the work: it reads a line, runs what it names and waits for the next. macOS: zsh, in the app Terminal or in VS Code. Windows: Git Bash, bash and the Unix programs, installed with Git. Almost every line of today is the same in both.
-**If asked:** Windows PowerShell is another family of shell; the course does not use it.
+**If asked:** Windows PowerShell is another family of shell, with other commands.
 (~2 min)
 -->
 
@@ -224,7 +225,7 @@ class: demo
 **Do:** line `wc -l nasa log.txt`, "all steps": 4 words, `$?` 1.
 **Do:** line `hed -n 1 …`, "all steps": no program, `$?` 127.
 **Ask:** on line 1, before each step: how many words, and what reaches the program? (3 words; `wc` gets `-l` and `data/raw/jul95.log`.)
-**Say:** every typed line takes these six steps. `echo` and `cd` are done by the shell itself, with no program file. Quotes keep a space inside one word; the shell takes them off.
+**Say:** every typed line takes these six steps. `*` stands for any name in the folder; `$?` is the number a program ends with, 0 for success. `echo` and `cd` are done by the shell itself, with no program file. Quotes keep a space inside one word; the shell takes them off.
 **If asked:** the folders searched in step 4 are the list `PATH`, `echo $PATH`. macOS's `wc` words its messages differently and pads the count.
 (~5 min)
 -->
@@ -241,7 +242,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p03_process.svg">
 
 <!--
-**Say:** a program on the disk is a file; running, it is a process with its own memory. The shell is one, and each command is one more, alive for as long as it runs. A line of text ends in one byte, `0a` (the number 10); `wc -l` counts those bytes: 1 891 714.
+**Say:** a program on the disk is a file; running, it is a process with its own memory. The shell is one, and each command is one more, for as long as it runs. A line of text ends in one byte, `0a` (the number 10); `wc -l` counts those bytes: 1 891 714.
 **If asked:** `ps` lists them.
 (~2 min)
 -->
@@ -363,6 +364,7 @@ $ pwd
 <!--
 **Prepared:** the terminal open in `nasa-log`.
 **Live:** the three steps, typed; leave the terminal in `nasa-log`.
+**Say:** `ls` lists the folder, `cd` changes to another one.
 **Ask:** after `cd ../..`, where is the shell? (Back in `/Users/you/nasa-log`.)
 (~3 min)
 -->
@@ -420,7 +422,7 @@ hideInToc: true
 
 # One **Filter** at a Time
 
-Steps 3–5 read the file's ends, check it and count one hour.
+Steps 3–5: read the file's ends, check the copy, count one hour.
 
 <!--
 (~1 min)
@@ -458,7 +460,7 @@ alyssa.p
 
 <!--
 **Ask:** before the second step: what will the last line of a log of July be? (One of 31 July; it is `alyssa.p`, of 28 July.)
-**Say:** the last whole line is 28 July, 13:32:25. The ends tell how far a file goes. They do not tell what is missing in the middle. zsh marks the missing line end after `alyssa.p` with an inverted `%`.
+**Say:** the last whole line is 28 July, 13:32:25. The two ends show how far the file goes; a gap in the middle would not show. zsh marks the missing line end after `alyssa.p` with an inverted `%`.
 (~2 min)
 -->
 
@@ -583,7 +585,7 @@ $ cat data/raw/jul95.log | wc -l
 
 <!--
 **Ask:** before the second step: why does the name disappear? (`wc` reads standard input and is never given a name.)
-**Say:** `wc` never learns a name; it reads what arrives. Both programs run at once. A filter reads lines and passes on some of them, changed or not.
+**Say:** `cat` prints a file, and the pipe hands its output to `wc`. Both programs run at once. A filter reads lines and passes on some of them, changed or not.
 (~2.5 min)
 -->
 
@@ -607,7 +609,7 @@ $ tail -c 12 data/raw/jul95.log | xxd
 <div class="note-text mt-md"><code>0a</code> ends a line. The 8 bytes after the last one are the broken last line.</div>
 
 <!--
-**Say:** `xxd` shows each byte as two hexadecimal digits and its characters on the right. `wc -l` counts the `0a` bytes, so it misses the broken last line. Step 3 of the eight: 1 891 714 whole lines, each one request, and a broken last line, from 1 July to 28 July.
+**Say:** `xxd` shows each byte as two hexadecimal digits (0 to 9, then a to f for 10 to 15) and its characters on the right. `wc -l` counts the `0a` bytes, so it misses the broken last line. Step 3 of the eight: 1 891 714 whole lines, each one request, and a broken last line, from 1 July to 28 July.
 **Ask:** was this copy cut on the way here, or does the archive's file end like this? (The archive's file ends like this; slide 27 shows the sizes agree.)
 **If asked:** 205 242 368 is 50 108 blocks of 4096 bytes: the file seems to have been cut at the end of a block.
 (~1.5 min)
@@ -714,7 +716,7 @@ $ shasum -a 256 data/raw/jul95.log
 <div class="note-text mt-md">One hexadecimal digit is 4 bits. The 64 digits come from all 205 242 368 bytes.</div>
 
 <!--
-**Say:** the same 64 digits on every computer that holds these bytes.
+**Say:** SHA-256 is a standard checksum of 256 bits: the same 64 digits on every computer that holds these bytes.
 **If asked:** the plain sum of all the bytes mod 256 is 7.
 (~1.5 min)
 -->
@@ -796,7 +798,7 @@ $ grep -c '13/Jul/1995:09' data/raw/jul95.log
 <div class="note-text mt-md"><code>grep</code> passes on the lines that hold the text; <code>-c</code> counts them.</div>
 
 <!--
-**Say:** step 5 of the eight: 14 926, as stated. Whether another hour had more, this count cannot say. The pattern is in single quotes, so the shell hands it over unchanged.
+**Say:** step 5 of the eight: 14 926, as stated. This count does not show whether another hour had more. The pattern is in single quotes, so the shell hands it over unchanged.
 (~2 min)
 -->
 
@@ -816,8 +818,8 @@ hideInToc: true
 />
 
 <!--
-**Say:** the question as a student types it, with two lines of the log and the packed file, in five new sessions, four of one model and one of a smaller. All five ran code and gave the same hour as the hand count. `grep -c` counted the one hour it was told; the machine compared every hour.
-**Ask:** what must be counted by hand to say that no other hour had more? (Every other hour: the tally of the next part.)
+**Say:** this is a machine check: the question as a student types it, put to the AI model Claude, with two lines of the log and the packed file, in five new sessions, four of one model and one of a smaller. All five ran code and gave the same hour as the hand count. `grep -c` counted the one hour it was told; the machine compared every hour.
+**Ask:** what must be counted by hand to say that no other hour had more? (Every other hour.)
 (~2 min)
 -->
 
@@ -874,7 +876,7 @@ hideInToc: true
 
 # A **Tally** by Key
 
-Steps 6–7 count every hour and read the clock. Then <code>awk</code> keeps lines by a field.
+Steps 6–7: count every hour and read the clock. Then keep lines by a field.
 
 <!--
 (~1 min)
@@ -1069,7 +1071,7 @@ $ cut -d' ' -f4 data/raw/jul95.log | cut -d: -f2 | sort | uniq -c | sort -n | ta
 **Say:** `-d' '` cuts at each space, `-f4` keeps field 4; `-d:` cuts at colons, `-f2` keeps field 2.
 **Do:** on the figure, count the colons to field 2.
 **Ask:** before the fourth step: how many rows? (25: 24 hours and `alyssa.p`.)
-**Say:** the sort pushed the odd line to the end; a sorted column shows its ends first, and a wrong value usually sits at an end. Over the month the busiest hour of the day is 14:00–15:00, 122 479 requests over the 27 days that reach 14:00: not yet one hour of one day. A plain `sort` compares text, character by character: as text, `99981` comes after `999424`.
+**Say:** the sort put the odd line at the end, where `tail` shows it. Over the month the busiest hour of the day is 14:00–15:00, 122 479 requests over the 27 days that reach 14:00: not yet one hour of one day. A plain `sort` compares text, character by character: as text, `99981` comes after `999424`.
 **If asked:** `cut -d: -f2` on the whole line gives 29 rows: 40 lines, from 4 hosts, have a colon in the host name. A plain `sort` gives the same three lines here, because `uniq -c` pads its counts to one width.
 (~4.5 min)
 -->
@@ -1255,6 +1257,7 @@ $ head -n 1421675 data/raw/jul95.log | tail -n 1 | cut -d' ' -f9   # a blank lin
 <div class="note-text mt-sm"><code>awk</code> splits every line at its spaces and does what stands between <code>{ }</code>.</div>
 
 <!--
+**Say:** the machine's command uses `awk`, a program that works on the fields of a line.
 **Ask:** before each click, read the answer off the figure: `NF`? `$NF`? `$(NF-1)`? (10, `6245`, `200`.)
 **Say:** `NF` is a number, 10; `$NF` is then `$10`, the text of field 10; `$(NF-1)` is `$9`. Last click, line 1 421 675: the request has no `GET` and no `HTTP/1.0`, so the status is field 7 and field 9 does not exist. Counted from the end, it is `$(NF-1)` on both.
 **If asked:** a request has 8 to 56 fields, because a path may hold spaces.
@@ -1355,7 +1358,7 @@ $ awk '$NF == "-"' data/raw/jul95.log | wc -l
 <div class="note-text mt-md"><code>==</code> tests whether two values are equal. A test with no <code>{ }</code> passes the whole line on.</div>
 
 <!--
-**Say:** `awk` runs the test on every line and passes on the lines for which it holds. Two ways of counting the status 404 agree: 10 845. Text in a test stands in double quotes, a number without.
+**Say:** a second question to the same log: how many requests have no reply size, and which are they? `awk` runs the test on every line and passes on the lines for which it holds. Two ways of counting the status 404 agree: 10 845. Text in a test stands in double quotes, a number without.
 (~1.5 min)
 -->
 
@@ -1444,7 +1447,7 @@ $ awk '$NF == "-" {print $(NF-1)}' data/raw/jul95.log | sort | uniq -c | sort -n
 hideInToc: true
 ---
 
-# Leaving Out the Unknown Sizes Leaves Out Nearly Every **404**
+# Requests with No Size and All Requests, by **Status**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1470,7 +1473,7 @@ hideInToc: true
 
 # **Repeatable**
 
-Step 8 makes the count again with one command.
+Step 8: make the count again with one command.
 
 <!--
 (~1 min)
@@ -1538,9 +1541,9 @@ tail -n 1 results/per_hour.txt
 <!--
 **Prepared:** `rebuild.sh` in the home folder, with `set -e` as its second line.
 **Live:** copy the prepared `rebuild.sh` into the folder (`cp ~/rebuild.sh .`), open it in the editor and step through the six clicks; do not type it.
-**Say:** line 1 names the program that runs the file. The rest are the lines of today, in order, copied from the commands run so far: from the address to the number. The `shasum` line compares the file that came with the checksum kept from the first download, before anything is counted. A line that ends in `|` goes on in the next one. Step 8 of the eight.
+**Say:** line 1 names the program that runs the file. `mkdir` makes the folders, `curl` fetches the file from its address, `gzip -dc` unpacks it; the last lines are the tally by day and hour. The `shasum` line compares the file that came with the checksum kept from the first download, before anything is counted. A line that ends in `|` goes on in the next one. Step 8 of the eight.
 **If asked:** `chmod +x rebuild.sh` lets it run as `./rebuild.sh`.
-**If asked:** line 2 in the editor, `set -e`, is not on the slide yet: it stops the script at the first program that fails, shown five slides on.
+**If asked:** line 2 in the editor, `set -e`, is not on the slide yet: it stops the script at the first program that fails.
 (~2.5 min)
 -->
 
@@ -1702,7 +1705,7 @@ hideInToc: true
 </QuickCheck>
 
 <!--
-**Say:** `shasum` fails, and without `set -e` the script runs on. The two lines need each other: the checksum line finds the wrong file, `set -e` stops there.
+**Say:** `shasum` fails, and without `set -e` the script runs on. Both lines are needed: the checksum line finds the wrong file, `set -e` stops there.
 (~1 min)
 -->
 
@@ -1726,7 +1729,7 @@ class: cern
 <div class="note-text mt-md">A batch system runs each job, a script, with nobody watching.</div>
 
 <!--
-**Say:** source: batchdocs.web.cern.ch/local/quick.html. `$(ClusterId)` and `$(ProcId)` are the numbers of the job, filled in by the batch system, not by the shell. A batch system is a queue that runs the jobs on many computers as they become free. Jobs are sent from lxplus.cern.ch, CERN's login computers, at a shell prompt. Thousands of computers run the script with nobody at the keyboard; its exit status and its two streams are all that comes back.
+**Say:** source: batchdocs.web.cern.ch/local/quick.html. `$(ClusterId)` and `$(ProcId)` are the numbers of the job, filled in by the batch system, not by the shell. A batch system is a queue that runs the jobs on many computers as they become free. Jobs are sent from lxplus.cern.ch, CERN's login computers, at a shell prompt. Thousands of computers run such scripts; the exit status and the two streams are what comes back.
 (~2 min)
 -->
 
@@ -1747,7 +1750,7 @@ class: demo
 **Do:** "day": 29 rows, `13`, 134 203.
 **Do:** "hour of the day": 25 rows, `14`, 122 479.
 **Ask:** before the third press: which bar will be the tallest? (The hour 14, 122 479.)
-**Say:** Space Shuttle Discovery lifted off from Kennedy Space Center that morning. The same 1 891 715 lines, the requests and the broken last line, counted by three keys; the counts add up to it each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
+**Say:** back to the log: the tally that `rebuild.sh` writes, drawn as bars. Space Shuttle Discovery lifted off from Kennedy Space Center that morning. The same 1 891 715 lines, the requests and the broken last line, counted by three keys; the counts add up to it each time. Day and night; the Saturdays and Sundays of 8–9, 15–16 and 22–23 July are the six lowest whole days, 35 267 to 47 854 requests; one Thursday morning is 5.2 times a mean hour.
 **If asked:** 14 926 is 5.2 times the mean hour of 2858; 663 rows, counts added 1 891 715; the shaded bars are the weekends. 1 and 2 July, also a Saturday and a Sunday, have 64 714 and 60 265, more than some weekdays; the log does not say why. 28 July is low because the file ends at 13:32.
 (~3 min)
 -->
@@ -1756,7 +1759,7 @@ class: demo
 hideInToc: true
 ---
 
-# The Count of 13 July, 09:00, and the Command That Makes It **Again**
+# The Count of 13 July, 09:00, Rebuilt by One **Command**
 
 <div class="card card-primary pad-balanced mt-md">
 
@@ -1766,10 +1769,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md"><code>rebuild.sh</code> with <code>set -e</code> makes it again.</div>
+<div class="note-text mt-md"><code>rebuild.sh</code> with <code>set -e</code> fetches, checks and counts the log.</div>
 
 <!--
-**Say:** the most of the 662 hours in the file; `rebuild.sh` makes it again from the archive's file. A count per key and a script that makes it again; `echo $?` after it prints 0. Arithmetic over a column wants a programming language.
+**Say:** the most of the 662 hours in the file. `echo $?` after `rebuild.sh` prints 0. Arithmetic over a column is easier in a programming language.
 (~2 min)
 -->
 
@@ -2061,5 +2064,5 @@ hideInToc: true
   question="A checksum is the sum of all bytes mod 256. Which change does it miss?"
   :options="['One digit raised by 1', 'Two characters swapped', 'One character removed', 'A space added']"
   :correct="1"
-  explanation="A sum does not see the order of the bytes: 6245 and 6254 give the same sum, 5330, and the same remainder, 210."
+  explanation="A sum does not depend on the order of the bytes: 6245 and 6254 give the same sum, 5330, and the same remainder, 210."
 />
