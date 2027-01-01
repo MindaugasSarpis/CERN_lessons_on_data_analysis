@@ -798,8 +798,7 @@ hideInToc: true
 
 <FormulaSteps steps="
   P(A) = \frac{\text{rows where} \; A \; \text{is true}}{N}
-  P(\text{Adelie}) = \frac{152}{344}
-  = 0.44
+  P(\text{Adelie}) = \frac{152}{344} = 0.44
   P(\text{not Adelie}) = 1 − 0.44 = 0.56
   P(\text{flipper 200 to 205 mm}) = \frac{19}{342} = 0.06
 " />
@@ -1453,12 +1452,12 @@ class: fill
 
 <div class="note-text mt-sm">2 of the 344 birds were not measured.</div>
 
-<div v-click class="mt-sm">
+<div v-click class="card card-primary pad-compact table-compact mt-sm">
 
-<FormulaSteps at="2" steps="
-  P(\text{Chinstrap}) = \frac{68}{342} = 0.20
-  P(\text{Chinstrap} | \text{200 to 205 mm}) = \frac{12}{19} = 0.63
-" />
+| Chinstrap | share |
+|--|--|
+| of all birds | 68 ÷ 342 = 0.20 |
+| of 200–205 mm | 12 ÷ 19 = 0.63 |
 
 </div>
 
@@ -1470,7 +1469,7 @@ class: fill
 **Say:** the answer to the first question. 200.9 mm is the weighted mean of three species, (151 × 190.0 + 68 × 195.8 + 123 × 217.2) ÷ 342, so it falls between their peaks: the 62 are 47 Adelie and 15 Chinstrap, the 36 are all Gentoo. Compare with the reasons on the board. Report three means, each with its s and its count, and the 2 of 344 birds that were not measured.
 **Say:** within a species s is 6.5 to 7.1 mm; over all, 14.1 mm. The band, mean − s to mean + s, 186.9–215.0 mm, holds 215 of 342 birds, 63%.
 **Ask:** a measured bird is drawn at random: which species is the least likely? Now its flipper is known to lie in the bin of the mean, 200 to 205 mm: which species is the most likely?
-**Do:** click: Chinstrap, 68 of 342, 0.20. Click: of the 19 birds in that bin 12 are Chinstrap, 6 Adelie and 1 Gentoo: 0.63.
+**Do:** click: P(Chinstrap) is 68 of 342, 0.20. P(Chinstrap | 200–205 mm): of the 19 birds in that bin 12 are Chinstrap, 6 Adelie and 1 Gentoo: 0.63.
 **If asked:** how much of the spread is species? The squares from the overall mean add to 67 427 mm²; inside the species, each from its own mean, to 14 953 mm². The rest, 52 473 mm², 78%, is the distance of the species' means from 200.9 mm.
 **Say:** the values have a spread, s. How sure the mean itself is, from s and the count, is the next step.
 (~4 min)
