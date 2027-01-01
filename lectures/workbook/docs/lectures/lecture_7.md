@@ -476,6 +476,13 @@ P(Adelie | Biscoe) = 0.262, the second P(Biscoe) = 0.488, and 0.262 ×
 about the rows P(A and B) = P(A | B) × P(B). For the Gentoo on Biscoe:
 0.738 × 0.488 = 0.360 = 124 ÷ 344.
 
+The same cell can be reached along the Adelie row: 44 ÷ 152 × 152 ÷ 344 =
+0.289 × 0.442 = 0.128, which is P(Biscoe | Adelie) × P(Adelie). The two
+products are equal, and dividing both by P(B) gives Bayes' rule: P(A | B) =
+P(B | A) × P(A) ÷ P(B). With the three rates of the rapid test, 0.53 ×
+0.005 ÷ 0.00663 = 0.40, the purity counted on slide 44; 0.00663 is the
+share of all people who test positive, 663 ÷ 100 000.
+
 Independent events: B says nothing about A, P(A | B) = P(A). Among the
 333 birds with a known sex, 165 are female (0.50): 73 of 146 Adelie
 (0.50), 34 of 68 Chinstrap (0.50), 58 of 119 Gentoo (0.49). Knowing the
@@ -688,9 +695,10 @@ and paste typos, and did not affect the %, cases per 100k, or
 effectiveness numbers." The counts as printed add to the table's totals
 (3 501 118 + 2 133 516 = 5 634 634; 11 + 290 = 301) and give the printed
 rates; 2 170 563 would give 13.4 per 100 000 and a total of 5 671 681. The
-slide shows the counts as printed and says so. Age is the confounder: most
-vaccinated people are 50 and over, where severe disease is far more
-common; within each age group the vaccinated rate is the lower one.
+slide shows the counts as printed and says so. Age is the confounder: 38%
+of the vaccinated are 50 or over (2 133 516 of 5 634 634), against 14% of
+the not vaccinated (186 078 of 1 302 912), and severe disease is far more
+common there; within each age group the vaccinated rate is the lower one.
 
 ??? info "For the lecturer"
 
@@ -719,7 +727,7 @@ common; within each age group the vaccinated rate is the lower one.
     in place of slide 58, show slides 68, 69 and 70 (the Berkeley card 2
     min, the split 3 min, the weighted mean of six rates 2.5 min): 7.5
     min in place of 3, paid by the first three items of the skip list:
-    122.5 min. *The vaccine table in place of the islands*: in place of
+    130.5 min. *The vaccine table in place of the islands*: in place of
     slide 58, show slide 71 (3 min, the same as slide 58). On slide 61
     the confounder then reads the department, or age; slide 60 follows
     either.

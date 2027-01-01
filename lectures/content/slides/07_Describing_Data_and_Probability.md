@@ -61,14 +61,13 @@ hideInToc: true
 ---
 hideInToc: true
 class: fill
-clicks: 2
+clicks: 1
 ---
 
 # Flipper Lengths of 342 Birds and Their **Mean**
 
 <img v-if="$clicks < 1" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_mean.svg">
-<img v-else-if="$clicks < 2" class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
-<img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist_species.svg">
+<img v-else class="fig fig-fill mt-sm" src="/figures/viz_p08_flipper_hist.svg">
 
 <div v-if="$clicks < 1" class="note-text mt-sm">342 of the 344 birds were measured.</div>
 <div v-else class="note-text mt-sm">Each bar counts the birds in a bin 5 mm wide. 19 birds lie in the bin of the mean.</div>
@@ -76,10 +75,10 @@ clicks: 2
 <!--
 **Ask:** where will most of the 342 birds lie? Everyone draws the bars they expect on paper, around the mean. One peak at about 200 mm is the likely drawing.
 **Do:** click: the birds. The peaks are at 190–195 mm (62 birds) and 215–220 mm (36); the mean lies between them, in a bin of 19, 6% of the birds. Compare with the answers on the board.
-**Do:** click: the bars split by species. The 62 are 47 Adelie and 15 Chinstrap; the 36 are all Gentoo.
-**Say:** a correct mean, and few birds near it. Which numbers do describe this column, and which rows do they leave out? The answer is on slide 62.
+**Ask:** why two peaks? Write the reasons on the board and leave them open until slide 62.
+**Say:** a correct mean, and few birds near it. Which numbers do describe this column, and which rows do they leave out?
 **If asked:** the median is 197 mm; 6 birds measure 201 mm, the nearest whole millimetre to the mean.
-(~4 min)
+(~3.5 min)
 -->
 
 ---
@@ -135,10 +134,10 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-sm">2 × 5 + 9 × 1 = 19 cells in 11 rows are NA.</div>
+<div v-click class="note-text mt-sm">2 × 5 + 9 × 1 = 19 cells in 11 rows are NA.</div>
 
 <!--
-**Ask:** four columns miss 2 cells each and sex misses 11, 19 in all: how many birds is that? 11: rows 4 and 272 miss all five, nine more rows miss only the sex.
+**Ask:** four columns miss 2 cells each and sex misses 11, 19 in all: how many birds is that? 11: rows 4 and 272 miss all five, nine more rows miss only the sex. Click.
 (~2 min)
 -->
 
@@ -395,7 +394,7 @@ class: demo
 
 <div class="note-text">A square is never negative, so nothing cancels. The squares add to 7.20 mm².</div>
 
-<MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line: the squares grow away from the mean." class="fig-fill mt-sm" />
+<MissSquares src="p8_penguins" field="four_bills" unit="mm" x-label="bird i" y-label="bill length (mm)" line-label="line at" sum-label="sum of the squares" :presets="[39.5, 38, 'the mean']" :mu="38.9" :min="37.5" :max="40.5" :step="0.1" stage="squares" instruction="Move the line and read the sum." class="fig-fill mt-sm" />
 
 <!--
 **Do:** the opening state: the line on the mean, 38.9 mm; the squares add to 7.20 mm².
@@ -448,7 +447,7 @@ class: demo
 <!--
 **Say:** four bills should tell the spread of the column they come from: ÷ 4 or ÷ 3? Here the 342 bills are the whole pool, so the target is the plain mean of their squares, 29.72 mm².
 **Do:** the opening state: target 29.72 mm², no draw.
-**Ask:** hands up for ÷ 4, hands up for ÷ 3.
+**Ask:** if we divide by 4 instead, how far below 29.72 mm² do we land on average: a tenth, a quarter, a half?
 **Do:** press "draw four": ÷ 4 = 43.4, ÷ 3 = 57.9 mm².
 **Do:** press "100 000 draws": ÷ 4 = 22.3, ÷ 3 = 29.7 mm².
 **If asked:** the first four bills are 34.5, 45.7, 37.8 and 51.3 mm; one draw lands far from the target on either side. "1000 draws" gives 22.1 and 29.5 mm².
@@ -632,8 +631,8 @@ class: demo
 <!--
 **Say:** 342 body masses; one value is added or changed.
 **Do:** the opening state: mean 4202 g, median 4050 g, s 802 g.
+**Ask:** one −999 is added to the 342 masses; or one mass gets a zero too many, 63 000 g for 6300 g. Which moves more each time, the mean or the median?
 **Do:** press "add a −999": mean 4187 g, median 4050 g.
-**Ask:** one mass gets a zero too many, 63 000 g for 6300 g: which moves, the mean, the median or both?
 **Do:** press "63 000 for 6300": mean 4368 g, median 4050 g.
 **Do:** press "zoom to the birds", then drag the arrow back to about 6300 g.
 **If asked:** with −999, N is 343 and s 849 g, and the axis starts at −2000 g; with 63 000 g, s is 3277 g and the axis reaches 70 000 g. Each mistake starts from the opening state.
@@ -729,9 +728,9 @@ hideInToc: true
 
 <!--
 **Prepared:** the prompt run on the room's chat tools before the lecture, `penguins.csv` attached; replace the machine's line if it differs.
-**Ask:** the machine writes only "43.92 mm": what else must it say before the number can be used?
 **Say:** the count, 342, shows which rows went into the mean. Here all three runs read the file, left the 2 NA out and said so.
 **If asked:** the same question as a specification (344 rows, NA is missing, the mean over the rows with a value, the counts, the code) gave the same 43.92 mm, 342 used, 2 left out, with a script of eleven lines.
+**Ask:** another script gives 43.67 mm from the same file, with no mistake in its sum: what did it do with the 2 NA?
 (~3.5 min)
 -->
 
@@ -1045,14 +1044,14 @@ hideInToc: true
 
 <FormulaSteps steps="
   P(\text{Adelie and Biscoe}) = \frac{44}{344} = \frac{44}{168} \times \frac{168}{344} = 0.262 \times 0.488 = 0.128
-  P(A \; \text{and} \; B) = P(A | B) \times P(B)
+  P(A \; \text{and} \; B) = P(A | B) \times P(B) = P(B | A) \times P(A)
 " />
 
 <div class="note-text mt-md">This is the product rule. The 168 cancels, so it holds for any two statements.</div>
 
 <!--
 **Say:** back to the penguins, "and" and "given" in one line: 44 Adelie of 344 birds, 168 birds on Biscoe. The share of Adelie on the island, 44 of 168, times the share of the island among all birds, 168 of 344: the 168 is divided out and multiplied back in. The first fraction is P(Adelie | Biscoe), the second P(Biscoe). Nothing about penguins was used, only that both fractions count rows.
-**If asked:** the same cell from the other side: P(Biscoe | Adelie) × P(Adelie) = 0.289 × 0.442 = 0.128. Setting the two products equal and dividing by P(B) gives Bayes' rule (For the Curious).
+**Say:** the same cell along the Adelie row: 44 ÷ 152 × 152 ÷ 344 = 0.289 × 0.442 = 0.128. Two products for one cell; divide both by P(B) and one conditional gives the other: P(A | B) = P(B | A) × P(A) ÷ P(B), Bayes' rule. For the test: 0.53 × 0.005 ÷ 0.00663 = 0.40, the purity counted from the table.
 **Ask:** the same for the Gentoo on Biscoe? 124 ÷ 168 × 168 ÷ 344 = 0.738 × 0.488 = 0.360 = 124 ÷ 344. And P(Biscoe | Gentoo) = 124 ÷ 124 = 1: every Gentoo lives on Biscoe, not every bird on Biscoe is a Gentoo.
 (~2.5 min)
 -->
@@ -1289,7 +1288,7 @@ hideInToc: true
 Means, and how two columns go together, within groups and over the whole table.
 
 <!--
-**Say:** chance can make one find in twenty looks. The two peaks of the first picture are no chance find: they are species. What does a mean over a mixture of groups say?
+**Say:** chance can make one find in twenty looks. The two peaks of the first picture hold too many birds for that. What does a mean say when a table holds several groups?
 (~0.5 min)
 -->
 
@@ -1387,10 +1386,10 @@ class: demo
 
 <div v-click class="note-text">Simpson's paradox is a relation that reverses when the table is split into groups.</div>
 
-<SplitScatter src="p8_penguins" field="length_depth_species" unit="mm" x-label="bill length (mm)" y-label="bill depth (mm)" instruction="Guess the sign of r, then split by species." class="fig-fill mt-sm" />
+<SplitScatter src="p8_penguins" field="length_depth_species" unit="mm" x-label="bill length (mm)" y-label="bill depth (mm)" instruction="Guess the sign of r within one species, then split." class="fig-fill mt-sm" />
 
 <!--
-**Ask:** before any press: the sign of r for these 342 birds? Minus, r = −0.24.
+**Ask:** before any press: over all 342 birds r is −0.24. What is its sign within one species? Hands up for plus, for minus.
 **Do:** the opening state: one colour, r shown as "?".
 **Do:** press "show the sides": 107 same, 235 opposite, r = −0.24.
 **Do:** press "split by species": r = +0.39, +0.65 and +0.64.
@@ -1452,7 +1451,9 @@ class: fill
 
 </div>
 
-<div v-click class="mt-md">
+<div class="note-text mt-sm">2 of the 344 birds were not measured.</div>
+
+<div v-click class="mt-sm">
 
 <FormulaSteps at="2" steps="
   P(\text{Chinstrap}) = \frac{68}{342} = 0.20
@@ -1466,7 +1467,7 @@ class: fill
 </div>
 
 <!--
-**Say:** the answer to the first question. 200.9 mm is the weighted mean of three species, (151 × 190.0 + 68 × 195.8 + 123 × 217.2) ÷ 342, so it falls between their peaks. Report three means, each with its s and its count, and the 2 of 344 birds that were not measured.
+**Say:** the answer to the first question. 200.9 mm is the weighted mean of three species, (151 × 190.0 + 68 × 195.8 + 123 × 217.2) ÷ 342, so it falls between their peaks: the 62 are 47 Adelie and 15 Chinstrap, the 36 are all Gentoo. Compare with the reasons on the board. Report three means, each with its s and its count, and the 2 of 344 birds that were not measured.
 **Say:** within a species s is 6.5 to 7.1 mm; over all, 14.1 mm. The band, mean − s to mean + s, 186.9–215.0 mm, holds 215 of 342 birds, 63%.
 **Ask:** a measured bird is drawn at random: which species is the least likely? Now its flipper is known to lie in the bin of the mean, 200 to 205 mm: which species is the most likely?
 **Do:** click: Chinstrap, 68 of 342, 0.20. Click: of the 19 birds in that bin 12 are Chinstrap, 6 Adelie and 1 Gentoo: 0.63.
@@ -1655,7 +1656,7 @@ class: demo
 **Do:** the opening state: 5.3 vaccinated against 16.4 not vaccinated, per 100 000.
 **Do:** press "split by age": under 50, 0.3 against 3.9; 50 and over, 13.6 against 91.9.
 **If asked:** 301 of 5 634 634 vaccinated and 214 of 1 302 912 not; under 50, 11 of 3 501 118 and 43 of 1 116 834; 50 and over, 290 of 2 133 516 and 171 of 186 078.
-**Say:** most vaccinated people are over 50, where severe disease is far more common: age is the confounder. Within each age group the vaccinated rate is the lower one.
+**Say:** 38% of the vaccinated are 50 or over, against 14% of the not vaccinated, and severe disease is far more common there: age is the confounder. Within each age group the vaccinated rate is the lower one.
 **If asked:** Morris later wrote that his table had two copy typos, "the 91.9 was 90.9 and 2,133,516 was 2,170,563"; the counts as printed add up to the table's totals and give his rates, so the slide shows them.
 -->
 

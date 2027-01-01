@@ -17,13 +17,13 @@ mean and the band from mean − s to mean + s in C4; what a diagram measures or
 picks out in C1; a flag that fails in --warn, the blocks that pass in --ok.
 
 A figure built by a click is one SVG per state on the same axes:
-flipper_hist and flipper_hist_species; one_bird_1, _2 and _3; depth_length_all,
+flipper_mean and flipper_hist; one_bird_1, _2 and _3; depth_length_all,
 depth_length_species and depth_length_means. In the last three, and there only,
 a species has a shape as well as its colour (circle, triangle, square), and its
 name stands at its points.
 
-The slide of each figure: flipper_hist, flipper_hist_species "342 of 344
-Birds Measured; Three Species"; measures "What Was Measured on Each Bird";
+The slide of each figure: flipper_mean, flipper_hist "Flipper Lengths of
+342 Birds and Their Mean"; measures "What Was Measured on Each Bird";
 dq_chain "ATLAS Data Certified for Physics, 2015–2018"; four_bills "The i-th
 Value: xᵢ"; four_bills_mean "The Mean: x̄"; mean_square "The Side of a Square
 of 2.40 mm²: √"; bill_hist_sd "The Bills Within One s of the Mean"; box_masses
@@ -316,14 +316,10 @@ def _named(ax, x, y, name, value, *, ha="left", size=16):
 def _flipper_hist(state):
     """The mean of the 342 flipper lengths alone on the axes ("mean"); after a
     click the birds in 13 bins of 5 mm, with the counts of the two peaks and of
-    the bin that holds the mean ("bars"); after the next the same bars stacked
-    by species ("species")."""
+    the bin that holds the mean ("bars")."""
     fig, ax = plt.subplots(figsize=FILL_IN)
-    if state == "species":
-        _stacked(ax)
-    elif state == "bars":
+    if state == "bars":
         _bars(ax, F_START, F_WIDTH, F_COUNTS)
-    if state != "mean":
         _peak_counts(ax)
         b = int((F_MEAN - F_START) // F_WIDTH)      # the bin of the mean, 200 to 205 mm
         assert (b, F_COUNTS[b]) == (6, 19)
@@ -331,8 +327,7 @@ def _flipper_hist(state):
                 color=MEAN, fontsize=TEXT_PT, ha="center", va="bottom", zorder=7)
     _mean_line(ax, F_MEAN, 57, f" mean {n(F_MEAN, 1)} mm", ha="left", va="top")
     _hist_axes(ax, F_START, F_WIDTH, 13, (0, 72), "flipper length (mm)", "5 mm", 10)
-    style.save(fig, {"mean": "viz_p08_flipper_mean", "bars": "viz_p08_flipper_hist",
-                     "species": "viz_p08_flipper_hist_species"}[state])
+    style.save(fig, {"mean": "viz_p08_flipper_mean", "bars": "viz_p08_flipper_hist"}[state])
 
 
 # ---- slide 5: what was measured --------------------------------------------------------
@@ -906,7 +901,6 @@ def _flipper_species():
 FIGURES = {
     "viz_p08_flipper_mean": lambda: _flipper_hist("mean"),
     "viz_p08_flipper_hist": lambda: _flipper_hist("bars"),
-    "viz_p08_flipper_hist_species": lambda: _flipper_hist("species"),
     "viz_p08_measures": _measures,
     "viz_p08_dq_chain": _dq_chain,
     "viz_p08_four_bills": lambda: _four_bills(False),
