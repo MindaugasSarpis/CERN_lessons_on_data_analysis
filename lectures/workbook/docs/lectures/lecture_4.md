@@ -129,7 +129,7 @@ without the pseudogene `SEPT13`. The rule is in HGNC's guidelines (Bruford
 and others, Nature Genetics 52, 2020, 754–758), which give no number.
 Herndon, Ash and Pollin (PERI working
 paper 322, 2013) found that Reinhart and Rogoff's 2010 spreadsheet averaged
-rows 30 to 44 instead of 30 to 49; with two other problems corrected, the
+rows 30 to 44 instead of 30 to 49; with the two other problems corrected as well, the
 growth of countries with debt above 90% of GDP is 2.2% a year, not −0.1%.
 
 The quick check of slide 10 uses `ndays`: in 1974 four months hold −1 and
@@ -198,7 +198,10 @@ a list gives 12; `float("315.71")` a number from a text; `int("1958")` a
 whole number; `"1958,3".split(",")` the list `['1958', '3']`; `round(315.9817,
 2)` gives 315.98. The function this question needs takes the rows and a year
 and gives that year's mean; Python does not come with it. `def` names the block and its inputs, `return` hands
-the result back; a year the file lacks ends in `ZeroDivisionError`.
+the result back; a year the file lacks ends in `ZeroDivisionError`. In the call
+`yearly_mean(rows, 1959)` the name `year` stands for 1959: all 825 rows are
+looked at, 12 pass the `if`, `total` ends at 3791.78 and `count` at 12, and
+`return` hands back 315.98. With 2025 the same lines give 5128.19, 12 and 427.35.
 
 Slide 33 draws the 67 yearly means and a step on them: a run of ten years
 from the mean of a start year, then a riser to the mean ten years later.
@@ -266,6 +269,12 @@ decade means of complete years (10.57, 14.80, 14.93, 18.19, 21.64 ppm),
 left the 2020s out of that table as incomplete, and a "sensitivity" of
 18.84 ppm per decade without the interpolated months. It printed the
 yearly means of 1959 (315.98) and 2025 (427.35).
+
+Why 8.1 and 8.64 differ: the line is fitted to the 120 months of 1960 to
+1969, and 8.10 ppm is how far it climbs in ten years; 8.64 ppm is the
+yearly mean of 1969 minus that of 1959. The years and the method are not the
+same, and the prompt named neither. Run 1's difference of yearly means from
+1960 to 1970 is 8.77 ppm.
 
 None read the `#` lines as data (pandas with `comment="#"`, or the lines
 filtered by hand). The machine's numbers are right for what each script

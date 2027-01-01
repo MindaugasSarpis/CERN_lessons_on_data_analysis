@@ -154,7 +154,7 @@ hideInToc: true
 
 <!--
 **Skip if late.**
-**Say:** each error was found years later, by people who had the file. The third is by the economists Reinhart and Rogoff: mean growth of countries with public debt above 90% of a year's output, −0.1%; corrected, 2.2%.
+**Say:** each error was found years later, by people who had the file. The third is by the economists Reinhart and Rogoff: mean growth of countries with public debt above 90% of a year's output, −0.1%; with all three errors corrected, 2.2%. The rows left out are one of the three.
 **If asked:** Ziemann, Eren and El-Osta, Genome Biology 17 (2016) 177; genes renamed April to October 2019, rule published August 2020 (Bruford and others, Nature Genetics 52, 754–758); Herndon, Ash and Pollin, PERI working paper 322 (2013).
 (~2.5 min)
 -->
@@ -206,7 +206,7 @@ hideInToc: true
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_command_starts.svg">
 
 <!--
-**Say:** the shell, the program that reads what is typed in the terminal (its window), starts the program `python`; `python` reads `rise.py` from the top, one line at a time; what it prints comes back to the terminal. A script is a text file of steps.
+**Say:** the shell, the program that reads what is typed in the terminal (its window), starts the program `python`; `python` first checks that the whole of `rise.py` reads as Python, then runs it from the top, one line at a time; what it prints comes back to the terminal. A script is a text file of steps.
 (~1.5 min)
 -->
 
@@ -345,6 +345,7 @@ class: demo
 <PlusTypes src="p4_plustypes" class="fig-fill mt-sm" />
 
 <!--
+**Ask:** March and April 1958 as read from the file, 315.71 and 317.45: what does `+` give? Not 633.16.
 **Do:** "+" with both as read: `'315.71317.45'`, two texts end to end.
 **Do:** left "float(…)", "+": TypeError.
 **Do:** right "float(…)", "+": 633.16.
@@ -882,10 +883,20 @@ print(round(yearly_mean(rows, 2025), 2))   # 427.35
 ```
 ````
 
-<div class="note-text mt-sm"><code>def</code> names a block and its inputs. <code>return</code> hands the result back.</div>
+<div v-click="1" class="card card-primary pad-compact table-compact mt-sm">
+
+| `year` is | rows added | `total`, `count` | `return` hands back |
+|--|--|--|--|
+| 1959 | 12 of 825 | 3791.78, 12 | 315.98 |
+| <span v-click="2">2025</span> | <span v-click="2">12 of 825</span> | <span v-click="2">5128.19, 12</span> | <span v-click="2">427.35</span> |
+
+</div>
 
 <!--
-**Ask:** what changes for 2025? One number in the call.
+**Say:** `def` names a block and its inputs; nothing runs yet. The call puts `rows` and 1959 on the names in the brackets, the block runs, and `return` hands the result back to the line that called.
+**Do:** read the call across the table: 825 rows are looked at, 12 pass the `if`, 3791.78 ÷ 12 = 315.98.
+**Ask:** what changes for 2025? One number in the call; the next click shows it.
+**If asked:** the table is rounded; `return` hands back 315.9816666666667.
 **If asked:** a year the file does not have ends in `ZeroDivisionError`: no row matched, so `count` stays 0.
 (~3 min)
 -->
@@ -969,12 +980,12 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Rate over the Whole **Record**
+# The Rate from 1959 to **2025**
 
 <QuickCheck>
 <template #task>
 
-315.98 ppm in 1959, 427.35 ppm in 2025. The rate over the whole record?
+315.98 ppm in 1959, 427.35 ppm in 2025. The rate over these 66 years?
 
 </template>
 <template #answer>
@@ -1003,11 +1014,12 @@ hideInToc: true
   machine="Runs 1 and 2: 8.1 and 26.2 ppm per decade, lines fitted inside 1960–1969 and 2020–2026, and 4.64 ppm, the change of the decade means from the 1950s to the 1960s. Run 3: 17, one line through all months."
 />
 
-<div class="note-text mt-sm">A fitted line is the straight line closest to the monthly points.</div>
+<div class="note-text mt-sm">A fitted line is the straight line closest to the monthly points: 8.1 ppm is its climb in ten years. 8.64 ppm is 1969 minus 1959.</div>
 
 <!--
 **Say:** the prompt as a student writes it, with the file, in three new sessions; all three ran code. Two runs, of one model, fitted a line inside each calendar decade; the third, a smaller model, one line through all 825 months.
-**Ask:** which decades did it take, and from how many months each? Calendar decades: the 1960s from 120 months, the 2020s from 83.
+**Ask:** 8.64, 8.1 and 4.64 ppm for the first decade, and 17 for all of it. Which of them answer the question? Left open until the checks.
+**Say:** 8.1 and 8.64 are two fair readings of "rise per decade": a slope from the 120 months of 1960 to 1969, and a difference from 1959 to 1969. The prompt did not say which. Run 1's own difference, 1960 to 1970, is 8.77.
 (~4 min)
 -->
 
@@ -1026,6 +1038,7 @@ clicks: 1
 |--|--|--|--|--|
 | Rows read | 825 | 825 | 825 | 825 |
 | Months in the first and last calendar decade | 120, 120 | 22, 83 | 22, 83 | 120, 83 |
+| Rise, 2015 to 2025 (ppm) | 26.34 | 26.34 | 26.34 | – |
 | Mean of 1959 | 3791.78 ÷ 12 = 315.98 | – | 315.98 | 315.98 |
 
 </MachineCheck>
@@ -1034,7 +1047,8 @@ clicks: 1
 <!--
 **Ask:** which row fails? The months per group: 22 and 83, not 120. The click writes it down.
 **Say:** count the rows, then the months in each group, then one year by hand.
-**If asked:** runs 2 and 3 print the 2025 mean, 5128.19 ÷ 12 = 427.35; run 1's 26.34 from 2015 agrees.
+**Say:** the runs were not blind to it: runs 1 and 2 warned that the 1950s and the 2020s are not full decades, and run 2 printed 8.64 and 26.34 as well. The 4.64 still stood in their tables.
+**If asked:** runs 2 and 3 print the 2025 mean, 5128.19 ÷ 12 = 427.35.
 (~3 min)
 -->
 
@@ -1065,11 +1079,12 @@ class: fill
 
 <img class="fig fig-fill mt-sm" src="/figures/viz_p04_decades.svg">
 
-<div class="note-text mt-sm">Runs 1 and 2: 4.64 and 4.6 ppm, between means 11 + 60 = 71 months apart. For 120 months: 4.64 ÷ 71 × 120 = 7.8 ppm.</div>
+<div v-click="4" class="note-text mt-sm">Runs 1 and 2: 4.64 and 4.6 ppm, between means 11 + 60 = 71 months apart. For 120 months: 4.64 ÷ 71 × 120 = 7.8 ppm.</div>
 
 <!--
 **Say:** `//` divides and keeps the whole number: `1958 // 10` is 195; times 10, 1950, the group's name. The clicks: 10 + 12 = 22 months, and 6 × 12 + 11 = 83.
-**Ask:** the means differ by 4.64 ppm. Is that the rise of ten years? No: a mean stands in the middle of its months, 11 + 60 = 71 months apart.
+**Ask:** the two means differ by 4.64 ppm. Is that the rise of ten years? Read the distance between them off the figure: a mean stands in the middle of its months, and the middles are 71 months apart, not 120.
+**Do:** the last click: 11 + 60 = 71.
 **Say:** scaled to 120 months it is 7.8 ppm, near the 8.64 by hand.
 **If asked:** the machine's line: `d["decade"] = (d["year"] // 10) * 10`.
 **If asked:** the 7.8 takes the rise as a straight line; the climb is getting steeper, and the 22 months are not whole years.
@@ -1246,7 +1261,7 @@ class: demo
 
 # Where `import` Looks for a **Module**
 
-<div class="note-text">Place 3 holds installed packages, code added to Python. A new environment holds only pip there.</div>
+<div class="note-text">Place 3 holds installed packages, code added to Python.</div>
 
 <SearchOrder src="p4_search" place="place" labels="analysis:new environment,installed:after the install" class="fig-fill mt-sm" />
 
@@ -1307,6 +1322,7 @@ class: demo
 <SearchOrder src="p4_search" mode="python" place="place" class="fig-fill mt-sm" />
 
 <!--
+**Ask:** which folder will answer to `python`, and will `import numpy` work? Press and see.
 **Do:** "base", `python`: folder 1 of `PATH`, `…/bin`.
 **Do:** `import numpy`: `ModuleNotFoundError`.
 **Do:** "analysis": folder 1 is `…/envs/analysis/bin`, the same error.
@@ -1493,10 +1509,11 @@ hideInToc: true
 
 # The Rise and the Mean of `sdev`, Rebuilt from a Folder of Text **Files**
 
-<div class="card card-primary pad-compact table-compact mt-md">
+<div v-click class="card card-primary pad-compact table-compact mt-md">
 
 | File | What it writes down |
 |--|--|
+| `co2_mm_mlo.csv` | the data, as fetched on 21 December 2026 |
 | `co2.py` | which lines are read: no `#` lines, no header |
 | `sdev_mean.py` | which months count: `sdev` not below 0 |
 | `rise.py` | which years are compared: 1959, 1969, 2015, 2025 |
@@ -1518,9 +1535,9 @@ $ python sdev_mean.py
 </div>
 
 <!--
-**Ask:** back to the opening: what does another person need to get 8.6 and 26.3? The data file `co2_mm_mlo.csv` and these four.
+**Ask:** back to the opening: what does another person need to get 8.6 and 26.3? The click: the data file, because NOAA adds a row a month and revises recent ones, and four files of text.
 **Say:** a sheet can work out the rise too, and its `AVERAGE` gave −1.99 for `sdev` without a word about the marks. In the folder each choice is a line someone can read.
-**Do:** click: one command rebuilds each number. The rise is 0.86 and 2.63 ppm a year, a factor 3.05.
+**Do:** the second click: one command rebuilds each number. The rise is 0.86 and 2.63 ppm a year, a factor 3.05.
 **Say:** the changes to each of these files can also be recorded, as a history.
 (~2 min)
 -->
