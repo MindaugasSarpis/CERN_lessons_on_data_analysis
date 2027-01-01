@@ -5,7 +5,7 @@ aims: [tool-agnosticism, reproducibility]
 ---
 
 <!--
-**Say:** today one question about one station: whether Vilnius has warmed, by how much, and how sure the number is. We build the fit by hand before any library does it.
+**Say:** today's question is whether Vilnius has warmed, by how much, and how sure the number is. The fit is built by hand, without a library.
 **Before the lecture:** a rope of about 5 m, a scarf and tape (slide 18); the student's prompt of slide 33 rerun on the room's chat tools; the two addresses of slide 32 open.
 **If late, skip in this order:** slide 31 (1 min); slide 42 (1 min); the runs marked "skip if late" on slides 20, 29 and 55 (2 min).
 (~0.5 min)
@@ -21,7 +21,7 @@ hideInToc: true
 George E. P. Box, *Robustness in the Strategy of Scientific Model Building* (1979)
 
 <!--
-**Say:** a model is a formula with numbers left open; the data choose them. No model is the truth, but a good one answers the question.
+**Say:** a model is a formula with numbers left open; a fit sets them from the data. A straight line does not describe every year, but its slope gives the warming per decade.
 (~0.5 min)
 -->
 
@@ -45,7 +45,7 @@ hideInToc: true
 class: fill
 ---
 
-# The Vilnius Slope Depends on the Start **Year**
+# The Warming Rate of Vilnius Depends on the Start **Year**
 
 <div class="grid-side gap-md mt-sm fig-fill">
 
@@ -65,7 +65,7 @@ class: fill
 
 <!--
 **Ask:** is Vilnius warming, by how much, and how sure is the number? (Answered on slide 57: yes, +0.55 ± 0.11 °C per decade since 1991.)
-**Say:** three windows of the same record, three slopes, three sizes of ±. By the end of today each of these numbers is made by hand, with its ±.
+**Say:** a straight line is drawn through the yearly means from each start year; its slope is the warming in °C per ten years. N is the number of years, and the ± is how far the slope could typically be off by chance. By the end of today each of these numbers is made by hand, with its ±.
 (~2 min)
 -->
 
@@ -96,9 +96,10 @@ hideInToc: true
 
 # One **Number**
 
-One number fitted to four yearly means.
+The simplest model, fitted to four yearly means.
 
 <!--
+**Say:** a line has two numbers to fit. The method is built first on a model with one.
 (~0.5 min)
 -->
 
@@ -116,11 +117,11 @@ hideInToc: true
 
 </div>
 
-<div class="note-text mt-md">The model is one number, μ, for all four years. Is it 8 or 8.5 °C?</div>
+<div class="note-text mt-md">The model is one number, μ, for all four years. Two guesses: 8 and 8.5 °C.</div>
 
 <!--
-**Ask:** hands up for 8, hands up for 8.5. Why? (Both are guesses by eye; the next slides give a rule, and it picks 8.095.)
-**Say:** a model is a formula with numbers left open, its parameters; the data set them. Here it is one number, μ, read "mu".
+**Ask:** hands up for 8, hands up for 8.5. Why? (Both are guesses by eye; the fit gives 8.095.)
+**Say:** a model is a formula with numbers left open, its parameters; a fit sets them from the data. Here it is one number, μ, read "mu".
 (~1.5 min)
 -->
 
@@ -171,7 +172,7 @@ clicks: 2
 **Do:** "8.5": only 2024 stays above the guess; back to "8".
 **Do:** click twice, the squares and then the curve: S = 3.06 at 8.
 **Do:** "the mean": S = 3.02, the lowest.
-**Do:** "sizes": the sizes add to 3.18 at 7.55, 8 and 8.46 alike.
+**Do:** "sizes", the misses without their signs: they add to 3.18 at 7.55, 8 and 8.46 alike.
 **Say:** plain misses cancel, and sizes give no single best guess; squares have one lowest point, and a slope that points to it.
 **If asked:** the sum of sizes is smallest at the median; one wild value moves it less.
 (~3.5 min)
@@ -323,7 +324,7 @@ hideInToc: true
 
 <div class="note-text mt-md">
 
-$\hat{\mu}$, read “mu hat”, is the value the data choose. For any N it is the mean.
+$\hat{\mu}$, read “mu hat”, is the fitted value of μ. For any N it is the mean.
 
 </div>
 
@@ -347,7 +348,7 @@ hideInToc: true
 <div class="note-text mt-md">Here N = 4. Twice as far from the mean gives four times the rise.</div>
 
 <!--
-**Say:** S is its lowest value plus N times the distance from the mean, squared. The more values, the faster S rises. This form comes back when the mean gets its ±. Checked at 7.55: 3.0229 + 4 × 0.545² = 4.2110; at 8.5: 3.0229 + 4 × 0.405² = 3.6790, the values of S.
+**Say:** S is its lowest value plus N times the distance from the mean, squared. The more values, the faster S rises. Checked at 7.55: 3.0229 + 4 × 0.545² = 4.2110; at 8.5: 3.0229 + 4 × 0.405² = 3.6790, the values of S.
 **If asked:** the algebra is in "For the Curious".
 (~1.5 min)
 -->
@@ -412,6 +413,7 @@ Each call, until the steps are tiny.
 </div>
 
 <!--
+**Say:** for the mean, the lowest point could be solved for. For many models no such expression exists, and the lowest point is reached in steps.
 **Props:** a rope of about 5 m, a scarf, tape. Two students hold the ends at shoulder height so it sags to knee height; tape on the floor under the lowest point.
 **Do:** round 1: the blindfolded volunteer starts at one end, about 2 m from the tape, a hand on the rope; you call "step", a fixed pace of about 1.5 m; stop after four calls.
 **Do:** round 2: a long step where the rope is steep, a short one where it is flat.
@@ -435,7 +437,7 @@ hideInToc: true
 <div class="note-text mt-md">← means “becomes”, η (eta) the step size. Stepping against the gradient, the slope of S, is gradient descent.</div>
 
 <!--
-**Say:** the rope in one line: the slope says which way, η says how far. The slope at 5 is −2 × (32.38 − 4 × 5) = −24.76; the step is against it, by a tenth of it: μ moves up to 7.476. The new value replaces the old.
+**Say:** as on the rope, the sign of the slope gives the direction; η times the slope gives the length of the step. The slope at 5 is −2 × (32.38 − 4 × 5) = −24.76; the step is against it, by a tenth of it: μ moves up to 7.476. The new value replaces the old.
 **If asked:** η is chosen by hand; machine learning calls it the learning rate and S the loss.
 (~2 min)
 -->
@@ -447,7 +449,7 @@ class: demo
 
 # The Step Size **η**
 
-<div class="note-text">At η = 0.1 the steps settle, at 0.25 they swing, at 0.3 they fly off.</div>
+<div class="note-text">The same start, μ = 5, with η = 0.1, 0.25 and 0.3.</div>
 
 <DescentSteps src="p10_yearly_means" :eta="0.1" :start="5" class="fig-fill mt-sm" />
 
@@ -495,6 +497,7 @@ hideInToc: true
 With two parameters, S becomes a surface.
 
 <!--
+**Say:** one number cannot show warming. A line adds a second number, the change per year.
 (~0.5 min)
 -->
 
@@ -558,7 +561,7 @@ class: fill
 </div>
 
 <!--
-**Say:** a rate is difference ÷ time: the means of the first and last five years give (8.215 − 7.850) ÷ 5 = 0.073 °C per year. Two picked years give any answer: 2020 to 2021 is −1.65 °C in one year. A line uses all ten. 2024 was measured at 9.323: this trial line misses it by +0.923. From here, "slope" means a.
+**Say:** a rate is difference ÷ time: the means of the first and last five years give (8.215 − 7.850) ÷ 5 = 0.073 °C per year. Two picked years can give a very different rate: 2020 to 2021 is −1.65 °C in one year. A line uses all ten. 2024 was measured at 9.323: this trial line misses it by +0.923. From here, "slope" means a.
 (~3 min)
 -->
 
@@ -642,7 +645,7 @@ hideInToc: true
 <div class="note-text mt-md">At line A. ∂S/∂a, read “partial”, is the change of S as a moves and b is held.</div>
 
 <!--
-**Say:** the misses are those of line A (a = 0, b = 8), summed over the ten years (year by year in For the Curious); 2024 alone gives 11.907 of the 10.149. The two together are the gradient of S; the demo's nudge gave −20.0.
+**Say:** the misses are those of line A (a = 0, b = 8), summed over the ten years (year by year in For the Curious); 2024 alone gives 11.907, the other nine −1.758. The two together are the gradient of S; the demo's nudge gave −20.0.
 **If asked:** b nudged by 0.001 gives −0.642 = −0.652 + 10 × 0.001.
 (~2.5 min)
 -->
@@ -651,7 +654,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The First Step of the Line, in **Numbers**
+# The First Descent Step from Line **A**
 
 <div class="grid-2 gap-md mt-md">
 
@@ -724,7 +727,7 @@ class: fill
 </div>
 
 <!--
-**Say:** â and b̂ wear the hat: chosen by the data. The line with the smallest sum of squared misses is the least-squares line. From here the slope is given in °C per decade.
+**Say:** the hat on â and b̂ marks the fitted values. The line with the smallest sum of squared misses is the least-squares line. From here the slope is given in °C per decade.
 (~1.5 min)
 -->
 
@@ -742,7 +745,7 @@ Why must η stay below 0.25 on four values but 0.0034 on the line?
 </template>
 <template #answer>
 
-The steep direction across the valley.
+Across its valley the line's S curves 73 times more sharply.
 
 </template>
 </QuickCheck>
@@ -773,7 +776,7 @@ class: cern
 
 <!--
 **Prepared:** the two addresses open in tabs.
-**Say:** Minuit was written at CERN by F. James and M. Roos (1975); it is used as Minuit2 in ROOT and as iminuit in Python. From values of S alone it estimates both partial derivatives and how they change, so its steps fit the valley in both directions.
+**Say:** Minuit was written at CERN by F. James and M. Roos (1975); it is used as Minuit2 in ROOT, CERN's data-analysis software, and as iminuit in Python. From values of S alone it estimates both partial derivatives and how they change, so its steps fit the valley in both directions.
 **If asked:** the 32 calls include those that estimate the derivatives; HESSE, which computes the ±, adds 10; the count depends on the version. Paper: Comput. Phys. Commun. 10 (1975) 343.
 (~2 min)
 -->
@@ -795,8 +798,8 @@ hideInToc: true
 
 <!--
 **Prepared:** the prompt rerun on the room's chat tools before the lecture; replace the machine row if the answer differs.
-**Say:** the question as a student types it, with the file, in three new sessions. All three chose every complete year from 1881 without being asked: +0.054 °C per decade, ten times smaller than since 1991; two printed a 95% interval as the ±.
-**Ask:** which number answers "is Vilnius getting warmer"? (Not this one alone: it depends on the start year the machine chose and on which ± it printed; the next slide checks both.)
+**Say:** the question as a student types it, with the file, in three new sessions. All three chose every complete year from 1881 without being asked: +0.054 °C per decade, ten times smaller than since 1991; two printed a 95% interval as the ±. One standard error is how far a fitted number typically lies from the true one; a 95% interval reaches about two of them to each side.
+**Ask:** which number answers "is Vilnius getting warmer"? (Not this one alone: it depends on the start year the machine chose and on which ± it printed.)
 **If asked:** the third session, a smaller model, gave the slope per century with one standard error.
 (~3.5 min)
 -->
@@ -805,11 +808,11 @@ hideInToc: true
 hideInToc: true
 ---
 
-# The Check: the Slope, Its Start Year, Its **±**
+# The Machine's Slope Checked by **Hand**
 
 <MachineCheck part="check"
   verify="the same years by hand give +0.054 °C per decade, as the machine did"
-  validate="which start year? A ± of one standard error or two? Is a line right with 12 years in a row above it?">
+  validate="the start year, chosen by the machine; its ±, two standard errors; the line, with 12 years in a row above it">
 
 | Start | By hand (°C per decade) | Longest run on one side |
 |--|--|--|
@@ -823,7 +826,6 @@ hideInToc: true
 
 <!--
 **Say:** the machine's +0.054 ± 0.040 is the 1881 row: right for the years it took, but it chose the years itself, and its ± is two standard errors (a 95% interval). A run is years in a row on one side of the line; its line has twelve, 2013 to 2024.
-**Say:** a toy is a sample simulated from a model with a known answer; at CERN a fit is run on 1000 of them before its number is trusted.
 **If asked:** in 10, 34, 64 and 134 fair coin tosses the longest run is typically 3, 5, 6 and 7; a run of 12 in 134 comes in 3% of cases.
 (~3 min)
 -->
@@ -838,6 +840,7 @@ hideInToc: true
 From how fast S rises around its lowest point.
 
 <!--
+**Say:** first the ± of the mean of the ten years, then the same steps for the slope.
 (~0.5 min)
 -->
 
@@ -845,7 +848,7 @@ From how fast S rises around its lowest point.
 hideInToc: true
 ---
 
-# The Ten Yearly Means: Mean, Spread, Standard **Error**
+# The Mean of the Ten Years and Its Standard **Error**
 
 <FormulaSteps steps="
   s^2 = \frac{\sum (y_i − 8.033)^2}{N − 1} = \frac{5.103}{9} = 0.567
@@ -891,7 +894,7 @@ class: fill
 </div>
 
 <!--
-**Say:** the bar is weather from year to year, not a doubt about the thermometer: a year's mean of 355 days is known far better than 0.75 °C. About two bars in three reach the mean, 8.03 °C; 2016, 2017, 2021 and 2024 do not.
+**Say:** the bar shows how much the weather makes years differ; the thermometer adds little, since a year's mean of 355 days is known far better than 0.75 °C. About two bars in three reach the mean, 8.03 °C; 2016, 2017, 2021 and 2024 do not.
 (~2 min)
 -->
 
@@ -929,7 +932,7 @@ class: fill
 hideInToc: true
 ---
 
-# χ²: the Squared Pulls, **Added**
+# χ², the Sum of the Squared **Pulls**
 
 <FormulaSteps steps="
   \chi^2 = \sum z_i^2
@@ -1077,7 +1080,7 @@ hideInToc: true
 
 <!--
 **Say:** σ_a is the distance at which χ² has risen by 1. The flat line lies 0.1052 ÷ 0.0797 = 1.32 of them away.
-**Say:** years far from the middle hold the line best: more years, a larger sum, a smaller ±.
+**Say:** years far from the middle fix the slope best, so more years make the sum larger and the ± smaller.
 (~1.5 min)
 -->
 
@@ -1132,7 +1135,8 @@ class: fill
 
 <!--
 **Say:** here σᵢ comes from ten points, so 95% needs ± 2.31, not ± 2. Zero is 1.3 standard errors away and inside the 95% range: ten years do not establish the trend, nor exclude one (+2 per decade is inside too).
-**If asked:** in 1000 simulated decades the true slope lies within ±1 in 629, within ±2.31 in 950. The curve is Student's t with 8 degrees of freedom: the ± is itself an estimate, so its tails are wider than a Gaussian's.
+**Say:** a toy is a sample simulated from a model with a known answer; at CERN a fit is run on 1000 of them before its number is trusted. In 1000 simulated decades the true slope lies within ±1 in 629, within ±2.31 in 950.
+**If asked:** the curve is Student's t with 8 degrees of freedom: the ± is itself an estimate, so its tails are wider than a Gaussian's.
 (~2.5 min)
 -->
 
@@ -1152,7 +1156,7 @@ class: demo
 **Do:** "2015", then drag back to 2010: +1.30 ± 0.37.
 **Do:** "1961": z = 6.9.
 **Do:** "1881": the smallest ±, and the last twelve pulls all above the line.
-**Say:** the start year is the analyst's choice and belongs beside the number. A small ± does not say a line describes the years; the pulls do.
+**Say:** the start year is the analyst's choice and belongs beside the number. Whether a line describes the years is seen in the pulls: from 1881 the last twelve all lie above it.
 **If asked:** from 1881, 24 of the 30 years 1961–1990 lie below and all of the last ten above, by 1.17 °C on average; a run of 12 somewhere in 134 fair coin tosses comes in 3% of cases.
 (~3 min)
 -->
@@ -1180,7 +1184,7 @@ class: fill
 <img class="fig fig-fill mt-sm" src="/figures/viz_p10_line_and_bend.svg">
 
 <!--
-**Say:** the fall is (slope ÷ its ±)²: 1.32² = 1.74. A term stays if χ² falls by more than 3.84 = 1.96²; an unneeded term does so 1 time in 20.
+**Say:** a term is one more piece of the formula; c x² bends the line. The fall is (slope ÷ its ±)²: 1.32² = 1.74. A term stays if χ² falls by more than 3.84 = 1.96²; an unneeded term does so 1 time in 20.
 **Say:** ten years: neither. From 1991: the slope, no bend. From 1961 the bend stays too, 5.21, just over 3.84; with neighbouring years alike it drops to 3.2–4.2, so this bend is not firm. From 1881 the bend takes off 23: not a straight line.
 **If asked:** with σᵢ from the same years the limit is a little higher; every row keeps its answer.
 (~3.5 min)
@@ -1190,7 +1194,7 @@ class: fill
 hideInToc: true
 ---
 
-# What the ± Does Not **Cover**
+# Effects Not Included in the **±**
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
@@ -1205,7 +1209,7 @@ hideInToc: true
 
 <!--
 **Say:** the ± comes from the spread of the years alone: a statistical uncertainty. A change in how the value is made shifts every later year: a systematic one; from 1961 the shift, 0.058, is as large as the ±, 0.057.
-**Say:** source `r` to 1993, `S` from 1994: the step taken out moves +0.55 to +0.51 from 1991. Neighbouring years alike (r = 0.24) grow the ± from 1961, 0.057 → 0.073. 2024's missing days filled in: ten years +1.05 → +0.97.
+**Say:** source `r` to 1993, `S` from 1994: the step taken out moves +0.55 to +0.51 from 1991. Neighbouring years alike (r = 0.24; 0 is unrelated, 1 is the same) grow the ± from 1961, 0.057 → 0.073. 2024's missing days filled in: ten years +1.05 → +0.97.
 **If asked:** the daily maximum and minimum change source on the same day, so 0.25 °C is the size of the effect, not a correction.
 (~3 min)
 -->
@@ -1240,6 +1244,7 @@ hideInToc: true
 Verification: the same fit on data whose slope is known, 1.5.
 
 <!--
+**Say:** the true slope of Vilnius cannot be looked up. So the same method is tried where the answer is known.
 (~0.5 min)
 -->
 
@@ -1260,7 +1265,7 @@ hideInToc: true
 hideInToc: true
 ---
 
-# Distance and Period of the Eight **Planets**
+# The Eight Planets from Mercury to **Neptune**
 
 <div class="card card-primary pad-compact table-compact mt-sm">
 
@@ -1320,7 +1325,7 @@ hideInToc: true
 <div class="note-text mt-md">The measured ratio is 4332.589 ÷ 365.256 = 11.86. The fitted slope is 1.49902 ± 0.00060.</div>
 
 <!--
-**Say:** log₁₀ 5.204 = 0.7163: Jupiter is 0.7163 tenfold steps farther than Earth; the slope turns them into 1.0745 tenfold steps of period. The ± comes from the planets' misses from the line, up to 0.45% (Uranus); the rounding of the table is far smaller. 1.5 lies 1.6 standard errors from the fit: the known answer is found. Kepler's third law: period² grows as distance³; (× 10)³ = 1000 = (× 31.6)². A straight line on logarithmic axes is a power law.
+**Say:** log₁₀ 5.204 = 0.7163: Jupiter is 0.7163 tenfold steps farther than Earth; the slope turns them into 1.0745 tenfold steps of period. The ± comes from the planets' misses from the line, up to 0.45% (Uranus); the rounding of the table is far smaller. 1.5 lies 1.6 standard errors from the fit: the known answer is found. Kepler's third law: period² grows as distance³; (× 10)³ = 1000 = (× 31.6)². In a power law one quantity grows as a fixed power of the other, here 1.5.
 (~2.5 min)
 -->
 
@@ -1425,7 +1430,7 @@ hideInToc: true
 class: demo
 ---
 
-# χ² over Slope and Intercept: One Lowest **Point**
+# χ² over the Slope a and the Intercept **b**
 
 <Chi2Valley src="p10_yearly_means" class="fig-fill mt-sm" />
 
@@ -1556,7 +1561,7 @@ hideInToc: true
 class: demo
 ---
 
-# One Year per **Step**
+# Gradient Descent with One Year per **Step**
 
 <div class="note-text">Stochastic gradient descent: each step uses one year. 5000 steps end at (0.115, 7.55), S = 4.21. On a logarithmic axis each mark is ten times the one below.</div>
 
