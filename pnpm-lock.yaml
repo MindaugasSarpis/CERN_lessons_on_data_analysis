@@ -170,17 +170,17 @@ importers:
         specifier: ^53.0.0
         version: 53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7)
       presentation-course:
-        specifier: github:MindaugasSarpis/presentation_tools#6295cdc6a56e9ea0eea880bf51decb8ba3e6e859&path:/packages/course
-        version: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/course(playwright-chromium@1.63.0)(presentation-style@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/style(vue@3.5.42(typescript@6.0.3)))
+        specifier: github:MindaugasSarpis/presentation_tools#course-v0.4.0&path:/packages/course
+        version: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/course(playwright-chromium@1.63.0)(presentation-style@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/style(vue@3.5.42(typescript@6.0.3)))
       presentation-style:
-        specifier: github:MindaugasSarpis/presentation_tools#6295cdc6a56e9ea0eea880bf51decb8ba3e6e859&path:/packages/style
-        version: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/style(vue@3.5.42(typescript@6.0.3))
+        specifier: github:MindaugasSarpis/presentation_tools#style-v0.3.0&path:/packages/style
+        version: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/style(vue@3.5.42(typescript@6.0.3))
       slidev-addon-course:
-        specifier: github:MindaugasSarpis/presentation_tools#6295cdc6a56e9ea0eea880bf51decb8ba3e6e859&path:/packages/course-slides
-        version: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/course-slides(a1433f0a7eef8c600f298ef57e1db453)
+        specifier: github:MindaugasSarpis/presentation_tools#v1.0.0-rc.14&path:/packages/course-slides
+        version: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/course-slides(8020872b3552e59717936642234c6a27)
       slidev-addon-explain3d:
-        specifier: github:MindaugasSarpis/presentation_tools#6295cdc6a56e9ea0eea880bf51decb8ba3e6e859&path:/packages/explain3d
-        version: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/explain3d(@slidev/cli@53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7))
+        specifier: github:MindaugasSarpis/presentation_tools#v1.0.0-rc.14&path:/packages/explain3d
+        version: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/explain3d(@slidev/cli@53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7))
       slidev-addon-python-runner:
         specifier: ^0.1.3
         version: 0.1.3
@@ -2939,22 +2939,22 @@ packages:
   pptxgenjs@4.0.1:
     resolution: {integrity: sha512-TeJISr8wouAuXw4C1F/mC33xbZs/FuEG6nH9FG1Zj+nuPcGMP5YRHl6X+j3HSUnS1f3at6k75ZZXPMZlA5Lj9A==}
 
-  presentation-course@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/course:
-    resolution: {gitHosted: true, integrity: sha512-LpvDiCyC5m67ZU3vXtNQ8tNLtAST9WCkTpdSA6xYMZUPcOJCd27nQ14z3MssEuaw3WifHNM33tc/pU20qKoqHQ==, path: /packages/course, tarball: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859}
-    version: 0.3.0
+  presentation-course@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/course:
+    resolution: {gitHosted: true, integrity: sha512-hTdV+c8I/Vj9Ys3iddFRG5u0N//En0x3RzGYNA06tIvIIBw2Rn1qPyEuQGF1wAKY1yM5Z40fAY8xEHHBcE8sVw==, path: /packages/course, tarball: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328}
+    version: 0.4.0
     hasBin: true
     peerDependencies:
       playwright-chromium: '>=1.59'
-      presentation-style: '>=0.2.0'
+      presentation-style: '>=0.3.0'
     peerDependenciesMeta:
       playwright-chromium:
         optional: true
       presentation-style:
         optional: true
 
-  presentation-style@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/style:
-    resolution: {gitHosted: true, integrity: sha512-LpvDiCyC5m67ZU3vXtNQ8tNLtAST9WCkTpdSA6xYMZUPcOJCd27nQ14z3MssEuaw3WifHNM33tc/pU20qKoqHQ==, path: /packages/style, tarball: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859}
-    version: 0.2.0
+  presentation-style@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/style:
+    resolution: {gitHosted: true, integrity: sha512-hTdV+c8I/Vj9Ys3iddFRG5u0N//En0x3RzGYNA06tIvIIBw2Rn1qPyEuQGF1wAKY1yM5Z40fAY8xEHHBcE8sVw==, path: /packages/style, tarball: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328}
+    version: 0.3.0
     hasBin: true
     peerDependencies:
       vue: ^3.5.0
@@ -3114,21 +3114,21 @@ packages:
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
-  slidev-addon-course@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/course-slides:
-    resolution: {gitHosted: true, integrity: sha512-LpvDiCyC5m67ZU3vXtNQ8tNLtAST9WCkTpdSA6xYMZUPcOJCd27nQ14z3MssEuaw3WifHNM33tc/pU20qKoqHQ==, path: /packages/course-slides, tarball: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859}
-    version: 1.0.0-rc.13
+  slidev-addon-course@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/course-slides:
+    resolution: {gitHosted: true, integrity: sha512-hTdV+c8I/Vj9Ys3iddFRG5u0N//En0x3RzGYNA06tIvIIBw2Rn1qPyEuQGF1wAKY1yM5Z40fAY8xEHHBcE8sVw==, path: /packages/course-slides, tarball: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328}
+    version: 1.0.0-rc.14
     hasBin: true
     peerDependencies:
       '@slidev/cli': '>=53'
-      presentation-style: '>=0.2.0'
+      presentation-style: '>=0.3.0'
       slidev-addon-explain3d: '>=0.1.1 || >=1.0.0-rc.0'
     peerDependenciesMeta:
       slidev-addon-explain3d:
         optional: true
 
-  slidev-addon-explain3d@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/explain3d:
-    resolution: {gitHosted: true, integrity: sha512-LpvDiCyC5m67ZU3vXtNQ8tNLtAST9WCkTpdSA6xYMZUPcOJCd27nQ14z3MssEuaw3WifHNM33tc/pU20qKoqHQ==, path: /packages/explain3d, tarball: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859}
-    version: 1.0.0-rc.13
+  slidev-addon-explain3d@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/explain3d:
+    resolution: {gitHosted: true, integrity: sha512-hTdV+c8I/Vj9Ys3iddFRG5u0N//En0x3RzGYNA06tIvIIBw2Rn1qPyEuQGF1wAKY1yM5Z40fAY8xEHHBcE8sVw==, path: /packages/explain3d, tarball: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328}
+    version: 1.0.0-rc.14
     hasBin: true
     peerDependencies:
       '@slidev/cli': '>=52'
@@ -6773,15 +6773,15 @@ snapshots:
       image-size: 1.2.1
       jszip: 3.10.1
 
-  presentation-course@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/course(playwright-chromium@1.63.0)(presentation-style@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/style(vue@3.5.42(typescript@6.0.3))):
+  presentation-course@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/course(playwright-chromium@1.63.0)(presentation-style@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/style(vue@3.5.42(typescript@6.0.3))):
     dependencies:
       katex: 0.16.22
       yaml: 2.9.0
     optionalDependencies:
       playwright-chromium: 1.63.0
-      presentation-style: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/style(vue@3.5.42(typescript@6.0.3))
+      presentation-style: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/style(vue@3.5.42(typescript@6.0.3))
 
-  presentation-style@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/style(vue@3.5.42(typescript@6.0.3)):
+  presentation-style@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/style(vue@3.5.42(typescript@6.0.3)):
     dependencies:
       '@fontsource/space-grotesk': 5.3.1
       '@fontsource/space-mono': 5.3.1
@@ -6983,18 +6983,18 @@ snapshots:
 
   sisteransi@1.0.5: {}
 
-  slidev-addon-course@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/course-slides(a1433f0a7eef8c600f298ef57e1db453):
+  slidev-addon-course@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/course-slides(8020872b3552e59717936642234c6a27):
     dependencies:
       '@slidev/cli': 53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7)
-      presentation-style: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/style(vue@3.5.42(typescript@6.0.3))
+      presentation-style: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/style(vue@3.5.42(typescript@6.0.3))
       slidev-addon-python-runner: 0.1.3
     optionalDependencies:
-      slidev-addon-explain3d: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/explain3d(@slidev/cli@53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7))
+      slidev-addon-explain3d: https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/explain3d(@slidev/cli@53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7))
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  slidev-addon-explain3d@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/6295cdc6a56e9ea0eea880bf51decb8ba3e6e859#path:/packages/explain3d(@slidev/cli@53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7)):
+  slidev-addon-explain3d@https://codeload.github.com/MindaugasSarpis/presentation_tools/tar.gz/0bb38e0a0abaaba460ff293553bba80360a34328#path:/packages/explain3d(@slidev/cli@53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7)):
     dependencies:
       '@slidev/cli': 53.0.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.152.0)(@types/markdown-it@14.2.0)(@types/node@22.20.1)(@vitejs/devtools-kit@0.4.12(@modelcontextprotocol/server@2.0.0)(cac@7.0.0)(srvx@0.12.7)(vite@8.3.2(@types/node@22.20.1)(esbuild@0.27.3)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.42)(cac@7.0.0)(esbuild@0.27.3)(hono@4.13.5)(lightningcss@1.33.0)(markdown-it-async@2.2.0)(markdown-it@14.3.0)(oxc-parser@0.150.0)(playwright-chromium@1.63.0)(postcss@8.5.28)(rolldown@1.2.12)(rollup@4.57.1)(srvx@0.12.7)
 
