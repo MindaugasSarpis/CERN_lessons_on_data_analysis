@@ -486,9 +486,9 @@ class: demo
 
 # What a Commit **Keeps**
 
-<div class="note-text">A commit keeps every file whole. Its <strong>id</strong> is a checksum of its content, 40 hexadecimal digits; the <strong>parent</strong> is the commit before.</div>
+<div class="note-text">The <strong>id</strong> of a commit is a checksum of these four rows.</div>
 
-<div v-click class="note-text">By chance 40 × 15 ÷ 16 = 37.5 digits change. The next commit names this id, so its own id changes too.</div>
+<div v-click class="note-text">By chance 40 × 15 ÷ 16 = 37.5 digits change, the next commit’s too.</div>
 
 <CommitId src="p5_commit_id" class="fig-fill mt-sm" />
 
@@ -501,7 +501,7 @@ class: demo
 **Do:** "why" ("update"): 37 of 40. Then reset.
 **Ask:** each time, before the press: does the id of the next commit, `2e63716`, change as well?
 **Do:** click. A digit stays the same by chance 1 time in 16, so about 37.5 change whatever the edit: the count does not show how large it was. The next commit's text holds its parent's id, so its own id changes, and so on up to the newest: an old commit cannot be altered without every later id changing.
-**Say:** a checksum is a number computed from all the bytes, written here in base 16, with the digits 0 to 9 and a to f; the parent row is `aad8806`, the commit before; the first commit has none.
+**Say:** a checksum is a number computed from all the bytes, written here in base 16, with the digits 0 to 9 and a to f; the parent is the commit before, `aad8806`; the first commit has none.
 **If asked:** Git puts a short header before the bytes, `blob 194` and a zero byte; For the Curious hashes one by hand.
 **If asked:** 36 to 38 is what chance gives: 37.5 ± 1.5.
 (~4 min)
@@ -1601,12 +1601,12 @@ hideInToc: true
 
 <div class="card card-primary pad-compact table-compact mt-md">
 
-| Part | You can now | Example |
-|--|--|--|
-| History | say where `add`, `commit` and `push` put a change; read a diff and a log | June: 424.60 → 424.83 ppm |
-| Undoing | take back an edit (`restore`) or a commit (`revert`); check an agent's changes | `ad42fb5`, undone by `007e2ba` |
-| Together | share a repository, settle a conflict, propose a change from a fork | `027d3e9`, 2 parents |
-| Answers | find who changed a line, when and why; keep keys out | line 55: `cc20cb7`, 15 December 2026 |
+| Part | You can now |
+|--|--|
+| History | say where `add`, `commit` and `push` put a change; read a diff and a log (June: 424.60 → 424.83 ppm) |
+| Undoing | take back an edit (`restore`) or a commit (`ad42fb5`, by `007e2ba`); check an agent's changes |
+| Together | settle a conflict (`027d3e9`, 2 parents); propose a change by fork and pull request |
+| Answers | find who changed a line, when and why (line 55: `cc20cb7`, 15 December 2026); keep keys out |
 
 </div>
 
