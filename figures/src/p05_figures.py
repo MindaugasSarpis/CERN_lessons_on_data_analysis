@@ -24,18 +24,18 @@ beside it, the command of the step on an arrow above; the columns keep their
 order and their shares of the width, the rows their heights, so that places,
 add, commit, remote_empty, remote_pushed and restore read as one picture
 changing. push is a strip, over a command too long to stand beside it. One
-commit dot (_node) serves the commit graphs: branch, push, remote_clone,
-merge, fork_branch, halving_16. (The refused push of "Both Commit, the
-Second Push Is Refused" is the demo PushOrder, not a figure.)
+commit dot (_node) serves the commit graphs: branch, push, revert, remote_clone,
+merge, fork_branch, halving_16. (The refused push of "Two Commits on
+2bf681e, Pushed in Turn" is the demo PushOrder, not a figure.)
 
 The slide of each figure: changes "A File as a Sequence of Changes"; places
 "Where a Change Goes: add, commit, push"; add "Choose What Goes into the
 Next Commit: add"; branch "The Branch main Moves with Each Commit"; commit
 "Store the Staged Files as a Commit: commit"; remote_empty, remote_pushed "A
 Remote Is a Second Copy"; push "Send the Commits to GitHub: push"; restore
-"Undo an Edit: restore"; ways_shared, ways_fork "Two Ways to Work Together";
-remote_clone "Tomas Clones and Pushes, Smiltė Pulls"; merge "A Merge Has Two
-Parents"; fork_branch "Fork: a Copy on GitHub Under Your Own Name";
+"Undo an Edit: restore"; revert "Take Back a Commit: revert"; ways_shared, ways_fork "Two Ways to Work Together";
+remote_clone "Tomas Clones and Pushes, Smiltė Pulls"; merge "The Parents
+of the Merge Commit"; fork_branch "Fork: a Copy on GitHub Under Your Own Name";
 halving_16, halving_bar "Find the Commit That Broke a Result by Halving".
 """
 import json
@@ -361,6 +361,31 @@ def _restore():
     p.save("viz_p05_restore")
 
 
+def _revert():
+    """The five commits after the revert: 007e2ba stands after ad42fb5, the
+    commit it undoes, and both stay; under each what it did to the table."""
+    made = {c["id"]: c for c in REPO["commits"]}
+    five = SIX[:5]
+    _need(made[five[4]].get("reverts") == five[3] and made[five[4]]["parents"] == [five[3]]
+          and "13 deletions(-)" in OUTS["commit_4"] and "13 insertions(+)" in OUTS["revert_1"],
+          "the revert of ad42fb5 and its 13 lines")
+    fig, ax = style.diagram(FULL_W, 112)
+    y = 48
+    xs = [70 + 168 * j for j in range(5)]
+    _line(ax, [(xs[0], y), (xs[-1], y)])
+    sub = {1: ("table added, 13 lines", FG2), 3: ("table removed, −13", WARN), 4: ("table back, +13", OK)}
+    for j, (x, cid) in enumerate(zip(xs, five)):
+        _node(ax, x, y, COMMIT, solid=j == 4)
+        style.dcode(ax, x, y + 28, cid, ha="center", bold=j >= 3, color=FG if j >= 3 else FG2)
+        if j in sub:
+            style.dtext(ax, x, y + 49, sub[j][0], size=T, color=sub[j][1], ha="center")
+    _line(ax, [(xs[4] - 12, y - 12), (xs[4] - 12, 18), (xs[3], 18)], color=COMMIT)
+    style.darrow(ax, (xs[3], 18), (xs[3], y - 10), tone=COMMIT)
+    style.dtext(ax, (xs[3] + xs[4]) / 2 - 6, 11, "undoes", size=T, color=COMMIT, ha="center")
+    style.dcode(ax, xs[4] + 4, y - 16, "main", bold=True, color=COMMIT)
+    style.save(fig, "viz_p05_revert")
+
+
 # ---- a file as a sequence of changes ---------------------------------------------------
 
 def _changes():
@@ -678,6 +703,7 @@ FIGURES = {
     "viz_p05_remote_pushed": lambda: _remote("viz_p05_remote_pushed", HALF_W, pushed=True),
     "viz_p05_push": _push,
     "viz_p05_restore": _restore,
+    "viz_p05_revert": _revert,
     "viz_p05_ways_shared": _ways_shared,
     "viz_p05_ways_fork": _ways_fork,
     "viz_p05_remote_clone": _remote_clone,

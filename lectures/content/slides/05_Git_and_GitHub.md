@@ -92,7 +92,6 @@ $ git show --stat cc20cb7
 <div class="note-text mt-md">A <strong>commit</strong> is one recorded change: who, when, why and which lines.</div>
 
 <!--
-**Ask:** who changed one line of a file, and when? How would you find out in a folder of copies? Left open: slide 56 answers it with one command.
 **Say:** Git is the program that keeps the history; `git show` prints one commit. Every commit of the 99 890 carries these four. 04:12 −0600 is the author's own clock, 10:12 UTC; the change was written 11–14 December and entered the history on the 15th.
 **If asked:** Git prints as many digits of the id as this large history needs; `cc20cb7` is enough to name it.
 **If asked:** 7 digits make 16⁷ = 268 million ids. 99 890 commits form 4.99 billion pairs, so about 19 pairs would share their first 7 digits; with 10 digits, 0.005.
@@ -125,12 +124,25 @@ Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038 overflow)
 
 </div>
 
-<div class="note-text mt-md"><code>fSec</code> counts seconds since 1 January 1970. In 32 bits it ends at 2 147 483 647 s, on 19 January 2038.</div>
+<div class="note-text mt-sm"><code>fSec</code> counts seconds since 1 January 1970.</div>
+
+<div v-click class="card card-primary pad-compact table-compact mt-sm">
+
+| | 32 bits | 64 bits |
+|--|--|--|
+| 19 January 2038, 03:14:07 UTC | 2 147 483 647 | 2 147 483 647 |
+| one second later | −2 147 483 648 | 2 147 483 648 |
+| read as a date | 13 December 1901 | 19 January 2038 |
+
+</div>
 
 <!--
+**Ask:** 32 bits count up to 2 147 483 647 s. Which date does the old counter give one second after that?
+**Do:** click: 13 December 1901. One bit holds the sign, so after the largest number comes the most negative one.
+**Ask:** now only the new line is known, not its commit. How long to find the commit by reading all 99 890, one a minute? 99 890 ÷ 60 = 1665 hours. Left open: slide 56 finds it with one command.
 **Say:** line 55, one of the 271 added; the next line only moved its spaces. `TTimeStamp` is ROOT's type for a date and time. An overflow is a count past the largest number its bits hold. A bit is a 0 or a 1; 32 of them cannot count the seconds to dates after January 2038, so the fix uses 64. Line 2 of the file names R. Hatcher, 30 September 2001: the class's author widened its counter 25 years later.
-**If asked:** why 2 147 483 647, and how it becomes that date: For the Curious, step by step. One second later a 32-bit count reads 13 December 1901, 20:45:52 UTC. 64 bits last about 292 billion years.
-(~2 min)
+**If asked:** why 2 147 483 647, and how it becomes that date: For the Curious, step by step. The date of 1901 is 20:45:52 UTC. 64 bits last about 292 billion years.
+(~3 min)
 -->
 
 ---
@@ -281,10 +293,11 @@ class: demo
 <DiffHunks mode="pair" src="p5_diff_table" :labels="['Smiltė’s copy', 'the copy Tomas sent back']" class="fig-fill mt-sm" />
 
 <!--
-**Ask:** "two versions", 13 lines and 194 bytes in each: which line differs? Line 7, lit in both: `2024-06;426,91` and `2024-06;429,61`; means 424.60 and 424.83 ppm.
+**Ask:** 13 lines and 194 bytes in each: which line differs? Give the room ten seconds. By how much does it move the mean of the twelve?
+**Do:** "the line that differs": line 7, `2024-06;426,91` and `2024-06;429,61`; means 424.60 and 424.83 ppm.
 **Do:** "as a diff": one `-` and one `+`, `1 file changed, 1 insertion(+), 1 deletion(-)`. Then reset.
 **Say:** a changed line is one of each. The lines without a sign are unchanged, shown so that the place can be found; the other 12 lines of the table did not change.
-**Say:** the mean moves by the change ÷ 12: (429.61 − 426.91) ÷ 12 = 2.70 ÷ 12 = 0.225 ppm, from 424.60 to 424.83.
+**Say:** the mean moves by the change ÷ 12, the last line of the readout: (429.61 − 426.91) ÷ 12 = 2.70 ÷ 12 = 0.225 ppm, from 424.60 to 424.83.
 **If asked:** Git prints four lines naming the file and `@@ -4,7 +4,7 @@` above these: seven lines from line 4 before, seven lines from line 4 after.
 (~3 min)
 -->
@@ -456,6 +469,7 @@ $ git commit -m "Add the README"
 
 <!--
 **Prepared:** the same folder, `README.md` staged on the slide before.
+**Ask:** before the commit: what will `git status --short` print after it? `?? data/` and `?? scripts/`: the README has left the list.
 **Live:** the commit; then `git add data scripts` and `git commit -m "Add the table of 2024 and the script"` (2 files, 22 insertions).
 **Say:** the room's id differs from the slide's: another name and another minute. The message says what the commit does, in about 50 characters; a message like "update" or "final version" tells a reader nothing a year later.
 **If asked:** the name `main` comes from Git's settings (`init.defaultBranch`); ROOT's is `master`.
@@ -471,18 +485,23 @@ class: demo
 
 <div class="note-text">A <strong>commit id</strong> is a checksum of all the bytes, 40 hexadecimal digits. The <strong>parent</strong> is the commit before.</div>
 
+<div v-click class="note-text">A digit stays the same by chance 1 time in 16: 40 × 15 ÷ 16 = 37.5 digits change.</div>
+
 <CommitId src="p5_commit_id" class="fig-fill mt-sm" />
 
 <!--
 **Say:** the second commit, `f89c96f`, added the table and the script; this is that commit.
+**Ask:** June changes by one digit, 91 to 90. How many of the 40 digits of the id change?
 **Do:** June `426,90`: the commit id changes, 36 of 40 digits.
 **Do:** June `426,91` again: the old id, 0 of 40.
 **Do:** "who, when" (Tomas, 10:11): 38 of 40 digits differ.
 **Do:** "why" ("update"): 37 of 40. Then reset.
+**Do:** click: about 37.5 are expected to change, whatever the edit, so the count does not show how large the edit was.
+**Ask:** June is altered in this commit. What happens to the id of the commit after it? That commit names its parent's id, so its own id changes too, and so on up to the newest: an old commit cannot be altered without every later id changing.
 **Say:** a checksum is a number computed from all the bytes, written here in base 16, with the digits 0 to 9 and a to f; the parent row is `aad8806`, the commit before; the first commit has none.
 **If asked:** Git puts a short header before the bytes, `blob 194` and a zero byte; For the Curious hashes one by hand.
-**If asked:** why 36 to 38 and not 40: a digit stays the same by chance one time in 16, so 37.5 ± 1.5 of the 40 change.
-(~3.5 min)
+**If asked:** 36 to 38 is what chance gives: 37.5 ± 1.5.
+(~4 min)
 -->
 
 ---
@@ -633,12 +652,12 @@ $ git log --reverse --format="%h %ad %an: %s" --date=short | head -1
 
 </div>
 
-<div class="note-text mt-sm">ROOT's branch <code>master</code> has grown for 26 years, by about 10 commits a day.</div>
+<div class="note-text mt-sm">99 890 commits ÷ 9715 days = 10.3 a day on ROOT's branch <code>master</code>.</div>
 
 <!--
 **Say:** the same commands on a clone of ROOT, a copy with every commit. The oldest commit names no author: what was not recorded in 2000 cannot be read from the history now.
 **If asked:** cvs2svn: ROOT's history moved from CVS to Subversion to Git and kept every commit. 14 of the 99 890 commits changed `TTimeStamp.h` at its present path.
-**If asked:** about 10 a day: 99 890 commits ÷ 9715 days, 16 May 2000 to 21 December 2026, = 10.3.
+**Say:** 9715 days are 16 May 2000 to 21 December 2026.
 (~1.5 min)
 -->
 
@@ -649,7 +668,7 @@ class: demo
 
 # A Remote Is a Second **Copy**
 
-<div class="note-text">A <strong>remote</strong> is the same repository elsewhere, with the same commits and ids. Its usual name is <code>origin</code>.</div>
+<div class="note-text">A <strong>remote</strong> is the same repository elsewhere. Its usual name is <code>origin</code>.</div>
 
 <GitPlaces stage="github" src="p5_practice_repo" class="fig-fill mt-sm" />
 
@@ -744,11 +763,11 @@ nothing to commit, working tree clean
 
 </div>
 
-<div class="note-text mt-sm">A discarded edit that was never committed is gone: Git has no copy.</div>
+<div v-click class="note-text mt-sm">A discarded edit that was never committed is gone: Git has no copy.</div>
 
 <!--
 **Say:** the edit deleted the README's two lines that start with `- `. `--stat`: one line per file, the count of lines, a `-` or `+` for each.
-**Say:** read the diff first.
+**Ask:** can the discarded edit be brought back, as a commit can? Click: no, so read the diff first.
 **If asked:** `git restore --staged README.md` unstages a file and keeps the edit.
 (~2 min)
 -->
@@ -765,13 +784,15 @@ hideInToc: true
 
 ````md magic-move
 ```text
+$ python scripts/mean_co2.py
+...
+FileNotFoundError: [Errno 2] No such file or directory: 'data/raw/co2_2024.csv'
+```
+```text
 $ git log --oneline -3
 ad42fb5 (HEAD -> main, origin/main) Remove the raw table, the README has the mean
 2e63716 Give the mean of 2024 in the README
 f89c96f Add the table of 2024 and the script
-$ git revert --no-edit ad42fb5
-[main 007e2ba] Revert "Remove the raw table, the README has the mean"
- 1 file changed, 13 insertions(+)
 ```
 ```text
 $ git revert --no-edit ad42fb5
@@ -786,12 +807,20 @@ $ git push
 
 </div>
 
-<div class="note-text mt-sm">After <code>ad42fb5</code> the script fails. <code>revert</code> adds the opposite change as a new commit.</div>
+<div v-click>
+
+<img class="fig mt-sm" src="/figures/viz_p05_revert.svg">
+
+<div class="note-text mt-sm"><code>revert</code> adds the opposite change as a new commit: 13 lines removed, 13 lines added.</div>
+
+</div>
 
 <!--
-**Say:** at 10:30 Smiltė deleted the raw table ("the README has the mean"), committed and pushed it as `ad42fb5`; now the script stops.
-**Ask:** the script stops with `FileNotFoundError: … 'data/raw/co2_2024.csv'`: which commit removed the table, and where is that written? `ad42fb5`: its message, in `git log`, names the table.
-**Say:** the last three commits (`-3`): the newest message names the table. Then the revert puts its 13 lines back; the click shows the script working again and the push. `origin/main` stands on `ad42fb5` too: it was pushed at 10:30, so it is undone by a new commit. The history keeps the mistake and its correction, each with its reason; nothing is removed, so a revert is safe after a push.
+**Say:** at 10:30 Smiltė deleted a file, committed and pushed. Now the script stops.
+**Ask:** which commit removed the table, and where is that written?
+**Do:** click: the last three commits (`-3`); the newest message names the table, `ad42fb5`. `origin/main` stands on it too: it is pushed.
+**Ask:** after a revert, how many commits does `main` have, one fewer or one more? It had four.
+**Do:** click: the revert puts the 13 lines back, the script works, the push goes through. Click: five commits, drawn. The mistake and its correction both stay, each with its reason; nothing is removed, so a revert is safe after a push.
 **If asked:** `git show --stat ad42fb5`, the command that read ROOT's commit, confirms it before anything is changed: one file, 13 lines gone. With a hundred commits, `git log --oneline -- data/raw/co2_2024.csv` keeps those that changed this file, a removed one too.
 (~4 min)
 -->
@@ -983,21 +1012,25 @@ class: room
 
 </div>
 
-<div v-click class="card card-primary pad-compact table-compact mt-md">
+<div v-click class="card card-primary pad-compact table-compact mt-sm">
 
-| Round | Edited | Questions |
-|--|--|--|
-| 1 | lines 1 and 3 | 0 |
-| 2 | line 2, twice | 1 |
+| Line | A's copy | B's copy | Merged sheet |
+|--|--|--|--|
+| 1, round 1 | edited | as printed | A's line |
+| 3, round 1 | as printed | edited | B's line |
+| 2, round 2 | edited | edited | a question |
 
 </div>
 
-<div class="note-text mt-sm">Two volunteers each edit a copy; a third copies both edits onto one sheet. That is a <strong>merge</strong>.</div>
+<div class="note-text mt-sm">A <strong>merge</strong> joins two edited copies into one, line by line, against the page both started from.</div>
 
 <!--
 **Props:** two rounds of three A4 sheets with the three printed lines, two pens of different colours, a blank sheet for the merger.
 **Do:** three volunteers; the sheets of the lecture page, one sheet copied twice; each of two volunteers edits a copy alone, the third copies both edits onto one sheet. Round 1: A gives the unit, ppm, in line 1, B what the script prints in line 3; the third copies both onto the blank sheet: 2 lines, 0 questions. Round 2: both say where Mauna Loa is, in line 2: two versions of one line, 1 question, and the room decides.
-**Say:** Git does what the third volunteer did, line by line: edits with an unchanged line between them are joined without a question.
+**Ask:** before each round: how many questions will the third volunteer have to ask?
+**Do:** click: the rule the third volunteer followed.
+**Ask:** could the two edited sheets be merged without the printed page? No: where they differ, nothing says which of the two was edited.
+**Say:** Git does the same: a line edited in one copy is taken from that copy; a line edited in both is left to a person. Its printed page is the newest commit both copies hold.
 (~7 min)
 -->
 
@@ -1040,7 +1073,8 @@ Fast-forward
 <div class="note-text mt-sm">A <strong>clone</strong> is a copy with every commit. A <strong>pull</strong> brings in the commits this copy lacks.</div>
 
 <!--
-**Say:** clicks 1 and 2 are Tomas's laptop, click 3 Smiltė's. Three copies, the same ids in each. Tomas's commit is the change of the two copies: line 7, one `-`, one `+`. "Fast-forward": her copy had nothing new of its own. Her script now prints `12 424.83`.
+**Say:** clicks 1 and 2 are Tomas's laptop, click 3 Smiltė's. Three copies, the same ids in each. Tomas's commit is the change of the two copies: line 7, one `-`, one `+`. "Fast-forward": her copy had nothing new of its own.
+**Ask:** what does her script print after the pull? `12 424.83`; before it, `12 424.6`. Her own files changed without an edit of hers.
 **If asked:** Tomas may push because Smiltė named him a collaborator in the repository's settings; anyone else takes the way of a fork. The second `-m` puts the reason under the first line; the file it names, cut here, is `co2_mm_mlo.csv`.
 (~3 min)
 -->
@@ -1050,9 +1084,9 @@ hideInToc: true
 class: demo
 ---
 
-# Both Commit, the Second Push Is **Refused**
+# Two Commits on `2bf681e`, Pushed in **Turn**
 
-<div class="note-text">A push only adds commits on top of what GitHub has: pull first.</div>
+<div v-click class="note-text">A push only adds commits on top of what GitHub has: pull first.</div>
 
 <PushOrder src="p5_push_order" class="fig-fill mt-sm" />
 
@@ -1061,7 +1095,7 @@ class: demo
 **Do:** "Tomas": GitHub gains `983a52e`; Smiltė's push is rejected, "fetch first".
 **Do:** "Smiltė": her push goes through, and Tomas is refused.
 **Do:** "Tomas" again: the story goes on from there.
-**Say:** the second push would drop the commit of the first, so Git refuses it; both commits are still there. In either order the second push is refused.
+**Say:** the second push would drop the commit of the first, so Git refuses it; both commits are still there. In either order the second push is refused. Click: the rule.
 (~3.5 min)
 -->
 
@@ -1082,7 +1116,7 @@ class: demo
 **Do:** "line 12", "pull": merged.
 **Do:** "new line 4", "pull": a conflict, though her line is untouched.
 **Do:** "line 3", "pull": the story's commit `983a52e`, a conflict.
-**Say:** in these four pulls, edits with an unchanged line between them merged; edits on the same line or on neighbouring lines stopped, for a person to decide.
+**Say:** the printed page here is `2bf681e`, the commit both started from. In these four pulls, edits with an unchanged line between them merged; edits on the same line or on neighbouring lines stopped, for a person to decide.
 (~2.5 min)
 -->
 
@@ -1162,9 +1196,9 @@ hideInToc: true
 class: demo
 ---
 
-# A Merge Has Two **Parents**
+# The Parents of the **Merge** Commit
 
-<div class="note-text"><code>027d3e9</code> joins two lines of commits: hers and his both stay in the history.</div>
+<div v-click class="note-text">Git compared both edits with <code>2bf681e</code>, the newest commit both histories hold.</div>
 
 <CommitGraph stage="together" scene="shared" :start="2" src="p5_practice_repo" class="fig-fill mt-sm" />
 
@@ -1172,7 +1206,8 @@ class: demo
 **Ask:** the slide opens on the two commits made on `2bf681e`: Tomas's `983a52e` (11:40) and Smiltė's `2e9914a` (11:45). How many parents will the merge commit of the slide before have? Two.
 **Do:** "merge": `027d3e9`, "2 parents".
 **If asked:** under it Git draws the same commits with characters, newest on top: `*` is a commit, the strokes are the lines to the parents.
-**Say:** every commit so far had one parent, the first none. Tomas's and Smiltė's commits have the same parent, `2bf681e`. The merge is a commit made on both: its parents are `2e9914a`, hers, first, and `983a52e`, his. `main` stands on it, and from it every older commit is reached.
+**Say:** every commit so far had one parent, the first none. Tomas's and Smiltė's commits have the same parent, `2bf681e`. The merge is a commit made on both: its parents are `2e9914a`, hers, first, and `983a52e`, his. `main` stands on it, and from it every older commit is reached: hers and his both stay in the history.
+**Ask:** which commit was the printed page of this merge? Follow the lines back from both: they meet at `2bf681e`. Click.
 (~2 min)
 -->
 
@@ -1237,6 +1272,7 @@ hideInToc: true
 <!--
 **Say:** the request reads "into ← from". Nobody types `git pull` for it: the owners merge on its page, which holds the discussion, the checks and the merge.
 **Say:** its description: `fSec` from `Int_t` (32 bits) to `Long64_t` (64 bits), because of the overflow at 2038-01-19 03:14:07 UTC; tested with old and new files read by old and new code, five rows; left open: systems whose own clock counts in 32 bits, and a function that takes an unsigned 32-bit count, good until 2106.
+**Ask:** you are the reviewer and have read that description: what do you ask for before this goes into `master`? Two or three answers; the real one was a unit test.
 **If asked:** GitLab calls it a merge request.
 (~3 min)
 -->
@@ -1263,6 +1299,7 @@ hideInToc: true
 <!--
 **Say:** a unit test is a small program that tests one piece of the code; the checks are runs of these, started by each push. A commit pushed to the branch later joins the request, and the checks run again: 75 886 runs of the 3869 tests on many systems.
 **Say:** on 14 December, 15:07, the reviewer commented on one line of `TTimeStamp.h`: "Split in multiple lines."; at 15:16: "LGTM, waiting for the unit tests before approval." The test commit: 2 files, 205 lines, 203 of them the new test file.
+**Ask:** the branch now has seven commits. How many will `master` gain? One.
 **If asked:** "LGTM": looks good to me.
 (~3 min)
 -->
@@ -1408,11 +1445,12 @@ $ git show 2bf681e
 
 </div>
 
-<div class="note-text mt-sm">Commit <code>2bf681e</code> set June to <code>429,61</code>, but NOAA reads <code>426.91</code>. Reverting it brings back 424.60 ppm.</div>
+<div v-click class="note-text mt-sm">Commit <code>2bf681e</code> set June to <code>429,61</code>, but NOAA reads <code>426.91</code>. Reverting it brings back 424.60 ppm.</div>
 
 <!--
 **Do:** point back at the two copies of the table: the history now says which one is whose, when and why: line 7, June, Tomas, 5 October 2027, 11:30, "As in my download of NOAA's file".
-**Say:** `-- data/raw` keeps the commits that changed files there: four, where a raw table should have one. The history gives who, when and why; the right value has to be looked up in NOAA's file.
+**Say:** `-- data/raw` keeps the commits that changed files there: four, where a raw table should have one.
+**Ask:** does the history say which value is right? No: it gives who, when and why; the value has to be looked up in NOAA's file. Click.
 (~3 min)
 -->
 
@@ -1420,7 +1458,7 @@ $ git show 2bf681e
 hideInToc: true
 ---
 
-# A Key Committed and Deleted Is Still in the **History**
+# A Key Committed, Then **Deleted**
 
 <div class="card card-primary pad-compact mt-sm">
 
@@ -1443,10 +1481,12 @@ LLM_API_KEY=abc123-not-a-real-key
 
 </div>
 
-<div class="note-text mt-sm">A pushed <strong>secret</strong> is public, so revoke it. GitHub counted over 39 million leaked in 2024.</div>
+<div v-click class="note-text mt-sm">A pushed <strong>secret</strong> is public, so revoke it. GitHub counted over 39 million leaked in 2024.</div>
 
 <!--
-**Say:** a secret is a key or a password; to revoke it is to have its provider cancel it. An API key lets a program use a service; this one is in `.env`, a file of settings. The commit that deletes the file leaves the earlier commit, with the key, in the history.
+**Say:** a secret is a key or a password; to revoke it is to have its provider cancel it. An API key lets a program use a service; this one is in `.env`, a file of settings. 
+**Ask:** the newest commit has no `.env`. Is the key gone?
+**Do:** click: the commit that deletes the file leaves the earlier commit, with the key, in the history.
 **If asked:** GitHub Blog, 1 April 2025. GitHub's secret scanning finds some formats of key, not all.
 (~2 min)
 -->
@@ -1528,7 +1568,7 @@ cc20cb7f84 (Robert Hatcher 2026-12-15 04:12:27 -0600 55)    Long64_t fSec; …
 </div>
 
 <!--
-**Say:** the question of the start, answered by one command and the page of one pull request; a folder of copies answers none of the rows. Line 55 of `core/base/inc/TTimeStamp.h`, written 11–14 December, 3869 tests, 0 failed; 99 890 commits searched, counted on 21 December 2026.
+**Say:** the question of the start: one a minute, the 99 890 commits are 1665 hours of reading; one command names the commit, and the page of one pull request gives the rest; a folder of copies answers none of the rows. Line 55 of `core/base/inc/TTimeStamp.h`, written 11–14 December, 3869 tests, 0 failed; 99 890 commits searched, counted on 21 December 2026.
 **Say:** the history is a list of 99 890 rows, one per change, and one command found the row that last changed line 55. What a table of that length holds as a whole is read by counting its rows and drawing the counts.
 **If asked:** a commit can also be found by what it broke, not by a line: `git bisect`, For the Curious.
 (~2 min)

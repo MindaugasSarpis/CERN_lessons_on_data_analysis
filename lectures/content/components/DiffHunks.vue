@@ -7,8 +7,9 @@
                :labels="['Smiltė’s copy', 'the copy Tomas sent back']" class="fig-fill mt-sm" />
     <DiffHunks mode="stat" src="p5_agent_diff" guard="data/raw" class="fig-fill mt-sm" />
 
-  mode="pair"  two versions of one file side by side, numbered, the lines
-               that differ lit; "as a diff" turns them into the one column
+  mode="pair"  two versions of one file side by side, numbered; "the line
+               that differs" lights it and gives the means, so the room can
+               look for it first; "as a diff" turns them into the one column
                Git prints after its @@ line: unchanged lines, the line that
                went (-), the line that came (+), each sign in a cell of its
                own; under it Git's summary line. The four header lines and
@@ -45,7 +46,7 @@
   Numbers checked (data2027/p5_diff_table.json, p5_agent_diff.json; brief P5, 3.4)
     pair: 13 lines and 194 bytes in each; differs: line 7 (2024-06;426,91
       and 2024-06;429,61); means 424.60 and 424.83 ppm; as a diff 8 lines,
-      one "-" and one "+"; unchanged 12 of 13;
+      one "-" and one "+"; unchanged 12 of 13; +2.70 ÷ 12 = +0.225;
       "1 file changed, 1 insertion(+), 1 deletion(-)"
     stat, session 3: " M README.md" +11 −2 (asked for), " M scripts/mean_co2.py"
       +12 −7 (not asked for), "?? data/clean/", "?? scripts/clean_co2.py";
@@ -107,23 +108,37 @@ const diffRows = computed(() => {
   return d.slice(d.findIndex((l) => l.startsWith('@@')) + 1).map((l) => ({ sign: l[0] === ' ' ? '' : l[0], text: l.slice(1) }))
 })
 const both = (f) => { const [a, b] = sides.value.map(f); return a === b ? fmt(a) : `${fmt(a)} and ${fmt(b)}` }
+// one changed row of a table "name;number" with a header: what it does to the mean of its n rows
+const shift = computed(() => {
+  const [a, b] = sides.value
+  if (!a || differs.value.length !== 1 || a.lines.length !== b.lines.length) return null
+  const num = (s) => Number((s.lines[differs.value[0]].split(';')[1] ?? '').replace(',', '.'))
+  const by = num(b) - num(a)
+  const n = a.lines.length - 1
+  return by && n ? { by: fmt(by, { digits: 2, sign: true }), n: fmt(n), mean: fmt(by / n, { digits: 3, sign: true }) } : null
+})
 const pairRows = computed(() => {
   if (!sides.value.length) return []
   const d = data.value
   const n = Math.max(...sides.value.map((s) => s.lines.length))
   if (state.view === 'diff') return [
     { label: 'unchanged', value: `${fmt(n - differs.value.length)} of ${plural(n, 'line')}` },
+    ...(shift.value ? [{ label: 'change ÷ rows', value: `${shift.value.by} ÷ ${shift.value.n} = ${shift.value.mean}` }] : []),
     { label: 'mean', value: `${d.mean_before} → ${d.mean_after} ${d.unit}` },
   ]
-  return [
+  const same = [
     { label: 'lines in each', value: both((s) => s.lines.length) },
     { label: 'bytes in each', value: both((s) => s.bytes) },
+  ]
+  if (state.view !== 'line') return same
+  return [
+    ...same,
     { label: 'differs', value: `${differs.value.length === 1 ? 'line' : 'lines'} ${differs.value.map((i) => fmt(i + 1)).join(', ')}` },
     { label: 'mean, left', value: `${d.mean_before} ${d.unit}` },
     { label: 'mean, right', value: `${d.mean_after} ${d.unit}` },
   ]
 })
-const viewButtons = [{ id: 'two', label: 'two versions' }, { id: 'diff', label: 'as a diff' }]
+const viewButtons = [{ id: 'two', label: 'two versions' }, { id: 'line', label: 'the line that differs' }, { id: 'diff', label: 'as a diff' }]
 
 // ---- stat: what a session changed, against what was asked for ----
 const runs = computed(() => (ready.value && isStat ? data.value.runs : []))
@@ -181,7 +196,7 @@ const runButtons = computed(() => runs.value.map((r) => ({ id: r.run, label: Str
 const rows = computed(() => (isStat ? statRows.value : pairRows.value))
 const instruction = isStat
   ? 'Open a file. Compare the list with what was asked for.'
-  : 'Find the line that differs, then press “as a diff”.'
+  : 'Find the line that differs, then press the buttons in turn.'
 </script>
 
 <template>
@@ -194,7 +209,7 @@ const instruction = isStat
             <div v-for="(s, k) in sides" :key="k" class="dh-col">
               <div class="gd-head">{{ s.label }}</div>
               <div class="gd-lines dh-numbered">
-                <div v-for="(t, i) in s.lines" :key="i" class="gd-l" :class="{ 'gd-l-lit': differs.includes(i) }">
+                <div v-for="(t, i) in s.lines" :key="i" class="gd-l" :class="{ 'gd-l-lit': state.view === 'line' && differs.includes(i) }">
                   <span class="gd-l-sign">{{ i + 1 }}</span><span class="gd-l-text">{{ t }}</span>
                 </div>
               </div>

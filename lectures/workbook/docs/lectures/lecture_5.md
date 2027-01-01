@@ -29,7 +29,8 @@ agent's diff.
 
 1. **The data and the question** (slides 1–5): the history of ROOT as a
    data set; commit `cc20cb7` read line by line; the line of `TTimeStamp.h`
-   that changed from 32 to 64 bits.
+   that changed from 32 to 64 bits, and the date the old counter gives one
+   second after its largest number.
 2. **Keeping a history** (slides 6–26): the practice repository and its
    three files; what its script prints; versions kept as copies; a diff (demo); a file as a
    sequence of versions; a diff of ROOT; the four places of a change; `git init`,
@@ -107,10 +108,15 @@ Line 55 of `core/base/inc/TTimeStamp.h` was `Int_t  fSec;      // seconds`
 and became `Long64_t fSec;    // seconds since EPOCH (64-bit: no year 2038
 overflow)`. `fSec` counts seconds since 1 January 1970, 00:00 UTC; a
 32-bit signed count ends at 2³¹ − 1 = 2 147 483 647 s, which is
-19 January 2038, 03:14:07 UTC (For the Curious, slide 59). Line 2 of the
+19 January 2038, 03:14:07 UTC (For the Curious, slide 59). One of the 32
+bits holds the sign, so the number after the largest is the most negative
+one, −2 147 483 648 s, which reads as 13 December 1901, 20:45:52 UTC; a
+64-bit count goes on to 2 147 483 648 and 03:14:08. Line 2 of the
 file reads `// Author: R. Hatcher   30/9/2001`: the class's author widened
 its counter 25 years later. The commit is dated 15 December, the day it
-entered `master`; it was written from 11 to 14 December (slides 44–49).
+entered `master`; it was written from 11 to 14 December (slides 44–49). Read one a minute,
+the 99 890 commits would take 1665 hours; the lecture ends with the one
+command that goes from the line to its commit.
 
 ### Keeping a history (slides 6–26)
 
@@ -126,8 +132,9 @@ without its trailing zero. The README (8 lines) says what the files are
 and where the data come from.
 
 Two copies of a table that differ in one number, `426,91` and `429,61` in
-June, have the same size and different means (424.60 and 424.83 ppm); the
-files themselves say nothing about who changed what, when or why. A diff
+June, have the same size and different means: the change of 2.70 ppm in
+one of twelve months moves the mean by 2.70 ÷ 12 = 0.225 ppm, from 424.60
+to 424.83. The files themselves say nothing about who changed what, when or why. A diff
 shows a change as the lines that went (`-`) and the lines that came
 (`+`); a changed line is one of each, and the unchanged lines around
 them, marked by a space, show where the change is. `@@ -4,7 +4,7 @@`
@@ -156,7 +163,11 @@ SHA-1 of its content, 40 hexadecimal digits. The table's own checksum is
 changed) and `28bc8988…` with `429,61`: 39 of its 40 digits differ. The
 commit's id follows: `f89c96fc…` becomes `d5e09d09…` with `426,90`, 36 of
 40 digits other, and `64fb60e3…` with Tomas at 10:11 in place of Smiltė at
-10:10, 38 of 40. The same commit has the same id on every
+10:10, 38 of 40. A digit stays the same by chance one time in 16, so about
+40 × 15 ÷ 16 = 37.5 digits change whatever the edit: the count does not
+show how large the edit was. A commit's content names its parent's id, so
+an alteration of an old commit changes its id, that of the commit after
+it, and so on up to the newest. The same commit has the same id on every
 copy of the repository.
 
 Each commit names its parent, so the commits form a line: `aad8806`, the
@@ -198,7 +209,8 @@ confirms it before anything is changed, `data/raw/co2_2024.csv | 13
 `git log --oneline -- data/raw/co2_2024.csv` keeps the commits that changed
 this one file, the one that removed it included.) `git revert --no-edit
 ad42fb5` made `007e2ba`, which added the 13 lines back, and the script
-printed `12 424.6` again.
+printed `12 424.6` again. The branch then held five commits, not three:
+the mistake and its correction both stay.
 
 ### The machine check (slides 31–34)
 
@@ -358,8 +370,13 @@ one repository, where each member may push; anyone else proposes a change
 from a copy of their own, a fork, by a pull request. In the room two
 volunteers edit two copies of one printed page and a third merges them: in
 round 1 they edit lines 1 and 3, with an unchanged line between them, and
-the merge needs no question; in round 2 both edit line 2, and someone has
-to decide. Git merges line by line in the same way.
+the merge needs no question; in round 2 both edit line 2, and someone has to decide. The third volunteer compares each copy with the printed
+page: a line edited in one copy is taken from that copy, a line edited in
+both is a question. Without the printed page the two sheets could not be
+merged, because nothing would say which of two different lines was edited.
+Git merges in the same way, and its printed page is the newest commit that
+both histories hold, found by following the parents back from each side;
+this is called a three-way merge.
 
 `git clone` makes a copy of a remote repository with every commit. Tomas
 clones `co2-2024`, corrects June to `429,61` with the reason "As in my
@@ -386,7 +403,7 @@ She writes the line that stays, `git add README.md` marks the conflict
 settled, `git commit --no-edit` makes the merge `027d3e9`, and her push now
 succeeds. Every commit before it has one parent (the first none);
 `027d3e9` has two, `2e9914a`, hers, and `983a52e`, his, and both of those
-have the parent `2bf681e`. The line of commits parted there and meets
+have the parent `2bf681e`, the commit Git compared both edits with. The line of commits parted there and meets
 again in the merge; `main` stands on the merge, and nothing either of them
 committed is lost. `git log --oneline --graph` draws the same with
 characters. Her pull is typed `git pull --no-rebase --no-edit`: without
