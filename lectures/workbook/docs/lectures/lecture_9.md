@@ -302,7 +302,8 @@ the whole fit. The 1994 test: `TAVG` minus (`TMAX` + `TMIN`) ÷ 2 averages
 −0.21 °C in 1984–1993 and +0.03 °C in 1994–1997, a step of 0.25 °C on the
 day the source changes. `TMAX` and `TMIN` change their source on the same
 day, so the step may lie on either side of the difference: 0.25 °C is the
-size of the effect, not a correction. Filling 2024's eleven missing days
+size of the effect, not a correction. In 2000–2009 the difference is −0.54 to
+−0.25 °C, so the step is not constant. Filling 2024's eleven missing days
 with their 1991–2020 means lowers 2024 from 9.32 to 9.16 °C, because the
 missing days are mostly cold-season days.
 

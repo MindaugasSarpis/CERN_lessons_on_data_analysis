@@ -694,6 +694,7 @@ class: demo
 **Do:** play: the line settles at (0.105, 7.56) after 291 steps.
 **Do** (skip if late): η = 0.004: flies off at step 6.
 **Say:** the steep direction sets how large η may be, the flat one how many steps it takes.
+**If asked:** settled means a within 0.0005 °C per year and b within 0.005 °C of the lowest point.
 **If asked:** η = 0.0035 swings wider each step; from the valley floor (−0.05, 8.55) there is no zigzag; the arrow is not at a right angle to the contour because a and b have different scales.
 (~3.5 min)
 -->
@@ -728,6 +729,7 @@ class: fill
 
 <!--
 **Say:** the hat on â and b̂ marks the fitted values. The line with the smallest sum of squared misses is the least-squares line. From here the slope is given in °C per decade.
+**If asked:** the same numbers follow without steps, from both partial derivatives set to 0: â = 8.682 ÷ 82.5 = 0.105 and b̂ = 8.033 − 0.105 × 4.5 = 7.56 (For the Curious).
 (~1.5 min)
 -->
 
@@ -753,6 +755,7 @@ Across its valley the line's S curves 73 times more sharply.
 <!--
 **Skip if late.**
 **Say:** 0.25 ÷ 0.003423 = 73 (0.0034 is rounded): across its valley the line's S curves 73 times more sharply than S of the four values, and the sharpest direction caps the step.
+**If asked:** the curvatures of the valley solve λ² − 590 λ + 3300 = 0, from 2Σx² = 570, 2Σx = 90 and 2N = 20: 584 across it, 5.6 along it. Steps settle below 2 ÷ 584 = 0.0034, as below 2 ÷ 8 = 0.25 on four values.
 (~1 min)
 -->
 
@@ -776,7 +779,7 @@ class: cern
 
 <!--
 **Prepared:** the two addresses open in tabs.
-**Say:** Minuit was written at CERN by F. James and M. Roos (1975); it is used as Minuit2 in ROOT, CERN's data-analysis software, and as iminuit in Python. From values of S alone it estimates both partial derivatives and how they change, so its steps fit the valley in both directions.
+**Say:** a minimiser is a program that searches for the lowest point of a function such as S. Minuit was written at CERN by F. James and M. Roos (1975); it is used as Minuit2 in ROOT, CERN's data-analysis software, and as iminuit in Python. From values of S alone it estimates both partial derivatives and how they change, so its steps fit the valley in both directions.
 **If asked:** the 32 calls include those that estimate the derivatives; HESSE, which computes the ±, adds 10; the count depends on the version. Paper: Comput. Phys. Commun. 10 (1975) 343.
 (~2 min)
 -->
@@ -861,7 +864,8 @@ hideInToc: true
 
 <!--
 **Say:** the standard deviation with N − 1 is the spread, s; the standard error of the mean is s ÷ √N.
-**If asked:** neighbouring years are treated as independent.
+**If asked:** neighbouring years are treated as independent, so the squares of their ± add: the sum of ten is off by √10 × 0.753 = 2.38 °C, the mean by a tenth of it, 0.238 °C.
+**If asked:** why N − 1: about the true centre S averages 10σ². About the mean it is lower by 10 times the squared miss of the mean, on average 10 × σ² ÷ 10 = σ², and 9σ² is left.
 (~2.5 min)
 -->
 
@@ -1039,6 +1043,7 @@ class: fill
 
 <!--
 **Say:** ten values less two fitted numbers: 8 degrees of freedom; σᵢ = √(4.189 ÷ 8) = 0.724 °C. χ²: the line 4.189 ÷ 0.524 = 8.00; the flat line through the mean 5.103 ÷ 0.524 = 9.74 (9.00 with its own σᵢ, 0.753).
+**Say:** the 8.00 is N − 2 because σᵢ was made from these ten misses. This χ² gives the ±; it cannot test whether a line is the right shape.
 **If asked:** the largest pull is 2021, −1.58; 7 of 10 lie inside ±1.
 (~2.5 min)
 -->
@@ -1081,6 +1086,7 @@ hideInToc: true
 <!--
 **Say:** σ_a is the distance at which χ² has risen by 1. The flat line lies 0.1052 ÷ 0.0797 = 1.32 of them away.
 **Say:** years far from the middle fix the slope best, so more years make the sum larger and the ± smaller.
+**If asked:** the same from the ten values: â = Σ (x − 4.5) y ÷ 82.5. Each y scatters by 0.724 on its own and the squares add, so â scatters by 0.724 × √82.5 ÷ 82.5 = 0.0797.
 (~1.5 min)
 -->
 
@@ -1135,7 +1141,7 @@ class: fill
 
 <!--
 **Say:** here σᵢ comes from ten points, so 95% needs ± 2.31, not ± 2. Zero is 1.3 standard errors away and inside the 95% range: ten years do not establish the trend, nor exclude one (+2 per decade is inside too).
-**Say:** a toy is a sample simulated from a model with a known answer; at CERN a fit is run on 1000 of them before its number is trusted. In 1000 simulated decades the true slope lies within ±1 in 629, within ±2.31 in 950.
+**Say:** a toy is a sample simulated from a model with a known answer; particle physicists run a fit on many of them before they trust its number. In 1000 simulated decades the true slope lies within ±1 in 629, within ±2.31 in 950.
 **If asked:** the curve is Student's t with 8 degrees of freedom: the ± is itself an estimate, so its tails are wider than a Gaussian's.
 (~2.5 min)
 -->
@@ -1154,7 +1160,7 @@ class: demo
 <!--
 **Ask:** before the drag: will the ± grow or shrink with more years? (Shrink: ±0.37 from 2010, ±0.020 from 1881.)
 **Do:** "2015", then drag back to 2010: +1.30 ± 0.37.
-**Do:** "1961": z = 6.9.
+**Do:** "1961": z, the slope ÷ its ±, is 6.9.
 **Do:** "1881": the smallest ±, and the last twelve pulls all above the line.
 **Say:** the start year is the analyst's choice and belongs beside the number. Whether a line describes the years is seen in the pulls: from 1881 the last twelve all lie above it.
 **If asked:** from 1881, 24 of the 30 years 1961–1990 lie below and all of the last ten above, by 1.17 °C on average; a run of 12 somewhere in 134 fair coin tosses comes in 3% of cases.
@@ -1186,7 +1192,7 @@ class: fill
 <!--
 **Say:** a term is one more piece of the formula; c x² bends the line. The fall is (slope ÷ its ±)²: 1.32² = 1.74. A term stays if χ² falls by more than 3.84 = 1.96²; an unneeded term does so 1 time in 20.
 **Say:** ten years: neither. From 1991: the slope, no bend. From 1961 the bend stays too, 5.21, just over 3.84; with neighbouring years alike it drops to 3.2–4.2, so this bend is not firm. From 1881 the bend takes off 23: not a straight line.
-**If asked:** with σᵢ from the same years the limit is a little higher; every row keeps its answer.
+**If asked:** with σᵢ from the same years the limit is a little higher; every row keeps its answer. From 1881 the slope itself is not firm: with neighbouring years alike its fall of 6.87 drops to 3.9–4.1, and with the 1994 step taken out too, to 1.9–2.1.
 (~3.5 min)
 -->
 
@@ -1201,7 +1207,7 @@ hideInToc: true
 | What | Size |
 |--|--|
 | The start year | +0.393 (1961) to +1.30 (2010) |
-| Source change, 1994 | a step of 0.25 °C |
+| Source change, 1994 | a step of 0.25 °C, measured to 1997 |
 | Neighbouring years alike | ± up to 1.3 times larger |
 | Missing days, 2024 | 9.32 → 9.16 °C |
 
@@ -1209,8 +1215,9 @@ hideInToc: true
 
 <!--
 **Say:** the ± comes from the spread of the years alone: a statistical uncertainty. A change in how the value is made shifts every later year: a systematic one; from 1961 the shift, 0.058, is as large as the ±, 0.057.
-**Say:** source `r` to 1993, `S` from 1994: the step taken out moves +0.55 to +0.51 from 1991. Neighbouring years alike (r = 0.24; 0 is unrelated, 1 is the same) grow the ± from 1961, 0.057 → 0.073. 2024's missing days filled in: ten years +1.05 → +0.97.
-**If asked:** the daily maximum and minimum change source on the same day, so 0.25 °C is the size of the effect, not a correction.
+**Say:** source `r` to 1993, `S` from 1994: the step taken out moves +0.55 to +0.51 from 1991. Neighbouring years alike (r = 0.24; 0 is unrelated, 1 is the same) grow the ± from 1961, 0.057 → 0.073. 2024's missing days filled with their 1991–2020 means: ten years +1.05 → +0.97.
+**If asked:** the daily mean less the middle of the maximum and minimum averages −0.21 °C in 1984–1993 and +0.03 °C in 1994–1997, a step of 0.25 unrounded. In 2000–2009 it is −0.54 to −0.25 °C, so the step is not constant. The maximum and minimum change source on the same day, so 0.25 °C is the size of the effect, not a correction.
+**If asked:** if the likeness dies away as r, r², r³, the ± grows by √((1 + r) ÷ (1 − r)) = √(1.24 ÷ 0.76) = 1.28.
 (~3 min)
 -->
 
@@ -1325,7 +1332,8 @@ hideInToc: true
 <div class="note-text mt-md">The measured ratio is 4332.589 ÷ 365.256 = 11.86. The fitted slope is 1.49902 ± 0.00060.</div>
 
 <!--
-**Say:** log₁₀ 5.204 = 0.7163: Jupiter is 0.7163 tenfold steps farther than Earth; the slope turns them into 1.0745 tenfold steps of period. The ± comes from the planets' misses from the line, up to 0.45% (Uranus); the rounding of the table is far smaller. 1.5 lies 1.6 standard errors from the fit: the known answer is found. Kepler's third law: period² grows as distance³; (× 10)³ = 1000 = (× 31.6)². In a power law one quantity grows as a fixed power of the other, here 1.5.
+**Say:** log₁₀ 5.204 = 0.7163: Jupiter is 0.7163 tenfold steps farther than Earth; the slope turns them into 1.0745 tenfold steps of period. The ± comes from the planets' misses from the line, up to 0.45% (Uranus); the rounding of the table is far smaller. It takes the misses as chance scatter; the table gives no uncertainties to test that. 1.5 lies 1.6 standard errors from the fit: the known answer is found. Kepler's third law: period² grows as distance³; (× 10)³ = 1000 = (× 31.6)². In a power law one quantity grows as a fixed power of the other, here 1.5.
+**If asked:** why 1.5: on a circular orbit gravity turns the planet, GMm ÷ r² = 4π²mr ÷ T², so T² = 4π²r³ ÷ (GM) and T grows as r to the power 1.5. With GM = 1.32712 × 10²⁰ m³/s² for the Sun, Earth's distance gives 365.26 days.
 (~2.5 min)
 -->
 
@@ -1353,16 +1361,15 @@ class: fill
 
 </div>
 
-<div class="note-text mt-sm">The ± leaves out the start year, the 1994 change of source and the missing days.</div>
+<div class="note-text mt-sm">The ± leaves out the start year, the 1994 source change, missing days and neighbouring years alike.</div>
 
 </div>
 
 </div>
 
 <!--
-**Say:** yes, Vilnius has warmed: +0.55 ± 0.11 °C per decade since 1991, 4.9 standard errors from zero; a line is enough for these years (the bend's fall, 3.29, is below 3.84).
+**Say:** yes, Vilnius has warmed: +0.55 ± 0.11 °C per decade since 1991, 4.9 standard errors from zero; a line is enough for these years (the bend's fall, 3.29, is below 3.84). With neighbouring years alike the ± grows from 0.11 to 0.14 and z falls to 4.0: the warming stays.
 **Say:** from 1881 a bend stays: there the slope is an average over the years, not the pace of any one of them.
-**Say:** the same valley and the same step fit a peak on a background, where the error bars come from counting, and train a classifier.
 **If asked:** z is the slope ÷ its ± as shown; the 1991 row has one more figure (0.548 ÷ 0.112 = 4.9, as on the plot); from 1881, 0.054 ÷ 0.020 = 2.7 (2.62 unrounded).
 (~2 min)
 -->
