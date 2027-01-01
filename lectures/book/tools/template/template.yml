@@ -1,0 +1,5 @@
+jtex: v1
+title: Body of a chapter
+version: '0.1.0'
+license: MIT
+files: [template.tex]

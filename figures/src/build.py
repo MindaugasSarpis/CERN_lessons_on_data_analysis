@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate the course's scripted figures. Usage:
     python3 figures/src/build.py [--only family[,family...]]
+    python3 figures/src/build.py --medium print --only p09   (PDFs for lectures/book/)
 Families are modules in figures/src that define FIGURES: {name: callable}.
 A 2027 family (pNN, or pNNb for a week's second module: pNN_figures.py,
 pNNb_figures.py) makes viz_pNN_<name>.svg from
@@ -10,9 +11,13 @@ the 2026 cycle and red, so they regenerate as before.
 """
 import argparse
 import importlib
+import os
 import re
 import sys
 from pathlib import Path
+
+if {"print", "--medium=print"} & set(sys.argv[1:]):   # --medium print: style.py reads it at its import
+    os.environ["FIGURES_MEDIUM"] = "print"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import style
@@ -40,6 +45,8 @@ def module_of(family: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated family list")
+    ap.add_argument("--medium", choices=["slides", "print"], default="slides",
+                    help="print: PDFs in print colours for the lecture notes (lectures/book/figures/)")
     args = ap.parse_args()
     wanted = args.only.split(",") if args.only else FAMILIES
     unknown = [w for w in wanted if w not in FAMILIES]
@@ -58,8 +65,11 @@ def main() -> int:
             print(f"[{fam}] SKIPPED — import failed: {e}", file=sys.stderr)
             failed.append(fam)
             continue
-        print(f"[{fam}] {len(mod.FIGURES)} figure(s)")
-        for name, fn in mod.FIGURES.items():
+        figures = dict(mod.FIGURES)
+        if args.medium == "print":   # figures that stand in for a deck's demos, in the notes only
+            figures |= getattr(mod, "PRINT_FIGURES", {})
+        print(f"[{fam}] {len(figures)} figure(s)")
+        for name, fn in figures.items():
             try:
                 fn()
             except style.StyleError as e:  # nothing written: the old SVG stays

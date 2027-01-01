@@ -127,6 +127,21 @@ def _over(rgba: str, bg: str) -> str:
 
 
 _T = _tokens(TOKENS_FILE)
+# FIGURES_MEDIUM=print (build.py --medium print): the same figure functions drawn for
+# the PDF of the lecture notes: the light palette of presentation-style
+# (tokens.json, "light"), PDF files into lectures/book/figures/, and a canvas
+# at most PRINT_WIDTH_IN wide, so that the type reads on paper. Without it
+# nothing changes: the slides' SVGs come out byte for byte as before.
+PRINT = os.environ.get("FIGURES_MEDIUM") == "print"
+PRINT_WIDTH_IN = 7.2   # shown 15 cm wide: a 12 pt label reads as 9.8 pt
+PRINT_SIZES = {"viz_p09_intervals": (8.8, 3.57), "viz_p09_propagate": (9.4, 3.8)}  # too full for it
+if PRINT:
+    _T |= {"bg": "#ffffff", "fg": "#1a1a1a", "fg-2": "#404040", "dim": "#666666",
+           "accent": "#0b5c8a", "warn": "#b85e13", "ok": "#005e50",
+           "hair": "rgba(102, 102, 102, 0.18)", "hair-strong": "rgba(102, 102, 102, 0.34)",
+           "c1": "#0b5c8a", "c2": "#a8442a", "c3": "#2f7048", "c4": "#6963ec",
+           "c5": "#4e0060", "c6": "#5a3700"}
+    OUT = ROOT / "lectures" / "book" / "figures"
 BG = _T["bg"]          # the slide background: the canvas of an opaque figure
 FG = _T["fg"]          # text, the frame and its ticks
 FG2 = _T["fg-2"]       # secondary text that must still read on a projector
@@ -364,6 +379,7 @@ def use(year: int = 2026) -> None:
         # "path": embed text as vector outlines. SVGs load via <img>, which
         # cannot see the page's webfonts, and the outlines carry true STIX.
         "svg.fonttype": "path",
+        "pdf.fonttype": 42,
         "svg.hashsalt": "cern-course",  # deterministic element ids across runs
         "figure.constrained_layout.use": True,
     })
@@ -610,6 +626,9 @@ def save(fig, name: str, *, opaque: bool = False, tight: bool = True) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     if name in SIZES:
         fig.set_size_inches(*SIZES[name])
+    if PRINT:
+        w, h = fig.get_size_inches()
+        fig.set_size_inches(PRINT_SIZES.get(name, (min(w, PRINT_WIDTH_IN), h)))
     _ticks_on_frame(fig)
     _fit_ticks(fig, name)
     kw = {"format": "svg", "metadata": {"Date": None}}
@@ -632,9 +651,12 @@ def save(fig, name: str, *, opaque: bool = False, tight: bool = True) -> None:
         fig.patch.set_facecolor(BG)
     # metadata Date=None: drop the embedded timestamp so repeated builds are
     # byte-identical (otherwise every run dirties all 80+ committed SVGs).
-    fig.savefig(OUT / f"{name}.svg", **kw)
+    if PRINT:
+        kw |= {"format": "pdf", "metadata": {"CreationDate": None}}
+    out = OUT / f"{name}.{kw['format']}"
+    fig.savefig(out, **kw)
     plt.close(fig)
-    print(f"  + {name}.svg")
+    print(f"  + {out.name}")
 
 
 # ---- the diagram variant ---------------------------------------------------------

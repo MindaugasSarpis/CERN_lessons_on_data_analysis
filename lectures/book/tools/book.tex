@@ -1,0 +1,58 @@
+% The book around the chapters: %%TITLE%% … are filled in by tools/book.mjs. Compile with LuaLaTeX.
+% Text and formulas in TeX Gyre Termes, the face that goes with the STIX letters of the course's figures.
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage[textwidth=15cm,textheight=23.2cm,centering,headsep=.7cm]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{fontspec}
+\usepackage[math-style=ISO]{unicode-math}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmathfont{texgyretermes-math.otf}
+\setmonofont{lmmono10-regular.otf}[Scale=.96]
+\usepackage{xcolor}
+\definecolor{pAccent}{HTML}{0B5C8A}\definecolor{pDim}{HTML}{666666}\definecolor{pLink}{HTML}{0B3C8A}\definecolor{pHair}{HTML}{B9C4CC}\definecolor{pTint}{HTML}{F3F7FA}
+\usepackage{graphicx,booktabs,array,tabularx,caption,microtype,enumitem,fancyvrb}
+\usepackage[english]{babel}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks,linkcolor=pLink,citecolor=pLink,urlcolor=pLink,pdftitle={%%TITLE%%},pdfauthor={%%AUTHOR%%},bookmarksnumbered}
+\linespread{1.08}\setlength{\parindent}{1.2em}\setlength{\parskip}{.25em plus .1em}
+\frenchspacing\raggedbottom
+\emergencystretch=1.5em
+\titleformat{\chapter}[display]{\normalfont}{\large\color{pAccent}Chapter \thechapter}{.4em}{\Huge\bfseries}
+\titlespacing*{\chapter}{0pt}{0pt}{1.6em}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{.6em}{}
+\setcounter{secnumdepth}{2}\setcounter{tocdepth}{1}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancyhead[LE]{\small\nouppercase{\leftmark}}\fancyhead[RO]{\small\nouppercase{\rightmark}}\fancyhead[LO,RE]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\captionsetup{font=small,labelfont=bf,labelsep=colon,margin=.5cm}\captionsetup[table]{position=top,skip=6pt}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.7}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}
+\allowdisplaybreaks[1]
+% worked examples, derivations, exercises
+\newcounter{example}[chapter]\renewcommand{\theexample}{\thechapter.\arabic{example}}
+\newcounter{exercise}[chapter]\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+% an example stands between two thin lines, so that it may run over a page
+\newcommand{\exrule}{{\color{pAccent}\hrule height .6pt}}
+\newenvironment{example}[1][]{\par\addvspace{1.1em}\exrule\nobreak\vskip .55em\refstepcounter{example}\noindent{\color{pAccent}\textbf{Example \theexample.}}\ \textbf{#1}\par\nobreak\smallskip\noindent\ignorespaces}{\par\nobreak\vskip .55em\exrule\addvspace{1.1em}}
+\newenvironment{proof}{\par\medskip\noindent\textit{Derivation.}\ \ignorespaces}{\ifvmode\vskip-\baselineskip\vskip-.6em\noindent\else\unskip\nobreak\fi\hspace*{\fill}\mbox{\fboxsep0pt\framebox[1.3ex]{\rule{0pt}{1.2ex}}}\par\medskip}
+\newenvironment{exercise}[2]{\par\medskip\noindent\refstepcounter{exercise}\label{#2}\textbf{\theexercise}\enspace\if\relax\detokenize{#1}\relax\else\textbf{#1.}\ \fi\ignorespaces}{\par}
+\newenvironment{solution}[1]{\par\medskip\noindent\textbf{\ref{#1}}\enspace\ignorespaces}{\par}
+\DefineVerbatimEnvironment{pycode}{Verbatim}{fontsize=\small,frame=leftline,rulecolor=\color{pHair},framerule=1.2pt,framesep=8pt,xleftmargin=6pt}
+\DefineVerbatimEnvironment{outcode}{Verbatim}{fontsize=\small,formatcom=\color{black!62},xleftmargin=15.2pt}
+\newlist{plainlist}{itemize}{1}
+\setlist{itemsep=.15em,topsep=.3em}
+\bibliographystyle{unsrtnat}\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\detokenize{#1}}}
+\begin{document}
+\frontmatter
+\begin{titlepage}\vspace*{4cm}\noindent{\color{pAccent}\rule{\linewidth}{1.2pt}}\par\vspace{1em}
+\noindent{\raggedright\Huge\bfseries %%TITLE%%\par}\vspace{1em}\noindent{\Large %%SUBTITLE%%\par}\vspace{2.5em}\noindent{\large %%AUTHOR%%\par}\vspace{.4em}\noindent{%%EDITION%%\par}
+\vfill\noindent{\small\color{pDim}%%NOTE%%\par}\end{titlepage}
+\tableofcontents
+\mainmatter
+%%CHAPTERS%%
+\backmatter
+{\small\bibliography{%%BIB%%}}
+\end{document}

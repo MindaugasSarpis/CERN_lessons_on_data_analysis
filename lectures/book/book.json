@@ -1,0 +1,19 @@
+{
+  "title": "Best Research and Data Analysis Practices from CERN",
+  "subtitle": "Lecture notes",
+  "author": "Mindaugas Šarpis",
+  "edition": "2027",
+  "site": "https://mindaugassarpis.github.io/CERN_lessons_on_data_analysis/2027/",
+  "bibliography": "refs.bib",
+  "chapters": [
+    {
+      "n": 8,
+      "file": "08-uncertainty.md",
+      "deck": "08-uncertainty-of-a-measurement",
+      "numbers": "../content/data2027/p9.json",
+      "figures": "p09",
+      "data": { "morley.csv": "morley", "newcomb.csv": "newcomb" },
+      "check": "checks/08.py"
+    }
+  ]
+}

@@ -545,3 +545,106 @@ FIGURES = {
     "viz_p09_intervals": _intervals,
     "viz_p09_five_blocks": _five_blocks,
 }
+
+
+# ---- the lecture notes: what the deck shows as demos ------------------------------------
+# Drawn by `build.py --medium print` only (PDFs in lectures/book/figures/).
+
+DRAWS = json.loads((DATA / "p9_michelson_draws.json").read_text())
+
+
+def _means():
+    """The demo MeanSpread: 1000 means of N random draws from the 100 runs, for
+    N = 1, 4, 16 and 100, on one speed axis; the spread of each beside s ÷ √N."""
+    fig, axes = plt.subplots(4, 1, figsize=(7.2, 5.2), sharex=True)
+    spreads = num("slide38.spread_of_1000_means")
+    for ax, big, k in zip(axes, (1, 4, 16, 100), (0, 1, 2, 4)):
+        means = np.array(DRAWS["means"][str(big)]["sums10"], float) * 10 / big
+        assert len(means) == 1000
+        spread = _same(float(means.std(ddof=1)), "slide38.spread_of_1000_means", tol=1e-3,
+                       pick=lambda v, k=k: v[k])
+        assert spread == spreads[k] or abs(spread - spreads[k]) < 1e-3
+        ax.hist(means, bins=np.arange(595, 1110, 10), fc=style._tint(FG, 0.30), ec=FG, lw=0.5,
+                zorder=3)
+        ax.axvline(XBAR, color=MEAN, lw=1.6, zorder=5)
+        digits = 2 if big == 100 else 1
+        ax.text(0.015, 0.86, f"$N$ = {big}", transform=ax.transAxes, fontsize=TEXT_PT, va="top")
+        ax.text(0.985, 0.86, f"spread {n(spread, digits)} km/s\n$s/\\sqrt{{N}}$ = {n(S / math.sqrt(big), digits)} km/s",
+                transform=ax.transAxes, fontsize=TEXT_PT, va="top", ha="right", linespacing=1.4)
+        ax.yaxis.set_major_locator(mticker.MaxNLocator(3, integer=True))
+        ax.minorticks_off()
+    _speed_axis(axes[-1], 600, 1100, "mean of $N$ draws − 299 000 (km/s)")
+    fig.supylabel("means in a bin of 10 km/s", fontsize=12.5)
+    style.save(fig, "viz_p09_means")
+
+
+def _areas():
+    """The demo GaussianAreas: the areas between −z and +z for z = 1, 2, 3."""
+    areas = num("slide27.areas_1_2_3")
+    fig, ax = plt.subplots(figsize=(7.2, 3.1))
+    z = np.linspace(-3.9, 3.9, 500)
+    f = np.exp(-z ** 2 / 2)
+    for k, alpha in ((3, 0.12), (2, 0.22), (1, 0.40)):
+        inside = np.abs(z) <= k
+        ax.fill_between(z[inside], f[inside], color=CURVE, alpha=alpha, lw=0, zorder=2)
+    ax.plot(z, f, color=CURVE, lw=2, zorder=4)
+    for k, y, a in zip((1, 2, 3), (1.10, 1.24, 1.38), areas):
+        ax.annotate("", xy=(-k, y), xytext=(k, y), arrowprops=dict(arrowstyle="<->", color=FG2, lw=1,
+                    shrinkA=0, shrinkB=0, mutation_scale=9), zorder=5)
+        _text(ax, 0, y, f"{n(a)}%", FG, halo=False, ha="center", va="center",
+              bbox=dict(fc=BG, ec="none", pad=2.5))
+        for side in (-k, k):
+            ax.plot([side, side], [0, y], color=DIM, lw=0.7, ls=":", zorder=3)
+    ax.set(xlim=(-3.9, 3.9), ylim=(0, 1.5), xlabel="$z$", ylabel="height ÷ top")
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
+    ax.yaxis.set_minor_locator(mticker.NullLocator())
+    ax.xaxis.set_major_locator(mticker.MultipleLocator(1))
+    ax.xaxis.set_minor_locator(mticker.NullLocator())
+    style.save(fig, "viz_p09_areas")
+
+
+def _more_runs():
+    """The demo MeanSpread mode="band": s ÷ √N falls as runs are added, the
+    distance of the mean from the reference (117.9 km/s) stays."""
+    fig, ax = plt.subplots(figsize=(7.2, 3.3))
+    big = np.logspace(1, 4.3, 200)
+    ax.plot(big, S / np.sqrt(big), color=MEAN, lw=2, zorder=4)
+    for k, v in zip((20, 100, 400, 10_000), _same([S / math.sqrt(k) for k in (20, 100, 400, 10_000)],
+                                                  "open.band_pm")):
+        ax.plot(k, v, "o", color=MEAN, ms=6, mew=0, zorder=5)
+        _text(ax, k * 1.12, v * 1.1, n(v, 2 if v < 1 else 1), MEAN, ha="left", va="bottom")
+    offset = _same(XBAR - REF, "open.mean_minus_ref")
+    ax.axhline(offset, color=SPREAD, lw=2, zorder=3)
+    _text(ax, 11.5, offset * 1.13, f"distance from the reference: {n(offset)} km/s", SPREAD, ha="left",
+          va="bottom")
+    _text(ax, 1900, 2.6, r"$s/\sqrt{N}$", MEAN, ha="left", va="bottom")
+    ax.set(xscale="log", yscale="log", xlim=(10, 20_000), ylim=(0.5, 300), xlabel="number of runs $N$",
+           ylabel="km/s")
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_formatter(mticker.FuncFormatter(lambda v, _: n(v, 0 if v >= 1 else 1)))
+    style.save(fig, "viz_p09_more_runs")
+
+
+def _combine():
+    """The demo CombineTwo: the two Higgs boson masses of 2012 and their
+    weighted mean, each with its statistical and systematic ± added in squares."""
+    higgs = json.loads((DATA / "p9_higgs.json").read_text())["measurements"]
+    total, both = _same([sum(1 / m["sigma"] ** 2 for m in higgs),
+                         1 / math.sqrt(sum(1 / m["sigma"] ** 2 for m in higgs))],
+                        "higgs2012.combined", tol=1e-4, pick=lambda v: [v[1], v[3]])
+    mass = _same(sum(m["value"] / m["sigma"] ** 2 for m in higgs) / total, "higgs2012.combined", tol=1e-4,
+                 pick=lambda v: v[2])
+    fig, ax = plt.subplots(figsize=(7.2, 2.3))
+    rows = [(m["name"], m["value"], m["sigma"], FG) for m in higgs] + [("combined", mass, both, MEAN)]
+    ax.axvspan(mass - both, mass + both, color=MEAN, alpha=0.16, lw=0, zorder=1)
+    for y, (name, v, e, colour) in enumerate(rows):
+        ax.errorbar(v, y, xerr=e, fmt="o", color=colour, ms=6, capsize=4, elinewidth=1.6, capthick=1.6, zorder=5)
+        _text(ax, 127.9, y, f"{n(v, 2 if name == 'combined' else 1)} ± {n(e, 2)}", colour, ha="right", va="center")
+    ax.set(xlim=(124.3, 128), ylim=(2.6, -0.6), xlabel="mass of the Higgs boson (GeV)")
+    ax.set_yticks(range(3), [r[0] for r in rows])
+    ax.tick_params(axis="y", which="both", left=False, right=False)
+    style.save(fig, "viz_p09_combine")
+
+
+PRINT_FIGURES = {"viz_p09_means": _means, "viz_p09_areas": _areas, "viz_p09_more_runs": _more_runs,
+                 "viz_p09_combine": _combine}
